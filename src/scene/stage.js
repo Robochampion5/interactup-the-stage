@@ -141,7 +141,7 @@ export function buildStage({ scene, state, lowPower }) {
   }
   cGeo.setAttribute('color', new THREE.BufferAttribute(shade, 3));
   cGeo.computeVertexNormals();
-  const velvet = new THREE.MeshStandardMaterial({ color: 0x8a2a22, roughness: 0.95, side: THREE.DoubleSide, vertexColors: true });
+  const velvet = new THREE.MeshStandardMaterial({ color: C.velvet, roughness: 0.95, side: THREE.DoubleSide, vertexColors: true });
   const curtains = [-1, 1].map((s) => { const m = new THREE.Mesh(cGeo, velvet); m.position.set(0, 4.75, 1.6); m.userData.s = s; m.receiveShadow = shadows; scene.add(m); return m; });
 
   const hemi = new THREE.HemisphereLight(0xffe2c0, 0x140d09, 0.07);

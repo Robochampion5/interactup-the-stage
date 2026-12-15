@@ -6,7 +6,7 @@ export const smooth = (t) => t * t * (3 - 2 * t);
 /** Frame-rate independent ease toward a target. */
 export const damp = (cur, target, lambda, dt) => cur + (target - cur) * (1 - Math.exp(-lambda * dt));
 
-export const C = { tungsten: 0xffb23f, ink: 0x0f0c0a, rigging: 0x3b322b, dust: 0xa89c8f, house: 0xf4ece1, velvet: 0x5a1a17 };
+export const C = { tungsten: 0xffb23f, ink: 0x0f0c0a, rigging: 0x3b322b, dust: 0xa89c8f, house: 0xf4ece1, velvet: 0x8a2a22 };
 
 export function canvasTexture(size, draw) {
   const c = document.createElement('canvas');

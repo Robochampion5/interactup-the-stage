@@ -17,7 +17,7 @@
 | Houselight | `#F4ECE1` | Primary text |
 | Tungsten | `#FFB23F` | The one accent: spotlight, focus ring, primary pill, live/active state |
 
-The WebGL scene adds one 3D-only material, curtain velvet `#5A1A17`, used only in Act 7. It never appears in the UI.
+The WebGL scene adds one 3D-only material, curtain velvet `#8A2A22`, darkened in the folds by baked shading, used only in Act 7. It never appears in the UI.
 
 **Token sources (awesome-design-md, tokens only):**
 - *ElevenLabs*: the warm stone neutral ramp (`#0c0a09`, `#1c1917`, `#a8a29e`), which became Stage ink, Wing and Dust, each warmed slightly. Also the single solid pill as the primary CTA with an outline secondary, and display tracking around -0.03em.
@@ -27,7 +27,7 @@ The WebGL scene adds one 3D-only material, curtain velvet `#5A1A17`, used only i
 
 - **Display: Big Shoulders Display** (variable, 700–900). This is a condensed poster face from the playbill and marquee tradition. Sentence case, line-height 0.92, tracking -0.01em (it is already condensed).
   - Hero: `clamp(3.25rem, 8vw, 6rem)`
-  - Act titles: `clamp(2.5rem, 5.5vw, 4.5rem)`
+  - Act titles: `clamp(2.75rem, 5.5vw, 4.5rem)`
   - Sub-steps: 1.5rem
 - **Text: Hanken Grotesk** (variable, 400–600) at 1.0625rem, line-height 1.55, measure ≤ 68ch. Labels use 0.8125rem at 600. Timers and scores use `tabular-nums`.
 - Both faces are self-hosted via Fontsource. There is no third-party font request.

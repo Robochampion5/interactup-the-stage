@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-15T18:37:12+00:00",
+  "generatedAt": "2026-12-15T18:37:24+00:00",
   "title": "Design System: InteractUp",
   "extensions": {
     "colorMeta": {
@@ -281,7 +281,7 @@
       "kind": "card",
       "refersTo": "panel",
       "description": "Calm working panel over the stage.",
-      "html": "<div class=\"ds-wrap\"><section class=\"ds-panel\"><h3 class=\"ds-title\">Try the streak ladder</h3><p class=\"ds-sub\">A loss pauses your streak. It never resets it.</p></section></div>",
+      "html": "<div class=\"ds-wrap\"><section class=\"ds-panel\"><h3 class=\"ds-title\">Try the streak ladder</h3><p class=\"ds-sub\">Win and you climb. Lose and you pause.</p></section></div>",
       "css": ":host{--ink:#0f0c0a;--wing:#1c1714;--rigging:#3b322b;--dust:#a89c8f;--house:#f4ece1;--tungsten:#ffb23f;--tungsten-hi:#ffc66e;--ease:cubic-bezier(0.16,1,0.3,1);font:400 17px/1.55 \"Hanken Grotesk Variable\",system-ui,sans-serif;color:var(--house);} .ds-wrap{background:var(--ink);padding:24px;} .ds-panel{background:rgb(28 23 20 / 0.94);border:1px solid var(--rigging);border-radius:20px;padding:32px;} .ds-title{margin:0;font:600 22px/1.2 \"Hanken Grotesk Variable\",system-ui,sans-serif;letter-spacing:-0.015em;} .ds-sub{margin:8px 0 0;color:var(--dust);}"
     },
     {
@@ -295,7 +295,7 @@
       "name": "Programme Rows",
       "kind": "custom",
       "description": "Typeset hairline rows instead of a card grid.",
-      "html": "<div class=\"ds-wrap\"><ul class=\"ds-rows\"><li><strong>Debate circle</strong><p>Weekly motions, rotating chairs.</p></li><li><strong>Pitch night</strong><p>Founders practise in front of peers.</p></li></ul></div>",
+      "html": "<div class=\"ds-wrap\"><ul class=\"ds-rows\"><li><strong>Core Student Community</strong><p>Mock interviews, national speaking competitions and peer learning across streams.</p></li><li><strong>Mystery audits</strong><p>Store, branch and customer-experience audits.</p></li></ul></div>",
       "css": ":host{--ink:#0f0c0a;--wing:#1c1714;--rigging:#3b322b;--dust:#a89c8f;--house:#f4ece1;--tungsten:#ffb23f;--tungsten-hi:#ffc66e;--ease:cubic-bezier(0.16,1,0.3,1);font:400 17px/1.55 \"Hanken Grotesk Variable\",system-ui,sans-serif;color:var(--house);} .ds-wrap{background:var(--ink);padding:24px;} .ds-rows{list-style:none;margin:0;padding:0;} .ds-rows li{padding:16px 0;border-top:1px solid var(--rigging);} .ds-rows strong{font-weight:600;} .ds-rows p{margin:2px 0 0;color:var(--dust);}"
     },
     {
@@ -303,7 +303,7 @@
       "kind": "custom",
       "refersTo": "door",
       "description": "Audience door; pressed lights Tungsten.",
-      "html": "<div class=\"ds-wrap\"><button class=\"ds-door\" aria-pressed=\"true\"><span class=\"ds-dl\">Student</span><span class=\"ds-dline\">Speak, lead, get hired.</span></button> <button class=\"ds-door\" aria-pressed=\"false\"><span class=\"ds-dl\">College</span><span class=\"ds-dline\">Open a chapter.</span></button></div>",
+      "html": "<div class=\"ds-wrap\"><button class=\"ds-door\" aria-pressed=\"true\"><span class=\"ds-dl\">Student</span><span class=\"ds-dline\">I'm a student or early in my career</span></button> <button class=\"ds-door\" aria-pressed=\"false\"><span class=\"ds-dl\">College</span></button></div>",
       "css": ":host{--ink:#0f0c0a;--wing:#1c1714;--rigging:#3b322b;--dust:#a89c8f;--house:#f4ece1;--tungsten:#ffb23f;--tungsten-hi:#ffc66e;--ease:cubic-bezier(0.16,1,0.3,1);font:400 17px/1.55 \"Hanken Grotesk Variable\",system-ui,sans-serif;color:var(--house);} .ds-wrap{background:var(--ink);padding:24px;} .ds-door{display:inline-grid;gap:4px;text-align:left;padding:16px;border-radius:12px;border:1px solid var(--rigging);background:rgb(28 23 20 / 0.9);color:var(--house);cursor:pointer;font:inherit;transition:border-color 200ms var(--ease),background 200ms var(--ease);} .ds-door:hover{border-color:var(--dust);} .ds-door[aria-pressed=\"true\"]{border-color:var(--tungsten);background:rgb(40 30 18 / 0.95);} .ds-door:active{transform:scale(0.98);} .ds-door:focus-visible{outline:2px solid var(--tungsten);outline-offset:3px;} .ds-dl{font:800 28px/1 \"Big Shoulders Display Variable\",\"Arial Narrow\",sans-serif;} .ds-door[aria-pressed=\"true\"] .ds-dl{color:var(--tungsten);} .ds-dline{font-size:14px;color:var(--dust);line-height:1.4;}"
     },
     {
@@ -311,7 +311,7 @@
       "kind": "card",
       "refersTo": "proposal",
       "description": "The one Houselight surface: a printed brief.",
-      "html": "<div class=\"ds-wrap\"><article class=\"ds-prop\"><h4>Partnership brief</h4><dl><dt>City</dt><dd>Bengaluru</dd><dt>Ask</dt><dd>Campus research sprint</dd></dl></article></div>",
+      "html": "<div class=\"ds-wrap\"><article class=\"ds-prop\"><h4>Partnership brief</h4><dl><dt>City</dt><dd>Bengaluru</dd><dt>Ask</dt><dd>Campus activation</dd></dl></article></div>",
       "css": ":host{--ink:#0f0c0a;--wing:#1c1714;--rigging:#3b322b;--dust:#a89c8f;--house:#f4ece1;--tungsten:#ffb23f;--tungsten-hi:#ffc66e;--ease:cubic-bezier(0.16,1,0.3,1);font:400 17px/1.55 \"Hanken Grotesk Variable\",system-ui,sans-serif;color:var(--house);} .ds-wrap{background:var(--ink);padding:24px;} .ds-prop{background:var(--house);color:var(--ink);border-radius:12px;padding:24px;font-size:15px;} .ds-prop h4{margin:0;font:800 28px/1 \"Big Shoulders Display Variable\",\"Arial Narrow\",sans-serif;} .ds-prop dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:16px 0 0;} .ds-prop dt{font-weight:600;} .ds-prop dd{margin:0;}"
     }
   ],
