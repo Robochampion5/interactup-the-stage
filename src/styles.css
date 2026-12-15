@@ -339,9 +339,12 @@ textarea:hover, input:hover, .field select:hover { border-color: #5a4d43; }
 /* ---------- phones ---------- */
 @media (max-width: 899px) {
   .has-3d .hero { align-items: flex-end; padding-top: 44svh; }
-  .act__title { padding-bottom: 8svh; }
+  /* phones: title on top, the scene framed below it, so no act opens on a screen of empty ink */
+  .act__title { justify-content: flex-start; padding-bottom: 8svh; }
   .act__pin { height: 150svh; }
-  .has-3d .act--map .col { margin-top: auto; }
+  .city-detail { min-height: 0; }
+  .act--map .act__pin, .act--campus .act__pin, .act--partners .act__pin { height: 115svh; }
+  .act--map .act__body, .act--campus .act__body, .act--partners .act__body { padding-bottom: 8svh; }
   .acts__segs { max-width: none; }
 }
 

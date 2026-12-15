@@ -8,11 +8,11 @@ import { clamp, damp, smooth } from './util.js';
 const K = [
   { pos: [0, 1.75, 4.4], look: [0, 1.5, 0], shift: [0.2, 0], mshift: [0, 0.2], span: 1.1 },
   { pos: [0, 3.4, 11.5], look: [0, 1.9, -5], shift: [0, -0.06], mshift: [0, -0.02], span: 6.3 },
-  { pos: [8.4, 2.2, 5.5], look: [14, 1.2, -2], shift: [0.2, 0], mshift: [0, 0.2], span: 3.2, rise: { pos: [0, 6, -7], look: [0, 4.6, -7] } },
-  { pos: [0, 31, 2], look: [0, 18, -14], shift: [0.2, 0], mshift: [0, 0.24], span: 8.6 },
-  { pos: [6.5, 24, -3], look: [0, 18, -14], shift: [0.2, 0], mshift: [0, 0.24], span: 8.6 },
-  { pos: [-9, 20.5, -4], look: [1, 18, -15], shift: [0.2, 0], mshift: [0, 0.18], span: 6.5 },
-  { pos: [0, 2.6, 8.5], look: [0, 1.5, 0], shift: [0.2, 0], mshift: [0, 0.22], span: 2.6 },
+  { pos: [8.4, 2.2, 5.5], look: [14, 1.2, -2], shift: [0.2, 0], mshift: [0, -0.14], span: 3.2, rise: { pos: [0, 6, -7], look: [0, 4.6, -7] } },
+  { pos: [0, 31, 2], look: [0, 18, -14], shift: [0.2, 0], mshift: [0, -0.3], span: 8.6 },
+  { pos: [6.5, 24, -3], look: [0, 18, -14], shift: [0.2, 0], mshift: [0, -0.16], span: 8.6 },
+  { pos: [-9, 20.5, -4], look: [1, 18, -15], shift: [0.2, 0], mshift: [0, -0.16], span: 6.5 },
+  { pos: [0, 2.6, 8.5], look: [0, 1.5, 0], shift: [0.2, 0], mshift: [0, -0.14], span: 2.6 },
 ].map((k) => ({ ...k, pos: new THREE.Vector3(...k.pos), look: new THREE.Vector3(...k.look) }));
 
 const TAN_HALF_FOV = Math.tan(THREE.MathUtils.degToRad(20)); // camera fov is 40

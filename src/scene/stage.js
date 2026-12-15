@@ -156,6 +156,7 @@ export function buildStage({ scene, state, lowPower }) {
       aim.x = damp(aim.x, pointer.x * 0.9 * onHero, 4, dt);
       aim.z = damp(aim.z, -pointer.y * 0.45 * onHero, 4, dt);
       spot.target.position.set(aim.x, 0.9, aim.z);
+      beam.visible = f < 2.3 || f > 4.9; // the stage set is out of shot over the map
       beam.position.copy(spot.position);
       beam.lookAt(spot.target.position);
 
