@@ -38,7 +38,7 @@ const coneMaterial = () =>
     fragmentShader: /* glsl */ `
       uniform float uI; uniform vec3 uColor; varying vec3 vN; varying vec3 vV; varying float vD;
       void main() {
-        float edge = pow(abs(dot(normalize(vN), normalize(vV))), 2.2);
+        float edge = pow(abs(dot(normalize(vN), normalize(vV))), 1.4);
         float fall = smoothstep(0.0, 0.18, vD) * (1.0 - vD * 0.8);
         gl_FragColor = vec4(uColor * uI * edge * fall * 0.22, 1.0);
       }`,
@@ -105,7 +105,8 @@ export function buildStage({ scene, state, lowPower }) {
   scene.add(spot, spot.target);
 
   const LEN = 8.6;
-  const coneGeo = new THREE.ConeGeometry(Math.tan(0.34) * LEN, LEN, 48, 1, true);
+  const BEAM = 0.2; // visible shaft is narrower than the light's falloff, so its edges read on screen
+  const coneGeo = new THREE.ConeGeometry(Math.tan(BEAM) * LEN, LEN, 48, 1, true);
   coneGeo.translate(0, -LEN / 2, 0);
   coneGeo.rotateX(-Math.PI / 2); // apex at origin, opening along +z so lookAt aims it
   const beamMat = coneMaterial();
@@ -115,7 +116,7 @@ export function buildStage({ scene, state, lowPower }) {
 
   const count = lowPower ? 160 : 520;
   const pts = new Float32Array(count * 3);
-  const R = Math.tan(0.34) * LEN;
+  const R = Math.tan(BEAM) * LEN;
   for (let i = 0; i < count; i++) {
     const z = LEN * (0.25 + 0.7 * Math.random());
     const r = R * (z / LEN) * Math.sqrt(Math.random()) * 0.9;
@@ -128,11 +129,19 @@ export function buildStage({ scene, state, lowPower }) {
   beam.add(dust);
 
   // velvet curtains: part as the camera pulls back, frame the stage again at curtain call
-  const cGeo = new THREE.PlaneGeometry(6, 9.5, 64, 1);
+  const cGeo = new THREE.PlaneGeometry(6, 9.5, 160, 1);
   const p = cGeo.attributes.position;
-  for (let i = 0; i < p.count; i++) p.setZ(i, Math.sin(p.getX(i) * 3.4) * 0.13);
+  const shade = new Float32Array(p.count * 3);
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), ph = x * 6.2;
+    p.setZ(i, Math.sin(ph) * 0.2 + Math.sin(x * 13.7) * 0.04);
+    // fold shading baked in so the velvet reads even under one lamp; darker toward both edges
+    const s = (0.35 + 0.65 * (0.5 + 0.5 * Math.cos(ph))) * (0.55 + 0.45 * Math.min(1, (3 - Math.abs(x)) / 1.2));
+    shade.set([s, s, s], i * 3);
+  }
+  cGeo.setAttribute('color', new THREE.BufferAttribute(shade, 3));
   cGeo.computeVertexNormals();
-  const velvet = new THREE.MeshStandardMaterial({ color: C.velvet, roughness: 0.92, side: THREE.DoubleSide });
+  const velvet = new THREE.MeshStandardMaterial({ color: 0x8a2a22, roughness: 0.95, side: THREE.DoubleSide, vertexColors: true });
   const curtains = [-1, 1].map((s) => { const m = new THREE.Mesh(cGeo, velvet); m.position.set(0, 4.75, 1.6); m.userData.s = s; m.receiveShadow = shadows; scene.add(m); return m; });
 
   const hemi = new THREE.HemisphereLight(0xffe2c0, 0x140d09, 0.07);
@@ -164,7 +173,7 @@ export function buildStage({ scene, state, lowPower }) {
       hemi.intensity = 0.07 + call * 1.0;
       spot.angle = 0.34 + call * 0.2;
       spot.intensity = (lowPower ? 70 : 95) * (1 + level * 0.3) * (1 - call * 0.25);
-      beamMat.uniforms.uI.value = (1 + level * 0.6) * (1 - call * 0.55);
+      beamMat.uniforms.uI.value = (1 + level * 0.6 + (1 - pull) * 0.5) * (1 - call * 0.55);
     },
   };
 }

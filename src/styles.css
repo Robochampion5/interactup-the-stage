@@ -139,6 +139,8 @@ main, .footer { position: relative; z-index: 1; }
 .act { position: relative; }
 .act__pin { position: relative; height: 170svh; }
 .act__pin--short { height: 130svh; }
+.act--map .act__body, .act--campus .act__body, .act--partners .act__body { padding-bottom: 18svh; }
+.act--campus .act__pin, .act--partners .act__pin { height: 135svh; }
 .act__title {
   position: sticky; top: 0; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end;
   padding: calc(var(--bar-h) + 56px) 0 12svh;
@@ -167,11 +169,11 @@ main, .footer { position: relative; z-index: 1; }
 .rows li { padding: 16px 0; border-top: 1px solid var(--rigging); }
 .rows li:last-child { padding-bottom: 0; }
 .rows p { color: var(--dust); margin-top: 2px; }
-.notes .note__date { font-size: 0.8125rem; color: var(--dust); font-weight: 600; margin: 0 0 4px; font-variant-numeric: tabular-nums; }
+.notes .note__date { font-size: 0.8125rem; color: var(--dust); font-weight: 600; margin: 8px 0 0; font-variant-numeric: tabular-nums; }
 
 /* ---------- booth ---------- */
 .booth { margin-top: 32px; }
-.booth__topic-text { font: 700 clamp(1.5rem, 2.4vw, 1.875rem)/1.15 var(--display); letter-spacing: 0; margin: 8px 0 4px; text-wrap: balance; }
+.booth__topic-text { font: 700 clamp(1.5rem, 2.4vw, 1.875rem)/1.15 var(--display); letter-spacing: 0; margin: 0 0 4px; text-wrap: balance; }
 .booth__live { margin-top: 16px; display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; align-items: center; }
 .booth__timer { font: 800 3.5rem/1 var(--display); color: var(--tungsten); min-width: 2.4ch; }
 .booth__timer-unit { font-size: 1.25rem; color: var(--dust); margin-left: 2px; }

@@ -34,10 +34,11 @@ export function buildMap({ scene, site, state, canvas }) {
   const nodeGeo = new THREE.SphereGeometry(0.16, 20, 14), pillarGeo = new THREE.CylinderGeometry(0.02, 0.02, 1.6, 6);
   pillarGeo.translate(0, 0.8, 0);
   const container = document.querySelector('.cities');
+  const textCol = document.querySelector('.act--map .col');
   const nodes = site.cities.map((c) => {
     const p = toWorld(c.lat, c.lon);
-    const node = new THREE.Mesh(nodeGeo, new THREE.MeshBasicMaterial({ color: C.tungsten }));
-    const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: halo, ...additive(0xffffff, 0), depthTest: false }));
+    const node = new THREE.Mesh(nodeGeo, new THREE.MeshBasicMaterial({ color: 0xe8962a }));
+    const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: halo, ...additive(C.tungsten, 0), depthTest: false }));
     const pillar = new THREE.Mesh(pillarGeo, new THREE.MeshBasicMaterial(additive(C.tungsten, 0.45)));
     node.position.copy(p); glow.position.copy(p); pillar.position.copy(p);
     glow.scale.setScalar(1.5);
@@ -57,7 +58,7 @@ export function buildMap({ scene, site, state, canvas }) {
       satPos.push(s); satLines.push(n.p, s);
     }
   });
-  const satMat = new THREE.PointsMaterial({ color: C.house, size: 0.14, transparent: true, opacity: 0 });
+  const satMat = new THREE.PointsMaterial({ color: C.dust, size: 0.14, transparent: true, opacity: 0 });
   const satLineMat = new THREE.LineBasicMaterial({ color: C.dust, transparent: true, opacity: 0 });
   group.add(new THREE.Points(new THREE.BufferGeometry().setFromPoints(satPos), satMat));
   group.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(satLines), satLineMat));
@@ -78,7 +79,7 @@ export function buildMap({ scene, site, state, canvas }) {
   bus.addEventListener('campusCity', placeMine);
 
   // partner arcs fan out from the city in the brief
-  const briefMat = new THREE.LineBasicMaterial(additive(C.house, 0));
+  const briefMat = new THREE.LineBasicMaterial(additive(C.tungsten, 0));
   let briefArcs = [];
   const placeBrief = () => {
     briefArcs.forEach((l) => { group.remove(l); l.geometry.dispose(); });
@@ -97,7 +98,7 @@ export function buildMap({ scene, site, state, canvas }) {
         const sel = n.id === state.city || n.id === state.briefCity && f > 4.5;
         n.lit = damp(n.lit, target * (sel ? 1.6 : 1), 10, dt);
         n.node.scale.setScalar(Math.max(0.001, n.lit));
-        n.glow.material.opacity = Math.min(1, n.lit) * 0.9;
+        n.glow.material.opacity = Math.min(1, n.lit) * 0.3;
         n.pillar.scale.y = Math.max(0.001, n.lit);
       });
       const draw = smooth(range(m, 2.8, 3.25));
@@ -112,7 +113,7 @@ export function buildMap({ scene, site, state, canvas }) {
       briefMat.opacity = smooth(range(f, 4.4, 4.95)) * (1 - smooth(range(f, 5.4, 5.9))) * 0.85;
 
       if (f < 2.1 || f > 3.95) return;
-      placeLabels(container, nodes.map((n) => ({ el: n.el, point: n.p, show: n.lit > 0.5, flip: true })), camera, canvas.clientWidth, canvas.clientHeight);
+      placeLabels(container, nodes.map((n) => ({ el: n.el, point: n.p, show: n.lit > 0.5, flip: true })), camera, canvas.clientWidth, canvas.clientHeight, textCol);
     },
   };
 }

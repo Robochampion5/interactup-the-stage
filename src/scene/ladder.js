@@ -2,26 +2,48 @@ import * as THREE from 'three';
 import { bus } from '../state.js';
 import { C, damp } from './util.js';
 
-export function buildLadder({ scene, site, state }) {
+/** Act 3: a staircase of stage boards. Lit steps carry a tungsten nosing; a follow-spot climbs with you. */
+export function buildLadder({ scene, site, state, lowPower }) {
   const N = site.ladder.steps;
-  const steps = new THREE.InstancedMesh(new THREE.BoxGeometry(2.2, 0.24, 0.82), new THREE.MeshBasicMaterial(), N);
-  const dummy = new THREE.Object3D();
   const at = (i) => new THREE.Vector3(14, 0.25 + i * 0.5, -1 - i * 0.85);
-  for (let i = 0; i < N; i++) { dummy.position.copy(at(i)); dummy.updateMatrix(); steps.setMatrixAt(i, dummy.matrix); }
-  scene.add(steps);
+  const dummy = new THREE.Object3D();
 
-  const lit = new THREE.Color(C.tungsten), off = new THREE.Color(C.rigging), held = new THREE.Color(0x8a5a18);
-  const marker = new THREE.Mesh(new THREE.SphereGeometry(0.14, 24, 16), new THREE.MeshBasicMaterial({ color: C.house }));
+  const steps = new THREE.InstancedMesh(new THREE.BoxGeometry(2.2, 0.24, 0.82), new THREE.MeshStandardMaterial({ roughness: 0.7 }), N);
+  const nosing = new THREE.InstancedMesh(new THREE.BoxGeometry(2.2, 0.035, 0.035), new THREE.MeshBasicMaterial(), N);
+  steps.receiveShadow = !lowPower;
+  scene.add(steps, nosing);
+
+  const board = new THREE.Color(0x4a3a2c), litBoard = new THREE.Color(0x8a6236);
+  const lamp = new THREE.Color(C.tungsten), held = new THREE.Color(0x8a5a18);
+
+  const marker = new THREE.Mesh(new THREE.SphereGeometry(0.14, 24, 16), new THREE.MeshBasicMaterial({ color: C.tungsten }));
+  marker.castShadow = !lowPower;
   scene.add(marker);
-  const target = at(0).add(new THREE.Vector3(0, -0.6, 1.2));
-  marker.position.copy(target);
+  const start = at(0).add(new THREE.Vector3(0, -0.6, 1.2));
+  const target = start.clone();
+  marker.position.copy(start);
+
+  const spot = new THREE.SpotLight(0xffd6a0, 60, 14, 0.42, 0.7, 1.2);
+  spot.castShadow = !lowPower;
+  scene.add(spot, spot.target);
 
   const paint = () => {
     const top = Math.min(state.streak, N);
-    for (let i = 0; i < N; i++) steps.setColorAt(i, i < top ? (state.paused && i === top - 1 ? held : lit) : off);
-    steps.instanceColor.needsUpdate = true;
-    target.copy(top ? at(top - 1) : at(0).add(new THREE.Vector3(0, -0.6, 1.2))).add(new THREE.Vector3(0, 0.42, 0));
-    marker.material.color.set(state.paused ? C.dust : C.house);
+    for (let i = 0; i < N; i++) {
+      const on = i < top, pausedHere = state.paused && i === top - 1;
+      steps.setColorAt(i, on ? litBoard : board);
+      nosing.setColorAt(i, pausedHere ? held : lamp);
+      dummy.position.copy(at(i)).add(new THREE.Vector3(0, 0.13, 0.41));
+      dummy.scale.set(on ? 1 : 0.0001, 1, 1);
+      dummy.updateMatrix();
+      nosing.setMatrixAt(i, dummy.matrix);
+      dummy.position.copy(at(i)); dummy.scale.set(1, 1, 1); dummy.updateMatrix();
+      steps.setMatrixAt(i, dummy.matrix);
+    }
+    steps.instanceColor.needsUpdate = nosing.instanceColor.needsUpdate = true;
+    steps.instanceMatrix.needsUpdate = nosing.instanceMatrix.needsUpdate = true;
+    target.copy(top ? at(top - 1).add(new THREE.Vector3(0, 0.3, 0)) : start);
+    marker.material.color.set(state.paused ? C.dust : C.tungsten);
   };
   paint();
   bus.addEventListener('streak', paint);
@@ -29,9 +51,9 @@ export function buildLadder({ scene, site, state }) {
 
   return {
     update(dt) {
-      marker.position.x = damp(marker.position.x, target.x, 8, dt);
-      marker.position.y = damp(marker.position.y, target.y, 8, dt);
-      marker.position.z = damp(marker.position.z, target.z, 8, dt);
+      for (const k of ['x', 'y', 'z']) marker.position[k] = damp(marker.position[k], target[k], 8, dt);
+      spot.position.set(marker.position.x - 2, marker.position.y + 6, marker.position.z + 3.5);
+      spot.target.position.copy(marker.position);
     },
   };
 }

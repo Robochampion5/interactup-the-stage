@@ -103,7 +103,7 @@ export const pitchForm = (s) => esc(s.links.pitchForm);
 export const announcements = (s) =>
   s.announcements.length
     ? s.announcements
-        .map((a) => `<li><p class="note__date">${isConfirmed(a.date) ? esc(a.date) : 'Ongoing'}</p><h4>${esc(a.title)}</h4><p>${esc(a.line)}</p>${link(a.cta, 'textlink')}</li>`)
+        .map((a) => `<li><h4>${esc(a.title)}</h4><p>${esc(a.line)}</p><p class="note__date">${isConfirmed(a.date) ? esc(a.date) : 'Ongoing'}</p>${link(a.cta, 'textlink')}</li>`)
         .join('')
     : '<li class="empty">Nothing new this week. Announcements land in the WhatsApp community first.</li>';
 

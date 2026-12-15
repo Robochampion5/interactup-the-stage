@@ -45,7 +45,7 @@ export function buildDoors({ scene, site, state, canvas }) {
     scene.add(g);
     g.updateMatrixWorld();
     return {
-      key: keys[i], glow, spill, i: 0.5,
+      g, key: keys[i], glow, spill, i: 0.5,
       el: container.querySelector(`[data-door="${keys[i]}"]`),
       anchor: new THREE.Vector3(0, 0.35, 0.2).applyMatrix4(g.matrixWorld),
       left: new THREE.Vector3(-0.82, 1.5, 0).applyMatrix4(g.matrixWorld),
@@ -56,6 +56,7 @@ export function buildDoors({ scene, site, state, canvas }) {
   return {
     update(dt, f, _local, _pointer, camera) {
       for (const d of doors) {
+        d.g.visible = f < 2.3 || f > 4.9; // out of shot over the map; keeps its glow from bleeding through
         const reveal = 0.12 + 0.88 * range(f, 0.35, 0.85);
         d.i = damp(d.i, (d.key === state.audience ? 1 : 0.22) * reveal, 5, dt);
         d.glow.material.uniforms.uI.value = d.i;
