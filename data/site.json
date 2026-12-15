@@ -1,0 +1,969 @@
+{
+  "_readme": "Single source of truth for copy, links and figures. Any value starting with [confirm is a placeholder the UI will not show as fact. Search for \"[confirm\" to find them all.",
+  "org": {
+    "name": "InteractUp",
+    "tagline": "Accelerating Potential",
+    "motto": "You don't have to be great to start, but you have to start to be great.",
+    "description": "A free national youth community for public speaking, debate, leadership, careers and startups, run by students and young professionals across India.",
+    "url": "https://www.interactup.in",
+    "members": "[confirm: members, current site says both 6,000+ and 5,000]",
+    "membersWords": "thousands of members",
+    "campuses": "[confirm: campus chapters, current site says 45+ campuses and 45+ cities]",
+    "campusesWords": "campus chapters across India",
+    "founded": "[confirm: founding year]",
+    "registration": "[confirm: NGO registration type and number]"
+  },
+  "links": {
+    "whatsappCommunity": "https://chat.whatsapp.com/LVXuFXetdjK0S8jAUXOZgh",
+    "whatsappTeam": "https://wa.me/918383848516",
+    "instagram": "https://www.instagram.com/interactup/",
+    "linkedin": "https://www.linkedin.com/company/interactup/",
+    "pitchForm": "https://forms.gle/HYiU5XBBmQqhFTzx6",
+    "mindNutrientsForm": "https://forms.gle/HPDf9FKAobU9k91t7",
+    "email": "[confirm: partnerships email]"
+  },
+  "acts": [
+    {
+      "id": "booth",
+      "n": 1,
+      "name": "The mic"
+    },
+    {
+      "id": "doors",
+      "n": 2,
+      "name": "The four doors"
+    },
+    {
+      "id": "ladder",
+      "n": 3,
+      "name": "The ladder"
+    },
+    {
+      "id": "map",
+      "n": 4,
+      "name": "The map"
+    },
+    {
+      "id": "campus",
+      "n": 5,
+      "name": "The campus"
+    },
+    {
+      "id": "partners",
+      "n": 6,
+      "name": "The partners"
+    },
+    {
+      "id": "curtain",
+      "n": 7,
+      "name": "Curtain call"
+    }
+  ],
+  "nav": [
+    {
+      "label": "Booth",
+      "href": "#booth"
+    },
+    {
+      "label": "Streaks",
+      "href": "#ladder"
+    },
+    {
+      "label": "Map",
+      "href": "#map"
+    },
+    {
+      "label": "Partner with us",
+      "href": "#campus"
+    }
+  ],
+  "audiences": {
+    "student": {
+      "label": "Student",
+      "door": "I'm a student or early in my career",
+      "heroSub": "Free speaking, debate and career practice with peers across India. Try the booth first. Join if it helps.",
+      "navCta": {
+        "label": "Join free",
+        "href": "https://chat.whatsapp.com/LVXuFXetdjK0S8jAUXOZgh"
+      },
+      "pathTitle": "Speak, build a CV that says something, and get real work",
+      "paths": [
+        {
+          "title": "Students",
+          "items": [
+            "Leadership and stage practice every week",
+            "CV reviews and mock interviews",
+            "Live projects and internships",
+            "Freelancing and volunteering routes",
+            "AI updates for your career"
+          ]
+        },
+        {
+          "title": "Young professionals",
+          "items": [
+            "Domain circles: engineering, medical, law, management, finance and tech",
+            "Networking meetups",
+            "A saving and investment community",
+            "Project and freelance work"
+          ]
+        }
+      ],
+      "next": {
+        "label": "Find your circle",
+        "href": "#quiz"
+      },
+      "closeLine": "Your first thirty seconds are the hardest. Everything after is practice.",
+      "closeCta": {
+        "label": "Join the WhatsApp community",
+        "href": "https://chat.whatsapp.com/LVXuFXetdjK0S8jAUXOZgh"
+      }
+    },
+    "college": {
+      "label": "College",
+      "door": "I represent a college",
+      "heroSub": "Open a free InteractUp chapter: competitions, live projects and internships brought to your campus. Try the booth your students will use.",
+      "navCta": {
+        "label": "Start a chapter",
+        "href": "#campus"
+      },
+      "pathTitle": "A chapter gives your students a stage, a network and real work",
+      "paths": [
+        {
+          "title": "For your students",
+          "items": [
+            "Campus speaking and leadership competitions",
+            "Live projects run on campus",
+            "Internships that fit the academic calendar",
+            "Selection for international delegations"
+          ]
+        },
+        {
+          "title": "For your institution",
+          "items": [
+            "R&D collaboration on skill workflows",
+            "Immersion programmes such as the New Delhi edition",
+            "Further benefits shared with partner colleges"
+          ]
+        }
+      ],
+      "next": {
+        "label": "Build your chapter request",
+        "href": "#campus"
+      },
+      "closeLine": "One chapter request is all it takes to start the conversation.",
+      "closeCta": {
+        "label": "Build a chapter request",
+        "href": "#campus"
+      }
+    },
+    "company": {
+      "label": "Company",
+      "door": "I'm from a company or brand",
+      "heroSub": "Campus activations, market research, audits and early-career hiring with student teams in five metros and Tier-2/3 cities.",
+      "navCta": {
+        "label": "Brief a project",
+        "href": "#partners"
+      },
+      "pathTitle": "Student teams for field work, research and campus reach",
+      "paths": [
+        {
+          "title": "Field work",
+          "items": [
+            "Mystery, stock and fixed-asset audits",
+            "Market and youth research",
+            "Campus activations and product launches"
+          ]
+        },
+        {
+          "title": "Talent and reach",
+          "items": [
+            "Internship and early-career hiring",
+            "Case leagues and managed competitions",
+            "Sponsorship of national events"
+          ]
+        }
+      ],
+      "next": {
+        "label": "Write a partnership brief",
+        "href": "#partners"
+      },
+      "closeLine": "Tell us the city, the job and the budget band. We'll come back with a plan.",
+      "closeCta": {
+        "label": "Write a partnership brief",
+        "href": "#partners"
+      }
+    },
+    "founder": {
+      "label": "Founder",
+      "door": "I'm building a startup",
+      "heroSub": "Pitch practice, co-founder matching and a free testing ground for your idea. Start by pitching it out loud for thirty seconds.",
+      "navCta": {
+        "label": "Pitch your idea",
+        "href": "#launchpad"
+      },
+      "pathTitle": "Test the idea, find the team, practise the pitch",
+      "paths": [
+        {
+          "title": "Build",
+          "items": [
+            "Weekly peer check-ins on your MVP",
+            "Co-founder matchmaking",
+            "Blueprint Syndicate: design and test business models"
+          ]
+        },
+        {
+          "title": "Raise",
+          "items": [
+            "Pitching competitions",
+            "Startup summits and funding expos",
+            "Paths to VC conversations"
+          ]
+        }
+      ],
+      "next": {
+        "label": "Check your pitch readiness",
+        "href": "#launchpad"
+      },
+      "closeLine": "Every pitch starts as thirty nervous seconds. Practise yours here.",
+      "closeCta": {
+        "label": "Submit your pitch deck",
+        "href": "https://forms.gle/HYiU5XBBmQqhFTzx6"
+      }
+    }
+  },
+  "booth": {
+    "seconds": 30,
+    "fillers": [
+      "um",
+      "uh",
+      "erm",
+      "like",
+      "basically",
+      "actually",
+      "literally",
+      "you know",
+      "i mean",
+      "sort of",
+      "kind of",
+      "so yeah"
+    ],
+    "topics": [
+      {
+        "text": "Convince us your hometown deserves a festival of its own",
+        "keywords": [
+          "hometown",
+          "city",
+          "town",
+          "festival",
+          "food",
+          "people",
+          "culture",
+          "celebrate"
+        ]
+      },
+      {
+        "text": "Should group projects be graded individually?",
+        "keywords": [
+          "group",
+          "project",
+          "grade",
+          "marks",
+          "team",
+          "individual",
+          "fair",
+          "work"
+        ]
+      },
+      {
+        "text": "The one app you would delete forever, and why",
+        "keywords": [
+          "app",
+          "delete",
+          "phone",
+          "time",
+          "scroll",
+          "social",
+          "notification",
+          "attention"
+        ]
+      },
+      {
+        "text": "Explain your favourite food to someone who has never eaten",
+        "keywords": [
+          "food",
+          "taste",
+          "eat",
+          "spicy",
+          "sweet",
+          "flavour",
+          "cook",
+          "dish"
+        ]
+      },
+      {
+        "text": "Is a gap year a risk or an investment?",
+        "keywords": [
+          "gap",
+          "year",
+          "risk",
+          "investment",
+          "career",
+          "time",
+          "experience",
+          "learn"
+        ]
+      },
+      {
+        "text": "Pitch a startup that fixes your morning commute",
+        "keywords": [
+          "startup",
+          "commute",
+          "traffic",
+          "metro",
+          "bus",
+          "time",
+          "morning",
+          "travel"
+        ]
+      },
+      {
+        "text": "What should every college teach that none do?",
+        "keywords": [
+          "college",
+          "teach",
+          "skill",
+          "money",
+          "course",
+          "students",
+          "learn",
+          "life"
+        ]
+      },
+      {
+        "text": "Defend your most unpopular opinion about cricket or films",
+        "keywords": [
+          "cricket",
+          "film",
+          "movie",
+          "opinion",
+          "team",
+          "actor",
+          "match",
+          "unpopular"
+        ]
+      },
+      {
+        "text": "Describe a person who changed how you think",
+        "keywords": [
+          "person",
+          "changed",
+          "think",
+          "teacher",
+          "friend",
+          "parent",
+          "learned",
+          "taught"
+        ]
+      },
+      {
+        "text": "Should exams be open book?",
+        "keywords": [
+          "exam",
+          "open",
+          "book",
+          "memory",
+          "understand",
+          "test",
+          "marks",
+          "learn"
+        ]
+      },
+      {
+        "text": "Sell us the most boring object in your room",
+        "keywords": [
+          "object",
+          "room",
+          "buy",
+          "sell",
+          "use",
+          "every",
+          "need",
+          "price"
+        ]
+      },
+      {
+        "text": "Is it better to be early or to be right?",
+        "keywords": [
+          "early",
+          "right",
+          "time",
+          "decision",
+          "wait",
+          "first",
+          "risk",
+          "mistake"
+        ]
+      },
+      {
+        "text": "What would you change about your city in one week?",
+        "keywords": [
+          "city",
+          "change",
+          "week",
+          "roads",
+          "clean",
+          "traffic",
+          "people",
+          "park"
+        ]
+      },
+      {
+        "text": "AI will write your next assignment. Is that cheating?",
+        "keywords": [
+          "ai",
+          "assignment",
+          "cheating",
+          "write",
+          "learn",
+          "tool",
+          "honest",
+          "teacher"
+        ]
+      },
+      {
+        "text": "Introduce yourself without saying your name, course or college",
+        "keywords": [
+          "i",
+          "love",
+          "enjoy",
+          "believe",
+          "people",
+          "always",
+          "myself",
+          "want"
+        ]
+      },
+      {
+        "text": "Why do people fear public speaking more than spiders?",
+        "keywords": [
+          "fear",
+          "speaking",
+          "public",
+          "people",
+          "judge",
+          "nervous",
+          "stage",
+          "audience"
+        ]
+      }
+    ]
+  },
+  "ladder": {
+    "steps": 12,
+    "levels": [
+      {
+        "at": 0,
+        "name": "Newcomer"
+      },
+      {
+        "at": 3,
+        "name": "Speaker"
+      },
+      {
+        "at": 6,
+        "name": "Debater"
+      },
+      {
+        "at": 9,
+        "name": "Orator"
+      },
+      {
+        "at": 12,
+        "name": "Mentor"
+      }
+    ],
+    "certificateEvery": 3,
+    "_levelsNote": "[confirm: level names and certificate thresholds] Only Newcomer is published; the rest are illustrative."
+  },
+  "categories": [
+    {
+      "id": "stage",
+      "name": "Soft skills & stage"
+    },
+    {
+      "id": "careers",
+      "name": "Hard skills & careers"
+    },
+    {
+      "id": "startups",
+      "name": "Execution & startups"
+    },
+    {
+      "id": "global",
+      "name": "Wellness & global"
+    }
+  ],
+  "_categoryNote": "[confirm: category mapping] The current site has the four category tabs but does not map initiatives to them. This mapping is our best reading.",
+  "initiatives": [
+    {
+      "id": "core",
+      "name": "Core Student Community",
+      "category": "stage",
+      "line": "Mock interviews, national speaking competitions and peer learning across streams.",
+      "tags": [
+        "ug",
+        "pg",
+        "speaking",
+        "weekly"
+      ]
+    },
+    {
+      "id": "fluency",
+      "name": "Fluency & Weekend Sessions",
+      "category": "stage",
+      "line": "Free weekly fluency batches, impromptu debates and interpersonal skill circles. Batches are kept to four people.",
+      "tags": [
+        "ug",
+        "pg",
+        "creative",
+        "speaking",
+        "weekend",
+        "weekly"
+      ]
+    },
+    {
+      "id": "inspiretalk",
+      "name": "InspireTalk",
+      "category": "stage",
+      "line": "Speaker sessions with industry leaders, VPs and founders.",
+      "tags": [
+        "ug",
+        "pg",
+        "pro",
+        "speaking",
+        "branding",
+        "biweekly"
+      ]
+    },
+    {
+      "id": "theatre",
+      "name": "Theatre Group",
+      "category": "stage",
+      "line": "Stage acting, storytelling and scriptwriting collectives.",
+      "tags": [
+        "creative",
+        "ug",
+        "speaking",
+        "wellness",
+        "weekend"
+      ]
+    },
+    {
+      "id": "linkedin",
+      "name": "LinkedIn Personal Branding",
+      "category": "careers",
+      "line": "Profile reviews, CV feedback and growing your reach on LinkedIn.",
+      "tags": [
+        "ug",
+        "pg",
+        "pro",
+        "branding",
+        "biweekly",
+        "weekend"
+      ]
+    },
+    {
+      "id": "liveprojects",
+      "name": "Live Projects",
+      "category": "careers",
+      "line": "Field assignments in several cities: audits, market research and campus activations.",
+      "tags": [
+        "ug",
+        "pg",
+        "casework",
+        "weekly"
+      ]
+    },
+    {
+      "id": "professionals",
+      "name": "InteractUp Professionals",
+      "category": "careers",
+      "line": "Cross-industry meetups for working professionals: jobs, referrals and career moves.",
+      "tags": [
+        "pro",
+        "branding",
+        "casework",
+        "biweekly"
+      ]
+    },
+    {
+      "id": "mindnutrients",
+      "name": "Mind Nutrients",
+      "category": "careers",
+      "line": "Invite-only peer batches of six or seven. Each person studies a topic like valuation or AI tools and teaches it in ten minutes.",
+      "tags": [
+        "pg",
+        "pro",
+        "casework",
+        "weekly"
+      ]
+    },
+    {
+      "id": "blueprint",
+      "name": "Blueprint Syndicate",
+      "category": "startups",
+      "line": "Design a business model, prototype it and test the idea with peers.",
+      "tags": [
+        "founder",
+        "ug",
+        "pg",
+        "startups",
+        "casework",
+        "weekly"
+      ]
+    },
+    {
+      "id": "startupgroup",
+      "name": "Start-Up Group",
+      "category": "startups",
+      "line": "Funding expos, pitch arenas and routes to VC conversations for early-stage startups.",
+      "tags": [
+        "founder",
+        "pro",
+        "startups",
+        "biweekly"
+      ]
+    },
+    {
+      "id": "connect",
+      "name": "Connect Circle",
+      "category": "global",
+      "line": "Small peer circles for friendship and wellbeing: stress, isolation and loneliness.",
+      "tags": [
+        "ug",
+        "pg",
+        "pro",
+        "creative",
+        "wellness",
+        "weekend",
+        "biweekly"
+      ]
+    },
+    {
+      "id": "social",
+      "name": "InteractUp Social",
+      "category": "global",
+      "line": "Grassroots welfare drives in schools and communities.",
+      "tags": [
+        "ug",
+        "creative",
+        "wellness",
+        "weekend"
+      ]
+    },
+    {
+      "id": "international",
+      "name": "InteractUp International",
+      "category": "global",
+      "line": "Monthly online youth conferences and cross-border exchanges.",
+      "tags": [
+        "ug",
+        "pg",
+        "pro",
+        "speaking",
+        "branding",
+        "biweekly"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "who",
+      "q": "Which describes you best?",
+      "options": [
+        {
+          "label": "Undergraduate student",
+          "tag": "ug"
+        },
+        {
+          "label": "Postgraduate student",
+          "tag": "pg"
+        },
+        {
+          "label": "Early-stage founder",
+          "tag": "founder"
+        },
+        {
+          "label": "Working professional",
+          "tag": "pro"
+        },
+        {
+          "label": "Creative: writer, performer, maker",
+          "tag": "creative"
+        }
+      ]
+    },
+    {
+      "id": "want",
+      "q": "What do you want most right now?",
+      "options": [
+        {
+          "label": "Speak with confidence",
+          "tag": "speaking"
+        },
+        {
+          "label": "A stronger CV and LinkedIn",
+          "tag": "branding"
+        },
+        {
+          "label": "People to talk to, less stress",
+          "tag": "wellness"
+        },
+        {
+          "label": "Real casework and analysis",
+          "tag": "casework"
+        },
+        {
+          "label": "Build or fund a startup",
+          "tag": "startups"
+        }
+      ]
+    },
+    {
+      "id": "time",
+      "q": "How much time can you give?",
+      "options": [
+        {
+          "label": "Every week, consistently",
+          "tag": "weekly"
+        },
+        {
+          "label": "Every other week",
+          "tag": "biweekly"
+        },
+        {
+          "label": "Some weekends",
+          "tag": "weekend"
+        }
+      ]
+    }
+  ],
+  "cities": [
+    {
+      "id": "delhi",
+      "name": "Delhi NCR",
+      "lat": 28.61,
+      "lon": 77.21,
+      "runs": [
+        "Live projects: audits and market research",
+        "Campus activations",
+        "Campus Immersion Program, New Delhi edition"
+      ]
+    },
+    {
+      "id": "mumbai",
+      "name": "Mumbai",
+      "lat": 19.08,
+      "lon": 72.88,
+      "runs": [
+        "Live projects: audits and market research",
+        "Campus activations"
+      ],
+      "side": "left"
+    },
+    {
+      "id": "pune",
+      "name": "Pune",
+      "lat": 18.52,
+      "lon": 73.86,
+      "runs": [
+        "Live projects: audits and market research",
+        "Campus activations"
+      ]
+    },
+    {
+      "id": "bengaluru",
+      "name": "Bengaluru",
+      "lat": 12.97,
+      "lon": 77.59,
+      "runs": [
+        "Live projects: audits and market research",
+        "Campus activations",
+        "Connect Circle city meetups"
+      ]
+    },
+    {
+      "id": "kolkata",
+      "name": "Kolkata",
+      "lat": 22.57,
+      "lon": 88.36,
+      "runs": [
+        "Live projects: audits and market research",
+        "Campus activations"
+      ]
+    }
+  ],
+  "_citiesNote": "[confirm: per-city programmes] Only the city list is published; per-city detail beyond live projects and campus activations comes from the Bengaluru meetup and New Delhi immersion announcements.",
+  "tierHubs": "Live projects also run in Tier-2 and Tier-3 cities. Ask the team about yours.",
+  "tracks": [
+    {
+      "name": "Mystery audits",
+      "line": "Store, branch and customer-experience audits."
+    },
+    {
+      "name": "Stock audits",
+      "line": "Warehouse and retail inventory verification."
+    },
+    {
+      "name": "Fixed-asset audits",
+      "line": "Asset verification, tagging and location reconciliation."
+    },
+    {
+      "name": "Market and youth research",
+      "line": "Field surveys, retail checks and youth insight."
+    },
+    {
+      "name": "Campus activations",
+      "line": "Campus outreach, product launches and awareness drives."
+    },
+    {
+      "name": "Corporate collaborations",
+      "line": "Case leagues and managed competitions with companies."
+    }
+  ],
+  "benefits": [
+    {
+      "id": "competitions",
+      "name": "Campus competitions",
+      "line": "Speaking and leadership competitions run on your campus."
+    },
+    {
+      "id": "rnd",
+      "name": "R&D integration",
+      "line": "Collaborate on how students build skills, and use what works."
+    },
+    {
+      "id": "liveprojects",
+      "name": "Campus live projects",
+      "line": "Industry projects brought to campus, with measurable student work."
+    },
+    {
+      "id": "internships",
+      "name": "Internships",
+      "line": "Internships timed around your academic calendar, across engineering, medical, law, management, commerce and arts."
+    },
+    {
+      "id": "delegations",
+      "name": "International delegations",
+      "line": "Monthly international meets; selected students join delegations."
+    },
+    {
+      "id": "immersion",
+      "name": "Immersion programmes",
+      "line": "Flagship immersion cohorts, such as the New Delhi edition."
+    },
+    {
+      "id": "future",
+      "name": "Future benefits",
+      "line": "New benefits are shared with partner colleges as national programmes roll out."
+    }
+  ],
+  "campusSizes": [
+    "Under 1,000 students",
+    "1,000 to 5,000 students",
+    "5,000 to 15,000 students",
+    "Over 15,000 students"
+  ],
+  "partnerTypes": [
+    {
+      "id": "hiring",
+      "name": "Hiring and internships",
+      "line": "Early-career hiring through campus chapters."
+    },
+    {
+      "id": "activation",
+      "name": "Campus activation",
+      "line": "Launches, outreach and awareness drives on campus."
+    },
+    {
+      "id": "project",
+      "name": "Live project",
+      "line": "Audits or market research by trained student teams."
+    },
+    {
+      "id": "sponsorship",
+      "name": "Sponsorship",
+      "line": "Back a competition, summit or case league."
+    }
+  ],
+  "budgetBands": [
+    "Under ₹50,000",
+    "₹50,000 to ₹2 lakh",
+    "₹2 lakh to ₹5 lakh",
+    "Over ₹5 lakh",
+    "Not sure yet"
+  ],
+  "launchpad": {
+    "items": [
+      "MVP testing with peers",
+      "Co-founder matchmaking",
+      "Venture pitching"
+    ],
+    "checklist": [
+      "I can state the problem in one sentence",
+      "I can name the person who has this problem",
+      "I've spoken to at least ten of them",
+      "Something exists that people can try",
+      "I know what I need next: a co-founder, testers or funding",
+      "My deck is ten slides or fewer"
+    ]
+  },
+  "announcements": [
+    {
+      "title": "Fluency batches: Monday and Wednesday slots",
+      "line": "Mrs. Shweta Shukla's fluency chapters. Batches are capped at four people so everyone speaks.",
+      "date": "[confirm: current dates]",
+      "cta": {
+        "label": "Ask for a slot",
+        "href": "https://wa.me/918383848516?text=Hi%2C%20I%27d%20like%20a%20fluency%20batch%20slot."
+      }
+    },
+    {
+      "title": "Mind Nutrients: applications open",
+      "line": "Invite-only peer batches. Study one topic, teach it in ten minutes.",
+      "date": "Rolling",
+      "cta": {
+        "label": "Apply for an invite",
+        "href": "https://forms.gle/HPDf9FKAobU9k91t7"
+      }
+    }
+  ],
+  "gallery": [],
+  "committee": [],
+  "faq": [
+    {
+      "q": "Is InteractUp really free?",
+      "a": "Yes. The booth, fluency batches, debates, circles and international meets cost nothing."
+    },
+    {
+      "q": "How can I practise public speaking online for free?",
+      "a": "Start with the 30-second booth at the top of this page. Then join the community for weekly fluency batches, turncoat debates, extempore rounds and the monthly international meets."
+    },
+    {
+      "q": "Can students and professionals outside India join?",
+      "a": "Yes. Campus chapters are in India, but the international meets and open speaking cohorts run online every month."
+    },
+    {
+      "q": "How does InteractUp help with stage fear?",
+      "a": "Small steps with the same peers: Connect Circles first, then progressive live rounds like JAM, debate, mock press, storytelling and theatre, with feedback on pace and filler words each time."
+    },
+    {
+      "q": "How accurate is the booth score?",
+      "a": "It's an estimate. Pace and filler words are counted from the transcript your browser produces. Fluency and relevance are rough heuristics. Use it to compare yourself with yourself, not with anyone else."
+    },
+    {
+      "q": "How can a college or company partner with you?",
+      "a": "Colleges build a chapter request in act five. Companies and brands write a partnership brief in act six. Both produce a summary you can send us."
+    }
+  ]
+}
