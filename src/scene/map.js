@@ -14,7 +14,7 @@ function arc(a, b, mat) {
   return new THREE.Line(geo, mat);
 }
 
-/** Act 4 map, act 5 campus network and act 6 partner arcs share one node map. */
+/** Act 4 live-projects map, act 5 campus network and act 6 partner arcs share one node map. */
 export function buildMap({ scene, site, state, canvas }) {
   const group = new THREE.Group();
   scene.add(group);
@@ -63,39 +63,23 @@ export function buildMap({ scene, site, state, canvas }) {
   group.add(new THREE.Points(new THREE.BufferGeometry().setFromPoints(satPos), satMat));
   group.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(satLines), satLineMat));
 
-  // "your campus" joins the chosen city from the chapter builder
-  const mine = new THREE.Mesh(new THREE.SphereGeometry(0.13, 20, 14), new THREE.MeshBasicMaterial({ color: C.tungsten, transparent: true, opacity: 0 }));
-  const mineLineMat = new THREE.LineBasicMaterial(additive(C.tungsten, 0));
-  let mineLine = null;
-  group.add(mine);
-  const placeMine = () => {
-    const hub = nodes.find((n) => n.id === state.campusCity);
-    if (mineLine) { group.remove(mineLine); mineLine.geometry.dispose(); mineLine = null; }
-    if (!hub) return;
-    mine.position.copy(hub.p).add(new THREE.Vector3(1.1, 0, 0.9));
-    mineLine = arc(hub.p, mine.position, mineLineMat);
-    group.add(mineLine);
-  };
-  bus.addEventListener('campusCity', placeMine);
-
-  // partner arcs fan out from the city in the brief
+  // partner arcs fan out from the picked city (Delhi until one is picked)
   const briefMat = new THREE.LineBasicMaterial(additive(C.tungsten, 0));
   let briefArcs = [];
   const placeBrief = () => {
     briefArcs.forEach((l) => { group.remove(l); l.geometry.dispose(); });
-    const from = nodes.find((n) => n.id === state.briefCity);
-    briefArcs = from ? nodes.filter((n) => n !== from).map((n) => { const l = arc(from.p, n.p, briefMat); group.add(l); return l; }) : [];
+    const from = nodes.find((n) => n.id === state.city) || nodes[0];
+    briefArcs = nodes.filter((n) => n !== from).map((n) => { const l = arc(from.p, n.p, briefMat); group.add(l); return l; });
   };
   placeBrief();
-  bus.addEventListener('briefCity', placeBrief);
+  bus.addEventListener('city', placeBrief);
 
-  let mineOn = 0;
   return {
     update(dt, f, local, _pointer, camera) {
       const m = f + local(3) * 0.8;
       nodes.forEach((n, i) => {
         const target = smooth(range(m, 2.55 + i * 0.09, 2.8 + i * 0.09));
-        const sel = n.id === state.city || n.id === state.briefCity && f > 4.5;
+        const sel = n.id === state.city;
         n.lit = damp(n.lit, target * (sel ? 1.6 : 1), 10, dt);
         n.node.scale.setScalar(Math.max(0.001, n.lit));
         n.glow.material.opacity = Math.min(1, n.lit) * 0.3;
@@ -106,10 +90,6 @@ export function buildMap({ scene, site, state, canvas }) {
       const campus = smooth(range(f, 3.4, 3.95)) * (1 - smooth(range(f, 5.4, 5.9)));
       satMat.opacity = campus * 0.8;
       satLineMat.opacity = campus * 0.5;
-      mineOn = damp(mineOn, state.campusCity ? campus : 0, 6, dt);
-      mine.material.opacity = mineOn;
-      mineLineMat.opacity = mineOn;
-      mine.scale.setScalar(Math.max(0.001, mineOn));
       briefMat.opacity = smooth(range(f, 4.4, 4.95)) * (1 - smooth(range(f, 5.4, 5.9))) * 0.85;
 
       if (f < 2.1 || f > 3.95) return;

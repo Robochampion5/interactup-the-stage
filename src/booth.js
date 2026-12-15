@@ -133,31 +133,33 @@ export function initBooth(site) {
       return;
     }
     const text = finished.mode === 'typed' ? el.typed.value : spoken;
-    render(scoreTalk({ text, seconds, topic: topics[topicIdx], fillers }), finished.mode === 'typed');
+    render(scoreTalk({ text, seconds, topic: topics[topicIdx], fillers }), finished.mode === 'typed', text);
   }
 
   function showTypedScore(seconds, spokenPace) {
     el.result.hidden = false;
     el.result.innerHTML = '<button type="button" class="btn btn--ghost" id="score-typed">Score what I typed</button>';
-    $('score-typed').addEventListener('click', () => render(scoreTalk({ text: el.typed.value, seconds, topic: topics[topicIdx], fillers }), !spokenPace));
+    $('score-typed').addEventListener('click', () => render(scoreTalk({ text: el.typed.value, seconds, topic: topics[topicIdx], fillers }), !spokenPace, el.typed.value));
     el.typed.focus();
   }
 
-  function render(r, typed) {
+  function render(r, typed, text) {
     el.status.textContent = '';
     el.result.hidden = false;
     const fillerList = Object.entries(r.fillerWords).map(([w, n]) => `"${esc(w)}" ×${n}`).join(', ');
     el.result.innerHTML = `
-      <h3 class="label">Your estimate</h3>
+      <h3 class="label">Your up-skilling diagnostic</h3>
       <dl class="score">
-        <div><dt>Pace</dt><dd>${typed ? '–' : r.wpm}<small>${typed ? '' : 'wpm'}</small></dd></div>
+        <div><dt>Fluency score</dt><dd>${r.fluency}<small>/100</small></dd></div>
+        <div><dt>Topic relevance</dt><dd>${r.relevance}<small>/100</small></dd></div>
+        <div><dt>Pace (WPM)</dt><dd>${typed ? '–' : r.wpm}</dd></div>
         <div><dt>Filler words</dt><dd>${r.fillers}</dd></div>
-        <div><dt>Fluency</dt><dd>${r.fluency}<small>/100</small></dd></div>
-        <div><dt>On topic</dt><dd>${r.relevance}<small>/100</small></dd></div>
       </dl>
       ${fillerList ? `<p class="fine">Heard: ${fillerList}</p>` : ''}
       ${typed ? '<p class="fine">Pace is not measured when you type.</p>' : ''}
+      ${text?.trim() ? `<details class="score__said"><summary>Captured speech</summary><p>${esc(text.trim())}</p></details>` : ''}
       <ul class="ticks score__tips">${r.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
-      <p class="panel__actions"><a class="btn btn--ghost" href="${esc(site.links.whatsappCommunity)}" target="_blank" rel="noopener">Practise weekly with peers</a></p>`;
+      <p class="panel__actions"><a class="btn" href="${esc(site.links.whatsappShareGroup)}" target="_blank" rel="noopener">Share on WhatsApp</a><button type="button" class="btn btn--ghost" data-again>Try again</button></p>`;
+    el.result.querySelector('[data-again]').addEventListener('click', () => { el.result.hidden = true; el.newTopic.click(); el.start.focus(); });
   }
 }

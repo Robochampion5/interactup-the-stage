@@ -1,24 +1,33 @@
-import { campusRequest, ladderStep, levelFor, partnerBrief, recommend } from './logic.js';
-import { esc, isConfirmed, paths } from './render.js';
+import { buildPost, estimate, inr, LADDER_START, ladderStep, proposalMessage, recommend, waLink } from './logic.js';
+import { circleCard, dayPanel, esc, gameDetail, link, paths, trackDetail } from './render.js';
 import { set, store } from './state.js';
 
 const $ = (s, root = document) => root.querySelector(s);
 const $$ = (s, root = document) => [...root.querySelectorAll(s)];
-const ctaLink = (l, cls = 'btn') => `<a class="${cls}" href="${esc(l.href)}"${/^https?:/.test(l.href) ? ' target="_blank" rel="noopener"' : ''}>${esc(l.label)}</a>`;
 
-/** Audience doors: one choice rewires headline copy, pathways and CTAs; persisted. */
+/** Pressed-state group: one button on, the rest off. */
+function pressGroup(btns, onPick, attr = 'aria-pressed') {
+  btns.forEach((b) => b.addEventListener('click', () => {
+    btns.forEach((x) => x.setAttribute(attr, String(x === b)));
+    onPick(b);
+  }));
+}
+/** Chip filter: show list items whose data attribute matches, or all. */
+function filter(chips, items, key) {
+  pressGroup(chips, (c) => items.forEach((li) => { li.hidden = c.dataset[key] !== 'all' && li.dataset[key] !== c.dataset[key]; }));
+}
+
+/** Audience doors: one choice rewires the pathway panel and the CTAs; persisted. */
 export function initAudience(site) {
   const select = $('#audience');
   const apply = (key, save = true) => {
     const a = site.audiences[key];
-    if (!a) return;
+    if (!a || key[0] === '_') return;
     set('audience', key);
     if (save) store.set('iu-audience', key);
     select.value = key;
     $$('[data-door]').forEach((d) => d.setAttribute('aria-pressed', String(d.dataset.door === key)));
-    $$('[data-aud]').forEach((n) => { n.textContent = a[n.dataset.aud]; });
-    $('[data-aud-cta]').innerHTML = ctaLink(a.navCta, 'btn btn--small');
-    $('[data-aud-close]').innerHTML = ctaLink(a.closeCta);
+    $('[data-aud-cta]').innerHTML = link(a.navCta, 'btn btn--small');
     $('#paths').innerHTML = paths(a);
   };
   select.addEventListener('change', () => apply(select.value));
@@ -27,35 +36,55 @@ export function initAudience(site) {
   if (saved && site.audiences[saved]) apply(saved, false);
 }
 
+/** Streak simulator with the live site's rules and feed lines. */
 export function initLadder(site) {
-  const { levels, certificateEvery, steps } = site.ladder;
-  const lis = $$('.streak__steps li');
-  lis.forEach((li, i) => li.style.setProperty('--h', 18 + (i * 82) / (steps - 1)));
-  let s = { streak: 0, paused: false, history: [] };
+  const { levels, start } = site.ladder;
+  const steps = $$('.streak__steps li');
+  steps.forEach((li, i) => li.style.setProperty('--h', 28 + (i * 72) / (levels.length - 1)));
+  const feed = $('#st-feed');
   const lines = {
-    win: (x) => `Win. You're on step ${x.streak}.`,
-    loss: (x) => (x.streak ? `Loss. Your streak is paused at ${x.streak}, not lost. The next win continues from here.` : 'Loss. Nothing to lose yet, so nothing changes.'),
-    reset: () => 'Back to the start.',
+    promoted: (s) => `Win streak continues! Promoted to ${levels[s.level].name}. Streak: ${s.streak}`,
+    'held-max': (s) => `Excellent! Win streak continues at maximum level: ${levels[s.level].name}. Streak: ${s.streak}`,
+    reclaimed: (s) => `Rank reclaimed! You have defended your level: ${levels[s.level].name}. Streak: ${s.streak}`,
+    defended: (s) => `Defeat! Streak count reset. Win your next match to defend and reclaim your rank of ${levels[s.level].name}!`,
+    'lost-newcomer': () => `Challenge lost! Consistent preparation is key. Level remains at ${start}.`,
   };
-  $$('[data-sim]').forEach((b) =>
-    b.addEventListener('click', () => {
-      const action = b.dataset.sim;
-      s = ladderStep(s, action);
-      const top = Math.min(s.streak, steps);
-      lis.forEach((li, i) => {
-        li.classList.toggle('is-lit', i < top && !(s.paused && i === top - 1));
-        li.classList.toggle('is-paused', s.paused && i === top - 1);
-      });
-      $('#st-streak').textContent = s.streak;
-      $('#st-level').textContent = levelFor(levels, s.streak).name;
-      $('#st-certs').textContent = Math.floor(s.streak / certificateEvery);
-      $('#st-state').textContent = lines[action](s);
-      set('paused', s.paused);
-      set('streak', s.streak);
-    }),
-  );
+  let s = LADDER_START;
+  $$('[data-sim]').forEach((b) => b.addEventListener('click', () => {
+    s = ladderStep(s, b.dataset.sim, levels.length);
+    steps.forEach((li, i) => {
+      li.classList.toggle('is-lit', i <= s.level && !(s.reclaim && i === s.level));
+      li.classList.toggle('is-paused', s.reclaim && i === s.level);
+    });
+    $('#st-level').textContent = s.level < 0 ? start : levels[s.level].name;
+    $('#st-streak').textContent = s.streak;
+    if (s.event === 'reset') feed.innerHTML = `<li>${esc(site.ladder.welcome)}</li>`;
+    else {
+      feed.insertAdjacentHTML('beforeend', `<li class="feed--${b.dataset.sim}"><strong>${b.dataset.sim === 'win' ? 'Win' : 'Loss'}:</strong> ${esc(lines[s.event](s))}</li>`);
+      feed.scrollTop = feed.scrollHeight;
+    }
+    // The 3D staircase lights one step per level reached; a pending reclaim dims the top step.
+    set('paused', s.reclaim);
+    set('streak', s.level + 1);
+  }));
 }
 
+/** LinkedIn post builder: the live templates, copied to the clipboard on request. */
+export function initPosts(site) {
+  const form = $('#posts'), out = $('#post-out'), text = $('#post-text'), note = $('#post-copied');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const m = site.posts.milestones.find((x) => x.id === $('#post-milestone').value);
+    text.textContent = buildPost(m.template, $('#post-win').value, site.posts.fallbackWin);
+    note.textContent = '';
+    out.hidden = false;
+  });
+  $('#post-copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(text.textContent); note.textContent = 'Copied.'; } catch { note.textContent = 'Copy blocked. Select the text above instead.'; }
+  });
+}
+
+/** Find your circle: three questions, the live matching rule, live apply links. */
 export function initQuiz(site) {
   const form = $('#quiz');
   const qs = $$('.quiz__q', form);
@@ -63,16 +92,12 @@ export function initQuiz(site) {
   form.addEventListener('submit', (e) => e.preventDefault());
   form.addEventListener('change', (e) => {
     const i = qs.indexOf(e.target.closest('.quiz__q'));
-    if (i < qs.length - 1) {
-      qs[i + 1].hidden = false;
-      return;
-    }
-    const answers = qs.map((q) => $('input:checked', q)?.value);
-    const picks = recommend(site.initiatives, answers);
+    if (i < qs.length - 1) { qs[i + 1].hidden = false; return; }
+    const answer = (id) => $(`input[name="q-${id}"]:checked`, form)?.value;
+    const picks = recommend(site.quiz, site.circles, { profile: answer('profile'), priority: answer('priority') });
     out.hidden = false;
-    out.innerHTML = `<h4 class="label">Start with these</h4><ol>${picks
-      .map((p) => `<li><h4>${esc(p.name)}</h4><p>${esc(p.line)}</p></li>`)
-      .join('')}</ol><p class="panel__actions">${ctaLink({ label: 'Join and ask for these circles', href: site.links.whatsappCommunity })}<button type="button" class="textlink" id="quiz-restart">Start again</button></p>`;
+    out.innerHTML = `<h4 class="label">Your curated initiatives match</h4><ol>${picks.map((p) => `<li>${circleCard(p)}</li>`).join('')}</ol>
+      <p class="panel__actions">${link({ label: 'Join the WhatsApp community', href: site.links.whatsappCommunity })}<button type="button" class="textlink" id="quiz-restart">Restart quiz</button></p>`;
     $('#quiz-restart').addEventListener('click', () => {
       form.reset();
       qs.forEach((q, j) => { q.hidden = j > 0; });
@@ -82,92 +107,75 @@ export function initQuiz(site) {
   });
 }
 
-export function initProgramme() {
-  const chips = $$('#programme .chip');
-  chips.forEach((c) =>
-    c.addEventListener('click', () => {
-      chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
-      $$('.programme__list li').forEach((li) => { li.hidden = c.dataset.cat !== 'all' && li.dataset.cat !== c.dataset.cat; });
-    }),
-  );
+export function initFilters() {
+  filter($$('#programme .chip'), $$('.programme__list li'), 'cat');
+  filter($$('#gallery .chip'), $$('.gallery li'), 'gal');
+  // Mind games: filter the list, keep a visible game selected.
+  const games = $$('#games .tracks li');
+  pressGroup($$('#games .chip'), (c) => {
+    games.forEach((li) => { li.hidden = c.dataset.gcat !== 'all' && li.dataset.gcat !== c.dataset.gcat; });
+    const on = games.find((li) => !li.hidden && $('[aria-pressed="true"]', li)) || games.find((li) => !li.hidden);
+    $('button', on).click();
+  });
+  // Opening a circle from a hero question link should show it expanded.
+  addEventListener('hashchange', () => { const d = document.getElementById(location.hash.slice(1)); if (d?.tagName === 'DETAILS') d.open = true; });
+  $$('a[href^="#circle-"]').forEach((a) => a.addEventListener('click', () => { document.getElementById(a.hash.slice(1)).open = true; }));
 }
 
+/** Live projects: city pick + track spotlight. */
 export function initCities(site) {
   const detail = $('#city-detail');
-  const btns = $$('.city');
-  btns.forEach((b) =>
-    b.addEventListener('click', () => {
-      const c = site.cities.find((x) => x.id === b.dataset.city);
-      btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      set('city', c.id);
-      const ask = `${site.links.whatsappTeam}?text=${encodeURIComponent(`Hi, I'd like to join InteractUp work in ${c.name}.`)}`;
-      detail.innerHTML = `<h3>${esc(c.name)}</h3><ul class="ticks">${c.runs.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>${ctaLink({ label: `Ask about ${c.name}`, href: ask }, 'textlink')}`;
-    }),
-  );
+  const lp = site.liveProjects;
+  pressGroup($$('.city'), (b) => {
+    const c = site.cities.find((x) => x.id === b.dataset.city);
+    set('city', c.id);
+    const ask = waLink(site.links.teamNumber, `${lp.waMessage} (City: ${c.name})`);
+    detail.innerHTML = `<h3>${esc(c.name)}</h3><p>${esc(lp.cityNote)}</p><a class="textlink" href="${esc(ask)}" target="_blank" rel="noopener">Ask about a live project in ${esc(c.name)}</a>`;
+  });
+  pressGroup($$('[data-track]'), (b) => { $('#track-detail').innerHTML = trackDetail(lp.tracks.find((t) => t.id === b.dataset.track)); });
+  pressGroup($$('[data-game]'), (b) => { $('#game-detail').innerHTML = gameDetail(site.immersion.games.items[+b.dataset.game]); });
 }
 
-function outputBlock(site, out, title, rows, text) {
-  const wa = `${site.links.whatsappTeam}?text=${encodeURIComponent(text)}`;
-  const email = isConfirmed(site.links.email)
-    ? `<a class="btn btn--ghost" href="mailto:${esc(site.links.email)}?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(text)}">Email it</a>`
-    : '';
-  out.hidden = false;
-  out.innerHTML = `<article class="proposal"><h4>${esc(title)}</h4><dl>${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></article>
-    <div class="output__actions">${email}<a class="btn" href="${esc(wa)}" target="_blank" rel="noopener">Send on WhatsApp</a><button type="button" class="btn btn--ghost" data-copy>Copy text</button><span class="fine" role="status" data-copied></span></div>`;
-  $('[data-copy]', out).addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(text); $('[data-copied]', out).textContent = 'Copied.'; } catch { $('[data-copied]', out).textContent = 'Copy blocked. Select the text above instead.'; }
+/** Immersion: itinerary tabs, cohort estimator, proposal to WhatsApp. */
+export function initImmersion(site) {
+  const im = site.immersion;
+  const tabs = $$('#itinerary [role="tab"]');
+  const show = (t) => {
+    tabs.forEach((x) => { x.setAttribute('aria-selected', String(x === t)); x.tabIndex = x === t ? 0 : -1; });
+    const p = $('#day-panel');
+    p.innerHTML = dayPanel(im.itinerary.days.find((d) => d.id === t.dataset.day));
+    p.setAttribute('aria-labelledby', t.id);
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => show(t));
+    t.addEventListener('keydown', (e) => {
+      const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (!d) return;
+      const n = tabs[(i + d + tabs.length) % tabs.length];
+      n.focus(); show(n);
+    });
   });
-}
 
-const checked = (form, name, list) => $$(`input[name="${name}"]:checked`, form).map((i) => list.find((x) => x.id === i.value).name);
-const cityName = (site, id) => site.cities.find((c) => c.id === id)?.name || 'Another city';
+  const students = $('#est-students'), days = $('#est-days');
+  const update = () => {
+    const { perStudent, total } = estimate(im.estimator.rate, +students.value, +days.value);
+    $('#est-students-val').textContent = `${students.value} students`;
+    $('#est-days-val').textContent = `${days.value} days`;
+    $('#est-per').textContent = inr(perStudent);
+    $('#est-total').textContent = inr(total);
+    $('#p-cohort').value = students.value;
+  };
+  students.addEventListener('input', update);
+  days.addEventListener('input', update);
 
-export function initBuilders(site) {
-  const campus = $('#campus-form');
-  const brief = $('#brief-form');
-  const syncCity = (sel, key) => { const v = $(sel).value; set(key, v === 'other' ? null : v); };
-  $('#c-city').addEventListener('change', () => syncCity('#c-city', 'campusCity'));
-  $('#b-city').addEventListener('change', () => syncCity('#b-city', 'briefCity'));
-  syncCity('#b-city', 'briefCity');
-
-  campus.addEventListener('submit', (e) => {
+  const form = $('#proposal');
+  form.addEventListener('submit', (e) => {
     e.preventDefault();
-    syncCity('#c-city', 'campusCity');
-    const f = new FormData(campus);
-    const data = {
-      college: f.get('college').trim(), city: cityName(site, f.get('city')), size: f.get('size'), contact: f.get('contact').trim(),
-      interests: checked(campus, 'interests', site.categories), benefits: checked(campus, 'benefits', site.benefits),
-    };
-    outputBlock(site, $('#campus-out'), `Chapter request: ${data.college}`, [
-      ['City', data.city], ['Campus size', data.size],
-      ['Interests', data.interests.join(', ') || 'Not specified'], ['Benefits first', data.benefits.join(', ') || 'Happy to discuss'],
-      ...(data.contact ? [['Contact', data.contact]] : []),
-    ], campusRequest(data));
-  });
-
-  brief.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const f = new FormData(brief);
-    const data = {
-      org: f.get('org').trim(), types: checked(brief, 'types', site.partnerTypes), city: cityName(site, f.get('city')),
-      budget: f.get('budget'), when: f.get('when').trim(), note: f.get('note').trim(),
-    };
-    outputBlock(site, $('#brief-out'), `Partnership brief: ${data.org}`, [
-      ['Looking for', data.types.join(', ') || 'Open to suggestions'], ['City', data.city], ['Budget band', data.budget],
-      ['Timing', data.when || 'Flexible'], ...(data.note ? [['Notes', data.note]] : []),
-    ], partnerBrief(data));
-  });
-
-  const boxes = $$('#launchpad input[name="ready"]');
-  const total = boxes.length;
-  const verdict = (n) =>
-    n <= 2 ? `${n} of ${total}. Early days: test the idea with Blueprint Syndicate before you pitch.`
-      : n <= 4 ? `${n} of ${total}. Close. Rehearse at a weekly check-in, then send your deck.`
-        : `${n} of ${total}. Ready. Send your deck.`;
-  $('#launchpad').addEventListener('change', () => {
-    const n = boxes.filter((b) => b.checked).length;
-    $('#ready-bar').style.width = `${(n / total) * 100}%`;
-    $('#ready-text').textContent = verdict(n);
+    const f = Object.fromEntries(new FormData(form));
+    const text = proposalMessage({ ...f, cohort: +f.cohort || 20, days: +days.value }, im.estimator.rate);
+    const url = waLink(site.links.teamNumber, text);
+    const opened = window.open(url, '_blank', 'noopener');
+    $('#proposal-note').innerHTML = opened ? 'Opening WhatsApp with your details.' : `If WhatsApp did not open, <a class="textlink" href="${esc(url)}" target="_blank" rel="noopener">send your details here</a>.`;
   });
 }
 
@@ -176,7 +184,7 @@ export function actIndicator(site) {
   const segs = $$('[data-seg]');
   const n = $('.acts__n'), name = $('.acts__name');
   const links = $$('.bar__nav a');
-  const navFor = { booth: '#booth', ladder: '#ladder', map: '#map', campus: '#campus', partners: '#campus' };
+  const navFor = { booth: '#booth', ladder: '#ladder', map: '#map', campus: '#campus', partners: '#campus', curtain: '#committee' };
   return (i) => {
     segs.forEach((s, j) => { s.classList.toggle('is-now', j === i); s.classList.toggle('is-past', j < i); });
     n.textContent = `Act ${i + 1} of ${site.acts.length}`;
@@ -204,4 +212,3 @@ export function initChrome() {
   if (reduced && !off) t.closest('li').hidden = true; // reduced motion already gives the still version
   t.addEventListener('click', () => { store.set('iu-3d', off ? 'on' : 'off'); location.reload(); });
 }
-

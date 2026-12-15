@@ -5,7 +5,7 @@ import site from '../data/site.json';
 import { initBooth } from './booth.js';
 import { startScroll, wireAnchors } from './scroll.js';
 import { state } from './state.js';
-import { actIndicator, initAudience, initBuilders, initChrome, initCities, initLadder, initProgramme, initQuiz } from './ui.js';
+import { actIndicator, initAudience, initChrome, initCities, initFilters, initImmersion, initLadder, initPosts, initQuiz } from './ui.js';
 
 const root = document.documentElement;
 const acts = [...document.querySelectorAll('[data-act]')];
@@ -14,10 +14,11 @@ initChrome();
 initAudience(site);
 initBooth(site);
 initLadder(site);
+initPosts(site);
 initQuiz(site);
-initProgramme();
+initFilters();
 initCities(site);
-initBuilders(site);
+initImmersion(site);
 wireAnchors();
 const scroll = startScroll(acts, actIndicator(site));
 

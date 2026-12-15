@@ -18,25 +18,25 @@ One 3D camera moves through seven connected scenes. Scrolling directs the camera
 | 2. The four doors | The camera pulls back and the curtains part on four lit doorways | Pick Student, College, Company or Founder. The headline, pathways and calls to action across the page change to match. Your choice is remembered. |
 | 3. The ladder | The camera climbs a staircase of stage boards | Simulate wins and losses. A loss pauses your streak instead of resetting it. Then take the three-question "Find your circle" quiz and browse all 13 initiatives. |
 | 4. The map | The camera lifts over a node map of India | City nodes light up in order as you scroll. Pick a city to see what runs there. All six kinds of live project are listed. |
-| 5. The campus | Campus satellites appear around each hub | Colleges build a chapter request (size, interests, which of the 7 benefits). Their campus joins the network in 3D. |
-| 6. The partners | Arcs fan out from the city you pick | Companies write a partnership brief and get a one-page proposal preview. Founders check their pitch readiness and go straight to the pitch form. |
+| 5. The campus | Campus satellites appear around each hub | College chapter benefits, three collaboration routes, and the New Delhi immersion programme: mind games, itinerary tabs, a cohort estimator (₹3,000 per student per day) and a proposal that opens WhatsApp. |
+| 6. The builders | Arcs fan out from the city you pick on the map | Startup launchpad, Mind Nutrients and the application portal with all nine live forms. |
 | 7. Curtain call | The camera returns to the stage and the house lights come up | Announcements, a gallery and committee section with inviting empty states, the FAQ, and every contact route |
 
 ## Who it serves
 
 - **Students and young professionals.** They can practise right away with the booth. The ladder shows that losing is safe. The quiz recommends where to start, and the community link is one tap away.
 - **Colleges.** They get a clear list of what a chapter brings and a ready-to-send request, instead of a vague "collab" button.
-- **Companies and brands.** They get structured briefs (hiring, campus activation, live project, sponsorship; city; budget band) that the team can act on.
-- **Founders and aspiring entrepreneurs.** They get a pitch-readiness checklist that routes to the existing pitch-deck form.
+- **Companies and brands.** They see the six live project tracks and pick one of three collaboration routes, each opening WhatsApp with a pre-filled message.
+- **Founders and aspiring entrepreneurs.** They get the startup launchpad and the existing pitch-deck form.
 
 ## Problems fixed from the current site
 
 | Current site | The Stage |
 |---|---|
-| Member count says 6,000+ in one place and 5,000 in another | One data file (`data/site.json`) holds every figure. Unconfirmed numbers never appear; the UI says "thousands of members" until InteractUp confirms. |
-| Eleven anchor sections and an eleven-item menu | Seven acts, four menu links, one audience-aware button, and a progress bar that names the act you're in |
+| Content spread across static HTML, `app.js` defaults and Firebase | One data file (`data/site.json`) holds every figure, person, link and rule copied from the live site, each block tagged with its source |
+| Twelve views behind an eleven-item sidebar | Seven acts, five menu links, one audience-aware button, and a progress bar that names the act you're in |
 | The 30-second booth is buried | The booth is the first thing you see and do |
-| WhatsApp is almost the only way in | Email-ready briefs, the pitch form, Instagram and LinkedIn, plus WhatsApp |
+| Forms and WhatsApp messages scattered across modals | Every live form, group and pre-filled WhatsApp message kept, and listed in `docs/content-map.md` |
 | Admin login, demerit console and passcode fields shipped to every visitor | None of that is in the public page; it belongs behind real authentication |
 | Empty sections and overpromising copy | Empty states invite action ("Be the first…"); copy names specific programmes |
 
@@ -65,7 +65,7 @@ One 3D camera moves through seven connected scenes. Scrolling directs the camera
 - Lighthouse on the production build:
   - Desktop: performance 100, accessibility 100, best practices 100, SEO 100
   - Mobile: performance 98, accessibility 100, best practices 100, SEO 100
-- Testing: unit tests for scoring, streak, quiz and brief logic, plus a browser smoke test that drives every tool in both the 3D and reduced-motion paths and fails on any console error.
+- Testing: unit tests for scoring, streak, quiz, estimator and proposal logic, plus a browser smoke test that drives every tool in both the 3D and reduced-motion paths and fails on any console error.
 
 ## Challenges
 
@@ -76,7 +76,7 @@ One 3D camera moves through seven connected scenes. Scrolling directs the camera
 
 ## What I'd build next
 
-1. A real backend for the chapter and partnership briefs (a form endpoint or a small CRM), replacing copy and WhatsApp.
+1. A real backend for the immersion proposal and collaboration requests (a form endpoint or a small CRM), alongside WhatsApp.
 2. Streak certificates with real verification IDs, and a public verification page.
 3. Booth recordings that members choose to share, feeding the gallery.
 4. A protected admin area for the core committee, rebuilt properly behind authentication.

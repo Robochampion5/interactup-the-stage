@@ -29,7 +29,7 @@ const spillMat = () =>
   });
 
 export function buildDoors({ scene, site, state, canvas }) {
-  const keys = Object.keys(site.audiences);
+  const keys = Object.keys(site.audiences).filter((k) => k[0] !== '_');
   const frame = new THREE.MeshStandardMaterial({ color: 0x2c231c, roughness: 0.7 });
   const post = new THREE.BoxGeometry(0.16, 3.1, 0.32), lintel = new THREE.BoxGeometry(1.96, 0.2, 0.32);
   const container = document.querySelector('.doors');

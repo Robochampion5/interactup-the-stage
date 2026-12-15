@@ -1,4 +1,5 @@
 // Pure functions behind the interactive modules. No DOM; tested in logic.test.js.
+// Rules mirror the live interactup.in app.js unless a comment says otherwise.
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
@@ -43,46 +44,46 @@ export function scoreTalk({ text, seconds, topic, fillers }) {
   return { words: n, wpm, fillers: fillerCount, fillerWords, fluency, relevance, tips };
 }
 
-/** Streak ladder: a loss pauses the streak, never resets it. */
-export function ladderStep(state, action) {
-  if (action === 'reset') return { streak: 0, paused: false, history: [] };
-  const history = [...state.history, action].slice(-8);
-  if (action === 'win') return { streak: state.streak + 1, paused: false, history };
-  if (action === 'loss') return { ...state, paused: state.streak > 0, history };
-  return state;
-}
-export const levelFor = (levels, streak) => levels.reduce((cur, l) => (streak >= l.at ? l : cur), levels[0]);
-
-/** Find your circle: tags from three answers; the "want" answer counts double. */
-export function recommend(initiatives, [who, want, time], count = 3) {
-  return initiatives
-    .map((it, order) => ({ it, order, score: (it.tags.includes(who) ? 2 : 0) + (it.tags.includes(want) ? 3 : 0) + (it.tags.includes(time) ? 1 : 0) }))
-    .filter((r) => r.score > 0)
-    .sort((a, b) => b.score - a.score || a.order - b.order)
-    .slice(0, count)
-    .map((r) => r.it);
+/**
+ * Streak simulator (live rules): a win climbs one level; a loss zeroes the streak count
+ * but keeps the level, and the next win "reclaims" it without climbing.
+ * level -1 is Newcomer. `event` names what happened, for the feed line.
+ */
+export const LADDER_START = { level: -1, streak: 0, reclaim: false, event: null };
+export function ladderStep(s, action, max) {
+  if (action === 'reset') return { ...LADDER_START, event: 'reset' };
+  if (action === 'win') {
+    if (s.reclaim) return { level: s.level, streak: 1, reclaim: false, event: 'reclaimed' };
+    const level = Math.min(s.level + 1, max - 1);
+    return { level, streak: s.streak + 1, reclaim: false, event: level === s.level ? 'held-max' : 'promoted' };
+  }
+  if (action === 'loss') return { level: s.level, streak: 0, reclaim: s.level >= 0, event: s.level >= 0 ? 'defended' : 'lost-newcomer' };
+  return s;
 }
 
-export function campusRequest({ college, city, size, interests, benefits, contact }) {
+/** Find your circle (live rule): priority decides first; otherwise the profile does. */
+export function recommend(quiz, circles, { profile, priority }) {
+  const ids = quiz.byPriority[priority] || quiz.byProfile[profile] || quiz.byProfile.other;
+  return circles.filter((c) => ids.includes(c.id));
+}
+
+/** LinkedIn post builder: the live templates with the member's one-line win dropped in. */
+export const buildPost = (template, win, fallback) => template.replaceAll('{win}', win.trim() || fallback);
+
+/** Immersion estimator: starting rate × days × students. */
+export const estimate = (rate, students, days) => ({ perStudent: rate * days, total: rate * days * students });
+export const inr = (n) => `₹${n.toLocaleString('en-IN')}`;
+
+/** Immersion proposal: the live WhatsApp message, field for field. */
+export function proposalMessage({ univ, coord, phone, email, cohort, days, month }, rate) {
   return [
-    `Chapter request: ${college || '[college name]'}`,
-    `City: ${city}`,
-    `Campus size: ${size}`,
-    `Students care most about: ${interests.length ? interests.join(', ') : 'not specified'}`,
-    `Benefits wanted first: ${benefits.length ? benefits.join(', ') : 'happy to discuss'}`,
-    contact ? `Contact: ${contact}` : null,
-    '',
-    'Please send the next steps for opening an InteractUp chapter on our campus.',
-  ].filter((l) => l !== null).join('\n');
+    'New InteractUp Immersion Inquiry',
+    `Institution: ${univ}`,
+    `Coordinator: ${coord} (${phone}, ${email})`,
+    `Cohort: ${cohort} students | Duration: ${days} days`,
+    `Preferred Month: ${month || 'Upcoming Term'}`,
+    `Starting Estimate: ${inr(cohort * days * rate)}`,
+  ].join('\n');
 }
 
-export function partnerBrief({ org, types, city, budget, when, note }) {
-  return [
-    `Partnership brief: ${org || '[company]'}`,
-    `Looking for: ${types.length ? types.join(', ') : 'open to suggestions'}`,
-    `City: ${city}`,
-    `Budget band: ${budget}`,
-    `Timing: ${when || 'flexible'}`,
-    note ? `Notes: ${note}` : null,
-  ].filter(Boolean).join('\n');
-}
+export const waLink = (number, text) => `https://wa.me/${number}?text=${encodeURIComponent(text)}`;

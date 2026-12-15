@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { campusRequest, ladderStep, levelFor, partnerBrief, recommend, scoreTalk } from './logic.js';
+import { buildPost, estimate, inr, LADDER_START, ladderStep, proposalMessage, recommend, scoreTalk } from './logic.js';
 import * as R from './render.js';
 
 const site = JSON.parse(readFileSync(new URL('../data/site.json', import.meta.url), 'utf8'));
@@ -27,36 +27,43 @@ test('score: silence scores zero and says why', () => {
   assert.match(r.tips[0], /heard nothing/);
 });
 
-test('ladder: a loss pauses and keeps the streak; next win resumes', () => {
-  let s = { streak: 0, paused: false, history: [] };
-  s = ladderStep(s, 'win'); s = ladderStep(s, 'win');
-  s = ladderStep(s, 'loss');
-  assert.deepEqual([s.streak, s.paused], [2, true]);
-  s = ladderStep(s, 'win');
-  assert.deepEqual([s.streak, s.paused], [3, false]);
-  assert.equal(levelFor(site.ladder.levels, 3).name, site.ladder.levels[1].name);
-  assert.equal(ladderStep(s, 'reset').streak, 0);
+test('ladder: live rules — win climbs, loss zeroes streak but keeps level, next win reclaims without climbing', () => {
+  const max = site.ladder.levels.length;
+  let s = ladderStep(LADDER_START, 'loss', max);
+  assert.deepEqual([s.level, s.reclaim, s.event], [-1, false, 'lost-newcomer']);
+  s = ladderStep(s, 'win', max); s = ladderStep(s, 'win', max);
+  assert.deepEqual([s.level, s.streak, s.event], [1, 2, 'promoted']);
+  s = ladderStep(s, 'loss', max);
+  assert.deepEqual([s.level, s.streak, s.reclaim], [1, 0, true]);
+  s = ladderStep(s, 'win', max);
+  assert.deepEqual([s.level, s.streak, s.reclaim, s.event], [1, 1, false, 'reclaimed']);
+  for (let i = 0; i < 10; i++) s = ladderStep(s, 'win', max);
+  assert.deepEqual([s.level, s.event], [max - 1, 'held-max']);
+  assert.deepEqual(ladderStep(s, 'reset', max).level, -1);
 });
 
-test('quiz: founder + startups recommends startup initiatives first', () => {
-  const r = recommend(site.initiatives, ['founder', 'startups', 'weekly']);
-  assert.equal(r[0].id, 'blueprint');
-  assert.ok(r.some((i) => i.id === 'startupgroup'));
-  assert.equal(r.length, 3);
+test('quiz: priority wins over profile; profile decides otherwise (live rule)', () => {
+  const ids = (a) => recommend(site.quiz, site.circles, a).map((c) => c.id);
+  assert.deepEqual(ids({ profile: 'founder', priority: 'speaking' }), ['fluency-sessions', 'theatre-group', 'weekend-sessions']);
+  assert.deepEqual(ids({ profile: 'founder', priority: 'business' }), ['linkedin-branding', 'startup-group', 'blueprint-syndicate']);
+  assert.deepEqual(ids({ profile: 'creative', priority: 'valuation' }), ['connect-circle', 'weekend-sessions']);
 });
 
-test('builders: summaries carry the inputs', () => {
-  assert.match(campusRequest({ college: 'X College', city: 'Pune', size: 'Under 1,000 students', interests: [], benefits: ['Internships'], contact: '' }), /X College[\s\S]*Internships/);
-  assert.match(partnerBrief({ org: 'Acme', types: ['Live project'], city: 'Mumbai', budget: 'Not sure yet', when: '', note: '' }), /Acme[\s\S]*flexible/);
+test('immersion + posts: estimator, WhatsApp message and post template', () => {
+  assert.deepEqual(estimate(3000, 20, 2), { perStudent: 6000, total: 120000 });
+  assert.equal(inr(120000), '₹1,20,000');
+  const msg = proposalMessage({ univ: 'X University', coord: 'Dr A', phone: '99', email: 'a@x.in', cohort: 40, days: 3, month: '' }, 3000);
+  assert.match(msg, /Institution: X University[\s\S]*Cohort: 40 students \| Duration: 3 days[\s\S]*Upcoming Term[\s\S]*₹3,60,000/);
+  assert.match(buildPost('Win: "{win}"', '  ', 'fallback'), /"fallback"/);
 });
 
-test('data: every initiative has a known category; no placeholder leaks into rendered HTML', () => {
-  const cats = new Set(site.categories.map((c) => c.id));
-  assert.equal(site.initiatives.length, 13);
-  assert.ok(site.initiatives.every((i) => cats.has(i.category)));
-  assert.equal(site.benefits.length, 7);
+test('data: quiz targets exist; every renderer is placeholder-free', () => {
+  const ids = new Set(site.circles.map((c) => c.id));
+  for (const list of [...Object.values(site.quiz.byPriority), ...Object.values(site.quiz.byProfile)]) list.forEach((id) => assert.ok(ids.has(id), id));
+  assert.equal(site.programme.items.length, 13);
+  assert.equal(site.committee.members.length, 14);
   for (const [name, fn] of Object.entries(R)) {
-    if (typeof fn !== 'function' || fn.length !== 1 || ['esc', 'isConfirmed', 'paths'].includes(name)) continue;
+    if (typeof fn !== 'function' || fn.length !== 1 || ['esc', 'isConfirmed', 'paths', 'link', 'circleCard', 'trackDetail', 'gameDetail', 'dayPanel'].includes(name)) continue;
     assert.ok(!String(fn(site)).includes('[confirm'), `${name} leaks a [confirm] placeholder`);
   }
 });

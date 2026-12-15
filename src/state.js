@@ -5,8 +5,6 @@ export const state = {
   streak: 0,
   paused: false,
   city: null,        // city picked on the map
-  campusCity: null,  // city in the chapter builder
-  briefCity: null,   // city in the partnership brief
 };
 export const bus = new EventTarget();
 export function set(key, value) {

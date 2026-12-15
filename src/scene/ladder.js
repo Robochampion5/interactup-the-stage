@@ -4,7 +4,8 @@ import { C, damp } from './util.js';
 
 /** Act 3: a staircase of stage boards. Lit steps carry a tungsten nosing; a follow-spot climbs with you. */
 export function buildLadder({ scene, site, state, lowPower }) {
-  const N = site.ladder.steps;
+  const PER = 2; // two boards per level: the camera frames a 12-board run
+  const N = site.ladder.levels.length * PER;
   const at = (i) => new THREE.Vector3(14, 0.25 + i * 0.5, -1 - i * 0.85);
   const dummy = new THREE.Object3D();
 
@@ -28,9 +29,9 @@ export function buildLadder({ scene, site, state, lowPower }) {
   scene.add(spot, spot.target);
 
   const paint = () => {
-    const top = Math.min(state.streak, N);
+    const top = Math.min(state.streak * PER, N); // state.streak = levels reached
     for (let i = 0; i < N; i++) {
-      const on = i < top, pausedHere = state.paused && i === top - 1;
+      const on = i < top, pausedHere = state.paused && i >= top - PER && i < top;
       steps.setColorAt(i, on ? litBoard : board);
       nosing.setColorAt(i, pausedHere ? held : lamp);
       dummy.position.copy(at(i)).add(new THREE.Vector3(0, 0.13, 0.41));

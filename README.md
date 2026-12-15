@@ -8,8 +8,8 @@ The whole site is one stage. Scrolling directs a single 3D camera across it:
 2. **The four doors.** Pick yours and the page rewires itself.
 3. **The ladder.** A streak staircase where a loss pauses your streak instead of resetting it.
 4. **The map.** A node map of India showing where the work happens.
-5. **The campus.** A chapter request builder for colleges.
-6. **The partners.** A partnership brief for companies and a pitch-readiness check for founders.
+5. **The campus.** College chapter benefits, the three ways to collaborate, and the full New Delhi immersion programme (mind games, itinerary, cohort estimator, proposal to WhatsApp).
+6. **The builders.** Startup launchpad, Mind Nutrients and the application portal (all nine live forms).
 7. **Curtain call.** The house lights come up.
 
 Every act pairs a 3D moment with a working tool, and every tool works without the 3D layer.
@@ -19,7 +19,7 @@ Every act pairs a 3D moment with a working tool, and every tool works without th
 ```bash
 npm install
 npm run dev          # http://localhost:5173
-npm test             # unit tests: booth scoring, streak, quiz, builders, data integrity
+npm test             # unit tests: booth scoring, streak rules, quiz rule, estimator, proposal message, data integrity
 npm run smoke        # with dev server running: drives every module in Chromium, fails on console errors
 npm run build        # static output in dist/
 ```
@@ -46,21 +46,21 @@ The canonical URL, OG image URL, sitemap and robots all point to `https://www.in
 
 | Piece | Where |
 |---|---|
-| All copy, links, cities, initiatives, benefits, FAQ | `data/site.json`, the single source of truth |
+| All copy, links, people, media paths and rules copied from interactup.in | `data/site.json`, the single source of truth (map: `docs/content-map.md`) |
 | Build-time HTML from that data (SEO, no-JS, no-3D) | `src/render.js`, wired in `vite.config.js` |
 | One loop: `gsap.ticker` → Lenis → ScrollTrigger → Three.js render | `src/scroll.js`, `src/scene/index.js` |
 | Camera keyframes per act, scroll-scrubbed | `src/scene/rig.js` |
 | Mic, spotlight, beam, dust, curtains | `src/scene/stage.js` |
 | Doors, ladder, map/campus/partner network | `src/scene/doors.js`, `ladder.js`, `map.js` |
 | 30-second booth (Web Audio + Web Speech, typed fallback) | `src/booth.js` |
-| Audience switch, ladder, quiz, programme, cities, builders | `src/ui.js` |
+| Audience switch, streak simulator, post builder, quiz, filters, cities, tracks, immersion tabs/estimator/proposal | `src/ui.js` |
 | Pure logic with tests | `src/logic.js`, `src/logic.test.js` |
 | Design tokens and layout | `src/styles.css` |
 | Stills of the 3D stage for the no-3D path and the OG image | `scripts/stills.mjs` → `public/stills/`, `public/og.jpg` |
 
 **Fallbacks.** An inline script in `<head>` decides before first paint: with `prefers-reduced-motion`, no WebGL, or the footer's "Turn off 3D" option, the page loads no 3D at all. It shows still renders, an SVG version of the map, and the same working modules. If WebGL fails at runtime or loses its context, the page switches to that path.
 
-**Performance.** Three.js is loaded after first paint as a separate chunk (143 KB gzip), so the booth is usable before the 3D arrives. Device pixel ratio is capped at 2 (1.5 on phones and low-power devices). Phones get a third of the dust particles and no shadows. There is no post-processing on any device. Rendering pauses when the tab is hidden, and geometries, materials and textures are disposed on exit. On the production build, Lighthouse scores desktop 100 / 100 / 100 / 100 and mobile 98 / 100 / 100 / 100 (performance / accessibility / best practices / SEO).
+**Performance.** Three.js is loaded after first paint as a separate chunk (143 KB gzip), so the booth is usable before the 3D arrives. Device pixel ratio is capped at 2 (1.5 on phones and low-power devices). Phones get a third of the dust particles and no shadows. There is no post-processing on any device. Rendering pauses when the tab is hidden, and geometries, materials and textures are disposed on exit. On the production build, Lighthouse scores desktop 100 / 100 / 100 / 100 and mobile 100 / 100 / 100 / 100 (performance / accessibility / best practices / SEO).
 
 ## Design decisions
 
@@ -70,23 +70,23 @@ The canonical URL, OG image URL, sitemap and robots all point to `https://www.in
 - **Motion only answers scroll or input.** There are no timed reveals and no looping decoration. Every 3D beat mirrors something real: your mic level, your door, your streak, your city.
 - **Honest numbers.** The old site contradicted itself (6,000+ vs 5,000 members; 45+ campuses vs 45+ cities). The new UI uses words until the figures are confirmed.
 - **No country outline on the map.** City nodes sit at true latitude and longitude on a graticule, so no border is drawn by hand.
-- **More than WhatsApp.** Colleges and companies get structured briefs they can copy, send on WhatsApp, or email once an address is confirmed. Founders get the pitch form.
+- **Every live connection kept.** Each form, group and pre-filled WhatsApp message from interactup.in is wired as it is live (see `docs/content-map.md`). Email appears once an address is confirmed.
 - **No admin tooling in public markup.** The old page shipped its team login, demerit console and passcode fields to every visitor. None of that is here, and it belongs behind real authentication.
 
 ## Content to confirm with InteractUp
 
-Every placeholder lives in `data/site.json`; search it for `[confirm`. The UI never shows these as facts.
+All copy, links, figures, people and media now come from the live www.interactup.in (copied 16 Dec 2026). The full live-view-to-section map is in [docs/content-map.md](docs/content-map.md). The placeholders left in `data/site.json` start with `[confirm` and never render.
 
 | Item | Current state |
 |---|---|
-| Member count | Old site says both "6,000+" and "5,000". The UI says "thousands of members". |
-| Campus chapters / cities | Old site says "45+ campuses" and "45+ cities" |
-| Partnerships email | None published. Mailto buttons stay hidden until `links.email` is set; builders send via WhatsApp and copy meanwhile. |
-| WhatsApp community link | The brief gave `LVXuFXetdjK0S8jAUXOZgh`; the old site uses `HrgxdxPQEn9DAlp4PFH6d0`. Confirm which is current. |
-| Streak level names and certificate thresholds | Only "Newcomer" is published. The others (Speaker, Debater, Orator, Mentor; a certificate every 3 wins) are illustrative and labelled that way. |
-| Initiative → category mapping | The old site had the four tabs but no mapping. Ours is a best reading. |
-| What runs in each city | Only the city list is published. Per-city lines come from the Bengaluru meetup and New Delhi immersion announcements. |
-| Announcement dates | The fluency-batch announcement is from May 2026; shown as "Ongoing" |
-| Gallery, committee roster | Empty states invite submissions. Add real photos and names when available. |
+| Partnerships email | None published. Mailto links stay hidden until `links.email` is set; every form sends via WhatsApp meanwhile. |
+| WhatsApp community link | The brief gave `LVXuFXetdjK0S8jAUXOZgh` (used for the main "Join" buttons). The live site uses `HrgxdxPQEn9DAlp4PFH6d0` inside initiatives, competitions and the portal, kept as-is. Confirm which is current. |
+| Member count | The live site says "6,000+" everywhere except one May 2026 announcement ("crosses 5,000"). Both are shown as published. |
+| Impact report figures and testimonials | 120+ showcases, 15,000+ connections, 98% confidence gain, the 1,200-delegate championship, McKinsey/BCG alumni, and three testimonials come from the live impact modal. Worth confirming before a public launch. |
+| Committee benefit "Board share & 20-year profit endowment" | Copied verbatim from the live site. For a registered NGO this financial promise needs legal review. |
+| Committee photos for Ankur, Tauheed, Dhruv | The live site shows the logo for them; we show an initial. |
+| Gallery videos | Stream from interactup.in (3 to 40 MB each, loaded only on play). Host them on a CDN or YouTube before launch. |
 | Founding year, NGO registration | Not published; kept out of the schema |
-| Logo files | Not supplied; the wordmark is set in type |
+| Logo | `public/media/logo.webp` copied from the live site; the header still sets the wordmark in type |
+
+Deliberately not copied: team login, member portal, master admin console, demerit/warning tooling, the accountability policy, the leaderboard (internal tooling that should not ship in public markup), the randomised "active peers online" cards (invented people), click sounds and the theme toggle.
