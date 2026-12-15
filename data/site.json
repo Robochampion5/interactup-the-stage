@@ -800,7 +800,8 @@
       "runs": [
         "Live projects: audits and market research",
         "Campus activations"
-      ]
+      ],
+      "side": "left"
     }
   ],
   "_citiesNote": "[confirm: per-city programmes] Only the city list is published; per-city detail beyond live projects and campus activations comes from the Bengaluru meetup and New Delhi immersion announcements.",

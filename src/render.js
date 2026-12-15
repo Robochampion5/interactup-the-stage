@@ -7,7 +7,7 @@ const ext = (href) => (/^https?:/.test(href) ? ' target="_blank" rel="noopener"'
 const link = (l, cls = 'btn') => `<a class="${cls}" href="${esc(l.href)}"${ext(l.href)}>${esc(l.label)}</a>`;
 
 /** Lat/lon to 0–1 map space. Shared by the SVG map and the 3D map so they agree. */
-export const BOUNDS = { lonMin: 68, lonMax: 92, latMin: 8, latMax: 33 };
+export const BOUNDS = { lonMin: 64, lonMax: 96, latMin: 6, latMax: 35 }; // padded so edge labels fit
 export function mapXY(lat, lon) {
   return {
     x: (lon - BOUNDS.lonMin) / (BOUNDS.lonMax - BOUNDS.lonMin),
@@ -73,8 +73,8 @@ export const cityButtons = (s) =>
 /** Static map for the no-3D path: a graticule and the same nodes. No border is drawn on purpose. */
 export function citySvg(s) {
   const lines = [];
-  for (let lon = 70; lon <= 90; lon += 5) { const { x } = mapXY(20, lon); lines.push(`<line x1="${x * 100}" y1="0" x2="${x * 100}" y2="100"/>`); }
-  for (let lat = 10; lat <= 30; lat += 5) { const { y } = mapXY(lat, 80); lines.push(`<line x1="0" y1="${y * 100}" x2="100" y2="${y * 100}"/>`); }
+  for (let lon = 65; lon <= 95; lon += 5) { const { x } = mapXY(20, lon); lines.push(`<line x1="${x * 100}" y1="0" x2="${x * 100}" y2="100"/>`); }
+  for (let lat = 10; lat <= 35; lat += 5) { const { y } = mapXY(lat, 80); lines.push(`<line x1="0" y1="${y * 100}" x2="100" y2="${y * 100}"/>`); }
   const hub = s.cities[0];
   const h = mapXY(hub.lat, hub.lon);
   const arcs = s.cities.slice(1).map((c) => { const p = mapXY(c.lat, c.lon); const mx = (h.x + p.x) / 2 * 100, my = Math.min(h.y, p.y) * 100 - 8; return `<path d="M${h.x * 100} ${h.y * 100} Q${mx} ${my} ${p.x * 100} ${p.y * 100}"/>`; });
@@ -138,6 +138,8 @@ export function jsonLd(s) {
     slogan: s.org.tagline,
     description: s.org.description,
     areaServed: 'IN',
+    knowsAbout: ['Public speaking', 'Debate', 'Leadership', 'Career skills', 'Startups'],
+    logo: `${s.org.url}/favicon.svg`,
     sameAs: [s.links.instagram, s.links.linkedin],
     ...(isConfirmed(s.links.email) ? { email: s.links.email } : {}),
   };

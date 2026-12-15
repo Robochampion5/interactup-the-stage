@@ -3,7 +3,7 @@ import { mapXY } from '../render.js';
 import { bus } from '../state.js';
 import { C, damp, glowTexture, placeLabels, range, smooth } from './util.js';
 
-const Y = 18, W = 14, CZ = -14;
+const Y = 18, W = 18, CZ = -14;
 const toWorld = (lat, lon) => { const { x, y } = mapXY(lat, lon); return new THREE.Vector3((x - 0.5) * W, Y, CZ + (y - 0.5) * W); };
 const additive = (color, opacity) => ({ color, transparent: true, opacity, blending: THREE.AdditiveBlending, depthWrite: false });
 
@@ -26,8 +26,8 @@ export function buildMap({ scene, site, state, canvas }) {
 
   // graticule only: true lat/lon, no hand-drawn border
   const grid = [];
-  for (let lon = 70; lon <= 90; lon += 5) grid.push(toWorld(8, lon), toWorld(33, lon));
-  for (let lat = 10; lat <= 30; lat += 5) grid.push(toWorld(lat, 68), toWorld(lat, 92));
+  for (let lon = 65; lon <= 95; lon += 5) grid.push(toWorld(6, lon), toWorld(35, lon));
+  for (let lat = 10; lat <= 35; lat += 5) grid.push(toWorld(lat, 64), toWorld(lat, 96));
   group.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(grid), new THREE.LineBasicMaterial({ color: C.rigging })));
 
   const halo = glowTexture();
