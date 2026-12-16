@@ -241,7 +241,7 @@ export function initChrome() {
   const t = $('#toggle-3d');
   const off = store.get('iu-3d') === 'off';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  t.textContent = off ? 'Turn on 3D' : 'Turn off 3D';
+  t.textContent = off ? 'Turn motion and 3D back on' : 'Turn off motion and 3D';
   if (reduced && !off) t.closest('li').hidden = true; // reduced motion already gives the still version
   t.addEventListener('click', () => { store.set('iu-3d', off ? 'on' : 'off'); location.reload(); });
 }

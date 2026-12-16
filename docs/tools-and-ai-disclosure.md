@@ -6,10 +6,10 @@ This page lists every tool, library, font and AI system used to make this submis
 
 | Tool | How it was used |
 |---|---|
-| **Claude Code** (Anthropic), running **Claude Opus 5.5** | Wrote the code, CSS, data file, tests and documentation, working from my brief. It also ran the build, took screenshots in a headless browser, read them, and fixed the issues it found. I set the concept, the acts, the constraints and the priorities, and I reviewed the result. |
-| **Claude subagents** (inside Claude Code) | One read the current interactup.in and listed its content, links and contradictions. One reviewed the finished design against the brief; its fixes were applied. One wrote `DESIGN.md` from the finished build. |
+| **Claude Code** (Anthropic), running **Claude Opus 5.5** and **Claude Sonnet 5.5** | Wrote the code, CSS, data file, tests and documentation, working from my brief. It also ran the build, took screenshots in a headless browser, read them, and fixed the issues it found. I set the concept, the constraints and the priorities, reviewed each version and directed the redesigns. |
+| **Claude subagents** (inside Claude Code) | Read pages of the current interactup.in and listed their content and links, reviewed an early version of the design against the brief (its fixes were applied), and wrote the first `DESIGN.md`. |
 
-No AI image or video generator was used. The still images (`public/stills/`) and the share image (`public/og.jpg`) are screenshots of this site's own Three.js scene, made by `scripts/stills.mjs`.
+No AI image or video generator was used. Photos, posters, videos and the logo in `public/media/` or streamed from interactup.in are InteractUp's own. The still images (`public/stills/`) and the share image (`public/og.jpg`) are screenshots of this site's own Three.js scene, made by `scripts/stills.mjs`.
 
 ## Claude Code skills (instruction packs) used
 
@@ -20,9 +20,10 @@ No AI image or video generator was used. The still images (`public/stills/`) and
 | impeccable | Product and direction records (`PRODUCT.md`, `.impeccable/`), the craft checklist, the first-viewport check, the finish review and `DESIGN.md` |
 | unslop | Audit and polish: spacing on a 4px grid, the accent kept off decorative labels, headline punctuation, no glows |
 | awesome-design-md | Token references. ElevenLabs gave the warm neutral ramp and ink-pill CTA; Nike gave the type-scale steps. Values only, no logos or imagery. |
-| playwright-cli / Playwright | Screenshots at 1440px and 390px at scroll positions, reduced-motion checks, and the smoke test |
+| Playwright | Screenshots at desktop and phone sizes, reduced-motion checks and the smoke test |
 | Context7 (`ctx7`) | Current documentation for Three.js r186, GSAP ScrollTrigger and Lenis, fetched before using their APIs |
 | claude-seo | Audit scope (meta, Open Graph, schema.org NGO and FAQPage, sitemap, robots). Its Python runtime was not installed, so the checks ran with Playwright and Lighthouse instead. |
+| graphify | A code graph of the project (`graphify-out/`) |
 | ponytail | Keep-it-small coding discipline: no framework, pure logic in one tested module |
 
 ## Libraries (all open source)
@@ -34,21 +35,25 @@ No AI image or video generator was used. The still images (`public/stills/`) and
 | Lenis | 1.3.30 | MIT | Smooth scroll |
 | Vite | 8 | MIT | Dev server and build |
 | Fontsource | 5.x | OFL / MIT | Self-hosted fonts |
+| Lucide (`lucide-static`) | 1.x | ISC | Icons |
 | Playwright | dev only | Apache-2.0 | Screenshots and smoke tests |
-| Lighthouse | 12, dev only | Apache-2.0 | Performance, accessibility and SEO checks |
+| Lighthouse | 13.8, dev only | Apache-2.0 | Performance, accessibility and SEO checks |
 
 ## Fonts
 
-- **Big Shoulders Display**, by Patric King (SIL Open Font License)
-- **Hanken Grotesk**, by Alfredo Marco Pradil (SIL Open Font License)
+All under the SIL Open Font License, from Google Fonts, self-hosted through Fontsource.
 
-Both come from Google Fonts and are self-hosted through Fontsource.
+- **Big Shoulders Display** (Patric King)
+- **Hanken Grotesk** (Alfredo Marco Pradil)
+- **Limelight** (Nicole Fally, Sorkin Type)
+- **Fraunces** (Undercase Type)
+- **DM Mono** (Colophon Foundry)
 
 ## Browser APIs
 
 - Web Audio API: live microphone level and waveform
 - Web Speech API: transcript, where the browser supports it
-- WebGL, localStorage and the Clipboard API
+- WebGL, Canvas 2D, IntersectionObserver, localStorage and the Clipboard API
 
 ## Content sources
 

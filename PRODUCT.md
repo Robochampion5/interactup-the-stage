@@ -29,8 +29,8 @@ Free, peer-led, and practice-first: you can try the core skill (30 seconds of im
 ## Capabilities and Constraints
 
 - 13 initiatives in 4 categories; 7 college benefits; 6 live-project tracks; cities: Delhi NCR, Mumbai, Bengaluru, Pune, Kolkata, plus Tier-2/3 hubs.
-- Contact routes: WhatsApp community (https://chat.whatsapp.com/LVXuFXetdjK0S8jAUXOZgh), Instagram, LinkedIn, Google Forms (pitch deck, Mind Nutrients invite). No public email yet: placeholder.
-- No backend. Builders produce copyable text + mailto.
+- Contact routes: WhatsApp community (https://chat.whatsapp.com/LVXuFXetdjK0S8jAUXOZgh), the live site's WhatsApp group and number, Instagram, LinkedIn and Google Forms. No public email yet: placeholder.
+- No backend. Builders produce copyable text or open WhatsApp.
 - Admin, leaderboard and demerit tooling must never appear in public markup.
 
 ## Brand Commitments
@@ -39,7 +39,7 @@ Name "InteractUp". Tagline "Accelerating Potential". Motto: "You don't have to b
 
 ## Evidence on Hand
 
-Content inventory from the live site (initiatives, benefits, FAQ, tracks, forms). **Absent, never fabricate:** member and campus counts (current site contradicts itself: 6,000+ vs 5,000; 45+ campuses vs 45+ cities), committee names, testimonials, partner logos, photographs, founding year, registration details.
+Copied from the live site (16 Dec 2026): initiatives, benefits, FAQ, tracks, forms, figures, committee members and photos, testimonials, posters and videos. Some figures and claims need InteractUp's confirmation (see README). **Absent, never fabricate:** partnerships email, founding year, registration details.
 
 ## Product Principles
 

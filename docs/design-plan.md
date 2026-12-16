@@ -1,5 +1,7 @@
 # The Stage: design and scroll choreography plan
 
+> Historical: this is the first plan, for a single-page build. The site was later split into pages; `README.md` and `DESIGN.md` describe what was built.
+
 **Scroll moment, in one sentence:** scrolling directs one camera from a single spotlit microphone, back through four lit doorways, up a streak staircase, over a node map of India, and home to the stage as the house lights come up.
 
 **Mode:** Persuade + Operate. The stage and camera are the one bold place. Panels are calm working tools.

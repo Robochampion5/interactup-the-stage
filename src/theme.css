@@ -242,3 +242,4 @@ html.has-3d body[data-page="streak.html"] .act__title { min-height: 100svh; }
 }
 @media (max-width: 999px) { .match__intro { display: contents; } .match .orbit { order: 1; justify-self: center; } }
 .deck #proposal > .btn { margin-top: 20px; }
+html.still :is(.orbit ul, .orbit__node, .orbit__hub) { animation: none; }

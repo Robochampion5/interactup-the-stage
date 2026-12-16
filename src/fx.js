@@ -148,7 +148,13 @@ function split() {
 export function initFx() {
   const page = document.body.dataset.page.replace('.html', '');
   split();
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // the footer switch is also the pause control for every looping animation (WCAG 2.2.2)
+  let off = false;
+  try { off = localStorage.getItem('iu-3d') === 'off'; } catch { /* storage blocked */ }
+  if (off || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('still');
+    return;
+  }
   if (THEME[page]) { backdrop(THEME[page]); ribbon(); }
 
   const io = new IntersectionObserver((entries) => {
