@@ -1,3 +1,4 @@
+import gsap from 'gsap';
 import { isStill } from './state.js';
 
 const CARDS = '.deck :is(.rows > li, .programme__list li, .quotes > li, .kv > div, .tickets > *, .asks a, .collab .choice, .arena__tiers li, .outcomes li, .gallery li, .members li, .person, .pitch__item)';
@@ -45,7 +46,7 @@ export function initMotion() {
     last = [x, y];
     dots.push({ x, y, vx: (Math.random() - 0.5) * 0.7, vy: (Math.random() - 0.5) * 0.7, life: 1 });
     if (dots.length > 48) dots.shift();
-    if (!running) { running = true; requestAnimationFrame(draw); }
+    if (!running) { running = true; gsap.ticker.add(draw); } // the page's one loop
   }
 
   function draw() {
@@ -63,7 +64,6 @@ export function initMotion() {
       g.fillStyle = `rgba(255,190,100,${a.life * 0.8})`;
       g.beginPath(); g.arc(a.x, a.y, 1 + a.life * 1.6, 0, 7); g.fill();
     }
-    running = dots.length > 0;
-    if (running) requestAnimationFrame(draw);
+    if (!dots.length) { running = false; gsap.ticker.remove(draw); }
   }
 }
