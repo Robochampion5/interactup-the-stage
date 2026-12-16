@@ -167,7 +167,31 @@
       "next": {
         "label": "Find your circle",
         "href": "matchmaker.html"
-      }
+      },
+      "headline": [
+        "You don't have to be great to start,",
+        "but you have to start to be great."
+      ],
+      "lead": "A free public speaking and leadership community for students, working professionals and founders.",
+      "ctas": [
+        {
+          "label": "Find your circle",
+          "href": "matchmaker.html"
+        },
+        {
+          "label": "Join official WhatsApp",
+          "href": "https://chat.whatsapp.com/LVXuFXetdjK0S8jAUXOZgh",
+          "ghost": true
+        }
+      ],
+      "goal": "speaking",
+      "proof": [
+        "Weekly fluency batches and impromptu debates",
+        "Live projects and internships",
+        "Competitions and case leagues"
+      ],
+      "contact": "Name, student council",
+      "why": "I want to practise speaking every week"
     },
     "professional": {
       "short": "Professionals",
@@ -182,7 +206,31 @@
       "next": {
         "label": "Corporate chapters & referrals form",
         "href": "https://forms.gle/LbWEk6DzjZNLBHP2A"
-      }
+      },
+      "headline": [
+        "Meet people outside your office,",
+        "and practise speaking up."
+      ],
+      "lead": "Online and offline meetups and domain circles for working professionals.",
+      "ctas": [
+        {
+          "label": "Join city meetups",
+          "href": "https://forms.gle/VrsZXdP883nYTSEh6"
+        },
+        {
+          "label": "Write a warm intro",
+          "href": "/matchmaker#intro",
+          "ghost": true
+        }
+      ],
+      "goal": "mentor",
+      "proof": [
+        "Online and offline networking meetups",
+        "Domain communities across engineering, law, finance, tech and more",
+        "A saving and investment community"
+      ],
+      "contact": "Name, your role",
+      "why": "I want to meet people in my field"
     },
     "founder": {
       "short": "Builders",
@@ -197,7 +245,31 @@
       "next": {
         "label": "See the startup launchpad",
         "href": "startup.html"
-      }
+      },
+      "headline": [
+        "Say your idea out loud",
+        "to people who push back."
+      ],
+      "lead": "Pitching competitions, startup summits and a testing ground for new ideas.",
+      "ctas": [
+        {
+          "label": "Submit your pitch",
+          "href": "https://forms.gle/HYiU5XBBmQqhFTzx6"
+        },
+        {
+          "label": "Check pitch readiness",
+          "href": "/startup#pitch-ready",
+          "ghost": true
+        }
+      ],
+      "goal": "cofounder",
+      "proof": [
+        "Pitching competitions and startup summits",
+        "Funding opportunities and business exposure",
+        "A testing ground for new ideas"
+      ],
+      "contact": "Name, founder",
+      "why": "I want to test my pitch and find a co-founder"
     },
     "college": {
       "short": "Colleges",
@@ -212,7 +284,31 @@
       "next": {
         "label": "See college chapter benefits",
         "href": "index.html#campus"
-      }
+      },
+      "headline": [
+        "Bring InteractUp",
+        "to your campus or company."
+      ],
+      "lead": "Campus chapters, live projects and internships, set up with your institution.",
+      "ctas": [
+        {
+          "label": "Request a chapter",
+          "href": "#chapter"
+        },
+        {
+          "label": "Draft a partnership brief",
+          "href": "#brief",
+          "ghost": true
+        }
+      ],
+      "goal": "partnership",
+      "proof": [
+        "Campus competitions and chapters",
+        "Live projects brought to campus",
+        "International delegation exposure"
+      ],
+      "contact": "Name, dean or placement lead",
+      "why": "We want to bring this to our campus"
     }
   },
   "stats": [
@@ -1576,6 +1672,10 @@
       {
         "id": "workshops",
         "name": "Workshops & meetups"
+      },
+      {
+        "id": "members",
+        "name": "Talks from members"
       }
     ],
     "items": [
@@ -2699,9 +2799,9 @@
           "label": "Campus size",
           "type": "radio",
           "options": [
-            "Under 1,000 students",
-            "1,000 to 5,000 students",
-            "Over 5,000 students"
+            "Small campus",
+            "Mid-size campus",
+            "Large campus"
           ]
         },
         {

@@ -18,8 +18,8 @@
       <div class="wrap hero">
         <div class="col">
           <h1 id="h-hero"><!-- @heroH1 --></h1>
-          <p class="lede"><!-- @heroLead --></p>
-          <p class="panel__actions"><!-- @heroCtas --></p>
+          <p class="lede" id="hero-lead"><!-- @heroLead --></p>
+          <p class="panel__actions" id="hero-ctas"><!-- @heroCtas --></p>
         </div>
       </div>
       <div class="act__body wrap">
@@ -61,7 +61,8 @@
           </div>
           <div class="col">
             <!-- @mapIntro -->
-            <p class="map__tools"><!-- @graphToggle --><!-- @hubsButton --></p>
+            <p class="map__tools" role="group" aria-label="Pick a city"><!-- @cityList --></p>
+            <p class="map__tools"><!-- @graphToggle --></p>
             <div class="panel panel--tight city-detail" id="city-detail" aria-live="polite">
               <p class="fine"><!-- @cityNote --></p>
             </div>

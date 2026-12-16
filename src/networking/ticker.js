@@ -1,3 +1,4 @@
+import { isStill } from '../state.js';
 import { fillTemplate } from './match.js';
 
 /** Sample activity: one made-up line at a time from the example profiles, with a pause button. Still under reduced motion. */
@@ -18,10 +19,9 @@ export function initTicker(site) {
     btn.setAttribute('aria-pressed', String(!on));
     btn.textContent = on ? t.pause : t.play;
   };
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('still');
   show();
   btn.addEventListener('click', () => play(!timer));
-  play(!still);
+  play(!isStill());
   // pointer or focus on the line holds it, so it can be read
   const box = btn.parentElement;
   box.addEventListener('pointerenter', () => { held = true; });

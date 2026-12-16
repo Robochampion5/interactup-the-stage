@@ -11,12 +11,15 @@ export function initPeople(site) {
   prefill();
   bus.addEventListener('audience', prefill);
 
+  const refresh = () => out.children.length && form.requestSubmit();
+  form.addEventListener('change', refresh);
+  bus.addEventListener('audience', () => queueMicrotask(refresh)); // after the form is prefilled
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const pick = { bg: form.bg.value, goal: form.goal.value, city: form.city.value };
     const people = findPeople(net, site.cities, pick);
     const inits = rankInitiatives(net, site.programme.items, pick);
-    if (pick.city !== net.online.id) set('city', pick.city); // the 3D map lights it
+    set('city', pick.city === net.online.id ? null : pick.city); // the 3D map lights it
     set('people', { ...pick, people });
     out.innerHTML = `
       <h3 class="label">${esc(t.inits)}</h3>

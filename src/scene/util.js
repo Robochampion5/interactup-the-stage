@@ -42,7 +42,7 @@ export function placeLabels(container, items, camera, w, h, avoid) {
   for (const { el, point, show = true, width, height, flip, at } of items) {
     const p = toScreen(point, camera, w, h);
     if (at) Object.assign(p, at); // caller worked out the exact screen corner
-    const onText = keep && p.x > keep.left - 24 && p.x < keep.right + 24 && p.y > keep.top - 24 && p.y < keep.bottom + 24;
+    const onText = keep && p.x > keep.left - 6 && p.x < keep.right + 24 && p.y > keep.top - 24 && p.y < keep.bottom + 24;
     const visible = show && p.on && !onText;
     if (flip) el.classList.toggle('city--left', el.dataset.side === 'left' || p.x - rect.left > rect.width - 130);
     el.style.setProperty('--dx', visible ? `${(p.x + edge - rect.left).toFixed(1)}px` : '-9999px');

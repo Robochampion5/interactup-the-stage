@@ -5,11 +5,23 @@ import { download, mailto, whatsapp } from './share.js';
 const stamp = (d) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
 const escIcs = (s) => s.replace(/[\;,]/g, (m) => `\\${m}`).replace(/\n/g, '\\n');
 
+// RFC 5545 §3.1: lines over 75 octets continue on the next line after a space
+const fold = (line) => {
+  const bytes = (c) => new TextEncoder().encode(c).length;
+  let out = '', n = 0;
+  for (const ch of line) {
+    if (n + bytes(ch) > 74) { out += '\r\n '; n = 1; }
+    out += ch;
+    n += bytes(ch);
+  }
+  return out;
+};
+
 /** A one-hour calendar reminder as an .ics file (RFC 5545), starting at 10:00 local time on the day. */
 export function icsFile({ title, body, day, uid }) {
   const start = new Date(`${day}T10:00:00`), end = new Date(start.getTime() + 3600e3);
   return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//InteractUp//Join reminder//EN', 'BEGIN:VEVENT', `UID:${uid}`, `DTSTAMP:${stamp(new Date())}`,
-    `DTSTART:${stamp(start)}`, `DTEND:${stamp(end)}`, `SUMMARY:${escIcs(title)}`, `DESCRIPTION:${escIcs(body)}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    `DTSTART:${stamp(start)}`, `DTEND:${stamp(end)}`, `SUMMARY:${escIcs(title)}`, `DESCRIPTION:${escIcs(body)}`, 'END:VEVENT', 'END:VCALENDAR'].map(fold).join('\r\n');
 }
 
 /** Join panel inside every initiative card's open text: WhatsApp, email and an .ics reminder. */

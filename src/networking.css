@@ -92,7 +92,8 @@
 
 /* map: role network and Find your people highlights */
 .map__tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 20px; }
-.map__tools .city { position: static; transform: none; }
+.city-chip.is-match { border-color: var(--tungsten); color: var(--house); }
+.city-chip[aria-pressed='true'] { color: var(--ink); }
 .city.is-match .city__dot { background: var(--house); box-shadow: 0 0 0 3px var(--ink), 0 0 0 6px var(--tungsten); }
 .city-detail__people { display: grid; gap: 4px; }
 .city-detail .label { margin-top: 12px; }
@@ -172,3 +173,7 @@ h4 { text-wrap: balance; }
 .ticker { border: 0; border-bottom: 1px solid var(--rigging); border-radius: 0; padding: 0 0 12px; }
 /* focus lands inside the native video controls, which :focus-visible on the element misses */
 video:focus-within { outline: 2px solid var(--tungsten); outline-offset: 3px; }
+
+/* 44px targets */
+.bar .wordmark, a.wordmark { display: inline-flex; align-items: center; min-height: 44px; }
+button.textlink { min-width: 44px; }

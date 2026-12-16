@@ -1,5 +1,5 @@
 import qrcode from 'qrcode-generator';
-import { state, bus, store } from '../state.js';
+import { state, bus, isStill, store } from '../state.js';
 import { copyText, download } from './share.js';
 
 const KEYS = ['name', 'role', 'help', 'seek', 'city'];
@@ -42,7 +42,7 @@ export function initCard(site) {
   paint();
 
   // tilt toward the pointer: shows the card is a physical thing you can hand over
-  if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+  if (matchMedia('(hover: hover)').matches && !isStill()) {
     card.addEventListener('pointermove', (e) => {
       const r = card.getBoundingClientRect();
       card.style.setProperty('--ry', `${((e.clientX - r.left) / r.width - 0.5) * 14}deg`);

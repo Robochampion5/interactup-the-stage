@@ -13,6 +13,8 @@ export function set(key, value) {
   bus.dispatchEvent(new Event(key));
 }
 
+/** Reduced motion, or the footer's motion switch. */
+export const isStill = () => matchMedia('(prefers-reduced-motion: reduce)').matches || store.get('iu-3d') === 'off';
 export const store = {
   get(k) { try { return localStorage.getItem(k); } catch { return null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode: state lives for this visit only */ } },

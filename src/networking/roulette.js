@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { esc } from '../render.js';
+import { isStill } from '../state.js';
 import { copyText } from './share.js';
 
 const pick = (a, not) => { let x; do x = a[Math.floor(Math.random() * a.length)]; while (a.length > 1 && x === not); return x; };
@@ -10,7 +11,6 @@ export function initRoulette(site) {
   if (!spin) return;
   const n = site.network, t = n.roulette, out = document.getElementById('roulette-out'), copy = document.getElementById('spin-copy');
   const seats = [document.getElementById('seat-a'), document.getElementById('seat-b')];
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('still');
   let last = '';
 
   spin.addEventListener('click', () => {
@@ -19,7 +19,7 @@ export function initRoulette(site) {
     const article = (w) => (/^[aeiou]/i.test(w) ? 'An' : 'A');
     seats[0].textContent = `${article(a.label)} ${a.label.toLowerCase()}`;
     seats[1].textContent = `${article(b.label).toLowerCase()} ${b.label.toLowerCase()}`;
-    if (!still) gsap.fromTo(seats, { rotateX: -90, opacity: 0 }, { rotateX: 0, opacity: 1, duration: 0.5, stagger: 0.12, ease: 'back.out(1.6)' });
+    if (!isStill()) gsap.fromTo(seats, { rotateX: -90, opacity: 0 }, { rotateX: 0, opacity: 1, duration: 0.5, stagger: 0.12, ease: 'back.out(1.6)' });
     out.innerHTML = `<p class="sr-only">${esc(`${seats[0].textContent} ${t.meets} ${seats[1].textContent}.`)}</p>
       <h3 class="label">${esc(t.prompt)}</h3><p class="roulette__prompt">${esc(prompt)}</p>
       <h3 class="label">${esc(t.agenda)}</h3><ol class="agenda">${n.agenda.map(([when, what]) => `<li><span>${esc(when)}</span>${esc(what)}</li>`).join('')}</ol>`;

@@ -37,6 +37,7 @@ export const navCta = (s) => link(s.audiences.student.navCta, 'btn btn--small');
 /* ---------- act 1: hero + booth ---------- */
 export const heroH1 = (s) => `${esc(s.hero.h1[0])} <span class="h1__second">${esc(s.hero.h1[1])}</span>`;
 export const heroLead = (s) => esc(s.hero.lead);
+export const headline = (h) => `${esc(h[0])} <span class="h1__second">${esc(h[1])}</span>`;
 export const heroCtas = (s) => list(s.hero.ctas.slice(0, 2), (c) => link(c));
 // the long description and the extra links wait below the fold, so the hero reads in five seconds
 export const heroMore = (s) =>
@@ -50,7 +51,7 @@ export const firstTopic = (s) => esc(s.booth.topics[0].text);
 const audiences = (s) => Object.entries(s.audiences).filter(([k]) => k[0] !== '_');
 export const doorButtons = (s) =>
   list(audiences(s), ([k, a]) => `<button type="button" class="door" data-door="${k}" aria-pressed="false"><span class="door__label">${esc(a.short)}</span><span class="door__line">${esc(a.door)}</span></button>`);
-export const paths = (a) => `<h3 class="panel__title">${esc(a.title)}</h3><p class="panel__sub">${esc(a.door)}</p><p class="panel__body">${esc(a.body)}</p><p class="panel__actions">${link(a.next)}</p>`;
+export const paths = (a) => `<h3 class="panel__title">${esc(a.title)}</h3><p class="panel__sub">${esc(a.door)}</p><p class="panel__body">${esc(a.body)}</p><ul class="ticks" id="aud-proof">${a.proof.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p class="panel__actions">${link(a.next)}</p>`;
 export const pathsDefault = (s) => paths(s.audiences.student);
 export const questions = (s) => list(s.hero.questions, (q) => `<li><a href="${q.href}"><strong>${esc(q.q)}</strong><span>${esc(q.sub)}</span></a></li>`);
 export const stats = (s) => list(s.stats, (x) => `<div><dt>${esc(x.label)}</dt><dd>${esc(x.num)}</dd></div>`);
@@ -399,7 +400,8 @@ export const roleGraph = (s) => {
   <p class="rolegraph__say" id="rolegraph-say" aria-live="polite">${esc(g.hint)}</p></div>`;
 };
 export const graphToggle = (s) => `<button type="button" class="btn btn--ghost btn--small" id="graph-toggle" aria-pressed="false" aria-controls="rolegraph">${esc(s.network.graph.show)}</button>`;
-export const hubsButton = (s) => `<button type="button" class="city city--hubs" data-city="${s.network.hubs.id}" aria-pressed="false"><span class="city__dot" aria-hidden="true"></span><span class="city__name">${esc(s.network.hubs.name)}</span></button>`;
+// every city as a plain button beside the map, so none depends on where the 3D camera happens to put its label
+export const cityList = (s) => list([...s.cities, s.network.hubs], (c) => `<button type="button" class="chip city-chip" data-city="${c.id}" aria-pressed="false">${esc(c.name)}</button>`);
 /** Chapter request and partnership brief share one form shape (data/site.json builders). */
 export const builder = (b, id) => `<p class="eyebrow">${esc(b.eyebrow)}</p><h2 class="panel__title" id="h-${id}">${esc(b.title)}</h2><p class="panel__sub">${esc(b.sub)}</p>
   <div class="builder__grid"><form class="tool-form tool-form--stack" id="${id}-form" data-builder="${id}">${list(b.fields, (f) =>

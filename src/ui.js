@@ -1,5 +1,5 @@
 import { buildPost, estimate, inr, LADDER_START, ladderStep, proposalMessage, recommend, waLink } from './logic.js';
-import { circleCard, dayPanel, esc, gameDetail, link, paths, trackDetail } from './render.js';
+import { circleCard, dayPanel, esc, gameDetail, headline, link, paths, trackDetail } from './render.js';
 import { set, store } from './state.js';
 
 const $ = (s, root = document) => root.querySelector(s);
@@ -29,6 +29,16 @@ export function initAudience(site) {
     $$('[data-door]').forEach((d) => d.setAttribute('aria-pressed', String(d.dataset.door === key)));
     $('[data-aud-cta]').innerHTML = link(a.navCta, 'btn btn--small');
     if ($('#paths')) $('#paths').innerHTML = paths(a);
+    if ($('#h-hero')) {
+      $('#h-hero').innerHTML = headline(a.headline);
+      $('#hero-lead').textContent = a.lead;
+      $('#hero-ctas').innerHTML = a.ctas.map((c) => link(c)).join('');
+    }
+    // forms: hints follow the audience, typed values are never touched
+    $$('[data-builder] [name=contact]').forEach((i) => { i.placeholder = a.contact; });
+    $$('.join [name=why]').forEach((i) => { i.placeholder = a.why; });
+    const goal = $('#people-form [name=goal]');
+    if (goal) goal.value = a.goal;
   };
   select.addEventListener('change', () => apply(select.value));
   $$('[data-door]').forEach((d) => d.addEventListener('click', () => apply(d.dataset.door)));
@@ -165,7 +175,9 @@ export function initFilters() {
 export function initCities(site) {
   const detail = $('#city-detail');
   const lp = site.liveProjects;
-  pressGroup($$('.city'), (b) => {
+  // map labels and the city buttons are one choice: press either, both show it
+  const all = $$('.city, .city-chip');
+  pressGroup(all, (b) => {
     const n = site.network, t = n.cityDetail;
     const c = site.cities.find((x) => x.id === b.dataset.city) || n.hubs;
     if (c !== n.hubs) set('city', c.id);
@@ -177,6 +189,8 @@ export function initCities(site) {
       <p class="label">${esc(t.people)}</p>${people.length ? `<ul class="city-detail__people">${people.map((p) => `<li><span class="tag">${esc(n.exampleLabel)}</span> ${esc(p.role)}</li>`).join('')}</ul>` : `<p class="fine">${esc(t.none)}</p>`}
       <a class="textlink" href="${esc(ask)}" target="_blank" rel="noopener">${esc(t.ask.replace('{city}', c.name))}</a>`;
   });
+  // registered after pressGroup so it has the last word: every button for the picked city reads pressed
+  all.forEach((x) => x.addEventListener('click', () => all.forEach((y) => y.setAttribute('aria-pressed', String(y.dataset.city === x.dataset.city)))));
   pressGroup($$('[data-track]'), (b) => { $('#track-detail').innerHTML = trackDetail(lp.tracks.find((t) => t.id === b.dataset.track)); });
   pressGroup($$('[data-game]'), (b) => { $('#game-detail').innerHTML = gameDetail(site.immersion.games.items[+b.dataset.game]); });
 }

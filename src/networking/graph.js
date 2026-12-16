@@ -46,7 +46,7 @@ export function initGraph(site) {
   // Find your people: light the matched people's cities and roles
   bus.addEventListener('people', () => {
     const cities = new Set(state.people.people.map((m) => m.profile.city));
-    document.querySelectorAll('.city[data-city]').forEach((c) => c.classList.toggle('is-match', cities.has(c.dataset.city)));
+    document.querySelectorAll('.city[data-city], .city-chip[data-city]').forEach((c) => c.classList.toggle('is-match', cities.has(c.dataset.city)));
     mark();
   });
 }

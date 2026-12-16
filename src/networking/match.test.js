@@ -72,6 +72,7 @@ test('join reminder is a valid one-hour iCalendar event', async () => {
   const { icsFile } = await import('./join.js');
   const ics = icsFile({ title: 'Join; Theatre, Group', body: 'Line one\nLine two', day: '2026-12-24', uid: 'x@interactup' });
   assert.match(ics, /^BEGIN:VCALENDAR\r\nVERSION:2.0\r\n/);
+  assert.ok(ics.split('\r\n').every((l) => Buffer.byteLength(l) <= 75));
   assert.ok(ics.includes(String.raw`SUMMARY:Join\; Theatre\, Group`));
   assert.ok(ics.includes(String.raw`DESCRIPTION:Line one\nLine two`));
   assert.match(ics, /END:VEVENT\r\nEND:VCALENDAR$/);
