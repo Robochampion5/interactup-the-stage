@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <!-- %head -->
+  <title>Certificate streak arena | InteractUp</title>
+  <meta name="description" content="The InteractUp certificate streak system: climb from Bronze to Gold, and build a LinkedIn post about your win." />
+  <link rel="canonical" href="https://www.interactup.in/streak.html" />
+  <meta property="og:title" content="Certificate streak arena | InteractUp" />
+  <meta property="og:description" content="The InteractUp certificate streak system: climb from Bronze to Gold, and build a LinkedIn post about your win." />
+  <meta property="og:url" content="https://www.interactup.in/streak.html" />
+</head>
+<body class="page" data-scene="2" data-page="streak.html">
+  <!-- %header -->
+  <main id="main">
+    <section class="act act--ladder" id="streak-act" data-act="2" aria-labelledby="h-page">
+      <div class="act__pin">
+        <div class="act__title wrap">
+          <div class="col"><!-- @streakHead --></div>
+        </div>
+      </div>
+      <div class="act__body wrap">
+        <div class="deck">
+          <div class="arena" id="streak">
+            <div class="arena__board">
+              <p class="mono">Current level</p>
+              <p class="arena__level" id="st-level" aria-live="polite"><!-- @ladderStart --></p>
+              <p class="arena__streak"><span class="num" id="st-streak">0</span> win streak</p>
+              <div class="panel__actions">
+                <button type="button" class="btn" data-sim="win">Win match</button>
+                <button type="button" class="btn btn--ghost" data-sim="loss">Lose match</button>
+                <button type="button" class="textlink" data-sim="reset">Reset</button>
+              </div>
+            </div>
+            <ol class="arena__tiers" aria-label="Certificate levels"><!-- @arenaTiers --></ol>
+            <div class="arena__rules"><!-- @ladderBullets --></div>
+            <div class="arena__ticker"><h2 class="mono">Simulation feed</h2><div role="log" aria-live="polite"><ol class="feed" id="st-feed"><li><!-- @ladderWelcome --></li></ol></div></div>
+          </div>
+<form class="panel postlab" id="posts" aria-labelledby="h-posts">
+            <!-- @postsIntro -->
+            <div class="field"><label for="post-milestone">Select your accomplishment</label><select id="post-milestone"><!-- @postOptions --></select></div>
+            <div class="field"><label for="post-win">Describe your win in 1 sentence</label><input id="post-win" maxlength="180" placeholder="e.g. I spoke for two minutes without notes"></div>
+            <p class="panel__actions"><button type="submit" class="btn">Generate post</button></p>
+            <p class="postlab__empty">Your post preview appears here.</p>
+            <div class="output" id="post-out" hidden>
+              <article class="proposal"><p class="proposal__who"><strong>InteractUp Student Builder</strong> Upskilling in soft skills & impromptu debating</p><pre id="post-text"></pre></article>
+              <div class="output__actions"><button type="button" class="btn btn--ghost" id="post-copy">Copy post content</button><span class="fine" role="status" id="post-copied"></span></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- %footer -->
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

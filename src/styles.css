@@ -111,7 +111,7 @@ h4 { font-size: 1.0625rem; font-weight: 600; }
 .acts__n { font-variant-numeric: tabular-nums; }
 .acts__name { color: var(--house); font-weight: 600; margin-left: 8px; }
 
-@media (max-width: 899px) {
+@media (max-width: 1099px) {
   .bar__row { gap: 12px; }
   .bar__cta { margin-left: auto; }
   .bar__menu {
@@ -119,7 +119,7 @@ h4 { font-size: 1.0625rem; font-weight: 600; }
     border: 1px solid var(--rigging); background: transparent; color: var(--house); font-weight: 600; cursor: pointer;
   }
   .bar__nav {
-    position: fixed; inset: calc(var(--bar-h) + 28px) 0 auto; flex-direction: column; align-items: stretch; gap: 16px;
+    position: fixed; inset: var(--bar-h) 0 auto; max-height: calc(100svh - var(--bar-h)); overflow: auto; flex-direction: column; align-items: stretch; gap: 16px;
     padding: 20px var(--pad) 28px; background: var(--ink); border-bottom: 1px solid var(--rigging); margin: 0;
     display: none;
   }

@@ -9,7 +9,7 @@ export function buildLadder({ scene, site, state, lowPower }) {
   const at = (i) => new THREE.Vector3(14, 0.25 + i * 0.5, -1 - i * 0.85);
   const dummy = new THREE.Object3D();
 
-  const steps = new THREE.InstancedMesh(new THREE.BoxGeometry(2.2, 0.24, 0.82), new THREE.MeshStandardMaterial({ roughness: 0.7 }), N);
+  const steps = new THREE.InstancedMesh(new THREE.BoxGeometry(2.2, 0.24, 0.82), new THREE.MeshStandardMaterial({ roughness: 0.7, emissive: 0x241a11 }), N); // emissive: far steps read as wood, not black holes
   const nosing = new THREE.InstancedMesh(new THREE.BoxGeometry(2.2, 0.035, 0.035), new THREE.MeshBasicMaterial(), N);
   steps.receiveShadow = !lowPower;
   scene.add(steps, nosing);
@@ -51,7 +51,8 @@ export function buildLadder({ scene, site, state, lowPower }) {
   bus.addEventListener('paused', paint);
 
   return {
-    update(dt) {
+    update(dt, f) {
+      steps.visible = nosing.visible = marker.visible = f > 1.45 && f < 3.2; // keep the stairs out of other acts' shots
       for (const k of ['x', 'y', 'z']) marker.position[k] = damp(marker.position[k], target[k], 8, dt);
       spot.position.set(marker.position.x - 2, marker.position.y + 6, marker.position.z + 3.5);
       spot.target.position.copy(marker.position);

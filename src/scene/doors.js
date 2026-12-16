@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { damp, placeLabels, range, toScreen } from './util.js';
+import { damp, range } from './util.js';
 
 const lightMat = () =>
   new THREE.ShaderMaterial({
@@ -28,11 +28,10 @@ const spillMat = () =>
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
   });
 
-export function buildDoors({ scene, site, state, canvas }) {
+export function buildDoors({ scene, site, state }) {
   const keys = Object.keys(site.audiences).filter((k) => k[0] !== '_');
   const frame = new THREE.MeshStandardMaterial({ color: 0x2c231c, roughness: 0.7 });
   const post = new THREE.BoxGeometry(0.16, 3.1, 0.32), lintel = new THREE.BoxGeometry(1.96, 0.2, 0.32);
-  const container = document.querySelector('.doors');
 
   const doors = [-4.8, -1.6, 1.6, 4.8].map((x, i) => {
     const g = new THREE.Group();
@@ -46,15 +45,11 @@ export function buildDoors({ scene, site, state, canvas }) {
     g.updateMatrixWorld();
     return {
       g, key: keys[i], glow, spill, i: 0.5,
-      el: container?.querySelector(`[data-door="${keys[i]}"]`),
-      anchor: new THREE.Vector3(0, 0.35, 0.2).applyMatrix4(g.matrixWorld),
-      left: new THREE.Vector3(-0.82, 1.5, 0).applyMatrix4(g.matrixWorld),
-      right: new THREE.Vector3(0.82, 1.5, 0).applyMatrix4(g.matrixWorld),
     };
   });
 
   return {
-    update(dt, f, _local, _pointer, camera) {
+    update(dt, f) {
       for (const d of doors) {
         d.g.visible = f < 2.3 || f > 4.9; // out of shot over the map; keeps its glow from bleeding through
         const reveal = 0.12 + 0.88 * range(f, 0.35, 0.85);
@@ -62,12 +57,6 @@ export function buildDoors({ scene, site, state, canvas }) {
         d.glow.material.uniforms.uI.value = d.i;
         d.spill.material.uniforms.uI.value = d.i;
       }
-      if (!container || f < 0.2 || f > 2.2) return;
-      const w = canvas.clientWidth, h = canvas.clientHeight;
-      placeLabels(container, doors.map((d) => ({
-        el: d.el, point: d.anchor, show: f > 0.5 && f < 1.7,
-        width: Math.max(84, Math.min(200, toScreen(d.right, camera, w, h).x - toScreen(d.left, camera, w, h).x)).toFixed(0),
-      })), camera, w, h);
     },
   };
 }

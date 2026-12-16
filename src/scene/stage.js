@@ -161,6 +161,9 @@ export function buildStage({ scene, state, lowPower }) {
       beam.lookAt(spot.target.position);
 
       level = damp(level, state.level, 14, dt);
+      const micOn = f < 0.55 || f > 4.9; // the mic would stand between the camera and the doors
+      mic.visible = micOn;
+      rings.forEach((r) => (r.visible = micOn));
       rings.forEach((r, i) => {
         const l = clamp(level * 1.6 - i * 0.25);
         r.material.opacity = 0.1 + l * 0.8;

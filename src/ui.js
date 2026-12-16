@@ -39,8 +39,7 @@ export function initAudience(site) {
 /** Streak simulator with the live site's rules and feed lines. */
 export function initLadder(site) {
   const { levels, start } = site.ladder;
-  const steps = $$('.streak__steps li');
-  steps.forEach((li, i) => li.style.setProperty('--h', 28 + (i * 72) / (levels.length - 1)));
+  const steps = $$('.arena__tiers li');
   const feed = $('#st-feed');
   const lines = {
     promoted: (s) => `Win streak continues! Promoted to ${levels[s.level].name}. Streak: ${s.streak}`,
@@ -58,8 +57,7 @@ export function initLadder(site) {
     });
     $('#st-level').textContent = s.level < 0 ? start : levels[s.level].name;
     $('#st-streak').textContent = s.streak;
-    if (!feed) { /* home shows the steps only */ }
-    else if (s.event === 'reset') feed.innerHTML = `<li>${esc(site.ladder.welcome)}</li>`;
+    if (s.event === 'reset') feed.innerHTML = `<li>${esc(site.ladder.welcome)}</li>`;
     else {
       feed.insertAdjacentHTML('beforeend', `<li class="feed--${b.dataset.sim}"><strong>${b.dataset.sim === 'win' ? 'Win' : 'Loss'}:</strong> ${esc(lines[s.event](s))}</li>`);
       feed.scrollTop = feed.scrollHeight;
@@ -111,6 +109,20 @@ export function initQuiz(site) {
 }
 
 export function initFilters() {
+  // committee tenure tabs: only the current roster is published
+  pressGroup($$('[data-tenure]'), (b) => {
+    const now = b.dataset.tenure === '0';
+    $('.members').hidden = !now;
+    $('#tenure-empty').hidden = now;
+  });
+  // gallery lightbox
+  const box = $('#lightbox');
+  $$('.gallery__open').forEach((o) => o.addEventListener('click', () => {
+    const img = $('img', o), big = $('img', box);
+    big.src = img.src; big.alt = img.alt;
+    box.showModal();
+  }));
+  box?.addEventListener('click', (e) => e.target === box && box.close());
   filter($$('#programme .chip'), $$('.programme__list li'), 'cat');
   filter($$('#gallery .chip'), $$('.gallery li'), 'gal');
   // Mind games: filter the list, keep a visible game selected.
@@ -185,22 +197,8 @@ export function initImmersion(site) {
   });
 }
 
-/** Act indicator in the bar + aria-current on the matching nav link. */
-export function actIndicator(site) {
-  const segs = $$('[data-seg]');
-  const n = $('.acts__n'), name = $('.acts__name');
-  const links = $$('.bar__nav a');
-  const navFor = { booth: 'speak.html', ladder: 'circles.html', map: 'projects.html', campus: 'campus.html', partners: 'campus.html', curtain: 'committee.html' };
-  return (i) => {
-    segs.forEach((s, j) => { s.classList.toggle('is-now', j === i); s.classList.toggle('is-past', j < i); });
-    n.textContent = `Act ${i + 1} of ${site.acts.length}`;
-    name.textContent = site.acts[i].name;
-    const href = navFor[site.acts[i].id];
-    links.forEach((a) => (a.getAttribute('href') === href ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
-  };
-}
-
 export function initChrome() {
+  $(`#site-nav a[href="${document.body.dataset.page}"]`)?.setAttribute('aria-current', 'page');
   const menu = $('.bar__menu'), nav = $('#site-nav');
   const close = () => { nav.classList.remove('is-open'); menu.setAttribute('aria-expanded', 'false'); };
   menu.addEventListener('click', () => {

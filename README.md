@@ -16,21 +16,25 @@ Every act pairs a 3D moment with a working tool, and every tool works without th
 
 ## Pages
 
-| Page | Act on home | What is on it |
-|---|---|---|
-| `index.html` | all seven, one screen each | The 3D journey, with a link out from every act |
-| `speak.html` | 1, the mic | 30-second speaker booth |
-| `pathways.html` | 2, the doors | Pathways, impact figures, questions, competitions |
-| `circles.html` | 3, the ladder | Streak simulator, post builder, quiz, initiatives, circles |
-| `projects.html` | 4, the map | Cities and live project tracks |
-| `campus.html` | 5, the campus | Collaboration and the immersion programme |
-| `builders.html` | 6, the builders | Launchpad, Mind Nutrients, application portal |
-| `community.html` | 7, curtain call | Announcements, impact report, gallery, FAQ |
-| `committee.html` | 7, curtain call | Core committee members and member benefits |
+The pages and sidebar names follow the live site. Every page ends with the application portal and footer, as it does there.
 
-Sub-page card layouts are in `src/cards.css`; icons (Lucide) are mapped in `src/icons.js`.
+| Page | Live view | What is on it | Act of the stage |
+|---|---|---|---|
+| `index.html` | Home Lounge | Hero, questions, competitions, work promise, live projects, initiatives, campus collaboration, FAQ | all |
+| `immersion.html` | Immersion | The full immersion programme | 5 |
+| `booth.html` | Speak Booth | The 30-second booth | 1 |
+| `gallery.html` | Event Gallery | Filters, posters, videos, lightbox | 7 |
+| `streak.html` | Streak Arena | Streak simulator and LinkedIn post builder | 3 |
+| `matchmaker.html` | Circle Matches | The three-question quiz | 2 |
+| `announcements.html` | Announcements | Three announcements | 7 |
+| `committee.html` | National Core Committee | Tenure tabs, members, benefits | 7 |
+| `startup.html` | Startup Launch | Guidelines and co-founder portal | 6 |
+| `nutrients.html` | Mind Nutrients | How it works and how to apply | 6 |
+| `impact.html` | Impact & Brand (a pop-up on the live site) | Metrics, pillars, hall of fame, testimonials | 4 |
 
-The head, header and footer are shared from `src/partials/`. A sub-page sets `data-scene="N"` on `<body>`, which holds the camera at that act while page scroll drives the act's progress. Where the text below names an in-page anchor such as `#quiz`, it now lives on the page listed here.
+The head, header (sidebar) and footer (with the portal) are shared from `src/partials/`. Layout styles are in `src/cards.css`, type, sidebar and streak arena in `src/theme.css`, icons in `src/icons.js`. A page other than home sets `data-scene="N"` on `<body>` to hold the camera at that act.
+
+Not reproduced: team login, admin and demerit tools, the leaderboard, the randomly generated "peers online" cards, the 3D rotating committee carousel and the events carousel (both are shown as grids).
 
 ## Run it
 

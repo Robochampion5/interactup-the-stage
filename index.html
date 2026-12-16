@@ -9,49 +9,43 @@
   <meta property="og:description" content="Free global public speaking & leadership community. Overcome stage fear, practice impromptu speaking and live debates, and grow with 6,000+ speakers." />
   <meta property="og:url" content="https://www.interactup.in/" />
   <!-- @jsonLd -->
+  <!-- @faqJsonLd -->
 </head>
-<body class="home">
+<body class="home" data-page="index.html">
   <!-- %header -->
   <main id="main">
-    <section class="act act--hero" id="booth" data-act="0" aria-labelledby="h-hero">
+    <section class="act act--hero" id="top" data-act="0" aria-labelledby="h-hero">
       <div class="wrap hero">
         <div class="col">
           <p class="eyebrow"><!-- @heroEyebrow --></p>
           <h1 id="h-hero"><!-- @heroH1 --></h1>
           <p class="lede"><!-- @heroSub --></p>
-          <p class="panel__actions"><!-- @heroCtas --><a class="textlink" href="speak.html">Try the 30-second speaker booth</a></p>
+          <p class="panel__actions"><!-- @heroCtas --><a class="textlink" href="booth.html">Try the 30-second speaker booth</a></p>
+        </div>
+      </div>
+      <div class="act__body wrap">
+        <div class="deck">
+          <div class="panel "><h2 class="panel__title">Questions we hear</h2><ul class="asks"><!-- @questions --></ul></div>
+<div class="panel" id="competitions"><!-- @competitions --></div>
         </div>
       </div>
     </section>
 
-    <section class="act act--doors" id="doors" data-act="1" aria-labelledby="h-doors">
+    <section class="act act--doors" id="work" data-act="1" aria-labelledby="h-work">
       <div class="act__pin">
         <div class="act__title wrap">
-          <p class="eyebrow">Our work promise</p>
-          <h2 id="h-doors">Development & happiness</h2>
-          <p class="lede">Pick your pathway.</p>
-          <div class="doors" role="group" aria-label="Choose your pathway"><!-- @doorButtons --></div>
-          <p class="panel__actions"><a class="btn" href="pathways.html">See your pathway</a></p>
-        </div>
-      </div>
-    </section>
-
-    <section class="act act--ladder" id="ladder" data-act="2" aria-labelledby="h-ladder">
-      <div class="act__pin">
-        <div class="act__title wrap">
-          <div class="col" id="streak">
-            <!-- @ladderIntro -->
-            <ol class="streak__steps" aria-hidden="true"><!-- @ladderSteps --></ol>
-            <dl class="stats" aria-live="polite">
-              <div><dt>Current level</dt><dd id="st-level"><!-- @ladderStart --></dd></div>
-              <div><dt>Win streak</dt><dd class="num" id="st-streak">0</dd></div>
-            </dl>
-            <div class="panel__actions">
-              <button type="button" class="btn" data-sim="win">Win match</button>
-              <button type="button" class="btn btn--ghost" data-sim="loss">Lose match</button>
-              <a class="textlink" href="circles.html">Circles and initiatives</a>
-            </div>
+          <div class="doors__head">
+            <p class="eyebrow">Our work promise</p>
+            <h2 id="h-work">Development & happiness</h2>
+            <p class="lede">Pick your pathway.</p>
           </div>
+          <div class="doors" role="group" aria-label="Choose your pathway"><!-- @doorButtons --></div>
+        </div>
+      </div>
+      <div class="act__body wrap">
+        <div class="deck">
+          <div class="panel" id="paths" aria-live="polite"><!-- @pathsDefault --></div>
+          <div class="panel "><h2 class="panel__title">Our impact</h2><dl class="figures figures--compact"><!-- @stats --></dl></div>
         </div>
       </div>
     </section>
@@ -68,7 +62,33 @@
             <div class="panel panel--tight city-detail" id="city-detail" aria-live="polite">
               <p class="fine"><!-- @cityNote --></p>
             </div>
-            <p class="panel__actions"><a class="btn" href="projects.html">See the live projects</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="act__body wrap">
+        <div class="deck">
+<div class="panel" id="tracks">
+            <h3 class="panel__title">Past & active live project tracks</h3>
+            <p class="panel__sub">Select a track to preview it.</p>
+            <ul class="tracks"><!-- @trackButtons --></ul>
+            <div class="spot" id="track-detail" aria-live="polite"><!-- @trackDefault --></div>
+            <p class="panel__actions"><a class="btn" href="<!-- @liveProjectsWa -->" target="_blank" rel="noopener">Explore live project collaborations</a><a class="textlink" href="committee.html">Meet national committees</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="act act--ladder" id="programme-act" data-act="2" aria-labelledby="h-programme">
+      <div class="act__pin">
+        <div class="act__title wrap">
+          <div class="col"><!-- @programmeHead --></div>
+        </div>
+      </div>
+      <div class="act__body wrap">
+        <div class="deck">
+<div class="panel programme" id="programme">
+            <div class="chips" role="group" aria-label="Filter initiatives"><!-- @categoryFilters --></div>
+            <ul class="programme__list"><!-- @programme --></ul>
           </div>
         </div>
       </div>
@@ -78,28 +98,26 @@
       <div class="act__pin">
         <div class="act__title wrap">
           <div class="col"><!-- @campusIntro -->
-          <p class="panel__actions"><a class="btn" href="campus.html">Campus and immersion</a></p></div>
+          <p class="panel__actions"><a class="btn" href="<!-- @campusWa -->" target="_blank" rel="noopener">Open a college collab</a><a class="btn btn--ghost" href="#collab">Brand and audit partnerships</a></p></div>
+        </div>
+      </div>
+      <div class="act__body wrap">
+        <div class="deck">
+          <div class="panel " id="campus-benefits"><!-- @campusBenefits --></div>
+          <div class="panel " id="collab"><!-- @collab --></div>
         </div>
       </div>
     </section>
 
-    <section class="act act--partners" id="partners" data-act="5" aria-labelledby="h-partners">
+    <section class="act act--curtain" id="faq" data-act="6" aria-labelledby="h-faq">
       <div class="act__pin">
         <div class="act__title wrap">
-          <div class="col"><!-- @launchpadIntro -->
-          <p class="panel__actions"><a class="btn" href="builders.html">Launchpad and applications</a></p></div>
+          <div class="col"><!-- @faqHead --></div>
         </div>
       </div>
-    </section>
-
-    <section class="act act--curtain" id="curtain" data-act="6" aria-labelledby="h-curtain">
-      <div class="act__pin">
-        <div class="act__title wrap">
-          <div class="col">
-          <h2 id="h-curtain"><!-- @curtainTitle --></h2>
-          <p class="lede"><!-- @curtainBody --></p>
-          <p class="panel__actions"><!-- @curtainCtas --><a class="textlink" href="committee.html">Committee</a><a class="textlink" href="community.html">Gallery</a></p>
-          </div>
+      <div class="act__body wrap">
+        <div class="deck">
+          <div class="panel faq"><!-- @faq --><!-- @socials --></div>
         </div>
       </div>
     </section>

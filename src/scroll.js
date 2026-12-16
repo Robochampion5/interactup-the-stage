@@ -12,7 +12,7 @@ let lenis = null;
  *  f        fractional act index, 0 at the hero, +1 as each next act's top travels from viewport bottom to top
  *  local[i] progress through act i (its top at viewport top → its bottom at viewport top)
  */
-export function startScroll(acts, onAct, fixed) {
+export function startScroll(acts, fixed) {
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     lenis = new Lenis({ autoRaf: false, lerp: 0.09 });
     lenis.on('scroll', ScrollTrigger.update);
@@ -22,17 +22,15 @@ export function startScroll(acts, onAct, fixed) {
   // Sub-pages hold the camera at their own act; page scroll drives that act's progress.
   if (fixed != null) {
     const page = ScrollTrigger.create({ trigger: acts[0], start: 'top top', end: 'bottom bottom' });
-    onAct(fixed);
     return { f: fixed, local: (i) => (i === fixed ? page.progress : +(i < fixed)) };
   }
+  const num = acts.map((el) => +el.dataset.act);
   const travel = acts.map((el, i) => (i ? ScrollTrigger.create({ trigger: el, start: 'top bottom', end: 'top top' }) : null));
-  const local = acts.map((el) => ScrollTrigger.create({ trigger: el, start: 'top top', end: 'bottom top' }));
-  acts.forEach((el, i) =>
-    ScrollTrigger.create({ trigger: el, start: 'top center', end: 'bottom center', onToggle: (s) => s.isActive && onAct(i) }),
-  );
+  const local = Object.fromEntries(acts.map((el, i) => [num[i], ScrollTrigger.create({ trigger: el, start: 'top top', end: 'bottom top' })]));
+  const f = () => travel.reduce((sum, st, i) => sum + (st ? st.progress * (num[i] - num[i - 1]) : 0), num[0]);
   return {
-    get f() { return travel.reduce((sum, st) => sum + (st ? st.progress : 0), 0); },
-    local: (i) => local[i].progress,
+    get f() { return f(); },
+    local: (i) => local[i]?.progress ?? +(i < f()),
   };
 }
 

@@ -20,14 +20,13 @@ const ok = (name) => console.log(`ok  ${name}`);
   await page.waitForSelector('#stage.is-ready', { timeout: 10000 });
   ok('3D stage loaded');
 
-  // home: short, scroll drives the camera, each act links to its page
-  for (const a of ['win', 'win', 'loss']) await page.click(`#ladder [data-sim="${a}"]`);
-  assert.equal(await page.textContent('#st-level'), 'Bronze 1');
-  for (const p of ['speak', 'pathways', 'circles', 'projects', 'campus', 'builders', 'community']) assert.ok(await page.locator(`main a[href^="${p}.html"]`).count(), `home links to ${p}`);
-  assert.ok(await page.evaluate(() => document.querySelector('main').offsetHeight <= innerHeight * 8), 'home stays short');
-  ok('home: links out to every page');
+  // home follows the live Home Lounge; the sidebar lists the live site's pages
+  assert.equal(await page.locator('#site-nav a').count(), 11);
+  assert.equal(await page.locator('[data-seg]').count(), 0, 'no progress bar');
+  assert.ok(await page.locator('#portal li').count() >= 9);
+  ok('home: sidebar and application portal');
 
-  await page.goto(url + 'speak.html');
+  await page.goto(url + 'booth.html');
   await page.waitForSelector('#stage.is-ready', { timeout: 10000 });
   // booth, typed path
   await page.click('#booth-type');
@@ -45,15 +44,14 @@ const ok = (name) => console.log(`ok  ${name}`);
   await page.waitForSelector('#booth-result:not([hidden])');
   ok('booth mic path ends cleanly with a fallback');
 
-  await page.goto(url + 'circles.html');
-  await page.waitForSelector('#stage.is-ready', { timeout: 10000 });
+  await page.goto(url + 'streak.html');
   // ladder: live rules (loss zeroes the streak, keeps the level; next win reclaims)
   for (const a of ['win', 'win', 'loss']) await page.click(`[data-sim="${a}"]`);
   assert.equal(await page.textContent('#st-level'), 'Bronze 1');
   assert.equal(await page.textContent('#st-streak'), '0');
   await page.click('[data-sim="win"]');
   assert.match(await page.textContent('#st-feed'), /Rank reclaimed! You have defended your level: Bronze 1/);
-  ok('ladder reclaim');
+  ok('streak arena reclaim');
 
   // LinkedIn post builder
   await page.selectOption('#post-milestone', 'streak');
@@ -63,21 +61,29 @@ const ok = (name) => console.log(`ok  ${name}`);
   ok('post builder');
 
   // quiz (live rule: priority decides)
+  await page.goto(url + 'matchmaker.html');
   for (const [q, v] of [['profile', 'founder'], ['priority', 'business'], ['commitment', 'high']]) await page.check(`input[name="q-${q}"][value="${v}"]`);
   assert.equal(await page.locator('#quiz-result li').count(), 3);
   assert.match(await page.textContent('#quiz-result'), /Start-Up Group[\s\S]*Blueprint Syndicate/);
   ok('quiz recommends');
 
-  // filters
-  await page.locator('#programme .chip[data-cat="exec"]').dispatchEvent('click');
+  // filters, tenure tabs, lightbox
+  await page.goto(url + 'index.html');
+  await page.locator('#programme-act .chip[data-cat="exec"]').dispatchEvent('click');
   assert.equal(await page.locator('.programme__list li:not([hidden])').count(), 3);
-  await page.goto(url + 'community.html');
+  await page.goto(url + 'gallery.html');
   await page.locator('#gallery .chip[data-gal="videos"]').dispatchEvent('click');
   assert.equal(await page.locator('.gallery li:not([hidden])').count(), 4);
-  ok('programme + gallery filters');
+  await page.locator('#gallery .chip[data-gal="all"]').dispatchEvent('click');
+  await page.locator('.gallery__open').first().click();
+  assert.ok(await page.locator('#lightbox img').isVisible());
+  await page.keyboard.press('Escape');
+  await page.goto(url + 'committee.html');
+  await page.locator('[data-tenure="1"]').dispatchEvent('click');
+  assert.ok(await page.locator('#tenure-empty').isVisible());
+  ok('programme + gallery filters, lightbox, tenure tabs');
 
-  await page.goto(url + 'pathways.html');
-  await page.waitForSelector('#stage.is-ready', { timeout: 10000 });
+  await page.goto(url + 'index.html');
   // doors rewire the page and persist
   await page.locator('[data-door="founder"]').dispatchEvent('click');
   assert.match(await page.textContent('#paths'), /Startups & builders/);
@@ -86,7 +92,7 @@ const ok = (name) => console.log(`ok  ${name}`);
   assert.equal(await page.inputValue('#audience'), 'founder');
   ok('audience switch persists');
 
-  await page.goto(url + 'projects.html');
+  await page.goto(url + 'index.html');
   await page.waitForSelector('#stage.is-ready', { timeout: 10000 });
   // live projects: city + track spotlight
   await page.locator('[data-city="bengaluru"]').dispatchEvent('click');
@@ -95,7 +101,7 @@ const ok = (name) => console.log(`ok  ${name}`);
   assert.match(await page.textContent('#track-detail'), /SKU-level reconciliation/);
   ok('city detail + live project tracks');
 
-  await page.goto(url + 'campus.html');
+  await page.goto(url + 'immersion.html');
   await page.waitForSelector('#stage.is-ready', { timeout: 10000 });
   // immersion: games, itinerary tabs, estimator, proposal message
   await page.locator('#games .chip[data-gcat="technical"]').dispatchEvent('click');
@@ -124,13 +130,13 @@ const ok = (name) => console.log(`ok  ${name}`);
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce', isMobile: true, hasTouch: true });
   const page = await ctx.newPage();
   watch(page);
-  await page.goto(url + 'pathways.html');
+  await page.goto(url + 'index.html');
   await page.waitForTimeout(800);
   assert.ok(await page.evaluate(() => document.documentElement.classList.contains('no-3d')));
   assert.equal(await page.locator('#stage').count(), 0);
   await page.click('[data-door="college"]');
   assert.match(await page.textContent('#paths'), /National Committees/);
-  await page.goto(url + 'projects.html');
+  await page.goto(url + 'index.html');
   assert.ok(await page.locator('.map2d').isVisible());
   await page.click('[data-city="delhi"]');
   assert.match(await page.textContent('#city-detail'), /Delhi NCR/);
@@ -145,7 +151,7 @@ const ok = (name) => console.log(`ok  ${name}`);
   const page = await browser.newPage();
   watch(page);
   const ids = {}, links = new Set();
-  for (const p of ['', 'speak.html', 'pathways.html', 'circles.html', 'projects.html', 'campus.html', 'builders.html', 'community.html', 'committee.html']) {
+  for (const p of ['', 'index.html', 'immersion.html', 'booth.html', 'gallery.html', 'streak.html', 'matchmaker.html', 'announcements.html', 'committee.html', 'startup.html', 'nutrients.html', 'impact.html']) {
     await page.goto(url + p);
     ids[p] = await page.$$eval('[id]', (els) => els.map((e) => e.id));
     assert.equal(await page.locator('h1').count(), 1, `one h1 on /${p}`);
