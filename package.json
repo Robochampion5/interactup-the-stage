@@ -1,7 +1,25 @@
 {
   "name": "interactup-the-stage",
-  "private": true,
   "version": "1.0.0",
+  "private": true,
+  "description": "Demo redesign of the InteractUp site: a 3D stage, a live speaking booth and networking tools. Static, no backend.",
+  "license": "MIT",
+  "homepage": "https://interactup-the-stage.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Robochampion5/interactup-the-stage.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Robochampion5/interactup-the-stage/issues"
+  },
+  "keywords": [
+    "vite",
+    "three.js",
+    "gsap",
+    "lenis",
+    "public-speaking",
+    "networking"
+  ],
   "type": "module",
   "scripts": {
     "dev": "vite",
