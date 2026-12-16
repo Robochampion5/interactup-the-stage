@@ -38,3 +38,4 @@
 
 @media (prefers-reduced-motion: reduce) { .faq details::details-content { transition: none; } }
 .no-3d .faq details::details-content { transition: none; }
+.footer__credit { grid-column: 1 / -1; margin: 0; }

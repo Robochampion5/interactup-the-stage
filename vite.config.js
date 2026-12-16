@@ -42,7 +42,7 @@ function breadcrumbs(html) {
 }
 
 // The two faces every page paints first: the headline and the body. Preloaded so the ready gate does not wait on them.
-const CRITICAL_FONTS = [/^big-shoulders-display-latin-wght-normal-/, /^hanken-grotesk-latin-wght-normal-/];
+const CRITICAL_FONTS = [/^big-shoulders-display-latin-wght-normal-/, /^hanken-grotesk-latin-wght-normal-/, /^limelight-latin-400-normal-/]; // + the loader wordmark
 const fontPreloads = (bundle = {}) => Object.keys(bundle)
   .filter((f) => f.endsWith(".woff2") && CRITICAL_FONTS.some((re) => re.test(f.replace(/^assets\//, ""))))
   .map((f) => `<link rel="preload" href="/${f}" as="font" type="font/woff2" crossorigin>`).join('\n');
