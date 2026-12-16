@@ -419,6 +419,8 @@ input[type='range'] { width: 100%; min-height: 44px; accent-color: var(--tungste
 
 /* Home: one screen per section, so the camera is always travelling. Sub-pages: a short stage, then content. */
 .home .sec__pin, .page .sec__pin { height: auto; min-height: 100svh; }
+/* without the stage a heading has nothing to stand in front of, so it takes only its own height */
+.no-3d .home .sec:not(.sec--hero) .sec__pin { min-height: 0; }
 .page .sec__title h1 { font-size: clamp(2.75rem, 5vw, 4.5rem); }
 .has-3d .sec__title h1 { text-shadow: 0 0 24px var(--ink), 0 0 8px rgb(15 12 10 / 0.9); }
 .booth__topic { margin-top: 20px; }

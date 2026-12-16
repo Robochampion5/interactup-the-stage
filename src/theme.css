@@ -91,7 +91,7 @@
 .deck .rows--two .ticks li { border: 0; padding: 0 0 0 20px; margin-top: 8px; }
 
 /* the initiatives title holds while you scroll, so the staircase has time to climb */
-html.has-3d #initiatives .sec__pin { height: 280svh; }
+html.has-3d #initiatives .sec__pin { height: 130svh; }
 /* the staircase passes behind this heading: dim the stage on the text side */
 @media (min-width: 900px) {
   html.has-3d #initiatives .sec__title, html.has-3d body[data-page="streak.html"] .sec__title { isolation: isolate; }
