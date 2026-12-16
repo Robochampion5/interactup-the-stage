@@ -44,7 +44,8 @@ export function initJoin(site) {
       <p class="fine" role="status"></p></form></div></dialog>`);
     const drawer = card.querySelector('.drawer');
     // showModal gives Escape, the focus trap and focus back to the Join button
-    card.querySelector('.join-open').addEventListener('click', () => drawer.showModal());
+    // Safari does not focus a clicked button, so focus it first or there is nothing to return to
+    card.querySelector('.join-open').addEventListener('click', (e) => { e.currentTarget.focus(); drawer.showModal(); });
     drawer.addEventListener('click', (e) => (e.target === drawer || e.target.closest('[data-close]')) && drawer.close());
     const form = card.querySelector('.join');
     const text = () => fillTemplate(j.message, { name: item.name, person: form.person.value, why: form.why.value });

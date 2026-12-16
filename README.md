@@ -18,7 +18,7 @@ The home page, top to bottom (the rail on the right edge jumps between these):
 2. **Pathways.** Pick students, professionals, builders or colleges and the panel rewires itself. Founders get a pitch-readiness check here.
 3. **Find your people.** Background, goal and city give three initiatives and three example profiles.
 4. **Meet someone.** One networking table with four tabs: Make a card, Write an intro, Swap skills and Coffee roulette.
-5. **Live projects and map.** India's live-project cities. **Show how we connect** turns it into a network of roles and introductions.
+5. **Live projects and map.** India's live-project cities. **Connections** turns it into a network of roles and introductions.
 6. **Initiatives.** Thirteen of them, each with a one-line summary and a join panel.
 7. **Colleges** and **Partners.** College benefits, the chapter request builder and the partnership brief builder.
 8. **Questions** and **Apply.** The FAQ and the registration forms.

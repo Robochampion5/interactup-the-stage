@@ -420,7 +420,7 @@ export const rouletteTool = (s) => {
     <p class="fine" id="roulette-status" role="status"></p>
   </div>`;
 };
-/** Role network for "Show how we connect": nodes on a ring, a line for each typical introduction. */
+/** Role network for the map's "Connections" view: nodes on a ring, a line for each typical introduction. */
 export const roleGraph = (s) => {
   const n = s.network, g = n.graph, edges = introGraph(n);
   const at = Object.fromEntries(n.backgrounds.map((b, i) => { const a = (i / n.backgrounds.length) * Math.PI * 2 - Math.PI / 2; return [b.id, { x: 50 + Math.cos(a) * 38, y: 50 + Math.sin(a) * 38 }]; }));

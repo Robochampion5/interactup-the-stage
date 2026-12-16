@@ -14,7 +14,7 @@ Record at 1440×900 in Chrome. Open https://interactup-the-stage.vercel.app in a
 | 2:05–2:25 | Click one of the small shapes around the table. On **Write an intro**, type an ask, choose **Short**, press **Copy message**. | "Pick a person, the intro is drafted and signed with my name. Copy, LinkedIn or email it." |
 | 2:25–2:43 | Open **Swap skills**. Under **I can teach** pick **Coding**, under **I want to learn** pick **Pitching**, press **Propose a swap**. | "The lines show who matches both ways, and the message writes itself." |
 | 2:43–2:55 | Open **Coffee roulette**, press **Pair two people**, then **Copy the pairing**. | "Two backgrounds who would not otherwise meet, a question and a 10-minute agenda." |
-| 2:55–3:10 | Click the **Live projects and map** dot. Press **Bengaluru**, then **Show how we connect**, hover **Founder**. | "What runs in a city, and how many intros it takes to reach a founder." |
+| 2:55–3:10 | Click the **Live projects and map** dot. Press **Bengaluru**, then **Connections**, hover **Founder**. | "What runs in a city, and how many intros it takes to reach a founder." |
 | 3:10–3:30 | Click **Colleges**. Type a college name, tick two benefits and point at the paper preview. Click **Partners**, scroll to the partnership brief, pick **Live project**. | "Colleges get a ready request; companies get a one-page brief." |
 | 3:30–3:42 | Click **Initiatives**, press **Read more** on one card, type a name, press **Download a calendar reminder**. | "Join any initiative by WhatsApp or email, with a reminder." |
 | 3:42–3:50 | Click the last dot, press **Turn off motion and 3D**. | "Everything also works without 3D, without a mic and by keyboard. Thank you." |
