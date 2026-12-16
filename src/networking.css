@@ -59,8 +59,6 @@
 .sec--map .sec__title > .col { position: relative; z-index: 2; }
 
 /* chapter request + partnership brief: form beside a paper preview */
-.builder__grid { display: grid; gap: 28px; margin-top: 24px; }
-@container tool (min-width: 820px) { .builder__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } .builder__doc { position: sticky; top: calc(var(--bar-h) + 24px); } }
 .opts { display: flex; flex-wrap: wrap; gap: 8px; border: 0; padding: 0; margin: 0; }
 .tool-form .opts { display: flex; }
 .opts legend { margin-bottom: 6px; width: 100%; }

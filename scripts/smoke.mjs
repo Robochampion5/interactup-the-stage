@@ -68,6 +68,7 @@ const ok = (name) => console.log(`ok  ${name}`);
   await page.locator('#chapter-form [name=benefits]').first().check();
   assert.match(await page.textContent('#chapter-doc'), /Test College[\s\S]*Campus Competitions/);
   assert.match(await page.getAttribute('#chapter [data-final]', 'href'), /^https:\/\/wa\.me\/\d+\?text=Chapter%20request/);
+  await page.click('#tab-brief');
   await page.locator('#brief-form [value="Live project"]').check();
   assert.match(await page.textContent('#brief-doc'), /Brief a cohort/);
   assert.match(await page.getAttribute('#brief [data-mail]', 'href'), /^mailto:\?subject=Partnership/);

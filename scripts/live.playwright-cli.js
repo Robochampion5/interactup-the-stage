@@ -52,7 +52,7 @@ async (page) => {
   const seq = [];
   for (const key of ['ArrowDown', 'ArrowDown', 'ArrowDown', 'ArrowDown', 'ArrowUp', 'Home', 'End']) {
     await p.keyboard.press(key);
-    seq.push(await p.evaluate(() => `${document.activeElement.id.slice(4)}/${[...document.querySelectorAll('.bench__panel')].filter((e) => !e.hidden).map((e) => e.id)}`));
+    seq.push(await p.evaluate(() => `${document.activeElement.id.slice(4)}/${[...document.querySelectorAll('#meet .bench__panel')].filter((e) => !e.hidden).map((e) => e.id)}`));
   }
   rec('tabs', seq.join(' ') === 'intro/intro swap/swap roulette/roulette card/card roulette/roulette card/card roulette/roulette', seq.join(' '));
 

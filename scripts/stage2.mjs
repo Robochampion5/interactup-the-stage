@@ -108,7 +108,7 @@ await page.locator('#tab-intro').focus();
 for (const [key, id] of [['ArrowDown', 'swap'], ['ArrowDown', 'roulette'], ['ArrowDown', 'card'], ['ArrowUp', 'roulette'], ['Home', 'card'], ['End', 'roulette']]) {
   await page.keyboard.press(key);
   assert.equal(await page.evaluate(() => document.activeElement.id), `tab-${id}`, key);
-  assert.equal(await page.locator('.bench__panel:visible').getAttribute('id'), id);
+  assert.equal(await page.locator('#meet .bench__panel:visible').getAttribute('id'), id);
 }
 await page.locator('.peer[data-intro=p6]').dispatchEvent('click');
 assert.equal(await page.inputValue('#intro-form [name=to]'), 'p6');

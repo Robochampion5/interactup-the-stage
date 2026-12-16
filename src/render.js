@@ -328,6 +328,8 @@ const input = (name, text, ph, tag = 'input') =>
   `<label class="field"><span class="label">${esc(text)}</span>${tag === 'input' ? `<input name="${name}" placeholder="${esc(ph)}" autocomplete="${name === 'name' ? 'name' : 'off'}" maxlength="60">` : `<textarea name="${name}" rows="3" placeholder="${esc(ph)}"></textarea>`}</label>`;
 const svgIcon = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const TOOL_ICONS = {
+  chapter: '<path d="M22 9 12 5 2 9l10 4 10-4v6"/><path d="M6 10.6V16a6 3 0 0 0 12 0v-5.4"/>',
+  brief: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8m8 4H8m8 4H8"/>',
   card: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 10h5M7 14h3"/><path d="M15 12h3v3h-3z"/>',
   intro: '<path d="M4 5h16v11H10l-4 3.5V16H4z"/><path d="M8 9.5h8M8 12.5h5"/>',
   swap: '<path d="M4 8h13M14 5l3 3-3 3"/><path d="M20 16H7M10 13l-3 3 3 3"/>',
@@ -336,8 +338,10 @@ const TOOL_ICONS = {
 /** Abstract shapes stand in for faces: every person on the bench is an example. */
 const SHAPES = ['<circle cx="12" cy="12" r="6.5"/>', '<path d="M12 5l7.5 13h-15z"/>', '<rect x="6" y="6" width="12" height="12" rx="1.5"/>', '<path d="M12 4l8 8-8 8-8-8z"/>', '<path d="M12 4.5l6.5 3.75v7.5L12 19.5l-6.5-3.75v-7.5z"/>', '<circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2"/>'];
 export const peerShape = (id) => svgIcon(SHAPES[(Number(String(id).replace(/\D/g, '')) || 0) % SHAPES.length]);
-export const benchTabs = (s) => `<div class="bench__tabs" role="tablist" aria-label="Networking tools" aria-orientation="vertical">${list(s.network.bench.tabs, (t, i) =>
+const tablist = (label, tabs) => `<div class="bench__tabs" role="tablist" aria-label="${label}" aria-orientation="vertical">${list(tabs, (t, i) =>
   `<button type="button" role="tab" class="bench__tab" id="tab-${t.id}" aria-controls="${t.id}" aria-selected="${!i}"${i ? ' tabindex="-1"' : ''}>${svgIcon(TOOL_ICONS[t.id])}<span class="bench__name">${esc(t.name)}</span><span class="bench__desc">${esc(t.desc)}</span></button>`)}</div>`;
+export const benchTabs = (s) => tablist('Networking tools', s.network.bench.tabs);
+export const campusTabs = (s) => tablist('Partnership requests', [['chapter', 'For colleges'], ['brief', 'For companies']].map(([id, desc]) => ({ id, desc, name: s.builders[id].eyebrow })));
 export const benchPeers = (s) => {
   const n = s.network;
   return `<ul class="peers" aria-label="${esc(n.bench.peers)}">${list(n.bench.peerIds, (id) => {
@@ -427,13 +431,13 @@ export const graphToggle = (s) => `<button type="button" class="btn btn--ghost b
 // every city as a plain button beside the map, so none depends on where the 3D camera happens to put its label
 export const cityList = (s) => list([...s.cities, s.network.hubs], (c) => `<button type="button" class="chip city-chip" data-city="${c.id}" aria-pressed="false">${esc(c.name)}</button>`);
 /** Chapter request and partnership brief share one form shape (data/site.json builders). */
-export const builder = (b, id) => `<p class="eyebrow">${esc(b.eyebrow)}</p><h2 class="panel__title" id="h-${id}">${esc(b.title)}</h2><p class="panel__sub">${esc(b.sub)}</p>
-  <div class="builder__grid"><form class="tool-form tool-form--stack" id="${id}-form" data-builder="${id}">${list(b.fields, (f) =>
+export const builder = (b, id) => `<div class="bench__in"><h2 class="panel__title">${esc(b.title)}</h2><p class="panel__sub">${esc(b.sub)}</p>
+  <form class="tool-form bench__form" id="${id}-form" data-builder="${id}">${list(b.fields, (f) =>
     f.type === 'text' ? input(f.name, f.label, f.ph)
-    : `<fieldset class="field opts"><legend class="label">${esc(f.label)}</legend>${list(f.options, (o, i) => `<label class="tone"><input type="${f.type === 'check' ? 'checkbox' : 'radio'}" name="${f.name}" value="${esc(o)}"${f.type === 'radio' && !i ? ' checked' : ''}> ${esc(o)}</label>`)}</fieldset>`)}</form>
-  <div class="builder__doc"><p class="label">${esc(b.preview)}</p><article class="doc" id="${id}-doc" aria-live="polite"></article>
-  <p class="panel__actions"><button type="button" class="btn" data-copy>${esc(b.copy)}</button><a class="btn btn--ghost" data-mail href="mailto:">${esc(b.email)}</a>${b.final ? `<a class="textlink" data-final target="_blank" rel="noopener" href="#">${esc(b.final)}</a>` : ''}</p>
-  <p class="fine" role="status" data-status></p></div></div>`;
+    : `<fieldset class="field opts"><legend class="label">${esc(f.label)}</legend>${list(f.options, (o, i) => `<label class="tone"><input type="${f.type === 'check' ? 'checkbox' : 'radio'}" name="${f.name}" value="${esc(o)}"${f.type === 'radio' && !i ? ' checked' : ''}> ${esc(o)}</label>`)}</fieldset>`)}</form></div>
+  <div class="bench__out"><p class="label">${esc(b.preview)}</p><article class="doc" id="${id}-doc" aria-live="polite"></article>
+  <p class="bench__actions"><button type="button" class="btn" data-copy>${esc(b.copy)}</button><a class="btn btn--ghost" data-mail href="mailto:">${esc(b.email)}</a>${b.final ? `<a class="textlink" data-final target="_blank" rel="noopener" href="#">${esc(b.final)}</a>` : ''}</p>
+  <p class="fine" role="status" data-status></p></div>`;
 export const chapterTool = (s) => builder(s.builders.chapter, 'chapter');
 export const briefTool = (s) => builder(s.builders.brief, 'brief');
 export const pitchCheck = (s) => {

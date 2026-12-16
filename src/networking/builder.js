@@ -14,7 +14,7 @@ const read = (form, b) => Object.fromEntries(b.fields.map((f) => [f.name, f.type
 /** Every [data-builder] form: the preview, copy, email and (chapter) WhatsApp links follow each change. */
 export function initBuilders(site) {
   document.querySelectorAll('[data-builder]').forEach((form) => {
-    const b = site.builders[form.dataset.builder], wrap = form.closest('.panel');
+    const b = site.builders[form.dataset.builder], wrap = form.closest('.bench__panel');
     const doc = wrap.querySelector('.doc'), status = wrap.querySelector('[data-status]');
     let text = '';
     const paint = () => {

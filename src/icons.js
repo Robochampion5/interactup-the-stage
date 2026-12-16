@@ -11,7 +11,7 @@ const byId = {
   'mystery-audit': 'Eye', 'fixed-asset-audit': 'Boxes', 'stock-audit': 'PackageSearch', 'market-research': 'Search', 'campus-activation': 'Megaphone', 'managed-competitions': 'Trophy',
 };
 const sets = {
-  benefits: ['Trophy', 'FlaskConical', 'Building2', 'GraduationCap', 'Plane', 'Sparkles', 'Gift'],
+  benefits: ['Trophy', 'FlaskConical', 'Building2', 'GraduationCap', 'Plane', 'Users', 'Gift'],
   collab: ['GraduationCap', 'ClipboardCheck', 'Trophy'],
   stages: ['Target', 'MessagesSquare', 'Eye', 'FileText'],
   workshops: ['Crown', 'Megaphone', 'Presentation', 'Mic'],

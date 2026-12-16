@@ -34,9 +34,9 @@
 .deck .rows--num li::before { content: none; }
 .deck .rows--num li { padding-left: 24px; }
 /* the lead card of a showcase grid is in the spotlight */
-.deck :is(.programme__list, #portal .rows, #campus-benefits .rows) > li:first-child { background: var(--tungsten); border-color: var(--tungsten); color: var(--ink); }
-.deck :is(.programme__list, #portal .rows, #campus-benefits .rows) > li:first-child :is(p, .tag, h4, .textlink, .fine, .more-btn) { color: var(--ink) !important; }
-.deck :is(.programme__list, #portal .rows, #campus-benefits .rows) > li:first-child .ico { background: var(--ink); border-color: var(--ink); }
+.deck :is(.programme__list, #portal .rows) > li:first-child { background: var(--tungsten); border-color: var(--tungsten); color: var(--ink); }
+.deck :is(.programme__list, #portal .rows) > li:first-child :is(p, .tag, h4, .textlink, .fine, .more-btn) { color: var(--ink) !important; }
+.deck :is(.programme__list, #portal .rows) > li:first-child .ico { background: var(--ink); border-color: var(--ink); }
 @media (min-width: 1200px) {
   .deck :is(.programme__list, #benefits .rows, #campus-benefits .rows) { grid-template-columns: repeat(4, 1fr); }
   .deck :is(#benefits, #campus-benefits) .rows > li:first-child { grid-column: span 2; }

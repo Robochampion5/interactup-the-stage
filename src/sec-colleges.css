@@ -1,1 +1,21 @@
 /* colleges section */
+
+/* a pool of shade behind the heading keeps the scene's arcs off the words */
+.sec--campus .sec__title .col { position: relative; isolation: isolate; }
+.sec--campus .sec__title .col::before { content: ''; position: absolute; z-index: -1; inset: -64px -56px; pointer-events: none;
+  background: radial-gradient(closest-side, var(--ink) 72%, transparent); }
+
+/* one look for every benefit; amber only answers the pointer, the keyboard or an open card */
+#campus-benefits .rows > li:is(:focus-within, :has([aria-expanded='true'])) { border-color: var(--tungsten); }
+@media (min-width: 1000px) { .sec--campus .deck #campus-benefits .rows > li:first-child { grid-column: auto; } .sec--campus .deck #campus-benefits .rows > li:last-child { grid-column: span 2; } }
+
+/* chapter request and partnership brief on the workbench (bench.css) */
+.campus-bench { grid-column: 1 / -1; min-width: 0; }
+.campus-bench .bench__panel { scroll-margin-top: calc(var(--bar-h) + 96px); }
+.campus-bench .panel__title { font: 700 1.75rem/1.1 var(--display); }
+.campus-bench .panel__sub { margin: 0; font-size: 1rem; }
+.campus-bench fieldset { grid-column: 1 / -1; }
+.campus-bench .textlink { display: inline-flex; align-items: center; min-height: 44px; }
+/* the form is long, so the preview follows it down */
+@media (min-width: 769px) { .campus-bench .bench__out { position: sticky; top: calc(var(--bar-h) + 16px); align-self: start; } }
+.campus-bench .field:has([name='contact']), #brief-form .field:has([name='org']) { grid-column: 1 / -1; }
