@@ -21,10 +21,10 @@
 | 14 | Map and network view | PASS | All city labels on desktop; list without 3D. On phones use the city buttons: 3D labels sit behind the text | Kolkata label; list fallback |
 | 15 | Sub-pages consistent | PASS | Screenshots of all pages | Looping backdrop and ribbon removed |
 | 16 | Copy | PASS | Reviewed long strings and buttons | Shortened |
-| 17 | Performance | PASS | Live home 100/100 mobile and desktop; gallery 96 mobile | Phone 3D deferred; layout shift fixed |
+| 17 | Performance | PASS | Live home 100/100 mobile and desktop; gallery 96 mobile, 88 desktop (CLS 0.11) | Phone 3D deferred; layout shift fixed |
 | 18 | impeccable and unslop | PARTIAL | Detector still reports nested cards (tool previews), heading tags (levels set with aria-level) and the intentional stage glow | Looping decoration removed, icons moved |
 | 19 | SEO | PASS | seo.mjs; Lighthouse SEO 100. Canonicals point to interactup.in on purpose | |
 | 20 | Accessibility | PASS | axe 0 violations, keyboard walk, 360px, no WebGL, motion off, reduced motion | Safari menu height; rail thumb |
-| 21 | Every feature, local and live | PASS | verify.sh, Chromium and WebKit | Lightbox test waits for the image |
+| 21 | Every feature, local and live | PASS | verify.sh, Chromium and WebKit, on live before the last one-line change; smoke, networking and rail re-run after it | Lightbox test waits for the image |
 | 21b | Calendar import | PARTIAL | .ics structure checked on live; no calendar app import | Needs a person |
 | 22 | Honesty | PASS | Every example person labelled; unknowns in README | Testimonials hidden |

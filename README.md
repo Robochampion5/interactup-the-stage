@@ -91,7 +91,7 @@ Lighthouse on the live site, 16 Dec 2026:
 | Home | 100 | 100 | 100 | 334 / 479 KiB |
 | Find a circle | 100 | 100 | 100 | 286 / 431 KiB |
 | Immersion | 99 | 100 | 100 | 373 / 518 KiB |
-| Gallery | 96 | 97 (measured locally after a layout-shift fix) | 100 | 506 / 1,164 KiB |
+| Gallery | 96 | 88 (photo columns shift slightly as images load; CLS 0.11) | 100 | 506 / 1,164 KiB |
 
 The whole `dist/` folder is about 77 MB, almost all of it gallery videos, which download only when played. These are lab scores; no real phone has been tested.
 
