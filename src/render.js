@@ -28,9 +28,6 @@ export function mapXY(lat, lon) {
 /* ---------- chrome ---------- */
 export const navLinks = (s) => list(s.nav, (n) => `<li><a href="${n.href}">${iconFor(n.href)}<span>${esc(n.label)}</span></a></li>`);
 export const navMore = (s) => list(s.navMore, (n) => `<li><a class="textlink" href="${n.href}">${esc(n.label)}</a></li>`);
-export const actBar = (s) =>
-  `<ol class="acts__segs" aria-hidden="true">${list(s.acts, (a) => `<li data-seg="${a.n - 1}"></li>`)}</ol>` +
-  `<p class="acts__label"><span class="acts__n">Act 1 of ${s.acts.length}</span> <span class="acts__name">${esc(s.acts[0].name)}</span></p>`;
 export const audienceOptions = (s) => list(Object.entries(s.audiences).filter(([k]) => k[0] !== '_'), ([k, a]) => `<option value="${k}">${esc(a.label)}</option>`);
 export const navCta = (s) => link(s.audiences.student.navCta, 'btn btn--small');
 
@@ -42,7 +39,6 @@ export const heroCtas = (s) => list(s.hero.ctas.slice(0, 2), (c) => link(c));
 // the long description and the extra links wait below the fold, so the hero reads in five seconds
 export const heroMore = (s) =>
   `<p class="eyebrow">${esc(s.hero.eyebrow)}</p><h2 class="panel__title">About InteractUp</h2><p>${esc(s.hero.sub)}</p><p class="panel__actions">${list(s.hero.ctas.slice(2), (c) => link({ ...c, ghost: false }, 'textlink'))}<a class="textlink" href="booth.html">Open the full speaker booth</a></p>`;
-export const heroPills = (s) => list(s.hero.pills, (p) => `<li><a class="pill" href="${p.href}"><strong>${esc(p.title)}</strong> ${esc(p.line)}</a></li>`);
 export const boothIntro = (s) =>
   `<p class="eyebrow">${esc(s.booth.eyebrow)}</p><h2 class="panel__h" id="h-booth-panel">${esc(s.booth.title)}</h2><p class="panel__sub">${esc(s.booth.sub)}</p>${ticks(s.booth.bullets)}`;
 export const firstTopic = (s) => esc(s.booth.topics[0].text);
@@ -60,15 +56,12 @@ export const competitions = (s) =>
   `<ul class="rows">${list(s.competitions.items, (c) => `<li>${iconAt('comps', s.competitions.items.indexOf(c))}<p class="tag">${esc(c.badge)}</p><h4>${esc(c.title)}</h4><p>${esc(c.desc)}</p>${link(c.cta, 'textlink')}</li>`)}</ul>`;
 
 /* ---------- act 3: ladder, posts, quiz, programme, circles ---------- */
-export const ladderIntro = (s) => `<p class="eyebrow">${esc(s.ladder.eyebrow)}</p><h2 id="h-ladder">${esc(s.ladder.title)}</h2><p class="lede">${esc(s.ladder.sub)}</p>`;
 export const ladderBullets = (s) => kv(s.ladder.bullets);
-export const ladderSteps = (s) => list(s.ladder.levels, (l, i) => `<li data-step="${i}"><span>${esc(l.name)}</span></li>`);
 export const ladderWelcome = (s) => esc(s.ladder.welcome);
 export const ladderStart = (s) => esc(s.ladder.start);
 export const postsIntro = (s) => `<h3 class="panel__title" id="h-posts">${esc(s.posts.title)}</h3><p class="panel__sub">${esc(s.posts.sub)}</p>`;
 export const postOptions = (s) => list(s.posts.milestones, (m) => `<option value="${m.id}">${esc(m.label)}</option>`);
 
-export const quizIntro = (s) => `<h3 class="panel__title" id="h-quiz">${esc(s.quiz.title)}</h3><p class="panel__sub">${esc(s.quiz.sub)}</p>`;
 export const quiz = (s) =>
   list(s.quiz.questions, (q, qi) => `<fieldset class="quiz__q" data-q="${q.id}"${qi ? ' hidden' : ''}>
       <legend><span class="quiz__count">Question ${qi + 1} of ${s.quiz.questions.length}</span> ${esc(q.q)}</legend>
@@ -77,7 +70,6 @@ export const quiz = (s) =>
 export const circleCard = (c) =>
   `<h4>${esc(c.name)} <span class="badge${c.paid ? ' badge--paid' : ''}">${esc(c.cost)}</span></h4><p>${esc(c.desc)} (Commitment: ${esc(c.duration)})</p><details class="more"><summary>How it works and what you get</summary><p>${esc(c.details)}</p><p>${esc(c.benefits)}</p></details><a class="textlink" href="${esc(c.applyUrl)}"${ext(c.applyUrl)}>Quick register</a>`;
 
-export const programmeIntro = (s) => `<p class="eyebrow">${esc(s.programme.eyebrow)}</p><h3 class="panel__title">${esc(s.programme.title)}</h3><p class="panel__sub">${esc(s.programme.sub)}</p>`;
 export const categoryFilters = (s) =>
   `<button type="button" class="chip" aria-pressed="true" data-cat="all">All initiatives (${s.programme.items.length})</button>` +
   list(s.programme.categories, (c) => `<button type="button" class="chip" aria-pressed="false" data-cat="${c.id}">${esc(c.name)}</button>`);
@@ -178,7 +170,6 @@ export const outcomes = (s) => `<ol class="outcomes">${list(I(s).estimator.outco
 export const proposalIntro = (s) => `<h3 class="panel__title" id="h-proposal">${esc(I(s).proposal.title)}</h3><p class="panel__sub">${esc(I(s).proposal.sub)}</p>`;
 
 /* ---------- act 6: builders ---------- */
-export const launchpadIntro = (s) => `<p class="eyebrow">${esc(s.launchpad.eyebrow)}</p><h2 id="h-partners">${esc(s.launchpad.title)}</h2><p class="lede">${esc(s.launchpad.sub)}</p>`;
 export const launchpad = (s) => {
   const l = s.launchpad;
   return `<h3 class="panel__title">${esc(l.guidelinesTitle)}</h3><p class="panel__body">${esc(l.guidelines)}</p>${kv(l.items)}
@@ -194,8 +185,6 @@ export const portal = (s) =>
   `<h2 class="panel__title" id="h-portal">${esc(s.portal.title)}</h2><p class="panel__sub">${esc(s.portal.sub)}</p><ul class="rows">${list(s.portal.forms, (f) => `<li>${iconAt('forms', s.portal.forms.indexOf(f))}<h4>${esc(f.name)}</h4><p>${esc(f.desc)}</p><a class="textlink" href="${esc(f.url)}" target="_blank" rel="noopener">Apply / open form</a></li>`)}</ul>`;
 
 /* ---------- act 7: curtain call ---------- */
-export const curtainTitle = (s) => esc(s.impact.ctaTitle);
-export const curtainBody = (s) => esc(s.impact.ctaBody);
 export const curtainCtas = (s) => list(s.impact.ctas, (c) => link(c));
 export const announcements = (s) => {
   const a = s.announcements;
@@ -210,7 +199,6 @@ export const impact = (s) => {
   <h4 class="sub-h">Hall of fame</h4><ul class="rows">${list(m.hallOfFame, (h) => `<li>${iconAt('fame', m.hallOfFame.indexOf(h))}<p class="tag">${esc(h.tag)}</p><h4>${esc(h.title)}</h4><p>${esc(h.body)}</p></li>`)}</ul>
   <h4 class="sub-h">Member voices</h4><ul class="quotes">${list(m.testimonials, (t) => `<li><blockquote><p>${esc(t.quote)}</p></blockquote><p class="quotes__by"><span class="avatar" aria-hidden="true">${esc(t.initials)}</span><span><strong>${esc(t.name)}</strong> ${esc(t.role)}</span></p></li>`)}</ul>`;
 };
-export const galleryIntro = (s) => `<p class="eyebrow">${esc(s.gallery.eyebrow)}</p><h3 class="panel__title">${esc(s.gallery.title)}</h3><p class="panel__sub">${esc(s.gallery.sub)}</p>`;
 export const galleryFilters = (s) =>
   `<button type="button" class="chip" aria-pressed="true" data-gal="all">All archive</button>` +
   list(s.gallery.filters, (f) => `<button type="button" class="chip" aria-pressed="false" data-gal="${f.id}">${esc(f.name)}</button>`);
@@ -220,24 +208,18 @@ export const gallery = (s) =>
       ? `<video controls preload="none" playsinline src="${esc(g.src)}" poster="${esc(g.poster)}" aria-label="${esc(g.title)}"></video>`
       : `<button type="button" class="gallery__open"><img src="${esc(g.src)}" alt="${esc(g.title)}" width="${g.w}" height="${g.h}" style="aspect-ratio:${g.w}/${g.h}" loading="lazy" decoding="async"></button>`
   }<figcaption><p class="tag">${esc(g.tag)}</p><h4>${esc(g.title)}</h4><p>${esc(g.desc)}</p></figcaption></figure></li>`);
-export const committeeIntro = (s) => {
-  const c = s.committee;
-  return `<p class="eyebrow">${esc(c.eyebrow)}</p><h3 class="panel__title" id="h-committee">${esc(c.title)}</h3><p class="panel__sub">${esc(c.sub)}</p><p class="label">${esc(c.tenure)}</p>`;
-};
 export const committee = (s) =>
   list(s.committee.members, (m) => `<li><figure>${
     m.photo
       ? `<img src="${esc(m.photo)}" alt="${esc(m.name)}, ${esc(m.role)}" width="480" height="480" loading="lazy" decoding="async">`
       : `<span class="member__mono" aria-hidden="true">${esc(m.name[0])}</span>`
   }<figcaption><h4>${esc(m.name)}</h4><p class="label">${esc(m.role)}</p><p>${esc(m.trait)}</p></figcaption></figure></li>`);
-export const committeePast = (s) => esc(`${s.committee.pastTenures.join(' · ')}: ${s.committee.pastNote}`);
 export const committeeBenefits = (s) => {
   const c = s.committee;
   return `<h3 class="panel__title">${esc(c.benefitsTitle)}</h3><p class="panel__sub">${esc(c.benefitsSub)}</p>
   <ul class="rows">${list(c.benefits, (b) => `<li>${iconAt('member', c.benefits.indexOf(b))}<p class="tag">${esc(b.tag)}</p><h4>${esc(b.title)}</h4><p>${esc(b.body)}</p><p class="fine">${esc(b.note)}</p></li>`)}</ul>
   <p class="panel__actions"><a class="btn" href="${esc(wa(s, c.volunteer.message))}" target="_blank" rel="noopener">${esc(c.volunteer.label)}</a></p><p class="fine">${esc(c.volunteer.note)}</p>`;
 };
-export const faqIntro = (s) => `<p class="eyebrow">${esc(s.faq.eyebrow)}</p><h3 class="panel__title">${esc(s.faq.title)}</h3><p class="panel__sub">${esc(s.faq.sub)}</p>`;
 export const faq = (s) => list(s.faq.items, (f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`);
 export const socials = (s) =>
   `<h4 class="sub-h">${esc(s.faq.socialTitle)}</h4><p class="fine">${esc(s.faq.socialSub)}</p><p class="panel__actions">${link({ label: 'LinkedIn', href: s.links.linkedin, ghost: true })}${link({ label: 'Instagram', href: s.links.instagram, ghost: true })}</p>`;
