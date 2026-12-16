@@ -1,10 +1,41 @@
+# dependencies and build output
 node_modules
 dist
-shots
-.DS_Store
-.playwright-cli
-.impeccable/review
-.taste-skill
-graphify-out/cache
-graphify-out/.graphify_*
 .vercel
+# environment and secrets
+.env
+.env.*
+# logs and OS files
+*.log
+logs
+.DS_Store
+# tool and assistant state
+.claude/
+CLAUDE.md
+.impeccable/
+.taste-skill
+.playwright-cli
+graphify-out/
+# test and audit outputs
+playwright/
+test-results/
+playwright-report/
+trace/
+coverage/
+lighthouse*/
+.lighthouseci/
+shots
+docs/ui-review/
+docs/verification/
+# local planning notes
+docs/PROGRESS.md
+docs/SPEC.md
+docs/SUBMISSION-CHECKLIST.md
+docs/walkthrough-script.md
+PRODUCT.md
+# scratch
+scratch/
+tmp/
+# local-only helpers (not for GitHub)
+scripts/shot.sh
+scripts/live.playwright-cli.js
