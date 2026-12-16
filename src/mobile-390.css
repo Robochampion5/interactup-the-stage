@@ -1,1 +1,10 @@
 /* C7: fixes for 390px wide screens */
+@media (max-width: 640px) {
+  /* labels that wrap to two lines stay centred and clear of the pill edges */
+  .btn:where(:not(.booth__go)) { justify-content: center; text-align: center; padding-block: 10px; line-height: 1.3; }
+  /* one tool field per row: two columns clip the placeholders and the typed text */
+  .bench__form > .field { grid-column: 1 / -1; }
+  .bench__form input::placeholder { font-size: 0.875rem; }
+  #games > .chips { margin-bottom: 16px; }
+  #proposal .split__body > .btn { margin-top: 20px; }
+}
