@@ -34,7 +34,8 @@ function siteContent() {
       // ssrLoadModule picks up edits to render.js without restarting the dev server
       const R = ctx.server ? await ctx.server.ssrLoadModule('/src/render.js') : await import('./src/render.js');
       // shared head/header/footer first, so the content markers inside them get filled too
-      html = html.replace(/<!--\s*%(\w+)\s*-->/g, (m, name) => readFileSync(`src/partials/${name}.html`, 'utf8'));
+      const partial = (m, name) => readFileSync(`src/partials/${name}.html`, 'utf8').replace(/<!--\s*%(\w+)\s*-->/g, partial);
+      html = html.replace(/<!--\s*%(\w+)\s*-->/g, partial);
       html = html.replace(/<!--\s*@(\w+)\s*-->/g, (m, name) => {
         if (!R[name]) throw new Error(`render.js has no export "${name}"`);
         return R[name](site);

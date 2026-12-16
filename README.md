@@ -25,6 +25,7 @@ The home page, top to bottom:
 - **Immersion page**: chapter layout, a learning-cycle timeline, mind-game filter, itinerary tabs, cohort estimator and a proposal that opens WhatsApp.
 - **Event gallery** with filters and a lightbox, **committee** tenure tabs, and a closable sidebar with an "I'm a" switch.
 - **All nine live application forms** on every page.
+- **A house curtain** while the stage loads: once per visit, 4 seconds at most, skippable with any click or key.
 - **A still version** of everything for reduced motion, missing WebGL, or the footer switch.
 
 ## Pages
@@ -96,9 +97,9 @@ Measured on the production build served locally (16 Dec 2026, Lighthouse 13.8, a
 | | Performance | Accessibility | Best practices | SEO |
 |---|---|---|---|---|
 | Desktop | 100 | 100 | 100 | 100 |
-| Mobile | 99–100 | 100 | 100 | 100 |
+| Mobile | 93–100 | 100 | 100 | 100 |
 
-Lighthouse's simulated phone is not a real one, and scores vary between runs. Layout shift stayed at or under 0.051. `npm test` runs 6 unit tests and `npm run smoke` drives every tool in Chromium, in both the 3D and reduced-motion paths.
+Lighthouse's simulated phone is not a real one, and scores vary between runs. Layout shift stayed under 0.1. Scores with the loading curtain were re-measured on six pages. `npm test` runs 6 unit tests and `npm run smoke` drives every tool in Chromium, in both the 3D and reduced-motion paths.
 
 ## How it works
 
@@ -110,6 +111,7 @@ Lighthouse's simulated phone is not a real one, and scores vary between runs. La
 | Camera keyframes, flown straight from one act to the next | `src/scene/rig.js` |
 | Mic and trapdoor, spotlight, beam, dust, curtains | `src/scene/stage.js` |
 | Doors (they stay under their heading), staircase, map and campus network | `src/scene/doors.js`, `ladder.js`, `map.js` |
+| Loading curtain | `src/partials/loader.html` |
 | Inner-page backdrops, title ribbon, card reveals, counting figures | `src/fx.js` |
 | 30-second booth (Web Audio + Web Speech, typed fallback) | `src/booth.js` |
 | Audience switch, streak simulator, post builder, quiz, filters, sidebar, immersion tools | `src/ui.js` |

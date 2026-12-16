@@ -10,7 +10,7 @@
 
 | Time | On screen | Say (roughly) |
 |---|---|---|
-| **0:00–0:15** | Home, top. Wait two seconds, then move the cursor across the stage. | "This is The Stage, my demo redesign of InteractUp. The whole site is one theatre." |
+| **0:00–0:15** | Load the home page: the curtain parts. Wait two seconds, then move the cursor across the stage. | "This is The Stage, my demo redesign of InteractUp. The whole site is one theatre." |
 | **0:15–0:35** | Scroll slowly: the mic drops through its trapdoor and the four doorways appear. Click **Colleges**, then **Students**. | "Scrolling flies the camera. Pick a doorway and the pathway and button change to match, and it's remembered." |
 | **0:35–0:55** | Keep scrolling over the map. Click **Bengaluru**, then the **Stock Audit** track. | "Live projects, on a map of the cities InteractUp names." |
 | **0:55–1:15** | Scroll up the staircase and past the campus section. | "All the initiatives, then what a college chapter gets and three ways to collaborate." |
@@ -24,5 +24,5 @@
 ## Lines to keep handy for questions
 
 - **Stack:** Vite, vanilla JavaScript, Three.js, GSAP ScrollTrigger and Lenis. Content lives in one file, `data/site.json`.
-- **Scores:** Lighthouse 100 on desktop; 99 to 100 performance on simulated mobile, 100 elsewhere.
+- **Scores:** Lighthouse 100 on desktop; 93 to 100 performance on simulated mobile, 100 elsewhere.
 - **Honesty:** figures are shown as the live site publishes them, and the doubtful ones are listed in the README.
