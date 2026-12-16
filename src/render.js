@@ -409,3 +409,12 @@ export const builder = (b, id) => `<p class="eyebrow">${esc(b.eyebrow)}</p><h2 c
   <p class="fine" role="status" data-status></p></div></div>`;
 export const chapterTool = (s) => builder(s.builders.chapter, 'chapter');
 export const briefTool = (s) => builder(s.builders.brief, 'brief');
+export const pitchCheck = (s) => {
+  const p = s.pitchCheck;
+  return `<p class="eyebrow">${esc(p.eyebrow)}</p><h2 class="panel__title" id="h-pitch">${esc(p.title)}</h2><p class="panel__sub">${esc(p.sub)}</p>
+  <div class="pitch__grid"><fieldset class="pitch__list"><legend class="sr-only">${esc(p.title)}</legend>${list(p.items, (x, i) => `<label class="pitch__item"><input type="checkbox" value="${i}"> <span>${esc(x)}</span></label>`)}</fieldset>
+  <div class="pitch__score"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle class="pitch__arc" cx="60" cy="60" r="52" pathLength="100"/></svg>
+  <p class="pitch__num"><span id="pitch-num">0</span><small>%</small></p><p class="label">${esc(p.scoreLabel)}</p></div></div>
+  <p class="pitch__say" id="pitch-say" role="status">${esc(p.levels[0][1])}</p>
+  <p class="panel__actions"><a class="btn" href="${esc(s.links.pitchForm)}" target="_blank" rel="noopener">${esc(p.cta)}</a></p>`;
+};

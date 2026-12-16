@@ -2852,5 +2852,40 @@
       "copied": "Proposal copied to your clipboard.",
       "copyFail": "Copy did not work in this browser."
     }
+  },
+  "pitchCheck": {
+    "eyebrow": "Pitch readiness",
+    "title": "Are you ready to pitch?",
+    "sub": "Tick what is true today. Your score updates as you go, and the form is one click away when you are ready.",
+    "items": [
+      "I can state the problem in one sentence",
+      "I have spoken to at least five people who have this problem",
+      "I can show a demo, prototype or mock-up",
+      "I know who pays and roughly how much",
+      "I can name my closest alternatives and why I am different",
+      "I know what I would do with the next three months",
+      "I know what I am asking for: feedback, a co-founder, mentors or funding",
+      "I can tell the whole story in two minutes"
+    ],
+    "scoreLabel": "Ready",
+    "levels": [
+      [
+        0,
+        "Start with the problem. One clear sentence beats a deck."
+      ],
+      [
+        40,
+        "Good start. Talk to more people who have the problem before you pitch."
+      ],
+      [
+        75,
+        "Nearly there. Rehearse the two-minute version out loud."
+      ],
+      [
+        100,
+        "Ready. Send it in."
+      ]
+    ],
+    "cta": "Submit your pitch"
   }
 }

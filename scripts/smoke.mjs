@@ -55,6 +55,12 @@ const ok = (name) => console.log(`ok  ${name}`);
   assert.match(await page.getAttribute('#brief [data-mail]', 'href'), /^mailto:\?subject=Partnership/);
   ok('chapter request and partnership brief');
 
+  await page.goto(url + 'startup.html');
+  for (const i of [0, 1, 2, 3]) await page.locator(`.pitch__item input[value="${i}"]`).check();
+  await page.waitForFunction(() => document.getElementById('pitch-num').textContent === '50');
+  assert.match(await page.textContent('#pitch-say'), /Talk to more people/);
+  ok('pitch readiness score');
+
   await page.goto(url + 'booth.html');
   await page.waitForSelector('#stage.is-ready', { timeout: 10000 });
   // booth, typed path

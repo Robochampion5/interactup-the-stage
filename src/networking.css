@@ -125,3 +125,18 @@
 .doc p { color: #2b231d; }
 @media (prefers-reduced-motion: no-preference) { .doc dd { transition: color 200ms var(--ease); } }
 .doc, .doc * { text-shadow: none; }
+
+/* pitch readiness */
+.pitch__grid { display: grid; gap: 24px; margin-top: 24px; align-items: center; }
+@container tool (min-width: 700px) { .pitch__grid { grid-template-columns: 1fr 200px; } }
+.pitch__list { display: grid; gap: 8px; border: 0; padding: 0; margin: 0; }
+.pitch__item { display: flex; gap: 12px; align-items: flex-start; min-height: 44px; padding: 10px 14px; border: 1px solid var(--rigging); border-radius: 12px; cursor: pointer; color: var(--house); transition: border-color 200ms var(--ease), background 200ms var(--ease); }
+.pitch__item input { margin-top: 4px; accent-color: var(--tungsten); width: 18px; height: 18px; flex: none; }
+.pitch__item:has(input:checked) { border-color: var(--tungsten); background: var(--tungsten-wash); }
+.pitch__score { position: relative; width: 180px; justify-self: center; text-align: center; }
+.pitch__score svg { width: 100%; transform: rotate(-90deg); }
+.pitch__score circle { fill: none; stroke: var(--rigging); stroke-width: 8; }
+.pitch__score .pitch__arc { stroke: var(--tungsten); stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; }
+.pitch__num { position: absolute; top: 50%; left: 0; right: 0; transform: translateY(-65%); font: 800 3rem/1 var(--display); color: var(--house); font-variant-numeric: tabular-nums; }
+.pitch__num small { font-size: 1.25rem; color: var(--dust); }
+.pitch__say { margin-top: 16px; color: var(--house); min-height: 1.5em; }
