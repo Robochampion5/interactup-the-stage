@@ -38,6 +38,8 @@ Interaction delay (INP) was not measured by Lighthouse. A scripted browser test 
 | Transfer | 503 KB → 342 KB | 603 KB → 442 KB |
 | Main script, gzipped | 235 KB → 101 KB | — |
 
+Re-run after the history rewrite (same build, three mobile runs): performance 98, 99 and 97; accessibility 100. LCP was 2.17s median (2.05, 2.17, 2.29s), above the 2.0s target. Earlier runs on this build measured 1.97s median, so the mobile figure varies run to run and is above 2.0s in the latest set.
+
 The final pass added the loader gate, which waits for fonts and the DOM. That cost about half a second of LCP on mobile, so LCP went from 1.58s to 1.97s. It stays under the 2.0s target at the median, but only just; one run measured 2.06s.
 
 ## What changed
