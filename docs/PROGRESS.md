@@ -18,3 +18,4 @@
 | 14 | Map and network view | DONE | All five city labels show; role graph becomes a list with 3D or motion off; screenshots at 1440 and 390 |
 | 15 | Sub-page consistency | DONE | Same nav, footer and rail; screenshots of all 10 pages; unverified testimonials hidden |
 | 16 | Copy pass | DONE | Dense paragraphs shortened, hype words cut, buttons name what happens |
+| 17 | Performance | DONE | Lighthouse mobile 88, desktop 99; accessibility 100 both; 470 KiB first load; DPR capped, 30 fps and 3D on first touch on phones |

@@ -32,12 +32,12 @@ export function initSideScroller() {
   const nav = document.createElement('nav');
   nav.className = 'rail';
   nav.setAttribute('aria-label', 'Page sections');
-  nav.innerHTML = `<div class="rail__body" style="--n:${n}"><div class="rail__track"></div>
+  nav.innerHTML = `<div class="rail__body" style="--n:${n}"><div class="rail__track" role="progressbar" aria-label="Page position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
     <ol>${sections.map((s, i) => `<li><button type="button" data-i="${i}"><span class="rail__label"></span></button></li>`).join('')}</ol>
-    <div class="rail__thumb" role="scrollbar" tabindex="0" aria-controls="main" aria-orientation="vertical" aria-label="Page position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div></div>`;
+    <div class="rail__thumb" aria-hidden="true"></div></div>`;
   document.body.append(nav);
   root.classList.add('railed');
-  const body = nav.querySelector('.rail__body'), thumb = nav.querySelector('.rail__thumb'), dots = [...nav.querySelectorAll('button')];
+  const body = nav.querySelector('.rail__body'), thumb = nav.querySelector('.rail__thumb'), track = nav.querySelector('.rail__track'), dots = [...nav.querySelectorAll('button')];
   dots.forEach((b, i) => { b.setAttribute('aria-label', sections[i].name); b.firstChild.textContent = sections[i].name; });
 
   let tops = [], max = 1, points = [], queued = false, current = -1;
@@ -45,14 +45,14 @@ export function initSideScroller() {
     queued = false;
     const y = window.scrollY, t = interpolate(points, y);
     body.style.setProperty('--t', t.toFixed(4));
-    thumb.setAttribute('aria-valuenow', Math.round((Math.min(y, max) / max) * 100));
+    track.setAttribute('aria-valuenow', Math.round((Math.min(y, max) / max) * 100));
     // a section is current once its top is in the upper part of the screen; the end of the page is the last one
     let i = y >= max - 2 ? n - 1 : tops.findLastIndex((top) => top <= y + innerHeight * 0.4);
     i = Math.max(0, i);
     if (i === current) return;
     current = i;
     dots.forEach((b, j) => { b.toggleAttribute('aria-current', j === i); if (j === i) b.setAttribute('aria-current', 'true'); b.tabIndex = j === i ? 0 : -1; });
-    thumb.setAttribute('aria-valuetext', sections[i].name);
+    track.setAttribute('aria-valuetext', sections[i].name);
   };
   const queue = () => queued || ((queued = true), requestAnimationFrame(paint));
   // offsets are measured only when the page changes size, never inside the scroll handler
@@ -88,12 +88,6 @@ export function initSideScroller() {
     e.preventDefault();
     dots[Math.min(n - 1, Math.max(0, to))].focus();
   }));
-  thumb.addEventListener('keydown', (e) => {
-    const step = { ArrowDown: 80, ArrowUp: -80, PageDown: innerHeight * 0.9, PageUp: -innerHeight * 0.9, Home: -max, End: max }[e.key];
-    if (step === undefined) return;
-    e.preventDefault();
-    scrollToY(Math.min(max, Math.max(0, window.scrollY + step)), true);
-  });
   // drag the thumb, or press the bare track to glide there
   let dragging = false;
   body.addEventListener('pointerdown', (e) => {

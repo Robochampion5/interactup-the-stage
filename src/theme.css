@@ -241,3 +241,5 @@ html.still :is(.orbit ul, .orbit__node, .orbit__hub) { animation: none; }
 #booth-panel, .panel.tool { scroll-margin-top: calc(var(--bar-h) + 16px); }
 @media (max-width: 899px) { .home .booth { padding: 18px; } .has-3d.home .hero, .has-3d .home .hero { padding-top: 34svh; } }
 
+/* phones: the still stands in until the 3D stage has drawn, then the stage fades in over it */
+@media (max-width: 768px) { .has-3d.home .sec--hero { background: linear-gradient(to bottom, transparent 40%, var(--ink) 62%), url('/stills/hero-tall.jpg') center top / 100% auto no-repeat; } .has-3d.home:has(#stage.is-ready) .sec--hero { background: none; } }

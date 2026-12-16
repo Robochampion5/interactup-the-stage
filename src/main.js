@@ -66,5 +66,12 @@ function fallback(err) {
 }
 if (root.classList.contains('has-3d')) {
   const load = () => import('./scene/index.js').then((m) => m.startScene({ site, scroll, state, onLost: fallback })).catch(fallback);
-  'requestIdleCallback' in window ? requestIdleCallback(load, { timeout: 1200 }) : setTimeout(load, 300);
+  const idle = () => ('requestIdleCallback' in window ? requestIdleCallback(load, { timeout: 1200 }) : setTimeout(load, 300));
+  // phones see the still first; building the scene waits for the first touch, scroll or key press
+  if (matchMedia('(max-width: 768px)').matches && !scrollY) {
+    const wake = new AbortController();
+    for (const type of ['pointerdown', 'touchstart', 'scroll', 'keydown', 'wheel']) {
+      addEventListener(type, () => { wake.abort(); idle(); }, { passive: true, signal: wake.signal });
+    }
+  } else idle();
 }

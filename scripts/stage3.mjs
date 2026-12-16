@@ -52,7 +52,7 @@ for (const [label, opts] of [['desktop', {}], ['mobile', { viewport: { width: 39
     await page.mouse.move(t.x + t.width / 2, last.y + last.height, { steps: 6 });
     await page.mouse.up();
     await page.waitForTimeout(400);
-    assert.equal(await page.getAttribute('.rail__thumb', 'aria-valuenow'), '100');
+    assert.equal(await page.getAttribute('.rail__track', 'aria-valuenow'), '100');
   }
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
   console.log(`ok  rail ${label}: every dot, arrows and Enter${label === 'mobile' ? ', 44px targets' : ', drag to the end'}`);

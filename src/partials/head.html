@@ -25,6 +25,6 @@
       d.className = 'js ' + (off || rm || !gl ? 'no-3d' : 'has-3d');
       try { if (localStorage.getItem('iu-side') === 'off') d.className += ' side-off'; } catch (e) {}
       // the house curtain: once per visit, and never for reduced motion or the motion-off switch
-      try { if (!off && !rm && !sessionStorage.getItem('iu-seen')) { sessionStorage.setItem('iu-seen', '1'); d.className += ' loading'; } } catch (e) {}
+      try { if (!off && !rm && innerWidth > 768 && !sessionStorage.getItem('iu-seen')) { sessionStorage.setItem('iu-seen', '1'); d.className += ' loading'; } } catch (e) {}
     })();
   </script>

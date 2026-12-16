@@ -44,8 +44,12 @@ export function startScene({ site, scroll, state, onLost }) {
   const onPointer = (e) => { pointer.x = (e.clientX / innerWidth) * 2 - 1; pointer.y = -((e.clientY / innerHeight) * 2 - 1); };
   if (matchMedia('(hover: hover)').matches) addEventListener('pointermove', onPointer, { passive: true });
 
+  let owed = 0;
   const tick = (_time, deltaMs) => {
-    const dt = Math.min(deltaMs / 1000, 0.1);
+    owed += deltaMs;
+    if (lowPower && owed < 30) return; // about 30 frames a second on phones and small machines
+    const dt = Math.min(owed / 1000, 0.1);
+    owed = 0;
     const f = scroll.f;
     // tighter fog over the map so the stage far below drops out
     const overMap = smooth(range(f, 2.2, 2.8)) * (1 - smooth(range(f, 5.2, 5.7)));

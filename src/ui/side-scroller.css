@@ -13,14 +13,14 @@ html.railed body { padding-right: var(--rail); }
 .rail__label { position: absolute; right: calc(100% + 4px); top: 50%; translate: 0 -50%; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--rigging); background: var(--wing); color: var(--house); font-size: 0.875rem; white-space: nowrap; max-width: 60vw; overflow: hidden; text-overflow: ellipsis; visibility: hidden; pointer-events: none; }
 .rail button:hover .rail__label, .rail button:focus-visible .rail__label { visibility: visible; }
 /* the track and thumb run from the first dot's centre to the last one's */
-.rail__track { position: absolute; left: 50%; top: calc(50% / var(--n)); bottom: calc(50% / var(--n)); width: 2px; translate: -50% 0; background: var(--rigging); }
+.rail__track { position: absolute; pointer-events: none; left: 50%; top: calc(50% / var(--n)); bottom: calc(50% / var(--n)); width: 2px; translate: -50% 0; background: var(--rigging); }
 .rail__thumb { position: absolute; left: 50%; top: calc(50% / var(--n) + var(--t, 0) * (100% - 100% / var(--n))); width: 5px; height: 34px; translate: -50% -50%; border-radius: 999px; background: linear-gradient(transparent, var(--tungsten) 25%, var(--tungsten-hi) 50%, var(--tungsten) 75%, transparent); box-shadow: 0 0 12px 2px rgb(255 178 63 / 0.45); cursor: grab; touch-action: none; }
 .rail__thumb::before { content: ''; position: absolute; inset: 0 -10px; }
 .rail__thumb:active { cursor: grabbing; }
 html.still .rail__thumb, html.no-3d .rail__thumb { box-shadow: none; }
 @media (max-width: 768px) {
   html.railed { --rail: 26px; }
-  .rail__track { width: 1px; display: none; }
+  .rail__track { opacity: 0; }
   .rail__thumb { width: 3px; box-shadow: none; pointer-events: none; }
   /* 44px targets reach into the page's own side margin, not over its content */
   .rail button { width: 44px; margin-left: calc(var(--rail) - 44px); min-height: 44px; }
