@@ -40,6 +40,9 @@ function siteContent() {
         if (!R[name]) throw new Error(`render.js has no export "${name}"`);
         return R[name](site);
       });
+      // the share image must exist where the page is served: on Vercel that is its production address
+      const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+      if (host) html = html.replace('https://interactup.in/og.jpg', `https://${host}/og.jpg`);
       return levelHeadings(breadcrumbs(cleanLinks(html)));
     },
     handleHotUpdate({ file, server }) {

@@ -2,7 +2,7 @@
 
 Round 1 submission, InteractUp National Hackathon. A demo redesign of www.interactup.in, not the official website.
 
-- Live site: [add Vercel URL]
+- Live site: https://interactup-the-stage.vercel.app
 - Repository: https://github.com/Robochampion5/interactup-the-stage
 - Walkthrough video: [add link]
 

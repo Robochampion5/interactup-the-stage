@@ -2,6 +2,8 @@
 
 A demo redesign of [interactup.in](https://www.interactup.in), entered in the InteractUp National Hackathon, Round 1.
 
+**Live demo:** https://interactup-the-stage.vercel.app
+
 > **This is a competition entry, not the official InteractUp website.** The name, logo, copy, people, posters and videos belong to InteractUp and were copied from the live site for this redesign. The forms and WhatsApp buttons are wired to InteractUp's real Google Forms, groups and number, so submitting one reaches them.
 
 ## Concept
@@ -88,7 +90,7 @@ Do before switching the domain:
 3. Deploy to Vercel, check the preview on a real phone (including the microphone), then add `interactup.in` and `www.interactup.in` under **Settings → Domains**, with `www` redirecting to the bare domain.
 4. In Google Search Console, resubmit `https://interactup.in/sitemap.xml`.
 
-On a demo address the link preview image will not load, because `og:image` points at interactup.in; change it in `src/partials/head.html` if you need it for the demo.
+On a Vercel address the link preview image is served from that address; other hosts point it at interactup.in (change it in `vite.config.js`).
 
 ## Quality
 
