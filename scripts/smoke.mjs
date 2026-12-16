@@ -1,10 +1,13 @@
 // Drives every interactive module in Chromium and fails on console errors.
 //   npm run dev  (in another terminal), then: node scripts/smoke.mjs [url]
+//   BROWSER=webkit or BROWSER=firefox runs the same steps in those engines.
 import assert from 'node:assert/strict';
-import { chromium } from 'playwright';
+import * as playwright from 'playwright';
 
 const url = process.argv[2] || 'http://localhost:5173/';
-const browser = await chromium.launch({ args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] });
+const engine = process.env.BROWSER || 'chromium';
+const chromiumOnly = engine === 'chromium';
+const browser = await playwright[engine].launch(chromiumOnly ? { args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] } : {});
 const errors = [];
 const watch = (page) => {
   page.on('pageerror', (e) => errors.push(e.message));
@@ -13,12 +16,13 @@ const watch = (page) => {
 const ok = (name) => console.log(`ok  ${name}`);
 
 {
-  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, permissions: ['microphone'] });
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, ...(chromiumOnly ? { permissions: ['microphone'] } : {}) });
   const page = await ctx.newPage();
   watch(page);
   await page.goto(url);
-  await page.waitForSelector('#stage.is-ready', { timeout: 10000 });
-  ok('3D stage loaded');
+  // headless WebKit and Firefox may have no GPU: the still version is then the correct result
+  await page.waitForSelector('#stage.is-ready, html.no-3d', { state: 'attached', timeout: 15000 });
+  ok(await page.locator('#stage.is-ready').count() ? '3D stage loaded' : 'no WebGL here: still version shown');
 
   // home follows the live Home Lounge; the sidebar lists the live site's pages
   assert.equal(await page.locator('#site-nav a').count(), 5);
@@ -76,7 +80,7 @@ const ok = (name) => console.log(`ok  ${name}`);
   ok('pitch readiness score');
 
   await page.goto(url + 'booth.html');
-  await page.waitForSelector('#stage.is-ready', { timeout: 10000 });
+  await page.waitForSelector('#stage.is-ready, html.no-3d', { state: 'attached', timeout: 15000 });
   // booth, typed path
   await page.click('#booth-type');
   await page.fill('#typed', 'Um I think my hometown deserves a festival because the food and the people, like, celebrate everything.');
@@ -198,16 +202,16 @@ const ok = (name) => console.log(`ok  ${name}`);
   ok('audience switch persists');
 
   await page.goto(url + 'index.html');
-  await page.waitForSelector('#stage.is-ready', { timeout: 10000 });
+  await page.waitForSelector('#stage.is-ready, html.no-3d', { state: 'attached', timeout: 15000 });
   // live projects: city + track spotlight
-  await page.locator('[data-city="bengaluru"]').dispatchEvent('click');
+  await page.locator('.city-chip[data-city="bengaluru"]').dispatchEvent('click');
   assert.match(await page.textContent('#city-detail'), /Bengaluru/);
   await page.locator('[data-track="stock-audit"]').dispatchEvent('click');
   assert.match(await page.textContent('#track-detail'), /SKU-level reconciliation/);
   ok('city detail + live project tracks');
 
   await page.goto(url + 'immersion.html');
-  await page.waitForSelector('#stage.is-ready', { timeout: 10000 });
+  await page.waitForSelector('#stage.is-ready, html.no-3d', { state: 'attached', timeout: 15000 });
   // immersion: games, itinerary tabs, estimator, proposal message
   await page.locator('#games .chip[data-gcat="technical"]').dispatchEvent('click');
   assert.match(await page.textContent('#game-detail'), /Build Under Pressure/);

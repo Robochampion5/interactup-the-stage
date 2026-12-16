@@ -218,7 +218,7 @@ export const gallery = (s) =>
   list(s.gallery.items, (g) => `<li data-gal="${g.cat}"><figure>${
     g.type === 'video'
       ? `<video controls preload="none" playsinline src="${esc(g.src)}" poster="${esc(g.poster)}" aria-label="${esc(g.title)}"></video>`
-      : `<button type="button" class="gallery__open"><img src="${esc(g.src)}" alt="${esc(g.title)}" width="${g.w}" height="${g.h}" loading="lazy" decoding="async"></button>`
+      : `<button type="button" class="gallery__open"><img src="${esc(g.src)}" alt="${esc(g.title)}" width="${g.w}" height="${g.h}" style="aspect-ratio:${g.w}/${g.h}" loading="lazy" decoding="async"></button>`
   }<figcaption><p class="tag">${esc(g.tag)}</p><h4>${esc(g.title)}</h4><p>${esc(g.desc)}</p></figcaption></figure></li>`);
 export const committeeIntro = (s) => {
   const c = s.committee;
