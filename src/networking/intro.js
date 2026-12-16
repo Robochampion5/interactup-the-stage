@@ -15,7 +15,7 @@ export function initIntro(site) {
   const card = document.getElementById('card-form'), sign = document.getElementById('intro-sign');
   const myName = () => card.elements.name.value.trim();
   const me = () => card.elements.role.value.trim() || n.backgrounds.find((b) => b.id === n.audienceBackground[state.audience])?.label || '';
-  const mail = () => { document.getElementById('intro-mail').href = mailto(t.subject, text.value); };
+  const mail = () => { const a = document.getElementById('intro-mail'); a.href = mailto(t.subject, text.value); a.hidden = false; };
   let edited = false, signed = '';
 
   const peer = document.getElementById('intro-peer'), say = document.getElementById('intro-say');

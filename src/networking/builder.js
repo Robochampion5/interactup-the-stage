@@ -21,7 +21,9 @@ export function initBuilders(site) {
       const d = buildDoc(b, read(form, b));
       text = d.text;
       doc.innerHTML = `<h3>${esc(b.subject)}</h3><dl>${d.rows.map(([l, x]) => `<div><dt>${esc(l)}</dt><dd>${esc(x)}</dd></div>`).join('')}</dl>${d.extra ? `<p>${esc(d.extra)}</p>` : ''}<p>${esc(b.close)}</p>`;
-      wrap.querySelector('[data-mail]').href = mailto(b.subject, text);
+      const mail = wrap.querySelector('[data-mail]');
+      mail.href = mailto(b.subject, text);
+      mail.hidden = false; // shown only once it has an address to open
       const final = wrap.querySelector('[data-final]');
       if (final) final.href = whatsapp(text, site.links.teamNumber); // the official college collab chat
     };

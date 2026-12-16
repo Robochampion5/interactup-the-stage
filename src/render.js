@@ -391,7 +391,7 @@ export const introTool = (s) => {
     <div class="chat__peer" id="intro-peer"></div>
     <textarea class="chat__bubble" id="intro-text" rows="8" aria-label="${esc(t.message)}"></textarea>
     <p class="sr-only" id="intro-say" aria-live="polite"></p>
-    <p class="bench__actions"><button type="button" class="btn" id="intro-copy">${esc(t.copy)}</button><button type="button" class="btn btn--ghost" id="intro-li">${esc(t.linkedin)}</button><a class="btn btn--ghost" id="intro-mail" href="mailto:">${esc(t.email)}</a></p>
+    <p class="bench__actions"><button type="button" class="btn" id="intro-copy">${esc(t.copy)}</button><button type="button" class="btn btn--ghost" id="intro-li">${esc(t.linkedin)}</button><a class="btn btn--ghost" id="intro-mail" hidden>${esc(t.email)}</a></p>
     <p class="fine" id="intro-status" role="status"></p>
   </div>`;
 };
@@ -447,7 +447,7 @@ export const builder = (b, id) => `<div class="bench__in"><h2 class="panel__titl
     f.type === 'text' ? input(f.name, f.label, f.ph)
     : `<fieldset class="field opts"><legend class="label">${esc(f.label)}</legend>${list(f.options, (o, i) => `<label class="tone"><input type="${f.type === 'check' ? 'checkbox' : 'radio'}" name="${f.name}" value="${esc(o)}"${f.type === 'radio' && !i ? ' checked' : ''}> ${esc(o)}</label>`)}</fieldset>`)}</form></div>
   <div class="bench__out"><p class="label">${esc(b.preview)}</p><article class="doc" id="${id}-doc" aria-live="polite"></article>
-  <p class="bench__actions"><button type="button" class="btn" data-copy>${esc(b.copy)}</button><a class="btn btn--ghost" data-mail href="mailto:">${esc(b.email)}</a>${b.final ? `<a class="textlink" data-final target="_blank" rel="noopener" href="#">${esc(b.final)}</a>` : ''}</p>
+  <p class="bench__actions"><button type="button" class="btn" data-copy>${esc(b.copy)}</button><a class="btn btn--ghost" data-mail hidden>${esc(b.email)}</a>${b.final ? `<a class="textlink" data-final target="_blank" rel="noopener" href="#">${esc(b.final)}</a>` : ''}</p>
   <p class="fine" role="status" data-status></p></div>`;
 export const chapterTool = (s) => builder(s.builders.chapter, 'chapter');
 export const briefTool = (s) => builder(s.builders.brief, 'brief');
