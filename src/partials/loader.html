@@ -1,16 +1,34 @@
-<!-- House curtain: a 0.75s reveal over an already usable page, never waiting on anything.
-     Inline so it paints first; shown only when head.html adds html.loading. -->
+<!-- House curtain. It covers the page until body.ready, which comes on DOM ready plus fonts ready,
+     never later than 1s, and never waits on the 3D scene. Inline so it paints with the first frame.
+     The curtain parts once per visit (html.loading); elsewhere it just fades. Reduced motion: no animation. -->
 <style>
-  #loader { display: none; }
-  html.loading #loader { display: grid; place-items: center; position: fixed; inset: 0; z-index: 1000; overflow: hidden; pointer-events: none; animation: ld-out 0s 750ms forwards; }
-  .ld-curtain { position: absolute; top: 0; bottom: 0; width: 50.5%; background: linear-gradient(rgb(0 0 0 / .1), rgb(0 0 0 / .65)), repeating-linear-gradient(90deg, #3d100d 0, #8a2a22 4.5vw, #52160f 7vw, #2a0b09 9vw); box-shadow: 0 0 60px #000; animation: ld-part 650ms 100ms cubic-bezier(.7, 0, .2, 1) forwards; }
+  #loader { position: fixed; inset: 0; z-index: 1000; display: none; place-items: center; overflow: hidden; pointer-events: none; }
+  html.js #loader { display: grid; }
+  html.js body:not(.ready) main { visibility: hidden; }
+  body.ready #loader { animation: ld-out .2s forwards; }
+  html.loading body.ready #loader { animation: ld-out 0s 750ms forwards; }
+  html.loading body.ready .ld-curtain { animation: ld-part 650ms 100ms cubic-bezier(.7, 0, .2, 1) forwards; }
+  html.loading body.ready .ld-name { animation: ld-fade 300ms 250ms forwards; }
+  .ld-curtain { position: absolute; top: 0; bottom: 0; width: 50.5%; background: linear-gradient(rgb(0 0 0 / .1), rgb(0 0 0 / .65)), repeating-linear-gradient(90deg, #3d100d 0, #8a2a22 4.5vw, #52160f 7vw, #2a0b09 9vw); box-shadow: 0 0 60px #000; }
   .ld-curtain--l { left: 0; --ld-to: -110%; } .ld-curtain--r { right: 0; scale: -1 1; --ld-to: 110%; }
-  .ld-name { position: relative; margin: 0; padding: .4em .8em; border-radius: 24px; background: rgb(15 12 10 / .9); border: 1px solid #3b322b; box-shadow: 0 0 90px 20px rgb(255 178 63 / .28); white-space: nowrap; font: 400 clamp(2.25rem, 9vw, 4rem)/1.25 Limelight, 'Arial Narrow', sans-serif; color: #f4ece1; animation: ld-fade 300ms 250ms forwards; }
+  .ld-name { position: relative; margin: 0; padding: .4em .8em; border-radius: 24px; background: rgb(15 12 10 / .9); border: 1px solid #3b322b; box-shadow: 0 0 90px 20px rgb(255 178 63 / .28); white-space: nowrap; font: 400 clamp(2.25rem, 9vw, 4rem)/1.25 Limelight, 'Arial Narrow', sans-serif; color: #f4ece1; }
   @keyframes ld-part { to { translate: var(--ld-to) 0; } }
   @keyframes ld-fade { to { opacity: 0; scale: 1.08; } }
-  @keyframes ld-out { to { visibility: hidden; } }
+  @keyframes ld-out { to { opacity: 0; visibility: hidden; } }
+  @media (prefers-reduced-motion: reduce) { body.ready #loader { animation: none; display: none; } }
 </style>
+<noscript><style>#loader { display: none !important; }</style></noscript>
 <div id="loader" aria-hidden="true">
   <div class="ld-curtain ld-curtain--l"></div><div class="ld-curtain ld-curtain--r"></div>
   <p class="ld-name">InteractUp</p>
 </div>
+<script>
+  // Ready: DOM parsed and fonts settled, at most 1s. Never waits for the 3D scene.
+  (function () {
+    var t = setTimeout(go, 1000), done = false;
+    function go() { if (!done) { done = true; clearTimeout(t); document.body.classList.add('ready'); } }
+    new Promise(function (r) { document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', r) : r(); })
+      .then(function () { return document.fonts ? document.fonts.ready : 0; })
+      .then(go, go);
+  })();
+</script>
