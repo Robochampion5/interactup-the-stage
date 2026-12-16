@@ -157,18 +157,10 @@ html.has-3d #initiatives .sec__pin { height: 280svh; }
 }
 
 /* ---------- sub-page motion (src/fx.js) ---------- */
-.fx { position: fixed; top: 0; left: var(--side, 0px); width: calc(100% - var(--side, 0px) - var(--rail, 0px)); height: 100%; z-index: 0; pointer-events: none; }
 .page .sec__body { background: linear-gradient(transparent, rgb(15 12 10 / 0.35) 240px); }
 .rv { opacity: 0; translate: 0 36px; }
 .rv.in { opacity: 1; translate: 0 0; transition: opacity 600ms var(--ease) var(--d), translate 700ms var(--ease) var(--d), transform 300ms var(--ease), border-color 300ms var(--ease); }
 .deck :is(.rows > li, .tickets > *, .quotes > li, .kv > div, .collab .choice, .arena__tiers li) { position: relative; }
-.ribbon { overflow: hidden; border-block: 1px solid var(--rigging); background: rgb(18 14 11 / 0.82); margin-bottom: 64px; position: relative; }
-.ribbon__run { display: flex; width: max-content; animation: run 44s linear infinite; }
-.ribbon:hover .ribbon__run { animation-play-state: paused; }
-.ribbon span { padding: 18px 28px; white-space: nowrap; font: 400 1.5rem var(--marquee); color: var(--house); }
-.ribbon span::after { content: '✦'; margin-left: 56px; color: var(--tungsten); }
-.ribbon span:nth-child(even) { color: var(--tungsten); font: italic 340 1.625rem var(--serif); }
-@keyframes run { to { transform: translateX(-50%); } }
 
 /* ---------- immersion: chapters, heading beside content ---------- */
 .deck > .split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px 48px; align-items: start; padding-top: 48px; border-top: 1px solid var(--rigging); }

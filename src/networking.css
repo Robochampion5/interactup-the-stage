@@ -199,3 +199,7 @@ li { text-wrap: pretty; }
   #intro > .panel__actions, #intro > #intro-status { grid-column: 2; }
 }
 .people__list button.textlink, .meet button.textlink { justify-self: start; align-self: flex-start; }
+/* 3D or motion off: the role network is a plain list; choosing a role still says how many intros away it is */
+.no-3d .rolegraph__plot { width: auto; aspect-ratio: auto; display: grid; gap: 8px; }
+.no-3d .rolegraph__plot svg { display: none; }
+.no-3d .rolegraph__node { position: static; transform: none; max-width: none; text-align: left; }

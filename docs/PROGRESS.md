@@ -15,3 +15,4 @@
 | 11 | Now meet someone | DONE | Booth result suggests a circle and partner and pre-fills the composer |
 | 12 | Pitch readiness | DONE | Home #pitch, after the pathways; score and pitch form link |
 | 13 | Side scroller | DONE | src/ui/side-scroller.js on all pages; stage3.mjs: every dot, arrows, Enter, drag, 44px mobile targets, reduced motion |
+| 14 | Map and network view | DONE | All five city labels show; role graph becomes a list with 3D or motion off; screenshots at 1440 and 390 |
