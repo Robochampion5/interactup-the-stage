@@ -8,8 +8,10 @@ import './styles.css';
 import './cards.css';
 import './theme.css';
 import './networking.css';
+import './motion.css';
 import site from '../data/site.json';
 import { initBooth } from './booth.js';
+import { initMotion } from './motion.js';
 import { initCard } from './networking/card.js';
 import { initIntro } from './networking/intro.js';
 import { initBuilders } from './networking/builder.js';
@@ -51,6 +53,7 @@ initCities(site);
 initImmersion(site);
 initFx();
 wireAnchors();
+initMotion();
 const scroll = startScroll(acts, document.body.dataset.scene && +document.body.dataset.scene);
 
 // The 3D stage loads after first paint, so every module above works before (and without) it.

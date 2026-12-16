@@ -110,7 +110,6 @@
 .arena__streak .num { font: 800 3rem/1 var(--display); }
 @media (min-width: 1200px) {
   .portal#portal .rows { grid-template-columns: repeat(4, 1fr); }
-  .portal#portal .rows > li:first-child { grid-column: 1 / -1; }
 }
 .deck.portal#portal { display: block; }
 @media (max-width: 1099px) { .bar__row { padding-inline: var(--pad); } }
@@ -126,7 +125,8 @@
   .bar .wordmark { align-self: flex-start; }
   .bar__hide, .side-open { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 14px; background: none; cursor: pointer; }
   .bar__row { position: relative; }
-  .bar__hide { position: absolute; top: 22px; right: 12px; }
+  .bar__hide { position: absolute; top: 24px; right: 12px; }
+  .bar__nav { margin-top: 4px; }
   .side-open { position: fixed; left: 16px; top: 16px; z-index: 25; }
   html:not(.side-off) .side-open, html.side-off .bar { display: none; }
   html.side-off { --side: 0px; }
@@ -162,9 +162,6 @@ html.has-3d #programme-act .act__pin { height: 280svh; }
 .rv { opacity: 0; translate: 0 36px; }
 .rv.in { opacity: 1; translate: 0 0; transition: opacity 600ms var(--ease) var(--d), translate 700ms var(--ease) var(--d), transform 300ms var(--ease), border-color 300ms var(--ease); }
 .deck :is(.rows > li, .tickets > *, .quotes > li, .kv > div, .collab .choice, .arena__tiers li) { position: relative; }
-@media (hover: hover) {
-  .deck :is(.rows > li, .tickets > *, .quotes > li, .kv > div, .collab .choice, .arena__tiers li):hover { background-image: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgb(255 178 63 / 0.2), transparent 70%); }
-}
 .ribbon { overflow: hidden; border-block: 1px solid var(--rigging); background: rgb(18 14 11 / 0.82); margin-bottom: 64px; position: relative; }
 .ribbon__run { display: flex; width: max-content; animation: run 44s linear infinite; }
 .ribbon:hover .ribbon__run { animation-play-state: paused; }

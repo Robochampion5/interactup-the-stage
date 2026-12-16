@@ -1,0 +1,25 @@
+/* ---------- hover and pointer motion (motion.js adds html.lively; never present when motion is off) ---------- */
+.trail { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
+html.lively .deck .is-hot {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px) !important;
+  transition: transform 120ms ease-out, border-color 200ms var(--ease), box-shadow 200ms var(--ease);
+  border-color: rgb(255 178 63 / 0.6);
+  box-shadow: 0 24px 40px -24px rgb(0 0 0 / 0.8);
+}
+html.lively .deck .is-hot:not(:first-child, .person, .pitch__item) { background-image: radial-gradient(240px circle at var(--mx) var(--my), rgb(255 178 63 / 0.16), transparent 70%), linear-gradient(168deg, #251e19, #16110e 70%); }
+
+html.lively .ico svg, html.lively .btn, html.lively .chip, html.lively .bar__nav a, html.lively .footer__links .textlink,
+html.lively .gallery img, html.lively .members img { transition: transform 260ms var(--ease), box-shadow 260ms var(--ease), color 200ms var(--ease), background-color 200ms var(--ease), border-color 200ms var(--ease); }
+html.lively .is-hot .ico svg { transform: rotate(-10deg) scale(1.18); }
+html.lively .is-hot img { transform: scale(1.05); }
+
+html.lively .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 22px -10px rgb(255 178 63 / 0.7); }
+html.lively .chip:hover, html.lively .tone:hover { transform: translateY(-2px); border-color: var(--tungsten); }
+html.lively .btn:active, html.lively .chip:active { transform: translateY(0) scale(0.97); box-shadow: none; }
+html.lively .bar__nav a:hover { transform: translateX(4px); }
+html.lively .bar__nav a:hover .ico svg { transform: rotate(-10deg) scale(1.2); }
+html.lively .footer__links .textlink:hover { transform: translateX(6px); }
+html.lively .deck .textlink { background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size 280ms var(--ease), color 200ms var(--ease); }
+html.lively .deck .textlink:hover { background-size: 100% 2px; }
+html.lively :is(input:not([type='radio'], [type='checkbox'], [type='range']), textarea, .field select):focus-visible { box-shadow: 0 0 0 5px rgb(255 178 63 / 0.18); }

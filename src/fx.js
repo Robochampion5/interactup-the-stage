@@ -121,7 +121,7 @@ function ribbon() {
   stage.after(el);
 }
 
-const CARDS = '.deck :is(.rows > li, .tickets > *, .kv > div, .quotes > li, .members li, .gallery li, .asks li, .figures div, .outcomes li, .spot, .collab li, .arena__tiers li, .faq details, .panel > .panel__title), .portal .rows > li';
+const CARDS = '.deck :is(.rows > li, .tickets > *, .kv > div, .quotes > li, .members li, .gallery li, .asks li, .figures div, .outcomes li, .spot, .collab li, .arena__tiers li, .faq details), .portal .rows > li';
 
 function count(el) {
   const m = el.textContent.match(/^([\d,]{2,})(.*)$/);
@@ -132,7 +132,7 @@ function count(el) {
 
 /** Section heading beside its content, so long pages read as chapters. */
 function split() {
-  document.querySelectorAll('body[data-page="immersion.html"] .deck > .panel').forEach((panel) => {
+  document.querySelectorAll('body[data-page="immersion.html"] .deck:not(#portal) > .panel').forEach((panel) => {
     const head = document.createElement('div'), body = document.createElement('div');
     head.className = 'split__head'; body.className = 'split__body';
     const top = [];
@@ -168,15 +168,6 @@ export function initFx() {
     }
   }, { rootMargin: '0px 0px -8% 0px' });
   document.querySelectorAll(CARDS).forEach((el) => { el.classList.add('rv'); io.observe(el); });
-
-  // a soft lamp that follows the cursor across a card
-  addEventListener('pointermove', (e) => {
-    const card = e.target.closest?.('.rows > li, .tickets > *, .quotes > li, .kv > div, .collab .choice, .arena__tiers li');
-    if (!card) return;
-    const r = card.getBoundingClientRect();
-    card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-    card.style.setProperty('--my', `${e.clientY - r.top}px`);
-  }, { passive: true });
 
   // the learning-cycle timeline fills as you pass it
   const line = document.querySelector('.split .rows--num');
