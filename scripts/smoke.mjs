@@ -113,6 +113,12 @@ const ok = (name) => console.log(`ok  ${name}`);
   assert.match(await page.getAttribute('#intro-mail', 'href'), /^mailto:\?subject=/);
   ok('intro composer: prefilled recipient, tone, mailto');
 
+  await page.click('[data-teach="Coding"]');
+  await page.click('[data-learn="Pitching"]');
+  assert.equal(await page.locator('.swap__match').count(), 1);
+  assert.equal(await page.locator('.swap__match .swap__line').count(), 2);
+  ok('skill swap: two-way match with connection lines');
+
   // filters, tenure tabs, lightbox
   await page.goto(url + 'index.html');
   await page.locator('#programme-act .chip[data-cat="exec"]').dispatchEvent('click');

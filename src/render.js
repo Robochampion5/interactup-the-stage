@@ -371,3 +371,11 @@ export const introTool = (s) => {
   <p class="panel__actions"><button type="button" class="btn" id="intro-copy">${esc(t.copy)}</button><button type="button" class="btn btn--ghost" id="intro-li">${esc(t.linkedin)}</button><a class="textlink" id="intro-mail" href="mailto:">${esc(t.email)}</a></p>
   <p class="fine" id="intro-status" role="status"></p>`;
 };
+const chips = (name, skills) => `<div class="chips" role="group" aria-labelledby="${name}-label">${list(skills, (k) => `<button type="button" class="chip" aria-pressed="false" data-${name}="${esc(k)}">${esc(k)}</button>`)}</div>`;
+export const swapTool = (s) => {
+  const t = s.network.swap;
+  return `<p class="eyebrow">${esc(t.eyebrow)}</p><h2 class="panel__title" id="h-swap">${esc(t.title)}</h2><p class="panel__sub">${esc(t.sub)}</p>
+  <div class="swap__pick"><div><h3 class="label" id="teach-label">${esc(t.teach)}</h3>${chips('teach', s.network.skills)}</div><div><h3 class="label" id="learn-label">${esc(t.learn)}</h3>${chips('learn', s.network.skills)}</div></div>
+  <div class="swap__out" id="swap-out" aria-live="polite"><p class="fine">${esc(t.hint)}</p></div>
+  <p class="fine" id="swap-status" role="status"></p>`;
+};
