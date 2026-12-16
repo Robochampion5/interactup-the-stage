@@ -210,3 +210,8 @@ html.still :is(.orbit ul, .orbit__node, .orbit__hub) { animation: none; }
 .deck :is(.rows > li, .programme__list li):has(> .ico) :is(h4, h2, .tag) { padding-right: 60px; }
 /* Safari ignores min-height on a native menu list */
 select:not(#audience) { -webkit-appearance: menulist-button; height: 44px; }
+
+/* lit stage and dark backstage take turns: these three bands are lit, everything else stays dark */
+:root { --lit: #251c14; }
+.home :is(#meet, #initiatives .sec__body) { background: var(--lit); box-shadow: 0 0 0 100vmax var(--lit); clip-path: inset(0 -100vmax); padding-block: 72px; }
+.home #portal { background: radial-gradient(ellipse 60% 320px at 50% 0, rgb(255 178 63 / 0.14), transparent), var(--lit); }
