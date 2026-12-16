@@ -1,1 +1,31 @@
 /* C9: sub-page consistency, group 3; scope rules with body[data-page="..."] */
+
+/* lit and dark bands take turns, as on home; the panels carry their own padding instead of the deck's gap */
+body:is([data-page="immersion.html"], [data-page="impact.html"]) .sec__body { padding-bottom: 0; }
+body:is([data-page="immersion.html"], [data-page="impact.html"]) .sec__body .deck { gap: 0; }
+body:is([data-page="immersion.html"], [data-page="impact.html"]) .sec__body .deck > .panel { padding-block: 72px; border: 0; }
+body[data-page="immersion.html"] .deck > :is(#immersion) { padding-top: 24px; }
+body[data-page="immersion.html"] .deck > :nth-child(even),
+body[data-page="impact.html"] .deck > :nth-child(2) { background: var(--lit); box-shadow: 0 0 0 100vmax var(--lit); clip-path: inset(0 -100vmax); }
+body:is([data-page="immersion.html"], [data-page="impact.html"]) #portal { background: radial-gradient(ellipse 60% 320px at 50% 0, rgb(255 178 63 / 0.14), transparent), var(--lit); }
+body[data-page="impact.html"] .deck > .panel > .panel__body { font-size: 1.25rem; }
+
+/* lines under 70 characters */
+body[data-page="immersion.html"] .deck .panel__body { max-width: 52ch; }
+
+/* a one-line card title still clears the corner icon, so body text never runs under it */
+body:is([data-page="immersion.html"], [data-page="impact.html"]) .deck > .panel .rows > li:has(> .ico) > h4 { min-height: 40px; }
+
+/* without the 3D stage the title needs no screen of its own */
+html.no-3d body:is([data-page="immersion.html"], [data-page="impact.html"]) :is(.sec__pin, .sec__title) { min-height: 0; }
+html.no-3d body:is([data-page="immersion.html"], [data-page="impact.html"]) .sec__title { padding-block: calc(var(--bar-h) + 72px) 56px; }
+
+/* four cards in the chapter column are two by two, never a clipped row of four */
+@media (min-width: 700px) {
+  body[data-page="immersion.html"] .deck .split__body .rows:has(> li:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1000px) {
+  body[data-page="immersion.html"] .deck #proposal .split__body > .field { grid-column: 1 / -1; }
+}
+html.no-3d body[data-page="impact.html"] .sec--map .sec__title { height: auto; grid-template-rows: none; grid-template-areas: 'intro'; grid-template-columns: minmax(0, 1fr); }
+html.no-3d body[data-page="impact.html"] .sec__title .col { grid-area: intro; }

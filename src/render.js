@@ -195,9 +195,15 @@ export const announcements = (s) => {
 export const impact = (s) => {
   const m = s.impact;
   return `<p class="panel__body">${esc(m.lead)}</p>
-  <dl class="figures">${list(m.metrics, (x) => `<div><dd>${esc(x.num)}</dd><dt>${esc(x.label)}<small>${esc(x.sub)}</small></dt></div>`)}</dl>
-  <h4 class="sub-h">What we stand for</h4><ol class="rows rows--num">${list(m.pillars, (p) => `<li>${iconAt('pillars', m.pillars.indexOf(p))}<h4>${esc(p.title)}</h4><p>${esc(p.body)}</p></li>`)}</ol>
-  <h4 class="sub-h">Hall of fame</h4><ul class="rows">${list(m.hallOfFame, (h) => `<li>${iconAt('fame', m.hallOfFame.indexOf(h))}<p class="tag">${esc(h.tag)}</p><h4>${esc(h.title)}</h4><p>${esc(h.body)}</p></li>`)}</ul>`;
+  <dl class="figures">${list(m.metrics, (x) => `<div><dd>${esc(x.num)}</dd><dt>${esc(x.label)}<small>${esc(x.sub)}</small></dt></div>`)}</dl>`;
+};
+export const impactPillars = (s) => {
+  const m = s.impact;
+  return `<h3 class="panel__title">What we stand for</h3><ol class="rows rows--num">${list(m.pillars, (p) => `<li>${iconAt('pillars', m.pillars.indexOf(p))}<h4>${esc(p.title)}</h4><p>${esc(p.body)}</p></li>`)}</ol>`;
+};
+export const impactFame = (s) => {
+  const m = s.impact;
+  return `<h3 class="panel__title">Hall of fame</h3><ul class="rows">${list(m.hallOfFame, (h) => `<li>${iconAt('fame', m.hallOfFame.indexOf(h))}<p class="tag">${esc(h.tag)}</p><h4>${esc(h.title)}</h4><p>${esc(h.body)}</p></li>`)}</ul>`;
 };
 export const galleryFilters = (s) =>
   `<button type="button" class="chip" aria-pressed="true" data-gal="all">All archive</button>` +
@@ -290,8 +296,10 @@ export const newsHead = (s) => head(s.announcements.title, s.announcements.sub);
 export const committeeHead = (s) => head(s.committee.title, s.committee.sub);
 export const startupHead = (s) => head(s.launchpad.title, s.launchpad.sub);
 export const nutrientsHead = (s) => head(s.nutrients.title, s.nutrients.sub);
-export const impactHead = (s) => head(s.impact.title, s.impact.sub);
-export const immersionHead = (s) => head(s.immersion.title, s.immersion.sub);
+// not head(): that helper still takes an eyebrow first, so two arguments print the sub as the title and "undefined" under it
+const pageHead = ({ title, sub }) => `<h1 id="h-page">${esc(title)}</h1><p class="lede">${esc(sub)}</p>`;
+export const impactHead = (s) => pageHead(s.impact);
+export const immersionHead = (s) => pageHead(s.immersion);
 export const programmeHead = (s) => `<h2 id="h-programme">${esc(s.programme.title)}</h2><p class="lede">${esc(s.programme.sub)}</p>`;
 export const faqHead = (s) => `<h2 id="h-faq">${esc(s.faq.title)}</h2><p class="lede">${esc(s.faq.sub)}</p>`;
 
