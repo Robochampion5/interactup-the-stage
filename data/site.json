@@ -1526,7 +1526,7 @@
   "portal": {
     "_from": "'Centralized application portal' + app.js formsList",
     "title": "Application forms",
-    "sub": "Access open registration forms and contact community admins directly. All student matches are completely free.",
+    "sub": "Registration forms and community contacts in one place.",
     "forms": [
       {
         "name": "InteractUp WhatsApp Official",

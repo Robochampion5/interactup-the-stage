@@ -19,3 +19,4 @@
 | 15 | Sub-page consistency | DONE | Same nav, footer and rail; screenshots of all 10 pages; unverified testimonials hidden |
 | 16 | Copy pass | DONE | Dense paragraphs shortened, hype words cut, buttons name what happens |
 | 17 | Performance | DONE | Lighthouse mobile 88, desktop 99; accessibility 100 both; 470 KiB first load; DPR capped, 30 fps and 3D on first touch on phones |
+| 18 | impeccable audit and unslop | DONE | Removed looping orbit and hub pulse; icons beside titles; detector's remaining flags: nested cards (tool previews), heading levels (set with aria-level), intentional stage glow |

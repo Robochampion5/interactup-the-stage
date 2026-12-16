@@ -212,16 +212,14 @@ html.has-3d body[data-page="streak.html"] .sec__title { min-height: 100svh; }
 
 .orbit { --r: min(210px, 29vw); max-width: 100%; position: relative; width: calc(var(--r) * 2 + 96px); height: calc(var(--r) * 2 + 96px); margin: 24px auto 0; }
 .orbit::before { content: ''; position: absolute; inset: 48px; border-radius: 50%; border: 1px dashed rgb(255 178 63 / 0.4); }
-.orbit__hub { position: absolute; inset: 0; margin: auto; width: 104px; height: 104px; border-radius: 50%; display: grid; place-items: center; font: 400 1.5rem var(--marquee); color: var(--ink); background: var(--tungsten); animation: hub 2.6s ease-in-out infinite; }
-@keyframes hub { 0%, 100% { box-shadow: 0 0 0 0 rgb(255 178 63 / 0.5); } 60% { box-shadow: 0 0 0 26px rgb(255 178 63 / 0); } }
-.orbit ul { position: absolute; inset: 0; animation: spin 60s linear infinite; }
+.orbit__hub { position: absolute; inset: 0; margin: auto; width: 104px; height: 104px; border-radius: 50%; display: grid; place-items: center; font: 400 1.5rem var(--marquee); color: var(--ink); background: var(--tungsten); }
+.orbit ul { position: absolute; inset: 0; }
 .orbit li { --a: calc(var(--i) * 360deg / var(--n)); position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform: rotate(var(--a)) translate(var(--r)) rotate(calc(var(--a) * -1)); }
-.orbit__node { position: absolute; translate: -50% -50%; display: grid; justify-items: center; gap: 4px; width: 96px; text-align: center; font: 500 0.6875rem/1.2 var(--mono); color: var(--house); animation: spin 60s linear infinite reverse; transition: opacity 300ms var(--ease), scale 300ms var(--ease); }
+.orbit__node { position: absolute; translate: -50% -50%; display: grid; justify-items: center; gap: 4px; width: 96px; text-align: center; font: 500 0.6875rem/1.2 var(--mono); color: var(--house); transition: opacity 300ms var(--ease), scale 300ms var(--ease); }
 .orbit__node .ico { background: var(--wing); border-radius: 50%; }
 .orbit.is-matched li:not(.hit) .orbit__node { opacity: 0.25; }
 .orbit li.hit .orbit__node { scale: 1.25; color: var(--tungsten); }
 .orbit li.hit .ico { background: var(--tungsten); color: var(--ink); }
-@keyframes spin { to { rotate: 360deg; } }
 @media (max-width: 599px) { .orbit { --r: 34vw; } .orbit__node > span:last-child { display: none; } }
 @media (prefers-reduced-motion: reduce) { .orbit ul, .orbit__node, .orbit__hub { animation: none; } }
 .match .deck > #quiz.panel { grid-column: 1 / -1; }
@@ -243,3 +241,7 @@ html.still :is(.orbit ul, .orbit__node, .orbit__hub) { animation: none; }
 
 /* phones: the still stands in until the 3D stage has drawn, then the stage fades in over it */
 @media (max-width: 768px) { .has-3d.home .sec--hero { background: linear-gradient(to bottom, transparent 40%, var(--ink) 62%), url('/stills/hero-tall.jpg') center top / 100% auto no-repeat; } .has-3d.home:has(#stage.is-ready) .sec--hero { background: none; } }
+/* card icons sit in the corner, beside the title, not stacked on top of it */
+.deck :is(.rows > li, .programme__list li):has(> .ico) { position: relative; }
+.deck :is(.rows > li, .programme__list li) > .ico { position: absolute; top: 20px; right: 20px; margin: 0; }
+.deck :is(.rows > li, .programme__list li):has(> .ico) :is(h4, h2, .tag) { padding-right: 60px; }
