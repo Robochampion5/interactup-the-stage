@@ -1,1 +1,24 @@
 /* C9: sub-page consistency, group 4; scope rules with body[data-page="..."] */
+
+/* the closing forms band is lit and as tight as the home bands; card titles clear the corner icon so body text never runs under it */
+body:is([data-page="matchmaker.html"], [data-page="nutrients.html"]) #portal { padding-block: 72px; background: radial-gradient(ellipse 60% 320px at 50% 0, rgb(255 178 63 / 0.14), transparent), var(--lit); }
+body:is([data-page="matchmaker.html"], [data-page="nutrients.html"]) #portal .rows h4 { min-height: 3.25rem; }
+
+/* quiz matches are rows in the quiz card, not cards inside it */
+body[data-page="matchmaker.html"] .match #quiz-result ol { gap: 0; }
+body[data-page="matchmaker.html"] .match #quiz-result li { padding: 18px 0; border: 0; border-top: 1px solid var(--rigging); border-radius: 0; background: none; }
+/* the orbit's fixed width must not widen the column past the screen */
+@media (max-width: 999px) { body[data-page="matchmaker.html"] .match__grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 599px) { body[data-page="matchmaker.html"] .orbit { --r: calc(50vw - 84px); } }
+@media (min-width: 1000px) and (max-width: 1199px) {
+  body[data-page="matchmaker.html"] .match__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body[data-page="matchmaker.html"] .orbit { --r: 145px; }
+}
+
+body[data-page="nutrients.html"] .sec__body { padding-bottom: 72px; }
+/* without the 3D stage there is nothing to hold a full screen open for */
+html.no-3d body[data-page="nutrients.html"] :is(.sec__pin, .sec__title) { min-height: 0; }
+/* the results title reads as a heading; a wrapped button label stays centred; phone card titles do not split "invite-only" */
+body[data-page="matchmaker.html"] #quiz-result > h2.label { font: 800 1.5rem/1.1 var(--display); color: var(--house); text-transform: none; margin-top: 20px; }
+body[data-page="matchmaker.html"] #quiz-result .btn { justify-content: center; text-align: center; }
+@media (max-width: 599px) { body[data-page="nutrients.html"] #nutrients .rows h2 { font-size: 1.5rem; } }
