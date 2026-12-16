@@ -7,7 +7,7 @@ import { clamp, damp, smooth } from './util.js';
 // rise: extra travel driven by the act's own scroll progress.
 const K = [
   { pos: [0, 1.75, 4.4], look: [0, 1.5, 0], shift: [0.2, 0], mshift: [0, 0.2], span: 1.1 },
-  { pos: [0, 3.2, 9.2], look: [0, 2.3, -5], shift: [0, -0.06], mshift: [0, -0.02], span: 6.3 },
+  { pos: [0, 3.2, 9.2], look: [0, 3.2, -5], shift: [0, -0.06], mshift: [0, -0.02], span: 6.3 },
   { pos: [8.4, 2.2, 5.5], look: [14, 1.2, -2], shift: [0.3, 0], mshift: [0, -0.14], span: 3.2, rise: { pos: [0, 6, -7], look: [0, 4.6, -7] } },
   { pos: [0, 31, 2], look: [0, 18, -14], shift: [0.2, 0], mshift: [0, -0.3], span: 8.6 },
   { pos: [6.5, 24, -3], look: [0, 18, -14], shift: [0.2, 0], mshift: [0, -0.16], span: 8.6 },

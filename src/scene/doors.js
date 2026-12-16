@@ -38,8 +38,7 @@ export function buildDoors({ scene, site, state, canvas }) {
 
   const doors = [-4.8, -1.6, 1.6, 4.8].map((x, i) => {
     const g = new THREE.Group();
-    g.position.set(x, 0, -6 - Math.abs(x) * 0.15);
-    g.rotation.y = -x * 0.06;
+    g.position.set(x, 0, -6);
     g.scale.setScalar(1.4); // big enough to carry a card
     [-0.9, 0.9].forEach((px) => { const m = new THREE.Mesh(post, frame); m.position.set(px, 1.55, 0); g.add(m); });
     const top = new THREE.Mesh(lintel, frame); top.position.y = 3.1; g.add(top);
@@ -55,6 +54,25 @@ export function buildDoors({ scene, site, state, canvas }) {
     };
   });
 
+  const head = document.querySelector('.doors__head');
+
+  // Keep the doorways under the heading: they ride up and down the page with it, shrinking if the screen is short.
+  function underHeading(camera, f, w, h) {
+    const weight = head && wide.matches ? range(f, 0.1, 0.55) * (1 - range(f, 1.5, 1.9)) : 0;
+    camera.zoom = 1;
+    camera.updateProjectionMatrix();
+    if (!weight) return;
+    const [tl, , bl] = doors[0].corners;
+    const height = toScreen(bl, camera, w, h).y - toScreen(tl, camera, w, h).y;
+    const room = h - (head.offsetTop + head.offsetHeight) - 40; // below the heading once it has settled at the top
+    const fit = Math.min(1, room / (height * 1.1));
+    camera.zoom = 1 + (fit - 1) * weight;
+    camera.updateProjectionMatrix();
+    const target = head.getBoundingClientRect().bottom + 20 + height * fit * 0.08; // 8% is the lintel above the opening
+    camera.view.offsetY += (toScreen(tl, camera, w, h).y - target) * weight;
+    camera.updateProjectionMatrix();
+  }
+
   return {
     update(dt, f, _local, _pointer, camera) {
       for (const d of doors) {
@@ -64,10 +82,11 @@ export function buildDoors({ scene, site, state, canvas }) {
         d.glow.material.uniforms.uI.value = d.i;
         d.spill.material.uniforms.uI.value = d.i;
       }
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      underHeading(camera, f, w, h);
       if (!container) return;
       if (!wide.matches) { container.classList.remove('is-projected'); return; }
       if (f < 0.2 || f > 2.2) return;
-      const w = canvas.clientWidth, h = canvas.clientHeight;
       placeLabels(container, doors.map((d) => {
         const [tl, tr, bl, br] = d.corners.map((c) => toScreen(c, camera, w, h));
         const left = Math.max(tl.x, bl.x), right = Math.min(tr.x, br.x), top = Math.max(tl.y, tr.y);
