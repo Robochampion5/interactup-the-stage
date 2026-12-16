@@ -184,7 +184,7 @@ export const nutrients = (s) => {
   <h4 class="sub-h">${esc(n.applyTitle)}</h4><p class="panel__body">${esc(n.apply)}</p><p class="panel__actions">${link(n.cta)}</p>`;
 };
 export const portal = (s) =>
-  `<h2 class="panel__title" id="h-portal">${esc(s.portal.title)}</h2><p class="panel__sub">${esc(s.portal.sub)}</p><ul class="rows">${list(s.portal.forms, (f) => `<li>${iconAt('forms', s.portal.forms.indexOf(f))}<h4>${esc(f.name)}</h4><p>${esc(f.desc)}</p><a class="textlink" href="${esc(f.url)}" target="_blank" rel="noopener">Open the form<span class="sr-only"> for ${esc(f.name)}</span></a></li>`)}</ul>`;
+  `<h2 class="panel__title" id="h-portal">${esc(s.portal.title)}</h2><p class="panel__sub">${esc(s.portal.sub)}</p><ul class="rows">${list(s.portal.forms, (f) => `<li>${iconAt('forms', s.portal.forms.indexOf(f))}<h4>${esc(f.name)}</h4><p>${esc(f.desc)}</p><a class="textlink" href="${esc(f.url)}" target="_blank" rel="noopener">${f.url.includes('chat.whatsapp.com') ? 'Join the group' : 'Open the form'}<span class="sr-only">: ${esc(f.name)}</span></a></li>`)}</ul>`;
 
 /* ---------- curtain call ---------- */
 export const curtainCtas = (s) => list(s.impact.ctas, (c) => link(c));
@@ -222,8 +222,11 @@ export const committeeBenefits = (s) => {
   <p class="panel__actions"><a class="btn" href="${esc(wa(s, c.volunteer.message))}" target="_blank" rel="noopener">${esc(c.volunteer.label)}</a></p><p class="fine">${esc(c.volunteer.note)}</p>`;
 };
 export const faq = (s) => list(s.faq.items, (f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`);
-export const socials = (s) =>
-  `<h4 class="sub-h">${esc(s.faq.socialTitle)}</h4><p class="fine">${esc(s.faq.socialSub)}</p><p class="panel__actions">${link({ label: 'LinkedIn', href: s.links.linkedin, ghost: true })}${link({ label: 'Instagram', href: s.links.instagram, ghost: true })}</p>`;
+/** The home page's curtain call: one primary action, three quiet links. */
+export const socials = (s) => {
+  const quiet = [s.hero.ctas[0], { label: 'LinkedIn', href: s.links.linkedin }, { label: 'Instagram', href: s.links.instagram }];
+  return `<h3 class="curtaincall__title">${esc(s.faq.socialTitle)}</h3><p class="curtaincall__sub">${esc(s.faq.socialSub)}</p>${link(s.impact.ctas[0], 'btn curtaincall__go')}<ul class="curtaincall__links">${list(quiet, (l) => `<li>${link(l, 'textlink')}</li>`)}</ul>`;
+};
 
 /* ---------- footer ---------- */
 export function contactLinks(s) {
