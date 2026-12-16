@@ -50,4 +50,4 @@ Copied from the live site (16 Dec 2026): initiatives, benefits, FAQ, tracks, for
 
 ## Accessibility & Inclusion
 
-WCAG 2.1 AA. Every act fully usable without WebGL, with reduced motion, and by keyboard. Mobile-first audience on mid-range Android phones.
+WCAG 2.1 AA. Every section fully usable without WebGL, with reduced motion, and by keyboard. Mobile-first audience on mid-range Android phones.

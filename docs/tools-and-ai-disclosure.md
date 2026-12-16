@@ -6,8 +6,12 @@ This page lists every technology, tool, library, font and AI system used to make
 
 | Tool | How it was used |
 |---|---|
-| **Claude** (Anthropic), through **Claude Code**, running **Claude Opus 5.5** and **Claude Sonnet 5.5** | Wrote the code, CSS, data file, tests and documentation from my briefs. It also ran the build, the tests and Lighthouse, took screenshots in a headless browser, read them, and fixed what it found. I set the concept, the constraints and the priorities, reviewed each version and directed the changes. |
-| **Claude subagents** (inside Claude Code) | Early in the project: read pages of the current interactup.in and listed their content and links, reviewed an early design against the brief, and wrote the first `DESIGN.md`. |
+| **Claude** (Anthropic), through **Claude Code**, running **Claude Opus 5.5** and **Claude Sonnet 5.5** | Wrote the code, CSS, data file, test scripts and documentation. It ran the builds, browser checks and Lighthouse, took and read screenshots, and fixed what it found. |
+| **Claude subagents** (inside Claude Code) | Early in the project only: read pages of the current interactup.in, reviewed an early design and wrote the first `DESIGN.md`. |
+
+**What I decided.** The entry and its goal, the stage concept and the constraints: no new pages, no invented facts, no backend, everything working without 3D or a mic. I specified the networking tools, the page rail, what to remove (the section badge, the named individual) and the order of priorities.
+
+**What AI did.** Turned those briefs into the implementation and the wording, made the smaller design choices (layout, copy, matching rules, scoring rules, example profiles) and verified the result.
 
 No AI image, video or voice generator was used. Photos, posters, videos and the logo in `public/media/` are InteractUp's own, copied from the live site. The still images (`public/stills/`) and the share image (`public/og.jpg`) are screenshots of this site's own Three.js scene, made by `scripts/stills.mjs`. The booth's result card, the networking card and the QR code are drawn in the visitor's browser.
 
@@ -21,10 +25,10 @@ No AI runs on the live site. The booth scores, matches, intros, roulette pairing
 | unslop | Polish rules: no exclamation marks or hype words in interface copy, quiet chrome, one accent, motion only where it explains something |
 | design-taste-frontend (taste-skill) | Copy and anti-template rules: specific copy, no invented figures, one main action per screen. Its static-page kit was not used, because it conflicts with the brief's scroll-driven 3D. |
 | ai-studio (Scrolltide) | The scroll-driven page method early on: one loop, beats as windows of scroll progress, checkpoint screenshots down the scroll |
-| playwright-cli and Playwright | Screenshots at 1440 and 390 pixels at several scroll positions, console checks, the smoke test, and a sweep of every page at 360, 390 and 1440 pixels |
+| playwright-cli and Playwright | Screenshots at 1440 and 390 pixels, console checks and the scripts in `scripts/`, run in Chromium and WebKit |
 | Context7 (`ctx7`) | Current documentation for Three.js, GSAP ScrollTrigger and Lenis earlier in the project. The QR library's API was read from its own README in `node_modules`. |
-| claude-seo | An SEO audit early in the project (meta, Open Graph, schema.org NGO and FAQPage, sitemap, robots). For the final pass its checks were re-run directly on the build plus Lighthouse, without its multi-agent audit. |
-| graphify | A code graph of the project (`graphify-out/`, 441 nodes), refreshed at the end |
+| claude-seo | An SEO audit early in the project. For the final pass the checks were run by `scripts/seo.mjs` and Lighthouse, without its multi-agent audit. |
+| graphify | A code graph of the project (`graphify-out/`), refreshed at the end |
 | ponytail | Keep-it-small coding discipline: no framework, one small module per tool, pure rules in tested files |
 | awesome-design-md | Token references early on (a warm neutral ramp, type-scale steps). Values only, no logos or imagery. |
 
@@ -42,7 +46,7 @@ No AI runs on the live site. The booth scores, matches, intros, roulette pairing
 | Playwright | dev only | Apache-2.0 | Screenshots, smoke tests, accessibility sweep |
 | Lighthouse | 13.8, dev only | Apache-2.0 | Performance, accessibility, best practices and SEO checks |
 | axe-core, jsQR, ical.js | test only, not shipped | MPL-2.0 / Apache-2.0 / MPL-2.0 | Accessibility rules, decoding the QR code, parsing the .ics file during verification |
-| Node.js test runner | built in | MIT | 17 unit tests |
+| Node.js test runner | built in | MIT | 18 unit tests |
 
 Hosting: Vercel, deployed from GitHub.
 

@@ -2,7 +2,7 @@
 
 | # | Item | Status | Evidence |
 |---|------|--------|----------|
-| 1 | Remove "Act" badge | DONE | Badge, hairline, initProgress and every act id/class/attribute removed; stage1.mjs finds no "Act N" on 11 pages |
+| 1 | Remove the floating section badge | DONE | Badge, hairline, initProgress and every act id/class/attribute removed; stage1.mjs finds no "Act N" on 11 pages |
 | 2 | Booth layout and states | DONE | Booth in the hero under the headline; stage1.mjs: mic run, typed score, PNG, denied state, no overlap at 1440/1024/390 (live speech transcript needs a real browser mic) |
 | 3 | /booth sub-page | DONE | Redirects to /#booth-panel (vercel.json, stub for other hosts); duplicate link removed |
 | 4 | Nav labels | DONE | Home, Speaking booth, Find a circle, College immersion, Our committee |
@@ -19,6 +19,13 @@
 | 15 | Sub-page consistency | DONE | Same nav, footer and rail; screenshots of all 10 pages; unverified testimonials hidden |
 | 16 | Copy pass | DONE | Dense paragraphs shortened, hype words cut, buttons name what happens |
 | 17 | Performance | DONE | Lighthouse mobile 88, desktop 99; accessibility 100 both; 470 KiB first load; DPR capped, 30 fps and 3D on first touch on phones |
-| 18 | impeccable audit and unslop | DONE | Removed looping orbit and hub pulse; icons beside titles; detector's remaining flags: nested cards (tool previews), heading levels (set with aria-level), intentional stage glow |
+| 18 | impeccable audit and unslop | PARTIAL | Removed looping orbit and hub pulse; icons beside titles; detector's remaining flags: nested cards (tool previews), heading levels (set with aria-level), intentional stage glow |
 | 19 | SEO | DONE | scripts/seo.mjs: unique titles and descriptions, canonicals in sitemap, social cards, JSON-LD, robots |
 | 20 | Accessibility | DONE | scripts/stage4.mjs: axe 0 violations, keyboard walk, 44px targets, 360px, reduced motion, no WebGL, motion off |
+| 23 | README.md | DONE | Written to match the built site |
+| 24 | docs/submission.md | DONE | Written to match the built site |
+| 25 | docs/tools-and-ai-disclosure.md | DONE | Written to match the built site |
+| 26 | docs/walkthrough-script.md | DONE | Written to match the built site |
+| 27 | docs/SUBMISSION-CHECKLIST.md | DONE | Written to match the built site |
+| 21 | Full verification | DONE | docs/verification/README.md; real mic and calendar import still need a person |
+| 22 | Honesty audit | DONE | Built text searched; unknowns listed in README |

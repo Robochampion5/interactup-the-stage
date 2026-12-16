@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { clamp, damp, smooth } from './util.js';
 
-// One keyframe per section (docs/design-plan.md, storyboard).
+// One keyframe per section.
 // shift: how far the subject slides off-centre (fraction of the viewport) to make room for the panel column.
 // span: half-width (world units) that must stay in frame; the camera backs off on narrow screens until it fits.
 // rise: extra travel driven by the section's own scroll progress.

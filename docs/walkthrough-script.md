@@ -1,22 +1,21 @@
-# Walkthrough video script (about 3 minutes 45 seconds)
+# Walkthrough video script (about 3 minutes 50 seconds)
 
-Record at 1440×900 in Chrome, with the microphone allowed. Start on https://interactup-the-stage.vercel.app in a fresh tab so the loading curtain plays. Before recording, pick "Student" in the "I'm a" switch.
+Record at 1440×900 in Chrome. Open https://interactup-the-stage.vercel.app in a new private window so the curtain plays and the forms are empty. Allow the microphone when asked.
 
-| Time | On screen: exact actions | Say |
+| Time | Exact clicks | Say |
 |---|---|---|
-| 0:00–0:15 | Let the curtain open. Hold on the hero. | "This is my redesign of InteractUp as a stage you use, not a site you read. One headline, one sentence, two buttons." |
-| 0:15–0:45 | Scroll down a little to the speaker booth. Press **Start 30s challenge** and speak for about 15 seconds. Point at the waveform and the rings on the 3D mic. Press **Stop and score**. | "The booth gives a random topic and 30 seconds. My voice drives the glow rings on the mic, and the transcript appears live." |
-| 0:45–1:00 | Point at the scorecard and the line saying scores are estimates. Show **Now meet someone**. Press **Share your result** and show the downloaded PNG. | "Pace, fillers, fluency and topic relevance, labelled as estimates. Then it suggests a circle and a person to talk to, and I can share the result as an image." |
-| 1:00–1:30 | Scroll to **Find your people**. Choose goal **Find a co-founder**, city **Bengaluru**, press **Show my matches**. Point at a reason line and the lit Bengaluru chip. | "Pick a background, goal and city. I get initiatives that fit and three people to meet, each with a reason. These are example profiles, labelled as such." |
-| 1:30–1:55 | Scroll to the map. Press the **Bengaluru** button above the city panel to show what runs there. Press **Show how we connect**, hover **Educator**, then **Founder**. | "Clicking a city shows what runs there. 'Show how we connect' turns the map into roles, and hovering one shows how many intros it takes to reach them." |
-| 1:55–2:25 | Scroll back to Find your people and click **Write them an intro** on a match; it opens Circle Matches. Show the recipient already chosen. Type an ask, switch the tone to **Short**, press **Copy message**. | "The intro composer drafts an editable message in three tones, with copy, LinkedIn and email." |
-| 2:25–2:50 | Scroll to the **networking card**. Type a name, hover the card so it tilts, point at the QR code, press **Download card as PNG**. | "The networking card updates as I type, and downloads with a QR code made in the browser." |
-| 2:50–3:10 | In the skill swap, tick **Coding** under teach and **Pitching** under learn; point at the lines that draw. Press **Pair two people** in coffee roulette. | "Skill swap finds two-way matches; coffee roulette pairs two backgrounds with a question and a 10-minute agenda." |
-| 3:10–3:30 | Scroll to the top and switch "I'm a" to **College or company**; the headline and buttons change. Press **Request a chapter**, type a college name in the chapter builder, point at the paper preview and the **official college collab chat** link. Scroll to the partnership brief and pick **Live project**. | "The audience switch rewrites the hero and sets up the tools. Colleges get a chapter request and companies a one-page proposal." |
-| 3:30–3:45 | Scroll to the footer and press **Turn off motion and 3D**. Show the still version and one working tool. Press Tab a few times to show the focus ring. | "Everything works without 3D, without a mic and by keyboard. Thanks for watching." |
+| 0:00–0:15 | Let the curtain open. Hold on the hero. | "My redesign of InteractUp: a stage you use. The first thing under the headline is something to do." |
+| 0:15–0:45 | Press **Start 30s challenge** and speak for about 15 seconds. Point at the waveform, the rings on the mic and the transcript. Press **Stop and score**. | "A random topic, 30 seconds, and my voice drives the rings on the mic." |
+| 0:45–1:00 | Point at the scores and the word "estimates". Press **Share your result**. | "Pace, fillers, fluency and relevance, labelled as estimates, saved as an image." |
+| 1:00–1:12 | Hover the dots on the right edge to show their names, drag the amber thumb down, then click the **Pathways** dot. | "The rail shows where I am and jumps anywhere." |
+| 1:12–1:25 | Click **Builders**, tick three boxes in "Founders: are you ready to pitch?". Change **I'm a** in the sidebar back to **Student**. | "Choosing who you are rewires the page." |
+| 1:25–1:50 | In Find your people choose **Find a co-founder** and **Bengaluru**, press **Show my matches**. Point at a reason line. | "Three initiatives and three people, each with a reason. These are example profiles, labelled." |
+| 1:50–2:15 | Press **Write an intro** on a match. Type an ask, choose **Short**, press **Copy message**. | "The composer fills in, I edit it, and copy, LinkedIn or email it." |
+| 2:15–2:35 | Click the **Meet someone** dot. Type a name in the card, hover the card, press **Download card as PNG**. | "My card updates as I type and carries a QR code to the site." |
+| 2:35–2:55 | Under **I can teach** pick **Coding**, under **I want to learn** pick **Pitching**, press **Propose a swap**. Press **Pair two people**. | "Skill swap finds two-way matches; roulette pairs two backgrounds with a 10-minute agenda." |
+| 2:55–3:10 | Click the **Live projects and map** dot. Press **Bengaluru**, then **Show how we connect**, hover **Founder**. | "What runs in a city, and how many intros it takes to reach a founder." |
+| 3:10–3:30 | Click **Colleges**. Type a college name, tick two benefits and point at the paper preview. Click **Partners**, scroll to the partnership brief, pick **Live project**. | "Colleges get a ready request; companies get a one-page brief." |
+| 3:30–3:42 | Click **Initiatives**, press **Read more** on one card, type a name, press **Download a calendar reminder**. | "Join any initiative by WhatsApp or email, with a reminder." |
+| 3:42–3:50 | Click the last dot, press **Turn off motion and 3D**. | "Everything also works without 3D, without a mic and by keyboard. Thank you." |
 
-## Before you record
-
-- Close other tabs and allow the microphone when the browser asks.
-- Clear the site's data if you have used the tools before, so the card starts empty.
-- After recording, add the video link to `docs/submission.md`.
+After recording, upload the video to the Drive folder and add its link to `docs/submission.md`.
