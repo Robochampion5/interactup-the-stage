@@ -8,8 +8,8 @@
   html #meet .bench__tabs { display: flex; gap: 4px; padding: 8px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 8px; }
   html #meet .bench__tab { flex: 0 0 auto; min-height: var(--tap); padding-inline: 14px; scroll-snap-align: center; }
 
-  /* preview first (bench.js puts it there), then the inputs */
-  #meet .bench__out { margin: 8px 8px 0; padding: 16px 8px 8px; }
+  /* card and intro: live preview first. swap and roulette: controls first (bench.js orders them) */
+  #meet .bench__out { margin: 8px; padding: 16px 8px 8px; }
   #meet .bench__in { padding: 16px 12px; }
   #meet .bench__out > .fine:empty { min-height: 0; margin-top: -12px; }
   #meet .ncard { padding: 16px; }
@@ -20,7 +20,7 @@
   /* example profiles: one compact row each */
   #meet .peers { grid-template-columns: minmax(0, 1fr); }
   #meet .peer { gap: 12px; padding: 8px 12px 8px 8px; }
-  #meet .peer b { display: inline-block; margin-bottom: 4px; padding: 0 8px; border: 1px solid rgb(255 178 63 / 0.4); border-radius: 999px; font-size: 0.75rem; line-height: 1.5; }
+  #meet .peer b { display: inline-block; margin-bottom: 4px; padding: 0 8px; border: 1px solid rgb(255 178 63 / 0.4); border-radius: 999px; font-size: 0.875rem; line-height: 1.5; }
   #meet .peer b + * { display: block; }
   #meet .peer > span { display: flex; flex-direction: column; align-items: flex-start; }
 
@@ -29,6 +29,6 @@
   #people-out .person > * { grid-column: 2; justify-self: start; }
   #people-out .person > svg { grid-column: 1; grid-row: 1 / span 3; box-sizing: border-box; width: 40px; height: 40px; padding: 9px; border: 1px solid rgb(255 178 63 / 0.5); border-radius: 50%; color: var(--tungsten); }
   #people-out .person > * { margin: 0; }
-  #people-out .person .tag { font-size: 0.75rem; }
+  #people-out .person .tag { font-size: 0.875rem; }
   #people-out .person .textlink { margin: 0; padding: 0; min-height: var(--tap); }
 }

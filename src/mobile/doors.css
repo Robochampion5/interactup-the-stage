@@ -19,6 +19,9 @@
     -webkit-mask-image: linear-gradient(to right, transparent, #000 24px, #000 calc(100% - 24px - var(--rail, 0px)), transparent calc(100% - var(--rail, 0px)));
     mask-image: linear-gradient(to right, transparent, #000 24px, #000 calc(100% - 24px - var(--rail, 0px)), transparent calc(100% - var(--rail, 0px))); }
   .sec--doors .aud-card { flex: 0 0 100%; min-width: 0; box-sizing: border-box; scroll-snap-align: center; padding: var(--m-s4) var(--m-s3); border: 1px solid var(--rigging); border-radius: 20px; background: var(--wing); }
+  /* the row is as tall as the longest card: the action sits on the floor of each, not above a hole */
+  .sec--doors .aud-card { display: flex; flex-direction: column; }
+  .sec--doors .aud-card .panel__actions { margin-top: auto; padding-top: var(--m-s3); }
   .sec--doors .aud-card .panel__title { font: 400 1.75rem/1.12 var(--marquee); }
   .sec--doors .aud-card .panel__actions a { min-height: var(--tap); }
 }

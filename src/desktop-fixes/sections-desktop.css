@@ -7,4 +7,6 @@
   #map.sec--map { margin-bottom: -10svh; }
   /* that section's empty box now reaches up over the actions: keep them clickable */
   #map #tracks { position: relative; z-index: 1; }
+  /* its heading sat at the foot of that screen, leaving half a screen of nothing above: centre it (same height, same climb) */
+  html.has-3d #initiatives .sec__title { justify-content: center; padding-block: 0 8svh; }
 }

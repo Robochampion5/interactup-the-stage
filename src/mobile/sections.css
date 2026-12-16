@@ -25,6 +25,11 @@
   .home #map .cities .city { left: var(--x); top: var(--y); transform: translate(var(--tx, -11px), -50%); visibility: visible; }
   .home #map .city { gap: 6px; font-size: 0.875rem; }
   .home #map .city__name { padding-inline: 8px; }
+  /* Mumbai and Pune dots are ~11px apart: end each button just past its dot so the two targets do not overlap */
+  .home #map [data-city='mumbai'] { --tx: calc(-100% + 4px); padding-right: 0; }
+  .home #map [data-city='mumbai'] .city__dot { margin-right: -3px; }
+  .home #map [data-city='pune'] { --tx: -4px; padding-left: 0; }
+  .home #map [data-city='pune'] .city__dot { margin-left: -3px; }
   .home #map .map__controls { justify-items: stretch; }
   .home #map .map__controls .seg { justify-self: start; }
   .home #map .map__controls .map__tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }

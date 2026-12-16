@@ -346,7 +346,8 @@ function fitClamp(p) {
   p._more = btn;
 }
 function initClamp() {
-  const ro = new ResizeObserver((entries) => entries.forEach((e) => { if (e.target.clientWidth) fitClamp(e.target); }));
+  // next frame: adding the button resizes the card, which inside the callback raises a ResizeObserver loop error
+  const ro = new ResizeObserver((entries) => requestAnimationFrame(() => entries.forEach((e) => { if (e.target.clientWidth) fitClamp(e.target); })));
   document.querySelectorAll(CLAMP).forEach((p) => ro.observe(p));
   document.fonts?.ready.then(() => document.querySelectorAll(CLAMP).forEach(fitClamp)); // web fonts change line counts
 }
