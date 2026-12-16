@@ -81,7 +81,7 @@
 .lightbox { border: 1px solid var(--rigging); border-radius: 20px; background: var(--wing); padding: 16px; max-width: min(92vw, 720px); }
 .lightbox::backdrop { background: rgb(8 6 5 / 0.85); }
 .lightbox form { display: flex; justify-content: flex-end; margin-bottom: 12px; }
-.lightbox img { max-height: 75vh; margin: 0 auto; }
+.lightbox img { max-height: 75svh; margin: 0 auto; }
 .sec__body .deck > :is(#quiz, #posts).panel { grid-column: 1 / -1; }
 .arena__streak .num { font: 800 3rem/1 var(--display); }
 @media (min-width: 1200px) {

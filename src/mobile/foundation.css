@@ -1,0 +1,12 @@
+/* Shared phone tokens and page frame. Owners build on these; do not redefine them. */
+@media (max-width: 760px) {
+  :root { --bar-h: 56px; --pad: 16px; --tap: 44px; --m-s1: 8px; --m-s2: 12px; --m-s3: 16px; --m-s4: 24px; --m-s5: 32px; }
+  /* one colour from the status bar to the home indicator */
+  html, body, #stage { background-color: var(--ink); }
+  .bar { padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left); }
+  .bar::before { background: var(--ink); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  :where(main) :is([id], [data-rail]), #portal { scroll-margin-top: calc(var(--bar-h) + env(safe-area-inset-top) + 8px); }
+  .footer { padding-bottom: env(safe-area-inset-bottom); margin-bottom: 0; }
+  /* sections are as tall as what is in them: no screen-height voids. The hero sets its own height (hero.css) */
+  html body :is(#main, main) .sec:not(.sec--hero) :is(.sec__pin, .sec__title) { height: auto; min-height: 0; }
+}
