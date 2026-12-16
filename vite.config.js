@@ -1,5 +1,20 @@
 import { readFileSync } from 'node:fs';
 import { defineConfig } from 'vite';
+import { SITE_URL } from './src/site-url.js';
+
+// sitemap.xml and robots.txt come from the same constant as the pages, so no file holds a second domain.
+const PAGES = ['index', 'immersion', 'gallery', 'streak', 'matchmaker', 'announcements', 'committee', 'startup', 'nutrients', 'impact'];
+function seoFiles() {
+  return {
+    name: 'seo-files',
+    generateBundle() {
+      const today = new Date().toISOString().slice(0, 10);
+      const urls = PAGES.map((p) => `  <url><loc>${SITE_URL}${p === 'index' ? '/' : `/${p}`}</loc><lastmod>${today}</lastmod></url>`).join('\n');
+      this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n` });
+      this.emitFile({ type: 'asset', fileName: 'robots.txt', source: `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n` });
+    },
+  };
+}
 
 // Fills <!-- @name --> markers in index.html from data/site.json via src/render.js,
 // so content ships as static HTML (SEO, no-3D path) while the JSON stays the one source.
@@ -40,9 +55,7 @@ function siteContent() {
         if (!R[name]) throw new Error(`render.js has no export "${name}"`);
         return R[name](site);
       });
-      // the share image must exist where the page is served: on Vercel that is its production address
-      const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-      if (host) html = html.replace('https://interactup.in/og.jpg', `https://${host}/og.jpg`);
+      html = html.replaceAll('{{SITE_URL}}', SITE_URL);
       // a page that opts out of indexing (404) keeps only its own robots tag
       if (html.includes('name="robots" content="noindex"')) html = html.replace(/\s*<meta name="robots" content="index[^"]*" \/>/, '');
       return levelHeadings(breadcrumbs(cleanLinks(html)));
@@ -54,7 +67,7 @@ function siteContent() {
 }
 
 export default defineConfig({
-  plugins: [siteContent()],
+  plugins: [siteContent(), seoFiles()],
   build: {
     target: 'es2022',
     chunkSizeWarningLimit: 700,

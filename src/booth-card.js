@@ -1,3 +1,4 @@
+import { SITE_URL } from './site-url.js';
 // The shareable result card. Loaded only when someone asks for it (see booth.js).
 const INK = '#0F0C0A', WING = '#1C1714', RIG = '#3B322B', DUST = '#A89C8F', HOUSE = '#F4ECE1', GOLD = '#FFB23F';
 const DISPLAY = '"Big Shoulders Display Variable", sans-serif', TEXT = '"Hanken Grotesk Variable", sans-serif';
@@ -38,7 +39,7 @@ export async function downloadCard(r, typed, topic) {
     write(k, x + 150, 1155, `500 28px ${TEXT}`, DUST, 260);
   });
   write('Scores are estimates from a browser transcript.', 540, 1255, `400 26px ${TEXT}`, DUST);
-  write('Try it at interactup.in', 540, 1300, `600 32px ${TEXT}`, HOUSE);
+  write('Try it at ' + SITE_URL.replace(/^https:\/\//, ''), 540, 1300, `600 32px ${TEXT}`, HOUSE);
 
   const a = document.createElement('a');
   a.download = 'interactup-booth-result.png';

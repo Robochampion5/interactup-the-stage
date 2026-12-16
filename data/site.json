@@ -1,12 +1,12 @@
 {
-  "_readme": "Single source of truth. Copied from the live www.interactup.in (index.html, app.js defaults, immersion.html) on 16 Dec 2026. `_from` on each block names the live view it came from. Values starting with [confirm are placeholders and never render. Excluded on purpose: team login, member portal, master admin console, demerit and warning tooling, accountability policy, leaderboard, the randomised 'active peers online' directory, click sounds and the theme toggle.",
+  "_readme": "Single source of truth. Copied from the earlier live site (index.html, app.js defaults, immersion.html) on 16 Dec 2026. `_from` on each block names the live view it came from. Values starting with [confirm are placeholders and never render. Excluded on purpose: team login, member portal, master admin console, demerit and warning tooling, accountability policy, leaderboard, the randomised 'active peers online' directory, click sounds and the theme toggle.",
   "org": {
     "name": "InteractUp",
     "tagline": "Accelerating Potential",
     "motto": "You don't have to be great to start, but you have to start to be great.",
     "description": "Free public speaking, debate and leadership community. Small-group practice and live projects.",
     "about": "A global community of student builders and creative minds.",
-    "url": "https://interactup.in",
+    "url": "{{SITE_URL}}",
     "members": "[confirm] 6,000+",
     "campuses": "[confirm] 45+",
     "founded": "[confirm: founding year]",
