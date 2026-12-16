@@ -1,10 +1,66 @@
 /* speaking booth and hero actions */
 
-/* one dominant action: the booth's start button. The hero CTAs step back (ui.js re-renders them per audience, so this is CSS). */
-#booth-start { flex: 1 0 100%; min-height: 56px; font-size: 1.125rem; }
+/* one dominant action: the round record button. The hero CTAs step back (ui.js re-renders them per audience, so this is CSS). */
+.booth { container: booth / inline-size; }
+.booth__stage { display: grid; justify-items: center; gap: 16px; margin-top: 16px; }
+.booth__stage .booth__topic { justify-self: stretch; margin-top: 0; }
+.home .booth .booth__topic { margin-top: 0; }
+.booth .booth__topic-text { font-size: clamp(1.75rem, 8cqi, 2.375rem); line-height: 1.08; margin-top: 4px; }
+.booth__rec { --level: 0; position: relative; isolation: isolate; width: 160px; height: 160px; flex: none; }
+.booth__rec::before { content: ''; position: absolute; inset: -20px; z-index: -1; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgb(255 178 63 / 0.6) 55%, transparent); opacity: var(--level); transform: scale(calc(0.9 + var(--level) * 0.2)); transition: opacity 120ms linear, transform 120ms linear; }
+.booth__ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); fill: none; stroke-width: 3.5; }
+.booth__ring circle { stroke: var(--rigging); }
+.booth__ring .booth__ring-left { stroke: var(--tungsten); stroke-dasharray: 100; stroke-linecap: round; opacity: 0; }
+.is-live .booth__ring-left { opacity: 1; }
+#booth-start { position: absolute; inset: 12px; min-height: 0; padding: 12px; border-radius: 50%; flex-direction: column; justify-content: center; align-items: center; gap: 6px; text-align: center; white-space: normal; font-size: 1rem; line-height: 1.2; }
+#booth-start:focus-visible { border-radius: 50%; outline-offset: 10px; }
+.booth__rec .booth__timer { position: absolute; inset: 12px; display: none; place-content: center; grid-auto-flow: column; align-items: baseline; margin: 0; border-radius: 50%; background: var(--wing); }
+.booth__rec.is-live .booth__timer { display: grid; }
+@container booth (min-width: 440px) {
+  .booth__stage { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 24px; }
+  .booth .booth__topic-text { font-size: clamp(1.5rem, 5cqi, 2rem); }
+}
+.booth__live { grid-template-columns: minmax(0, 1fr); }
+.booth__wave { display: block; height: 72px; }
+.booth__actions { justify-content: center; }
 #booth-type { color: var(--dust); font-size: 0.875rem; margin-inline: auto; }
 #booth-type:hover { color: var(--house); }
 #hero-ctas .btn { background: transparent; color: var(--house); border-color: rgb(244 236 225 / 0.32); }
 #hero-ctas .btn:hover { background: rgb(244 236 225 / 0.06); border-color: var(--house); }
 #hero-ctas .btn ~ .btn { padding: 0; border: 0; border-radius: 4px; background: none; font-weight: 500; font-size: 0.9375rem; text-decoration: underline; text-decoration-color: rgb(244 236 225 / 0.35); text-underline-offset: 4px; }
 #hero-ctas .btn ~ .btn:hover { text-decoration-color: var(--tungsten); transform: none; }
+
+/* result scorecard */
+.score__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.score__badge { font: 500 0.8125rem var(--mono); color: var(--tungsten); border: 1px solid rgb(255 178 63 / 0.45); border-radius: 999px; padding: 4px 12px; }
+#booth-result .score { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
+#booth-result .score > div { display: flex; flex-direction: column; justify-content: space-between; gap: 4px; padding: 12px; border-radius: 12px; background: var(--ink); border: 1px solid var(--rigging); }
+#booth-result .score dd { margin: 0; }
+#booth-result .score > .score__dial { grid-column: 1 / -1; justify-self: center; position: relative; width: 184px; height: 184px; padding: 0; border: 0; background: none; justify-content: center; align-items: center; gap: 0; }
+.score__dial svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); fill: none; stroke-width: 7; }
+.score__dial circle { stroke: var(--rigging); }
+.score__dial circle + circle { stroke: var(--tungsten); stroke-linecap: round; stroke-dasharray: var(--score) 100; animation: dial 900ms var(--ease); }
+.score__dial[style="--score:0"] circle + circle { display: none; }
+@keyframes dial { from { stroke-dasharray: 0 100; } }
+.score__dial dt { order: 1; }
+.score__dial dd { position: relative; }
+#booth-result .score__dial dd { font-size: 4rem; }
+@container booth (min-width: 440px) {
+  #booth-result .score { grid-template-columns: auto minmax(0, 1fr); }
+  #booth-result .score > .score__dial { grid-column: 1; grid-row: 1 / span 3; align-self: center; margin-right: 12px; }
+  #booth-result .score > div:not(.score__dial) { flex-direction: row; align-items: center; }
+}
+.score__heard { margin-top: 16px; }
+.score__chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 8px 0 0; }
+.score__chips li { font-size: 0.875rem; border: 1px solid var(--rigging); border-radius: 999px; padding: 4px 12px; }
+.score__chips span { color: var(--tungsten); font-weight: 600; }
+.score__said summary { line-height: 44px; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) {
+  .booth__rec::before { transform: none; transition: none; }
+  .is-live::before { opacity: 0.35; }
+  .score__dial circle + circle { animation: none; }
+}
+html.still .booth__rec::before { transform: none; transition: none; opacity: 0.35; }
+html.still .booth__rec:not(.is-live)::before { opacity: 0; }
+html.still .score__dial circle + circle { animation: none; }
