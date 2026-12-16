@@ -1,1 +1,37 @@
 /* C9: sub-page consistency, group 2; scope rules with body[data-page="..."] */
+
+/* committee + gallery: lit bands alternate with dark, as on home (the application forms are lit there too) */
+body[data-page="committee.html"] #portal,
+body[data-page="gallery.html"] #portal { background: radial-gradient(ellipse 60% 320px at 50% 0, rgb(255 178 63 / 0.14), transparent), var(--lit); }
+body[data-page="committee.html"] #members { background: var(--lit); box-shadow: 0 0 0 100vmax var(--lit); clip-path: inset(0 -100vmax); padding-block: 72px; }
+body[data-page="committee.html"] .deck { row-gap: 72px; }
+
+/* member captions sit under the photo, so they never cover a face or spill out of a narrow card */
+body[data-page="committee.html"] .deck .members { margin-top: 24px; }
+body[data-page="committee.html"] .deck .members figure { display: flex; flex-direction: column; }
+body[data-page="committee.html"] .deck .members :is(img, .member__mono) { height: auto; }
+body[data-page="committee.html"] .deck .members figcaption { position: static; flex: 1; padding: 12px; background: none; text-shadow: none; }
+@media (min-width: 900px) {
+  /* the two office bearers are wide enough to keep the caption on the photo */
+  body[data-page="committee.html"] .deck .members li:nth-child(-n + 2) figcaption { position: absolute; padding: 56px 16px 16px; background: linear-gradient(transparent, rgb(15 12 10 / 0.88) 45%, var(--ink)); }
+}
+@media (max-width: 599px) {
+  body[data-page="committee.html"] .deck .members figcaption p { overflow-wrap: anywhere; }
+}
+/* two columns: the offer letter takes the full row, so seven benefits leave no orphan */
+@media (min-width: 600px) and (max-width: 1199px) {
+  body[data-page="committee.html"] .deck #benefits .rows { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body[data-page="committee.html"] .deck #benefits .rows > li:first-child { grid-column: 1 / -1; }
+}
+
+/* no eyebrow labels, as on home: the title, body and note under each say the same */
+body[data-page="committee.html"] #benefits .rows .tag,
+body[data-page="gallery.html"] .deck .gallery .tag { display: none; }
+/* without the label row the title sits beside the icon, so the body has to start below it */
+body[data-page="committee.html"] .deck #benefits .rows h4 { min-height: 40px; }
+
+/* the still version has no 3D stage to show, so the title takes only its own height */
+html.no-3d body[data-page="committee.html"] :is(.sec__pin, .sec__title),
+html.no-3d body[data-page="gallery.html"] :is(.sec__pin, .sec__title) { min-height: 0; }
+html.no-3d body[data-page="committee.html"] .sec__title,
+html.no-3d body[data-page="gallery.html"] .sec__title { padding: 120px 0 56px; }
