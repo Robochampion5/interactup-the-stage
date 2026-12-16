@@ -67,6 +67,7 @@ const ok = (name) => console.log(`ok  ${name}`);
     await p2.click('#booth-stop');
     await p2.waitForSelector('#booth-result .score');
     assert.match(await p2.textContent('#booth-result'), /estimates/);
+    assert.match(await p2.textContent('#booth-result .meet'), /Now meet someone/);
     const [file] = await Promise.all([p2.waitForEvent('download'), p2.click('[data-share]')]);
     assert.equal(file.suggestedFilename(), 'interactup-booth-result.png');
     await denied.close();
@@ -118,6 +119,12 @@ const ok = (name) => console.log(`ok  ${name}`);
   assert.equal(await page.locator('.swap__match').count(), 1);
   assert.equal(await page.locator('.swap__match .swap__line').count(), 2);
   ok('skill swap: two-way match with connection lines');
+
+  await page.click('#spin');
+  const [sa, sb] = [await page.textContent('#seat-a'), await page.textContent('#seat-b')];
+  assert.notEqual(sa.toLowerCase(), sb.toLowerCase());
+  assert.equal(await page.locator('.agenda li').count(), 4);
+  ok('coffee roulette: two different backgrounds, prompt, agenda');
 
   // filters, tenure tabs, lightbox
   await page.goto(url + 'index.html');

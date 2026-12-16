@@ -2603,6 +2603,47 @@
       "copied": "Swap message copied to your clipboard.",
       "copyFail": "Copy did not work in this browser.",
       "message": "Hi there,\n\nI found you through InteractUp. I'd like to propose a skill swap: I can teach you {gives}, and I'd love to learn {takes} from you. One 45-minute session each, online or in person?\n\nThanks"
+    },
+    "roulette": {
+      "eyebrow": "Coffee roulette",
+      "title": "Pair two people who would never otherwise meet",
+      "sub": "Spin to pair two backgrounds at random. You get a question to open with and a 10-minute agenda. Use it for a real coffee chat or a breakout room.",
+      "spin": "Pair two people",
+      "respin": "Pair again",
+      "meets": "meets",
+      "prompt": "Open with",
+      "agenda": "10-minute agenda",
+      "copy": "Copy the pairing",
+      "copied": "Pairing copied to your clipboard.",
+      "copyFail": "Copy did not work in this browser."
+    },
+    "meet": {
+      "title": "Now meet someone",
+      "circle": "Join this circle",
+      "partner": "Talk to",
+      "intro": "Write them an intro",
+      "rules": [
+        {
+          "when": "fluency",
+          "below": 50,
+          "circle": "fluency-weekend",
+          "bg": "educator",
+          "why": "Fillers and pace improve fastest with weekly reps and someone who coaches speakers."
+        },
+        {
+          "when": "relevance",
+          "below": 50,
+          "circle": "core-community",
+          "bg": "student",
+          "why": "Practise staying on topic with a peer: one gives a topic, the other answers in 30 seconds."
+        },
+        {
+          "when": "always",
+          "circle": "inspiretalk",
+          "bg": "founder",
+          "why": "Your answer held together. Test it on a founder, who will push back like an investor would."
+        }
+      ]
     }
   }
 }

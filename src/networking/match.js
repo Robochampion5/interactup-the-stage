@@ -46,3 +46,6 @@ export function skillSwaps(profiles, { teach, learn }) {
 
 /** Fills {to} {me} {ask} {interest} {name}; a blank field keeps a readable placeholder. */
 export const fillTemplate = (text, v) => text.replace(/\{(\w+)\}/g, (m, k) => (v[k] || '').trim() || `[${k}]`);
+
+/** After a booth round: which circle to join and which kind of person to talk to next. */
+export const meetNext = (meet, score) => meet.rules.find((r) => r.when === 'always' || score[r.when] < r.below);

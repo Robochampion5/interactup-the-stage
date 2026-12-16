@@ -42,3 +42,10 @@ test('every profile uses known backgrounds, cities, goals and skills', () => {
 test('templates fill and keep blanks visible', () => {
   assert.equal(fillTemplate('Hi {to}, {ask}', { to: 'Asha', ask: '' }), 'Hi Asha, [ask]');
 });
+
+test('booth → meet next: weakest score decides, a clean round goes to a founder', async () => {
+  const { meetNext } = await import('./match.js');
+  assert.equal(meetNext(net.meet, { fluency: 30, relevance: 90 }).circle, 'fluency-weekend');
+  assert.equal(meetNext(net.meet, { fluency: 80, relevance: 20 }).bg, 'student');
+  assert.equal(meetNext(net.meet, { fluency: 80, relevance: 80 }).bg, 'founder');
+});

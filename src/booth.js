@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { scoreTalk } from './logic.js';
+import { meetNext } from './networking/match.js';
 import { esc } from './render.js';
 import { set } from './state.js';
 
@@ -141,13 +142,13 @@ export function initBooth(site) {
       return;
     }
     const text = finished.mode === 'typed' ? el.typed.value : spoken;
-    render(scoreTalk({ text, seconds, topic: topics[topicIdx], fillers }), finished.mode === 'typed', text);
+    render(scoreTalk({ text, seconds, topic: topics[topicIdx], fillers, typed: finished.mode === 'typed' }), finished.mode === 'typed', text);
   }
 
   function showTypedScore(seconds, spokenPace) {
     el.result.hidden = false;
     el.result.innerHTML = '<button type="button" class="btn btn--ghost" id="score-typed">Score what I typed</button>';
-    $('score-typed').addEventListener('click', () => render(scoreTalk({ text: el.typed.value, seconds, topic: topics[topicIdx], fillers }), !spokenPace, el.typed.value));
+    $('score-typed').addEventListener('click', () => render(scoreTalk({ text: el.typed.value, seconds, topic: topics[topicIdx], fillers, typed: !spokenPace }), !spokenPace, el.typed.value));
     el.typed.focus();
   }
 
@@ -168,6 +169,7 @@ export function initBooth(site) {
       ${typed ? '<p class="fine">Pace is not measured when you type.</p>' : ''}
       ${text?.trim() ? `<details class="score__said"><summary>Captured speech</summary><p>${esc(text.trim())}</p></details>` : ''}
       <ul class="ticks score__tips">${r.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+      ${meetPanel(site, r)}
       <p class="panel__actions"><button type="button" class="btn" data-share>Share your result</button><a class="btn btn--ghost" href="${esc(site.links.whatsappShareGroup)}" target="_blank" rel="noopener">Share on WhatsApp</a><button type="button" class="textlink" data-again>Try again</button></p>`;
     el.result.querySelector('[data-share]').addEventListener('click', () => downloadCard(r, typed, topics[topicIdx].text));
     el.result.querySelector('[data-again]').addEventListener('click', () => { el.result.hidden = true; el.newTopic.click(); el.start.focus(); });
@@ -211,4 +213,14 @@ function wrap(g, text, x, y, max, lh, lines) {
   }
   out.push(line);
   out.slice(0, lines).forEach((l, i) => g.fillText(i === lines - 1 && out.length > lines ? `${l}…` : l, x, y + i * lh));
+}
+
+/** "Now meet someone": the circle and the kind of person that fit this round's weakest score. */
+function meetPanel(site, r) {
+  const n = site.network, m = n.meet, next = meetNext(m, r);
+  const circle = site.programme.items.find((i) => i.id === next.circle), bg = n.backgrounds.find((b) => b.id === next.bg);
+  const person = n.profiles.find((p) => p.bg === next.bg);
+  return `<div class="meet"><h3 class="label">${esc(m.title)}</h3><p>${esc(next.why)}</p>
+    <ul class="meet__steps"><li><span class="label">${esc(m.circle)}</span><a class="textlink" href="/#init-${circle.id}">${esc(circle.name)}</a></li>
+    <li><span class="label">${esc(m.partner)}</span><span>${esc(bg.label)}</span> <a class="textlink" href="/matchmaker?to=${person.id}#intro">${esc(m.intro)}</a></li></ul></div>`;
 }

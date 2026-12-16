@@ -67,3 +67,10 @@ test('data: quiz targets exist; every renderer is placeholder-free', () => {
     assert.ok(!String(fn(site)).includes('[confirm'), `${name} leaks a [confirm] placeholder`);
   }
 });
+
+test('typed answers: no pace penalty or pace tip', () => {
+  const topic = { keywords: ['festival'] };
+  const r = scoreTalk({ text: 'My hometown deserves a festival because the food and the people celebrate everything together every single year.', seconds: 1, topic, fillers: ['um'], typed: true });
+  assert.ok(!r.tips.some((t) => /rushing|gaps/.test(t)));
+  assert.ok(r.fluency > 60);
+});

@@ -379,3 +379,11 @@ export const swapTool = (s) => {
   <div class="swap__out" id="swap-out" aria-live="polite"><p class="fine">${esc(t.hint)}</p></div>
   <p class="fine" id="swap-status" role="status"></p>`;
 };
+export const rouletteTool = (s) => {
+  const t = s.network.roulette;
+  return `<p class="eyebrow">${esc(t.eyebrow)}</p><h2 class="panel__title" id="h-roulette">${esc(t.title)}</h2><p class="panel__sub">${esc(t.sub)}</p>
+  <div class="roulette__pair" aria-hidden="true"><span class="roulette__seat" id="seat-a">?</span><span class="roulette__meets">${esc(t.meets)}</span><span class="roulette__seat" id="seat-b">?</span></div>
+  <p class="panel__actions"><button type="button" class="btn" id="spin">${esc(t.spin)}</button><button type="button" class="btn btn--ghost" id="spin-copy" hidden>${esc(t.copy)}</button></p>
+  <div id="roulette-out" aria-live="polite"></div>
+  <p class="fine" id="roulette-status" role="status"></p>`;
+};

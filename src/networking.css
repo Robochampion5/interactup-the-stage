@@ -73,3 +73,19 @@
 @media (prefers-reduced-motion: no-preference) { .swap__line { animation: draw 600ms var(--ease) both; } .swap__match:nth-child(2) .swap__line { animation-delay: 80ms; } }
 @keyframes draw { from { transform: scaleX(0); } }
 .chip.is-lit { border-color: var(--tungsten); background: var(--tungsten-wash); color: var(--house); }
+
+/* coffee roulette */
+.roulette__pair { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 24px; perspective: 600px; }
+.roulette__seat { min-width: 12ch; padding: 14px 20px; border: 1px solid var(--tungsten); border-radius: 14px; background: var(--tungsten-wash); font: 800 1.5rem/1.1 var(--display); color: var(--house); text-align: center; }
+.roulette__meets { font: italic 340 1.125rem/1 var(--serif); color: var(--dust); }
+#roulette-out { display: grid; gap: 10px; margin-top: 20px; }
+#roulette-out:empty { display: none; }
+.roulette__prompt { font: 600 1.25rem/1.35 var(--text); color: var(--house); }
+.agenda { display: grid; gap: 8px; }
+.agenda li { display: grid; grid-template-columns: 9ch 1fr; gap: 12px; color: var(--house); }
+.agenda li span { font: 500 0.8125rem/1.5 'DM Mono', monospace; color: var(--tungsten); }
+
+/* booth → meet someone */
+.meet { margin-top: 20px; padding: 20px; border: 1px solid rgb(255 178 63 / 0.4); border-radius: 16px; background: var(--tungsten-wash); display: grid; gap: 10px; }
+.meet__steps { display: grid; gap: 8px; }
+.meet__steps li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }

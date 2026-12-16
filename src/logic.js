@@ -9,7 +9,7 @@ export const words = (text) => (text.toLowerCase().match(/[a-z0-9']+/g) || []);
  * Booth scorecard. Every number is an estimate from a browser transcript:
  * pace and fillers are counted; fluency and relevance are heuristics.
  */
-export function scoreTalk({ text, seconds, topic, fillers }) {
+export function scoreTalk({ text, seconds, topic, fillers, typed = false }) {
   const w = words(text);
   const n = w.length;
   const joined = ` ${w.join(' ')} `;
@@ -24,7 +24,8 @@ export function scoreTalk({ text, seconds, topic, fillers }) {
 
   const mins = Math.max(seconds, 1) / 60;
   const wpm = Math.round(n / mins);
-  const pacePenalty = wpm < 110 ? (110 - wpm) * 0.4 : wpm > 165 ? (wpm - 165) * 0.5 : 0;
+  // typed answers have no real pace, so pace neither costs points nor earns a tip
+  const pacePenalty = typed ? 0 : wpm < 110 ? (110 - wpm) * 0.4 : wpm > 165 ? (wpm - 165) * 0.5 : 0;
   const shortPenalty = n < 20 ? (20 - n) * 2.5 : 0;
   const fluency = n ? Math.round(clamp(100 - (fillerCount / n) * 300 - repeats * 4 - Math.min(pacePenalty, 40) - shortPenalty, 0, 100)) : 0;
 
@@ -36,7 +37,7 @@ export function scoreTalk({ text, seconds, topic, fillers }) {
   if (!n) tips.push('We heard nothing. Check your mic, or type what you would say.');
   else {
     if (fillerCount >= 2) tips.push(`Swap "${Object.keys(fillerWords)[0]}" for a one-beat pause. Silence sounds more confident than filler.`);
-    if (wpm > 165) tips.push('You are rushing. Aim for about 130 words a minute.');
+    if (typed) { /* no pace advice */ } else if (wpm > 165) tips.push('You are rushing. Aim for about 130 words a minute.');
     else if (wpm < 100) tips.push('Long gaps. Try opening with one sentence you have ready: "Here is what I think about…"');
     if (relevance < 50) tips.push('Name the topic in your first sentence so listeners know where you are going.');
     if (!tips.length) tips.push('Clean round. Next time, end on one line people will remember.');
