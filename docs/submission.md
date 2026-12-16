@@ -63,7 +63,7 @@ The "I'm a" switch sits in the navigation. It changes the hero headline and butt
 
 - Every tool works by keyboard, the table's tabs move with the arrow keys, results are announced through live regions, and focus is always visible.
 - axe-core reports no WCAG 2.1 A/AA violations on any page at 360 px with reduced motion. Press targets are 44 px.
-- Lighthouse on the live home page: performance 98 on mobile and 97 on desktop, and 100 for accessibility, best practices and SEO. First load is 339 KiB on mobile and 484 KiB on desktop.
+- Lighthouse on the live home page: performance 98 on mobile and 100 on desktop, and 100 for accessibility, best practices and SEO. First load is 339 KiB on mobile and 484 KiB on desktop.
 - Not tested: a real phone, a real microphone, a screen reader, Firefox.
 
 ## Challenges

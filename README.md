@@ -89,9 +89,9 @@ Lighthouse 12 on the live site, 16 Dec 2026:
 
 | Page | Mobile perf | Desktop perf | Accessibility, best practices, SEO | First load (mobile / desktop) |
 |---|---|---|---|---|
-| Home | 98 | 97 | 100 | 339 / 484 KiB |
-| Find a circle | 99 | 100 | 100 | 290 / 435 KiB |
-| Immersion | 100 | 100 | 100 | 377 / 522 KiB |
+| Home | 98 | 100 | 100 | 339 / 484 KiB |
+| Find a circle | 100 | 100 | 100 | 290 / 435 KiB |
+| Immersion | 99 | 100 | 100 | 377 / 522 KiB |
 | Gallery | 100 | 98 | 100 | 510 / 1,168 KiB |
 
 The whole `dist/` folder is about 77 MB, almost all of it gallery videos, which download only when played. These are lab scores; no real phone has been tested.

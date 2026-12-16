@@ -21,7 +21,7 @@
 | 14 | Map and network view | PASS | All city labels on desktop; list without 3D. On phones use the city buttons: 3D labels sit behind the text | Kolkata label; list fallback |
 | 15 | Sub-pages consistent | PASS | Same nav, footer and page rail on 10 pages (live check) | |
 | 16 | Copy | PASS | Reviewed long strings and buttons | Shortened |
-| 17 | Performance | PASS | Lighthouse 97 to 100 on live, desktop and mobile | One shared loop |
+| 17 | Performance | PASS | Lighthouse 98 to 100 on live, desktop and mobile | One shared loop |
 | 18 | impeccable and unslop | PARTIAL | Detector still reports the active-tab amber bar and the card\'s inner light (both asked for), the card inside the preview, corner icons, and heading tags (levels set with aria-level) | Contrast, side stripe, numbered labels, glow |
 | 19 | SEO | PASS | seo.mjs; Lighthouse SEO 100. Canonicals point to interactup.in on purpose | |
 | 20 | Accessibility | PASS | axe 0 violations, keyboard walk, 360px, no WebGL, motion off, reduced motion | Safari menu height; rail thumb |
