@@ -5,9 +5,9 @@
   .home .hero .col { display: flex; flex-direction: column; min-height: calc(100svh - var(--bar-h) - env(safe-area-inset-top) - 16px); }
   .home .hero h1 { margin: 0; font-size: clamp(1.125rem, 5.6vw, 1.75rem); line-height: 1.15; }
   .home .hero .h1__second { display: block; }
-  .home .hero__mic { flex: 1 0 64px; height: auto; margin: 0; }
+  .home .hero__mic { flex: 999 1 64px; max-height: 38svh; height: auto; margin: 0; }
 
-  .home .booth { margin: 0; padding: 12px 16px; }
+  .home .booth { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; margin: 0; padding: 12px 16px; }
   .home .booth .panel__h { font-size: 1.125rem; }
   .home .booth .panel__h + .fine { display: none; }
   .home .booth__stage { gap: 4px; margin-top: 4px; }
@@ -26,4 +26,25 @@
   .home .sec--hero .sec__body { position: relative; background: var(--ink); box-shadow: 0 0 0 100vmax var(--ink); clip-path: inset(0 -100vmax); padding-block: var(--m-s4) var(--m-s5); }
   .home .sec--hero .deck #hero-ctas { margin-top: var(--m-s3); }
   .home #stage.is-inhero { position: absolute; bottom: auto; height: 100dvh; }
+}
+/* a phone on its side is wider than 760px: headline and mic on the left, a compact booth on the right, all on one screen */
+@media (max-width: 1023px) and (max-height: 500px) and (orientation: landscape) {
+  .home .hero { min-height: 0; align-items: flex-start; padding: calc(var(--bar-h) + env(safe-area-inset-top) + 8px) 0 8px; }
+  .home .hero .col { display: grid; width: 100%; max-width: none; min-height: 0; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: auto 1fr; column-gap: 20px; align-content: start; }
+  .home .hero .col > * { grid-column: 2; }
+  .home .hero .col > h1 { grid-column: 1; grid-row: 1; margin: 0; font-size: clamp(1.125rem, 2.7vw, 1.5rem); line-height: 1.15; }
+  .home .hero .col > .hero__mic { display: block; grid-column: 1; grid-row: 2; height: auto; min-height: 0; margin: 0; }
+  .home .hero .col > .booth { grid-row: 1 / span 2; margin: 0; padding: 8px 16px; }
+  .home .booth .panel__h { font-size: 1.125rem; }
+  .home .booth .panel__h + .fine { display: none; }
+  .home .booth__stage { grid-template-columns: minmax(0, 1fr) auto; gap: 16px; margin-top: 4px; }
+  .home .booth .booth__topic { margin: 0; }
+  .home .booth .booth__topic-text { font-size: 1.25rem; line-height: 1.2; }
+  .home :is(#new-topic, #booth-type) { display: inline-flex; align-items: center; min-height: 44px; }
+  .home .booth__rec { width: 112px; height: 112px; }
+  .home .booth__rec::before { inset: -8px; }
+  .home #booth-start { inset: 8px; padding: 4px; gap: 2px; font-size: 0.8125rem; }
+  .home .booth__rec .booth__timer { inset: 8px; }
+  .home .booth__actions { margin-top: 4px; }
+  .home .booth > .fine:last-child { margin: 0; font-size: 0.75rem; line-height: 1.35; text-align: center; }
 }
