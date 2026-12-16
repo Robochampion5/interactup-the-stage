@@ -1,3 +1,10 @@
 /* Laptop fix H: the live-projects section. */
 @media (min-width: 761px) {
+  #map.sec--map .sec__body { padding-bottom: 24px; }
+}
+/* from 1200px the next section opens on an empty screen: borrow some of it (its height and camera travel are unchanged) */
+@media (min-width: 1200px) {
+  #map.sec--map { margin-bottom: -10svh; }
+  /* that section's empty box now reaches up over the actions: keep them clickable */
+  #map #tracks { position: relative; z-index: 1; }
 }

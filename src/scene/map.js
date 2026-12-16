@@ -88,14 +88,16 @@ export function buildMap({ scene, site, state, canvas }) {
     const x = Math.min(...xs), y = Math.min(...ys), bw = Math.max(...xs) - x, bh = Math.max(...ys) - y;
     return { cx: x + bw / 2, cy: y + bh / 2, bw, bh };
   };
-  const fit = (camera) => {
+  // desktop home only: the map scrolls away with its box instead of sticking to the top, under the track text
+  const home = container?.closest('#map'), wide = matchMedia('(min-width: 761px)');
+  const fit = (camera, ride) => {
     const box = container.getBoundingClientRect(), view = canvas.getBoundingClientRect();
     const w = canvas.clientWidth, h = canvas.clientHeight;
     // left labels (Mumbai) need room; the other side only needs the dot's margin
     const padL = Math.min(96, box.width * 0.27), padR = Math.min(64, box.width * 0.05);
     const roomW = box.width - padL - padR, roomH = box.height - 72;
     if (roomW <= 0 || roomH <= 0) return;
-    const x = box.left - view.left + padL + roomW / 2, y = Math.max(h * 0.05, box.top - view.top + box.height / 2 + 12);
+    const x = box.left - view.left + padL + roomW / 2, mid = box.top - view.top + box.height / 2 + 12, y = ride ? mid : Math.max(h * 0.05, mid);
     camera.updateMatrixWorld();
     for (let i = 0; i < 3; i++) {
       const size = bounds(camera, w, h);
@@ -110,7 +112,10 @@ export function buildMap({ scene, site, state, canvas }) {
       const m = f + local(3) * 0.8;
       // full fit on this section, easing back to the true size for campus and partners
       const on = container && f > 2.1 && f < 4;
-      if (on) fit(camera);
+      // once the section is past, the campus and partner flights get the map back as before
+      const ride = !!home && wide.matches && home.getBoundingClientRect().bottom > 0;
+      const fade = ride ? smooth(range(container.getBoundingClientRect().bottom / innerHeight, 0.25, 0.55)) : 1;
+      if (on && fade) fit(camera, ride);
       const k = on ? 1 - smooth(range(f, 3.4, 4)) : 0;
       group.scale.setScalar(1 + (scale - 1) * k);
       group.position.copy(centre).lerp(to, k).addScaledVector(centre, -group.scale.x);
@@ -118,23 +123,24 @@ export function buildMap({ scene, site, state, canvas }) {
         const target = smooth(range(m, 2.55 + i * 0.05, 2.75 + i * 0.05));
         const sel = n.id === state.city || n.el?.classList.contains('is-hot') || !!state.people?.people.some((m) => m.profile.city === n.id); // Find your people matches glow too
         n.lit = damp(n.lit, target * (sel ? 1.6 : 1), 10, dt);
-        const size = 1 / group.scale.x; // the fit spreads the cities apart, it does not fatten them
+        const size = fade / group.scale.x; // the fit spreads the cities apart, it does not fatten them
         n.node.scale.setScalar(Math.max(0.001, n.lit * size));
         n.glow.scale.setScalar(1.5 * size);
         n.pillar.scale.x = n.pillar.scale.z = size;
-        n.glow.material.opacity = Math.min(1, n.lit) * 0.3;
+        n.glow.material.opacity = Math.min(1, n.lit) * 0.3 * fade;
         n.pillar.scale.y = Math.max(0.001, n.lit * size);
       });
       const draw = smooth(range(m, 2.6, 3)); // fully drawn when the section rests
       hubArcs.forEach((l) => l.geometry.setDrawRange(0, Math.floor(49 * draw)));
       const campus = smooth(range(f, 3.4, 3.95)) * (1 - smooth(range(f, 5.4, 5.9)));
-      satMat.opacity = campus * 0.8;
-      satLineMat.opacity = campus * 0.5;
-      briefMat.opacity = smooth(range(f, 4.4, 4.95)) * (1 - smooth(range(f, 5.4, 5.9))) * 0.85;
+      arcMat.opacity = 0.8 * fade;
+      satMat.opacity = campus * 0.8 * fade;
+      satLineMat.opacity = campus * 0.5 * fade;
+      briefMat.opacity = smooth(range(f, 4.4, 4.95)) * (1 - smooth(range(f, 5.4, 5.9))) * 0.85 * fade;
 
       if (!container || f < 2.1 || f > 3.95) return;
       group.updateMatrixWorld();
-      placeLabels(container, nodes.map((n) => ({ el: n.el, point: n.node.getWorldPosition(n.at), show: n.lit > 0.5 })), camera, canvas.clientWidth, canvas.clientHeight);
+      placeLabels(container, nodes.map((n) => ({ el: n.el, point: n.node.getWorldPosition(n.at), show: n.lit > 0.5 && fade > 0.5 })), camera, canvas.clientWidth, canvas.clientHeight);
     },
   };
 }
