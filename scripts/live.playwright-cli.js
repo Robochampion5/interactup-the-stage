@@ -97,7 +97,7 @@ async (page) => {
   for (const name of PAGES) {
     const q = await open(name);
     seen[name || 'home'] = await q.evaluate(() => ({
-      nav: [...document.querySelectorAll('.bar__nav a')].map((a) => a.textContent.trim()).join('|'),
+      nav: [...document.querySelectorAll('.bar__nav > ul a')].map((a) => a.textContent.trim()).join('|'),
       foot: [...document.querySelectorAll('footer a')].map((a) => a.textContent.trim()).join('|'),
       rail: document.querySelectorAll('.rail button').length,
       act: (document.body.innerText + [...document.querySelectorAll('[aria-label]')].map((e) => e.getAttribute('aria-label')).join(' ')).match(/\bAct\s*(\d|[IVX]+\b)/g),

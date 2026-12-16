@@ -1,7 +1,7 @@
 // Pure HTML-string renderers. Run at build time (vite.config.js replaces <!-- @name --> markers)
 // and in the browser for re-renders, so they must not touch the DOM.
 
-import { arrow, iconAt, iconFor, panelClose, panelOpen } from './icons.js';
+import { arrow, iconAt, iconFor, panelToggle, joinIcon, audienceIcon } from './icons.js';
 import { introGraph } from './networking/match.js';
 
 export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -26,10 +26,12 @@ export function mapXY(lat, lon) {
 }
 
 /* ---------- chrome ---------- */
-export const navLinks = (s) => list(s.nav, (n) => `<li><a href="${n.href}">${iconFor(n.href)}<span>${esc(n.label)}</span></a></li>`);
+export const navLinks = (s) => list(s.nav, (n) => `<li><a href="${n.href}" aria-label="${esc(n.label)}">${iconFor(n.href)}<span class="bar__text">${esc(n.label)}</span></a></li>`);
 export const navMore = (s) => list(s.navMore, (n) => `<li><a class="textlink" href="${n.href}">${esc(n.label)}</a></li>`);
 export const audienceOptions = (s) => list(Object.entries(s.audiences).filter(([k]) => k[0] !== '_'), ([k, a]) => `<option value="${k}">${esc(a.label)}</option>`);
-export const navCta = (s) => link(s.audiences.student.navCta, 'btn btn--small');
+/** The header's one button: an icon when the sidebar is collapsed, words when it is open. */
+export const navButton = (l) => link(l, 'btn btn--small').replace(/>([^<]*)<\/a>$/, ` aria-label="$1">${joinIcon()}<span class="bar__text">$1</span></a>`);
+export const navCta = (s) => navButton(s.audiences.student.navCta);
 
 /* ---------- hero + booth ---------- */
 export const heroH1 = (s) => `${esc(s.hero.h1[0])} <span class="h1__second">${esc(s.hero.h1[1])}</span>`;
@@ -304,8 +306,8 @@ export const nutrientCards = (s) => {
   const n = s.nutrients;
   return `<ul class="rows rows--two"><li>${iconFor('nutrients')}<h2>${esc(n.howTitle)}</h2><p>${esc(n.how)}</p>${ticks(n.points)}</li><li>${iconFor('connect')}<h2>${esc(n.applyTitle)}</h2><p>${esc(n.apply)}</p><p class="panel__actions">${link(n.cta)}</p></li></ul>`;
 };
-export const iconClose = () => panelClose();
-export const iconOpen = () => panelOpen();
+export const iconToggle = () => panelToggle();
+export const iconAudience = () => audienceIcon();
 /** The nine circles turning round a hub; the quiz lights your matches. */
 export const orbit = (s) =>
   `<div class="orbit" aria-hidden="true"><span class="orbit__hub">You</span><ul>${list(s.circles, (c, i) => `<li data-orbit="${c.id}" style="--i:${i};--n:${s.circles.length}"><span class="orbit__node">${iconFor(c.id)}<span>${esc(c.name)}</span></span></li>`)}</ul></div>`;

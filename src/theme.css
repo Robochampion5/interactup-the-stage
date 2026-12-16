@@ -13,27 +13,6 @@
 .avatar, .deck .members .member__mono, .rows--num li::before { font-family: var(--marquee); font-weight: 400; }
 .deck > .panel > .panel__title, .deck > .panel > h3, .deck > .panel > h2 { font-family: var(--marquee); font-weight: 400; font-size: clamp(1.75rem, 3.2vw, 2.75rem); line-height: 1.12; max-width: 24ch; }
 
-/* ---------- the live site's sidebar ---------- */
-.bar__nav a .ico { width: 32px; height: 32px; border-radius: 10px; }
-.bar__nav a .ico svg { width: 17px; height: 17px; }
-.bar__nav a { gap: 12px; }
-@media (min-width: 1100px) {
-  :root { --side: 264px; --bar-h: 0px; }
-  body { padding-left: var(--side); }
-  #stage { left: var(--side); width: calc(100% - var(--side) - var(--rail, 0px)); }
-  .bar { inset: 0 auto 0 0; width: var(--side); border: 0; border-right: 1px solid var(--rigging); background: #120e0b; overflow-y: auto; }
-  .bar__row { flex-direction: column; align-items: stretch; height: auto; min-height: 100%; gap: 20px; padding: 24px 14px; }
-  .bar .wordmark { font-size: 1.75rem; padding-left: 8px; }
-  .bar__nav { flex-direction: column; align-items: stretch; margin: 0; gap: 20px; }
-  .bar__nav ul { flex-direction: column; gap: 2px; }
-  .bar__nav a { min-height: 46px; padding: 0 8px; border-radius: 12px; font-size: 0.9375rem; line-height: 1.2; }
-  .bar__nav a:hover { background: var(--wing); }
-  .bar__nav a[aria-current] { background: var(--tungsten-wash); box-shadow: inset 0 0 0 1px rgb(255 178 63 / 0.35); border-radius: 12px; color: var(--house); }
-  .bar__nav a[aria-current] .ico { background: var(--tungsten); color: var(--ink); }
-  .aud { justify-content: space-between; border-top: 1px solid var(--rigging); padding: 16px 8px 0; }
-  .bar__cta { display: grid; padding: 0 8px; }
-}
-
 /* sub-pages open on a shorter stage, so their content arrives quickly */
 .page .sec__pin, .page .sec__title { min-height: 70svh; }
 .page .sec__title h1 { font-size: clamp(2.75rem, 5vw, 4.5rem); }
@@ -105,32 +84,13 @@
 .lightbox::backdrop { background: rgb(8 6 5 / 0.85); }
 .lightbox form { display: flex; justify-content: flex-end; margin-bottom: 12px; }
 .lightbox img { max-height: 75vh; margin: 0 auto; }
-.bar__nav ul a { display: flex; }
 .sec__body .deck > :is(#quiz, #posts).panel { grid-column: 1 / -1; }
 .arena__streak .num { font: 800 3rem/1 var(--display); }
 @media (min-width: 1200px) {
   .portal#portal .rows { grid-template-columns: repeat(4, 1fr); }
 }
 .deck.portal#portal { display: block; }
-@media (max-width: 1099px) { .bar__row { padding-inline: var(--pad); } }
 .deck .rows--two .ticks li { border: 0; padding: 0 0 0 20px; margin-top: 8px; }
-
-/* ---------- sidebar: closable, and roomy enough for the audience picker ---------- */
-.bar__hide, .side-open { display: none; }
-@media (min-width: 1100px) {
-  :root { --side: 288px; }
-  .aud { flex-direction: column; align-items: stretch; gap: 8px; }
-  .aud__label { padding-left: 4px; white-space: nowrap; }
-  .aud select { width: 100%; }
-  .bar .wordmark { align-self: flex-start; }
-  .bar__hide, .side-open { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 14px; background: none; cursor: pointer; }
-  .bar__row { position: relative; }
-  .bar__hide { position: absolute; top: 24px; right: 12px; }
-  .bar__nav { margin-top: 4px; }
-  .side-open { position: fixed; left: 16px; top: 16px; z-index: 25; }
-  html:not(.side-off) .side-open, html.side-off .bar { display: none; }
-  html.side-off { --side: 0px; }
-}
 
 /* ---------- doors: each card is its doorway ---------- */
 .has-3d .home .doors.is-projected, .has-3d .doors.is-projected { position: absolute; inset: 0; max-width: none; margin: 0; display: block; pointer-events: none; }
@@ -267,5 +227,3 @@ html.still :is(.orbit ul, .orbit__node, .orbit__hub) { animation: none; }
 select:not(#audience) { -webkit-appearance: menulist-button; height: 44px; }
 /* two doors across on a 360px phone: "Professionals" has to fit its half */
 @media (max-width: 420px) { .home .doors:not(.is-projected) .door { padding-inline: 8px; } .home .doors:not(.is-projected) .door__label { font-size: 1.25rem; } }
-/* 360px header: logo, Join free and Menu share one line */
-@media (max-width: 380px) { .bar__row { gap: 8px; padding-inline: 14px; } .bar .wordmark { font-size: 1.5rem; } .bar .bar__cta .btn, .bar a.btn.bar__cta { padding-inline: 14px; } .bar__menu { padding-inline: 14px; } }

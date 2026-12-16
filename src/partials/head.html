@@ -23,7 +23,9 @@
       var gl = false;
       try { var c = document.createElement('canvas'); gl = !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) {}
       d.className = 'js railed ' + (off || rm || !gl ? 'no-3d' : 'has-3d'); // railed: the page rail's margin is there before first paint
-      try { if (localStorage.getItem('iu-side') === 'off') d.className += ' side-off'; } catch (e) {}
+      // the sidebar's state before first paint: the visitor's choice, else open on wide screens
+      var n = null; try { n = localStorage.getItem('iu-nav'); } catch (e) {}
+      d.className += n === 'open' ? ' nav-open nav-held' : n === 'closed' ? '' : innerWidth >= 1200 ? ' nav-open nav-auto' : ' nav-auto';
       // the house curtain: once per visit, and never for reduced motion or the motion-off switch
       try { if (!off && !rm && innerWidth > 768 && !sessionStorage.getItem('iu-seen')) { sessionStorage.setItem('iu-seen', '1'); d.className += ' loading'; } } catch (e) {}
     })();

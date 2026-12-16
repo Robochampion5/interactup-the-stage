@@ -86,43 +86,6 @@ h4 { font-size: 1.0625rem; font-weight: 600; }
 }
 .textlink:hover { text-decoration-color: var(--tungsten); }
 
-/* ---------- top bar ---------- */
-.bar { position: fixed; inset: 0 0 auto; z-index: 20; background: rgb(15 12 10 / 0.88); border-bottom: 1px solid rgb(59 50 43 / 0.7); }
-.bar__row { display: flex; align-items: center; gap: 24px; height: var(--bar-h); }
-.wordmark { font-size: 1.75rem; color: var(--house); text-decoration: none; letter-spacing: 0; }
-.bar__nav { display: flex; align-items: center; gap: 24px; margin-left: auto; }
-.bar__nav ul { display: flex; gap: 4px; }
-.bar__nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: var(--dust); text-decoration: none; font-weight: 500; border-radius: 999px; transition: color 200ms var(--ease); }
-.bar__nav a:hover, .bar__nav a[aria-current='true'] { color: var(--house); }
-.bar__nav a[aria-current='true'] { box-shadow: inset 0 -2px 0 var(--tungsten); border-radius: 0; }
-.aud { display: inline-flex; align-items: center; gap: 8px; color: var(--dust); font-size: 0.9375rem; }
-.aud select {
-  min-height: 44px; padding: 0 36px 0 16px; border-radius: 999px; border: 1px solid var(--rigging);
-  background: var(--wing) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23A89C8F' fill='none' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 14px center;
-  appearance: none; cursor: pointer; font-weight: 600; color: var(--house);
-}
-.bar__menu { display: none; }
-
-@media (max-width: 1099px) {
-  .bar__row { gap: 12px; }
-  .bar__cta { margin-left: auto; white-space: nowrap; }
-  .bar__row .wordmark { flex: none; }
-  .bar__menu {
-    display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px;
-    border: 1px solid var(--rigging); background: transparent; color: var(--house); font-weight: 600; cursor: pointer;
-  }
-  .bar__nav {
-    position: fixed; inset: var(--bar-h) 0 auto; max-height: calc(100svh - var(--bar-h)); overflow: auto; flex-direction: column; align-items: stretch; gap: 16px;
-    padding: 20px var(--pad) 28px; background: var(--ink); border-bottom: 1px solid var(--rigging); margin: 0;
-    display: none;
-  }
-  .bar__nav.is-open { display: flex; }
-  .bar__nav ul { flex-direction: column; }
-  .bar__nav a { font-size: 1.25rem; color: var(--house); padding: 0; }
-  .aud { justify-content: space-between; }
-  .wordmark { font-size: 1.5rem; }
-}
-
 /* ---------- stage canvas ---------- */
 #stage { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; opacity: 0; transition: opacity 900ms var(--ease); }
 #stage.is-ready { opacity: 1; }

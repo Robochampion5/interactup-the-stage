@@ -1,0 +1,87 @@
+/* ---------- header: a top bar with a full-screen menu below 1024px, a collapsible side rail from 1024px ---------- */
+.bar { position: fixed; inset: 0 0 auto; z-index: 30; }
+.bar::before { content: ''; position: absolute; inset: 0; z-index: -1; background: rgb(15 12 10 / 0.86); border-bottom: 1px solid rgb(59 50 43 / 0.7); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.bar__row { display: flex; align-items: center; gap: 12px; height: var(--bar-h); }
+.bar .wordmark { font-size: 1.75rem; color: var(--house); text-decoration: none; flex: none; }
+.bar .ico { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 10px; }
+.bar .ico svg { width: 22px; height: 22px; }
+.bar__nav a { display: flex; align-items: center; gap: 12px; color: var(--house); text-decoration: none; font-weight: 500; }
+.bar__nav a[aria-current] .ico { background: var(--tungsten); color: var(--ink); }
+.bar__cta { white-space: nowrap; margin-left: auto; }
+.bar__cta .ico { display: none; }
+.aud { display: flex; align-items: center; gap: 12px; color: var(--dust); font-size: 0.9375rem; }
+.aud select {
+  min-height: 44px; margin-left: auto; padding: 0 36px 0 16px; border-radius: 999px; border: 1px solid var(--rigging);
+  background: var(--wing) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23A89C8F' fill='none' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 14px center;
+  appearance: none; cursor: pointer; font-weight: 600; color: var(--house);
+}
+.bar__toggle, .bar__menu { cursor: pointer; color: var(--house); }
+:where(main) :is([id], [data-rail]), #portal { scroll-margin-top: calc(var(--bar-h) + 12px); }
+
+@media (max-width: 1023px) {
+  .bar__row { padding-inline: var(--pad); }
+  .bar .wordmark { font-size: 1.5rem; }
+  .bar__toggle { display: none; }
+  .bar__menu { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--rigging); background: transparent; font-weight: 600; }
+  .bar__nav { display: none; position: fixed; inset: var(--bar-h) 0 auto; height: calc(100dvh - var(--bar-h)); overflow: auto; overscroll-behavior: contain; flex-direction: column; gap: 24px; padding: 16px var(--pad) 40px; background: var(--ink); }
+  .bar__nav.is-open { display: flex; }
+  .bar__nav a { min-height: 52px; font-size: 1.25rem; }
+  .bar__here ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); column-gap: 16px; }
+  .bar__here button { width: 100%; min-height: 44px; padding: 0; border: 0; background: none; color: var(--house); text-align: left; cursor: pointer; }
+  html.menu-open { overflow: hidden; }
+}
+@media (max-width: 380px) { .bar__row { gap: 8px; padding-inline: 14px; } .bar__cta .btn, .bar__menu { padding-inline: 14px; } }
+
+@media (min-width: 1024px) {
+  :root { --side: 84px; --bar-h: 0px; }
+  html.nav-held { --side: 264px; }
+  body { padding-left: var(--side); }
+  #stage { left: var(--side); width: calc(100% - var(--side) - var(--rail, 0px)); }
+  .bar__menu, .bar__here { display: none; }
+  .bar::before { content: none; }
+
+  /* collapsed: a slim glass pill in its own gutter */
+  .bar { inset: 0 auto 0 0; width: 84px; display: flex; align-items: center; padding-left: 12px; pointer-events: none; }
+  .bar__row { flex-direction: column; justify-content: center; gap: 4px; height: auto; width: 60px; padding: 7px; pointer-events: auto; background: rgb(18 14 11 / 0.82); border: 1px solid rgb(255 178 63 / 0.3); border-radius: 30px; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+  .bar__nav, .bar__nav ul { display: flex; flex-direction: column; gap: 4px; }
+  .bar__toggle, .bar__nav a, .bar__cta .btn, .aud { position: relative; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: 14px; }
+  .bar__toggle { order: -1; border: 0; background: none; }
+  .bar .wordmark { order: -2; display: grid; place-items: center; width: 44px; height: 44px; font-size: 0; }
+  .bar .wordmark::after { content: 'IU'; font-size: 1.25rem; }
+  .bar__toggle:hover, .bar__nav a:hover, .aud:hover { background: var(--wing); }
+  .bar__cta { margin: 0; display: block; }
+  .bar__cta .ico { display: grid; background: none; color: inherit; }
+  .aud select { position: absolute; inset: 0; width: 100%; opacity: 0; }
+  .aud:focus-within { outline: 2px solid var(--tungsten); outline-offset: 2px; }
+  /* labels are tooltips while collapsed */
+  .bar__text { position: absolute; left: calc(100% + 16px); top: 50%; translate: 0 -50%; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--rigging); background: var(--wing); color: var(--house); font-size: 0.875rem; font-weight: 500; white-space: nowrap; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 150ms var(--ease), visibility 150ms; }
+  :is(.bar__toggle, .bar__nav a, .bar__cta .btn):is(:hover, :focus-visible) .bar__text, .aud:is(:hover, :focus-within) .bar__text { opacity: 1; visibility: visible; }
+
+  /* expanded: icon and label */
+  html.nav-open .bar { width: 264px; padding: 0; align-items: stretch; }
+  html.nav-open .bar__row { width: 100%; justify-content: flex-start; align-items: stretch; gap: 8px; padding: 20px 14px; overflow-y: auto; background: #120e0b; border: 0; border-right: 1px solid var(--rigging); border-radius: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  html.nav-open .bar .wordmark { display: block; align-self: flex-start; width: auto; padding: 4px 0 0 8px; font-size: 1.75rem; }
+  html.nav-open .bar .wordmark::after { content: none; }
+  html.nav-open .bar__toggle { position: absolute; top: 20px; right: 10px; }
+  html.nav-open .bar__toggle .bar__text { left: auto; right: calc(100% + 8px); }
+  html.nav-open .bar__nav { gap: 16px; margin-top: 12px; }
+  html.nav-open .bar__nav a { width: auto; justify-content: flex-start; gap: 12px; padding: 0 8px; border-radius: 12px; font-size: 0.9375rem; line-height: 1.2; }
+  html.nav-open .bar__nav a[aria-current] { background: var(--tungsten-wash); box-shadow: inset 0 0 0 1px rgb(255 178 63 / 0.35); }
+  html.nav-open .aud { width: auto; height: auto; justify-content: flex-start; flex-wrap: wrap; gap: 8px; padding: 16px 8px 0; border-top: 1px solid var(--rigging); border-radius: 0; }
+  html.nav-open .aud:hover { background: none; }
+  html.nav-open .aud select { position: static; opacity: 1; flex-basis: 100%; }
+  html.nav-open .bar__cta { padding: 8px 8px 0; }
+  html.nav-open .bar__cta .btn { width: 100%; height: auto; min-height: 44px; border-radius: 999px; }
+  html.nav-open .bar__cta .ico { display: none; }
+  html.nav-open .bar :is(.bar__nav a, .bar__cta, .aud) .bar__text { position: static; translate: none; padding: 0; border: 0; background: none; color: inherit; font-size: inherit; font-weight: inherit; opacity: 1; visibility: visible; }
+}
+/* held open on a small laptop there is no room beside the card: the mic takes its own column, as on tablets */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  html.nav-held .home .hero .col { display: grid; width: 100%; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: 20px; }
+  html.nav-held .home .hero .col > * { grid-column: 2; }
+  html.nav-held .home .hero .col > h1 { grid-column: 1 / -1; }
+  html.nav-held .home .hero .col > .hero__mic { display: block; grid-column: 1; grid-row: 2 / span 3; background: url('/stills/hero-tall.jpg') center 18% / auto 140% no-repeat; -webkit-mask-image: radial-gradient(closest-side, #000 60%, transparent); mask-image: radial-gradient(closest-side, #000 60%, transparent); }
+  html.nav-held body:has(#stage.is-ready) .hero__mic { opacity: 0; }
+}
+/* wide screens left on automatic: the hero keeps room for the open sidebar, so collapsing never reflows the page */
+@media (min-width: 1200px) { html.nav-auto :is(.hero, body.page main > section:first-of-type .sec__pin) { padding-left: 180px; } }

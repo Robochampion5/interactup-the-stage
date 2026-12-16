@@ -1,20 +1,19 @@
 <!-- %loader -->
   <a class="skip" href="#main">Skip to content</a>
 
-  <button class="side-open" type="button" aria-label="Open sidebar"><!-- @iconOpen --></button>
   <header class="bar">
     <div class="bar__row">
       <a class="wordmark" href="/" aria-label="InteractUp, home">InteractUp</a>
-      <button class="bar__hide" type="button" aria-label="Close sidebar"><!-- @iconClose --></button>
-      <nav class="bar__nav" id="site-nav" aria-label="Main">
+      <button class="bar__toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Expand navigation"><!-- @iconToggle --><span class="bar__text">Expand</span></button>
+      <nav class="bar__nav" id="site-nav" aria-label="Main" data-lenis-prevent>
         <ul><!-- @navLinks --></ul>
+        <div class="bar__here" hidden><p class="label">On this page</p><ul></ul></div>
         <label class="aud">
-          <span class="aud__label">I'm a</span>
+          <!-- @iconAudience --><span class="bar__text aud__label">I'm a</span>
           <select id="audience" aria-label="I'm a"><!-- @audienceOptions --></select>
         </label>
       </nav>
       <span class="bar__cta" data-aud-cta><!-- @navCta --></span>
       <button class="bar__menu" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     </div>
-      </header>
-
+  </header>

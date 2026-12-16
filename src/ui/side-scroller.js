@@ -13,7 +13,7 @@ export function interpolate(points, x) {
 }
 
 /** data-rail names a section; pages without any use their main heading and panel headings. */
-function findSections() {
+export function findSections() {
   const marked = [...document.querySelectorAll('[data-rail]')].map((el) => ({ el, name: el.dataset.rail }));
   if (marked.length > 2) return marked;
   const out = [];

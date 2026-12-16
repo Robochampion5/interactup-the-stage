@@ -27,7 +27,7 @@ export function initAudience(site) {
     if (save) store.set('iu-audience', key);
     select.value = key;
     $$('[data-door]').forEach((d) => d.setAttribute('aria-pressed', String(d.dataset.door === key)));
-    $('[data-aud-cta]').innerHTML = link(a.navCta, 'btn btn--small');
+    $('[data-aud-cta]').innerHTML = navButton(a.navCta);
     if ($('#paths')) $('#paths').innerHTML = paths(a);
     if ($('#h-hero')) {
       $('#h-hero').innerHTML = headline(a.headline);
@@ -240,25 +240,6 @@ export function initImmersion(site) {
 }
 
 export function initChrome() {
-  const setSide = (off) => {
-    document.documentElement.classList.toggle('side-off', off);
-    store.set('iu-side', off ? 'off' : 'on');
-    dispatchEvent(new Event('resize')); // the 3D canvas and scroll positions follow the new width
-    $(off ? '.side-open' : '.bar__hide').focus();
-  };
-  $('.bar__hide').addEventListener('click', () => setSide(true));
-  $('.side-open').addEventListener('click', () => setSide(false));
-  $(`#site-nav a[href="/${document.body.dataset.page.replace(/(index)?\.html$/, '')}"]`)?.setAttribute('aria-current', 'page');
-  const menu = $('.bar__menu'), nav = $('#site-nav');
-  const close = () => { nav.classList.remove('is-open'); menu.setAttribute('aria-expanded', 'false'); };
-  menu.addEventListener('click', () => {
-    const open = !nav.classList.contains('is-open');
-    nav.classList.toggle('is-open', open);
-    menu.setAttribute('aria-expanded', String(open));
-  });
-  nav.addEventListener('click', (e) => e.target.closest('a') && close());
-  document.addEventListener('keydown', (e) => e.key === 'Escape' && nav.classList.contains('is-open') && (close(), menu.focus()));
-
   const t = $('#toggle-3d');
   const off = store.get('iu-3d') === 'off';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;

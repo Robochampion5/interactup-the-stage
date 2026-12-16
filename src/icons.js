@@ -6,7 +6,7 @@ const byId = {
   inspiretalk: 'Crown', theatre: 'Drama', branding: 'UserRoundPlus', blueprint: 'Puzzle', startup: 'Rocket', connect: 'HeartHandshake', social: 'HandHeart', international: 'Globe',
   'connect-circle': 'HeartHandshake', 'fluency-sessions': 'Mic', 'linkedin-branding': 'UserRoundPlus', 'mind-nutrients': 'Brain', 'startup-group': 'Rocket',
   'blueprint-syndicate': 'Puzzle', 'theatre-group': 'Drama', 'interactup-social': 'HandHeart', 'weekend-sessions': 'Swords',
-  'index.html': 'Landmark', 'immersion.html': 'GraduationCap', 'index.html#booth-panel': 'Mic', 'gallery.html': 'Images', 'streak.html': 'Trophy', 'matchmaker.html': 'HeartHandshake',
+  'index.html': 'House', 'immersion.html': 'GraduationCap', 'index.html#booth-panel': 'Mic', 'gallery.html': 'Images', 'streak.html': 'Trophy', 'matchmaker.html': 'HeartHandshake',
   'announcements.html': 'Megaphone', 'committee.html': 'Users', 'startup.html': 'Rocket', 'nutrients.html': 'Brain', 'impact.html': 'ChartColumn',
   'mystery-audit': 'Eye', 'fixed-asset-audit': 'Boxes', 'stock-audit': 'PackageSearch', 'market-research': 'Search', 'campus-activation': 'Megaphone', 'managed-competitions': 'Trophy',
 };
@@ -26,5 +26,6 @@ const svg = (name) => `<span class="ico" aria-hidden="true">${L[name].replace(/<
 export const iconFor = (id) => svg(byId[id] || 'Sparkles');
 export const iconAt = (set, i) => svg(sets[set][i % sets[set].length]);
 export const arrow = () => svg('ArrowUpRight');
-export const panelClose = () => svg('PanelLeftClose');
-export const panelOpen = () => svg('PanelLeftOpen');
+export const panelToggle = () => svg('PanelLeft');
+export const joinIcon = () => svg('UserPlus');
+export const audienceIcon = () => svg('UserRound');

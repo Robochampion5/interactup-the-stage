@@ -1,0 +1,64 @@
+// The header: a collapsible side rail from 1024px, a full-screen menu below it.
+import { findSections } from './side-scroller.js';
+import { scrollToTarget } from '../scroll.js';
+import { store } from '../state.js';
+
+const $ = (s) => document.querySelector(s);
+
+export function initHeader() {
+  const root = document.documentElement, nav = $('#site-nav'), toggle = $('.bar__toggle'), menu = $('.bar__menu');
+  const roomy = matchMedia('(min-width: 1200px)');
+  let choice = store.get('iu-nav'); // 'open' | 'closed' | null: follow the page
+
+  const paint = () => {
+    const open = choice ? choice === 'open' : roomy.matches && scrollY < innerHeight * 0.4;
+    root.classList.toggle('nav-open', open);
+    root.classList.toggle('nav-held', choice === 'open');
+    root.classList.toggle('nav-auto', !choice);
+    toggle.setAttribute('aria-expanded', String(open));
+    const label = open ? 'Collapse navigation' : 'Expand navigation';
+    toggle.setAttribute('aria-label', label);
+    toggle.querySelector('.bar__text').textContent = open ? 'Collapse' : 'Expand';
+  };
+  toggle.addEventListener('click', () => {
+    choice = root.classList.contains('nav-open') ? 'closed' : 'open';
+    store.set('iu-nav', choice);
+    paint();
+    dispatchEvent(new Event('resize')); // the 3D canvas and scroll positions follow the new width
+  });
+  addEventListener('scroll', paint, { passive: true });
+  roomy.addEventListener('change', paint);
+  paint();
+
+  $(`#site-nav a[href="/${document.body.dataset.page.replace(/(index)?\.html$/, '')}"]`)?.setAttribute('aria-current', 'page');
+
+  // full-screen menu: everything behind it goes inert, so Tab stays between the header and the menu
+  const setMenu = (open) => {
+    nav.classList.toggle('is-open', open);
+    root.classList.toggle('menu-open', open);
+    menu.setAttribute('aria-expanded', String(open));
+    menu.textContent = open ? 'Close' : 'Menu';
+    for (const el of document.querySelectorAll('.skip, main, .footer, #portal, .rail')) el.inert = open;
+  };
+  const here = $('.bar__here');
+  menu.addEventListener('click', () => {
+    const open = !nav.classList.contains('is-open');
+    if (open) { // the page's own sections, read when asked so late renders are included
+      const sections = findSections();
+      here.hidden = sections.length < 2;
+      here.querySelector('ul').replaceChildren(...sections.map((s) => {
+        const li = document.createElement('li'), b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = s.name;
+        b.addEventListener('click', () => { setMenu(false); scrollToTarget(s.el); });
+        li.append(b);
+        return li;
+      }));
+    }
+    setMenu(open);
+    if (open) nav.querySelector('a').focus();
+  });
+  nav.addEventListener('click', (e) => e.target.closest('a') && setMenu(false));
+  document.addEventListener('keydown', (e) => e.key === 'Escape' && nav.classList.contains('is-open') && (setMenu(false), menu.focus()));
+  matchMedia('(min-width: 1024px)').addEventListener('change', (e) => e.matches && setMenu(false));
+}
