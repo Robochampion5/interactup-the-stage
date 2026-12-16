@@ -67,14 +67,14 @@ export function buildStage({ scene, state, lowPower }) {
   const grille = new THREE.MeshStandardMaterial({ color: 0xe6ddd0, metalness: 1, roughness: 0.32, alphaMap: grilleTex, alphaTest: 0.5, side: THREE.DoubleSide });
 
   const mic = new THREE.Group();
-  const add = (geo, mat, y = 0) => { const m = new THREE.Mesh(geo, mat); m.position.y = y; m.castShadow = shadows; mic.add(m); return m; };
+  const add = (geo, mat, y = 0) => { const m = new THREE.Mesh(geo, mat); m.position.y = y; m.castShadow = shadows && y < 0.1; mic.add(m); return m; };
   add(new THREE.CylinderGeometry(0.34, 0.4, 0.05, 48), dark, 0.025);
   add(new THREE.CylinderGeometry(0.018, 0.018, 1.32, 16), chrome, 0.71);
   const head = new THREE.Group();
   head.position.y = 1.4;
   head.rotation.x = 0.32; // capsule tipped toward the audience
   mic.add(head);
-  const hm = (geo, mat, y) => { const m = new THREE.Mesh(geo, mat); m.position.y = y; m.castShadow = shadows; head.add(m); return m; };
+  const hm = (geo, mat, y) => { const m = new THREE.Mesh(geo, mat); m.position.y = y; head.add(m); return m; }; // no shadow: it lands beside the base and reads as a hole
   hm(new THREE.LatheGeometry([0, 0.03, 0.045, 0.062, 0.078, 0.06, 0].map((r, i) => new THREE.Vector2(r, [0, 0, 0.05, 0.2, 0.25, 0.27, 0.27][i])), 32), chrome, 0);
   hm(new THREE.SphereGeometry(0.118, 32, 24), dark, 0.38).scale.y = 1.15;
   hm(new THREE.SphereGeometry(0.13, 48, 32), grille, 0.38).scale.y = 1.15;
