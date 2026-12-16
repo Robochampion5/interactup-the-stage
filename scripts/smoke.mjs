@@ -36,6 +36,11 @@ const ok = (name) => console.log(`ok  ${name}`);
   assert.equal(await page.textContent('.people__cities .is-lit'), 'Bengaluru');
   ok('find your people: three example profiles with reasons, city lit');
 
+  assert.match(await page.textContent('.ticker'), /Sample activity/);
+  await page.click('#ticker-btn');
+  assert.equal(await page.getAttribute('#ticker-btn', 'aria-pressed'), 'true');
+  ok('sample activity: labelled and pausable');
+
   await page.locator('#init-theatre .more-btn').click();
   await page.fill('#init-theatre-more-n', 'Test');
   await page.locator('#init-theatre .join .label').first().click(); // clicking inside the form must not close the card
@@ -172,6 +177,8 @@ const ok = (name) => console.log(`ok  ${name}`);
   await page.goto(url + 'gallery.html');
   await page.locator('#gallery .chip[data-gal="videos"]').dispatchEvent('click');
   assert.equal(await page.locator('.gallery li:not([hidden])').count(), 4);
+  assert.ok(await page.locator('#gallery-empty').isHidden());
+  assert.match(await page.textContent('#gallery'), /Your talk could be here/);
   await page.locator('#gallery .chip[data-gal="all"]').dispatchEvent('click');
   await page.locator('.gallery__open').first().click();
   assert.ok(await page.locator('#lightbox img').isVisible());

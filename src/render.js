@@ -198,7 +198,8 @@ export const curtainBody = (s) => esc(s.impact.ctaBody);
 export const curtainCtas = (s) => list(s.impact.ctas, (c) => link(c));
 export const announcements = (s) => {
   const a = s.announcements;
-  return `<ul class="rows">${list(a.items, (n) => `<li>${iconAt('news', a.items.indexOf(n))}<p class="tag">${esc(n.tag)} · <time>${esc(n.date)}</time></p><h4>${esc(n.title)}</h4><p>${esc(n.body)}</p>${n.cta ? link(n.cta, 'textlink') : ''}</li>`)}</ul>`;
+  const v = s.invite;
+  return `<ul class="rows">${list(a.items, (n) => `<li>${iconAt('news', a.items.indexOf(n))}<p class="tag">${esc(n.tag)} · <time>${esc(n.date)}</time></p><h4>${esc(n.title)}</h4><p>${esc(n.body)}</p>${n.cta ? link(n.cta, 'textlink') : ''}</li>`)}<li class="invite"><h4>${esc(v.newsTitle)}</h4><p>${esc(v.newsBody)}</p><a class="textlink" href="${esc(`https://wa.me/${s.links.teamNumber}?text=${encodeURIComponent(v.newsMsg)}`)}" target="_blank" rel="noopener">${esc(v.newsCta)}</a></li></ul>`;
 };
 export const impact = (s) => {
   const m = s.impact;
@@ -417,4 +418,13 @@ export const pitchCheck = (s) => {
   <p class="pitch__num"><span id="pitch-num">0</span><small>%</small></p><p class="label">${esc(p.scoreLabel)}</p></div></div>
   <p class="pitch__say" id="pitch-say" role="status">${esc(p.levels[0][1])}</p>
   <p class="panel__actions"><a class="btn" href="${esc(s.links.pitchForm)}" target="_blank" rel="noopener">${esc(p.cta)}</a></p>`;
+};
+export const galleryInvite = (s) => {
+  const v = s.invite, href = esc(`https://wa.me/${s.links.teamNumber}?text=${encodeURIComponent(v.galleryMsg)}`);
+  return `<p class="invite invite--empty" id="gallery-empty" hidden>${esc(v.galleryEmpty)} <a class="textlink" href="${href}" target="_blank" rel="noopener">${esc(v.galleryCta)}</a></p>
+  <div class="invite"><h3 class="panel__title">${esc(v.galleryTitle)}</h3><p>${esc(v.galleryBody)}</p><a class="btn btn--small" href="${href}" target="_blank" rel="noopener">${esc(v.galleryCta)}</a></div>`;
+};
+export const ticker = (s) => {
+  const t = s.network.ticker;
+  return `<div class="ticker" role="group" aria-label="${esc(t.label)}"><span class="tag">${esc(t.label)}</span><p class="ticker__line" id="ticker-line" aria-live="off"></p><button type="button" class="ticker__btn" id="ticker-btn" aria-pressed="false">${esc(t.pause)}</button><span class="fine">${esc(t.note)}</span></div>`;
 };

@@ -2665,6 +2665,13 @@
     "hubs": {
       "id": "hubs",
       "name": "Tier-2/3 hubs"
+    },
+    "ticker": {
+      "label": "Sample activity",
+      "note": "Made-up examples, not real members",
+      "pause": "Pause sample activity",
+      "play": "Play sample activity",
+      "line": "{who} in {city} is looking for {want}"
     }
   },
   "builders": {
@@ -2902,5 +2909,16 @@
     "icsTitle": "Follow up: join {name} at InteractUp",
     "icsBody": "You asked to join {name}. Session cadence: [confirm] with InteractUp when they reply. Join the community: {community}",
     "cadence": "[confirm] Session cadence for each initiative is not published on the live site."
+  },
+  "invite": {
+    "galleryTitle": "Your talk could be here",
+    "galleryBody": "Spoke at an InteractUp session or showcase? Send the video or poster and it can join the archive.",
+    "galleryEmpty": "Nothing in this category yet. Be the first to submit a talk.",
+    "galleryCta": "Submit a talk on WhatsApp",
+    "galleryMsg": "Hi InteractUp team, I would like to submit a talk for the event gallery.",
+    "newsTitle": "Have news from your chapter?",
+    "newsBody": "A win, a showcase date or a new circle: send it in and it can appear here.",
+    "newsCta": "Send news on WhatsApp",
+    "newsMsg": "Hi InteractUp team, I have news from my chapter to share."
   }
 }

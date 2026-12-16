@@ -146,6 +146,7 @@ export function initFilters() {
   box?.addEventListener('click', (e) => e.target === box && box.close());
   filter($$('#programme .chip'), $$('.programme__list li'), 'cat');
   filter($$('#gallery .chip'), $$('.gallery li'), 'gal');
+  $('#gallery .chips')?.addEventListener('click', () => { $('#gallery-empty').hidden = $$('.gallery li:not([hidden])').length > 0; });
   // Mind games: filter the list, keep a visible game selected.
   const games = $$('#games .tracks li');
   pressGroup($$('#games .chip'), (c) => {
