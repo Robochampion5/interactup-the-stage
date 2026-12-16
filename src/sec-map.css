@@ -58,7 +58,10 @@
   }
   .map__stage { min-height: min(360px, 56svh); }
   .sec--map .city-detail { grid-area: detail; justify-self: stretch; width: auto; max-height: none; }
-  .sec--map .sec__title:has(.city-detail) .map__stage { margin-right: 0; }
+  /* must match the desktop side-panel rule's weight, or a picked city squeezes the map to nothing */
+  .sec--map .sec__title:has(.city-detail:not(:empty, [hidden])) .map__stage { margin-right: 0; }
+  /* 3D labels are projected past their box once the map scrolls away: keep them off the text around it */
+  .has-3d .sec--map .cities { overflow: clip; overflow-clip-margin: 18px; }
   .sec--map .rolegraph { display: block; overflow: visible; }
   .sec--map .rolegraph[hidden] { display: none; }
   .sec--map .rolegraph__plot { width: min(100%, 460px); margin: 16px auto 8px; }
