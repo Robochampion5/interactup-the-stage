@@ -13,11 +13,10 @@ typography:
   display: Big Shoulders Display Variable
   marquee: Limelight
   voice: Fraunces Variable italic
-  ticket: DM Mono
   body: Hanken Grotesk Variable
 rounded:
   field: "12px"
-  card: "20px"
+  card: "18px"
   pill: "999px"
 ---
 
@@ -38,12 +37,14 @@ Tungsten (#ffb23f) is the one accent in the interface. Every neutral is warm; th
 | Big Shoulders Display | Headlines and card titles, sentence case |
 | Limelight | Wordmark, section titles, big numbers |
 | Fraunces italic | Ledes and the second line of a headline |
-| DM Mono | Eyebrows, tags, dates, badges |
-| Hanken Grotesk | Everything you read or type |
+| Hanken Grotesk | Everything you read or type, including tags, dates and badges |
+
+One size scale: 14px minimum, 16 for controls, 17 for body, then 20, 24, 28 and the display sizes.
 
 ## Layout
 
-- A closable sidebar (264 to 288px) from 1100px; a top bar with a menu below that.
+- From 1024px a collapsible side rail (icons only, or icons with labels); below that a top bar with a full-screen menu.
+- Lit bands (warm surface) alternate with the dark stage. No card inside a card.
 - Home is one scroll through full-screen sections with the card decks between them.
 - Inner pages: a title over the stage, a ribbon of the page's own titles, then card layouts. Immersion sets each chapter's heading beside its content.
 - The footer on every page holds the application portal.

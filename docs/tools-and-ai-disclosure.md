@@ -58,7 +58,6 @@ All under the SIL Open Font License, from Google Fonts, self-hosted through Font
 - **Hanken Grotesk** (Alfredo Marco Pradil)
 - **Limelight** (Nicole Fally, Sorkin Type)
 - **Fraunces** (Undercase Type)
-- **DM Mono** (Colophon Foundry)
 
 ## Browser APIs
 
