@@ -1,3 +1,6 @@
 /* Laptop fix G: the left rail. Desktop only. */
 @media (min-width: 1024px) {
+  /* the section dots float on the scene: only the dots and the thumb take the pointer, never their wrappers */
+  .rail__body { pointer-events: none; }
+  .rail button, .rail__thumb { pointer-events: auto; }
 }

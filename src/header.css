@@ -41,44 +41,47 @@
   .bar__menu, .bar__here { display: none; }
   .bar::before { content: none; }
 
-  /* the rail: a floating glass pill over the scene, 62px collapsed and 240px open. Icons sit at the same x and y in both states; only the pill and the labels move */
-  .bar { inset: 0 auto 0 0; width: 84px; display: flex; align-items: center; padding-left: 12px; pointer-events: none; }
-  .bar__row { flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; height: auto; width: 62px; padding: 7px 8px; pointer-events: auto; background: rgb(18 14 11 / 0.1); border: 1px solid rgb(255 178 63 / 0.3); border-radius: 31px; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); text-shadow: 0 1px 2px rgb(0 0 0 / 0.5); transition: width 420ms var(--rail-ease) 120ms; }
-  .bar__nav, .bar__nav ul { display: flex; flex-direction: column; gap: 4px; }
-  .bar__toggle, .bar__nav a, .bar__cta .btn, .aud, .bar .wordmark { position: relative; display: flex; align-items: center; justify-content: flex-start; gap: 10px; width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: 14px; transition: width 420ms var(--rail-ease) 120ms; }
-  .bar__toggle { order: -1; border: 0; background: none; cursor: pointer; color: var(--house); }
-  .bar .wordmark { order: -2; font-size: 0; color: transparent; overflow: hidden; text-shadow: none; transition: width 420ms var(--rail-ease) 120ms, color 120ms var(--ease); }
-  .bar .wordmark::after { content: 'IU'; color: var(--house); text-shadow: 0 0 4px rgb(0 0 0 / 0.8); font-size: 1.25rem; flex: none; width: 44px; text-align: center; transition: opacity 120ms var(--ease); }
+  /* the rail: a floating glass pill over the scene, 16px from the edge, 62px collapsed and 240px open. Every item is a 44px row whose first 44px column holds the icon, so icons share one axis and never move */
+  .bar { inset: 0 auto 0 0; width: 84px; display: flex; align-items: center; padding-left: 16px; pointer-events: none; }
+  .bar__row { flex: none; flex-direction: column; align-items: flex-start; justify-content: center; gap: 8px; height: auto; width: 62px; padding: 8px; background: rgb(18 14 11 / 0.1); border: 1px solid rgb(255 178 63 / 0.3); border-radius: 31px; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); text-shadow: 0 1px 2px rgb(0 0 0 / 0.5); transition: width 400ms var(--rail-ease) 120ms; }
+  .bar__nav, .bar__nav ul { display: flex; flex-direction: column; gap: 8px; }
+  /* html .bar outranks motion.css's html.lively transitions, which would otherwise snap the widths */
+  html .bar :is(.bar__toggle, .bar__nav a, .bar__cta .btn, .aud, .wordmark) { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: center; justify-content: start; column-gap: 4px; width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: 14px; pointer-events: auto; transition: width 400ms var(--rail-ease) 120ms; }
+  .bar .ico { justify-self: center; filter: drop-shadow(0 0 1px rgb(0 0 0 / 0.9)) drop-shadow(0 0 4px rgb(0 0 0 / 0.8)); } /* a dark halo keeps amber icons legible over lit sections */
+  .bar__toggle { order: -1; border: 0; background: none; cursor: pointer; color: var(--house); text-align: left; }
+  .bar .wordmark { order: -2; font-size: 1.5rem; overflow: hidden; }
+  .bar .wordmark::after { content: 'IU'; position: absolute; left: 0; top: 0; width: 44px; height: 44px; display: grid; place-items: center; font-size: 1.25rem; text-shadow: 0 0 4px rgb(0 0 0 / 0.8); transition: opacity 120ms var(--rail-ease); }
   .bar__toggle:hover, .bar__nav a:hover, .aud:hover { background: var(--wing); }
   .bar__cta { margin: 0; display: block; }
-  .bar__cta .ico { display: grid; background: none; color: inherit; }
-  .bar .ico { filter: drop-shadow(0 0 1px rgb(0 0 0 / 0.9)) drop-shadow(0 0 4px rgb(0 0 0 / 0.8)); } /* a dark halo keeps amber icons legible over lit sections */
-  .aud select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 120ms var(--ease); }
+  .bar__cta .btn { border-width: 0; text-align: left; }
+  .bar .bar__cta .ico { display: grid; background: none; color: inherit; filter: none; } /* dark on amber needs no halo */
+  html .bar :is(.bar__nav a, .bar__cta .btn):is(:hover, :active) { transform: none; } /* hover never pushes an item off the axis */
+  .aud select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 120ms var(--rail-ease); }
   .aud:focus-within { outline: 2px solid var(--tungsten); outline-offset: 2px; }
   /* labels: clipped to nothing when collapsed (fade out first, then the pill narrows); fade and slide 8px in when open, 20ms apart */
-  .bar__text { position: static; display: block; max-width: 0; overflow: hidden; white-space: nowrap; padding: 0; border: 0; background: none; color: inherit; font-size: 0.9375rem; font-weight: 500; opacity: 0; transform: translateX(-8px); transition: opacity 120ms var(--ease), transform 120ms var(--ease), max-width 0s linear 120ms; }
-  html.nav-open .bar__text { max-width: 170px; opacity: 1; transform: none; transition: opacity 200ms var(--ease) var(--d, 300ms), transform 240ms var(--ease) var(--d, 300ms), max-width 0s; }
-  html.nav-open .bar__nav li:nth-child(1) .bar__text { --d: 300ms; }
-  html.nav-open .bar__nav li:nth-child(2) .bar__text { --d: 320ms; }
-  html.nav-open .bar__nav li:nth-child(3) .bar__text { --d: 340ms; }
-  html.nav-open .bar__nav li:nth-child(4) .bar__text { --d: 360ms; }
-  html.nav-open .bar__nav li:nth-child(5) .bar__text { --d: 380ms; }
-  html.nav-open .bar__nav li:nth-child(6) .bar__text { --d: 400ms; }
-  html.nav-open .bar__nav li:nth-child(7) .bar__text { --d: 420ms; }
-  html.nav-open .bar__nav li:nth-child(8) .bar__text { --d: 440ms; }
+  .bar__text { position: static; display: block; max-width: 0; overflow: hidden; white-space: nowrap; padding: 0; border: 0; background: none; color: inherit; font-size: 0.9375rem; font-weight: 500; opacity: 0; transform: translateX(-8px); transition: opacity 120ms var(--rail-ease), transform 120ms var(--rail-ease), max-width 0s linear 120ms; }
+  .wordmark .bar__text { grid-column: 1 / -1; padding-left: 11px; font: inherit; }
+  html.nav-open .bar__text { max-width: 170px; opacity: 1; transform: none; transition: opacity 200ms var(--rail-ease) var(--d, 240ms), transform 240ms var(--rail-ease) var(--d, 240ms), max-width 0s; }
+  html.nav-open .wordmark { --d: 220ms; }
+  html.nav-open .bar__nav li:nth-child(1) { --d: 260ms; }
+  html.nav-open .bar__nav li:nth-child(2) { --d: 280ms; }
+  html.nav-open .bar__nav li:nth-child(3) { --d: 300ms; }
+  html.nav-open .bar__nav li:nth-child(4) { --d: 320ms; }
+  html.nav-open .bar__nav li:nth-child(5) { --d: 340ms; }
+  html.nav-open .aud { --d: 360ms; }
+  html.nav-open .bar__cta { --d: 380ms; }
   /* collapsed hover and focus: the label becomes a tooltip beside the icon, the icon does not move */
   html:not(.nav-open) :is(.bar__toggle, .bar__nav a, .bar__cta .btn):is(:hover, :focus-visible) .bar__text,
   html:not(.nav-open) .aud:is(:hover, :focus-within) .bar__text { position: absolute; left: calc(100% + 16px); top: 50%; translate: 0 -50%; z-index: 2; max-width: none; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--rigging); background: var(--wing); opacity: 1; transform: none; pointer-events: none; transition: none; }
 
   /* open: the pill widens first, then the labels fade in. The pill stays glass: no fill, a thin amber edge */
-  html.nav-open .bar__row { width: 240px; transition: width 420ms var(--rail-ease) 0s; }
-  html.nav-open :is(.bar__toggle, .bar__nav a, .bar__cta .btn, .aud, .bar .wordmark) { width: 222px; transition: width 420ms var(--rail-ease) 0s; }
-  html.nav-open .bar .wordmark { font-size: 1.5rem; color: var(--house); transition: width 420ms var(--rail-ease) 0s, color 200ms var(--ease) 300ms; }
-  html.nav-open .bar .wordmark::after { opacity: 0; transition: opacity 120ms var(--ease); }
-  html.nav-open .bar__toggle { color: var(--house); }
-  html.nav-open .aud select { inset: auto 6px auto auto; top: 50%; width: 128px; height: 32px; translate: 0 -50%; opacity: 1; transition: opacity 200ms var(--ease) 300ms; }
+  html.nav-open .bar__row { width: 240px; transition: width 400ms var(--rail-ease); }
+  html.nav-open .bar :is(.bar__toggle, .bar__nav a, .bar__cta .btn, .aud, .wordmark) { width: 222px; transition: width 400ms var(--rail-ease); }
+  html.nav-open .bar .wordmark::after { opacity: 0; }
+  html.nav-open .aud select { inset: auto 6px auto auto; top: 50%; width: 128px; height: 32px; translate: 0 -50%; opacity: 1; transition: opacity 200ms var(--rail-ease) 360ms; }
   html.nav-open .bar__nav a[aria-current] { background: var(--tungsten-wash); box-shadow: inset 0 0 0 1px rgb(255 178 63 / 0.35); }
-  html.nav-moving .bar__row, html.nav-moving .bar__text { will-change: transform, opacity; }
+  html.nav-moving .bar__row { will-change: width; }
+  html.nav-moving .bar__text { will-change: transform, opacity; }
 }
 @media (prefers-reduced-motion: reduce) {
   body, .bar__row, .bar__toggle, .bar__nav a, .bar__cta .btn, .aud, .aud select, .bar .wordmark, .bar__text { transition: none !important; }
