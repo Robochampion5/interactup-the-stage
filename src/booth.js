@@ -2,7 +2,7 @@ import gsap from 'gsap';
 import { scoreTalk } from './logic.js';
 import { meetNext } from './networking/match.js';
 import { esc } from './render.js';
-import { set } from './state.js';
+import { isStill, set } from './state.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -16,7 +16,6 @@ export function initBooth(site) {
   };
   if (!el.start) return;
   const goLabel = el.start.querySelector('span');
-  const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('still');
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   let topicIdx = -1;
   let run = null; // { mode, t0, stream, ctx, analyser, rec, finalText, interim, tick }
@@ -191,7 +190,7 @@ export function initBooth(site) {
       <ul class="ticks score__tips">${r.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
       ${meetPanel(site, r)}
       <p class="panel__actions"><button type="button" class="btn" data-share>Share your result</button><a class="btn btn--ghost" href="${esc(site.links.whatsappShareGroup)}" target="_blank" rel="noopener">Share on WhatsApp</a><button type="button" class="textlink" data-again>Try again</button></p>`;
-    if (!calm()) el.result.querySelectorAll('[data-count]').forEach((n) => gsap.fromTo(n, { textContent: 0 }, { textContent: +n.dataset.count, duration: 0.9, ease: 'power3.out', snap: { textContent: 1 } }));
+    if (!isStill()) el.result.querySelectorAll('[data-count]').forEach((n) => gsap.fromTo(n, { textContent: 0 }, { textContent: +n.dataset.count, duration: 0.9, ease: 'power3.out', snap: { textContent: 1 } }));
     el.result.querySelector('[data-share]').addEventListener('click', async () => (await import('./booth-card.js')).downloadCard(r, typed, topics[topicIdx].text));
     el.result.querySelector('[data-again]').addEventListener('click', () => { el.result.hidden = true; el.newTopic.click(); el.start.focus(); });
   }

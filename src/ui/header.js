@@ -10,8 +10,11 @@ export function initHeader() {
   const roomy = matchMedia('(min-width: 1200px)');
   let choice = store.get('iu-nav'); // 'open' | 'closed' | null: follow the page
 
+  let painted = '';
   const paint = () => {
     const open = choice ? choice === 'open' : roomy.matches && scrollY < innerHeight * 0.4;
+    if (painted === `${open} ${choice}`) return; // runs on every scroll event: write only on change
+    painted = `${open} ${choice}`;
     root.classList.toggle('nav-open', open);
     root.classList.toggle('nav-held', choice === 'open');
     root.classList.toggle('nav-auto', !choice);
