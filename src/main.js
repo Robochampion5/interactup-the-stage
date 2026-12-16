@@ -10,6 +10,8 @@ import './theme.css';
 import './networking.css';
 import './bench.css';
 import './motion.css';
+import './booth.css';
+import './loader.css';
 import './ui/side-scroller.css';
 import site from '../data/site.json';
 import { initBooth } from './booth.js';
