@@ -1,0 +1,27 @@
+/* ---------- networking tools: one form layout, one person card, one chip ---------- */
+.tool-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 16px; align-items: end; margin-top: 24px; }
+.tool-form .field { display: grid; gap: 6px; }
+.tool-form .field select, .tool-form .field input, .tool-form .field textarea { width: 100%; }
+.tool-form > .btn { justify-self: start; }
+.tool__out:empty, .people__out:empty { display: none; }
+.people__out { margin-top: 28px; display: grid; gap: 12px; }
+.people__out > .label { margin-top: 12px; }
+.people__inits { display: grid; gap: 8px; counter-reset: init; }
+.people__inits li { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+.people__inits li span { color: var(--dust); }
+.people__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; }
+.person { display: flex; flex-direction: column; gap: 6px; padding: 20px; border: 1px solid var(--rigging); border-radius: 16px; background: var(--wing); }
+.person h4 { font: 800 1.375rem/1.05 var(--display); }
+.person .tag { margin: 0; }
+.person__why { color: var(--house); }
+.person .textlink { margin-top: auto; padding-top: 8px; }
+.people__cities, .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.people__cities li { padding: 6px 12px; border: 1px solid var(--rigging); border-radius: 999px; color: var(--dust); font-size: 0.875rem; }
+.people__cities li.is-lit { border-color: var(--tungsten); background: var(--tungsten-wash); color: var(--house); box-shadow: 0 0 0 3px rgb(255 178 63 / 0.15); }
+@media (prefers-reduced-motion: no-preference) {
+  .people__out > * { animation: tool-in 420ms var(--ease) both; }
+  .people__list .person:nth-child(2) { animation-delay: 60ms; }
+  .people__list .person:nth-child(3) { animation-delay: 120ms; }
+  .person { animation: tool-in 420ms var(--ease) both; }
+}
+@keyframes tool-in { from { opacity: 0; transform: translateY(8px); } }

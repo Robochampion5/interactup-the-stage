@@ -5,6 +5,7 @@ export const state = {
   streak: 0,
   paused: false,
   city: null,        // city picked on the map
+  people: null,      // last Find your people result: { bg, goal, city, people }
 };
 export const bus = new EventTarget();
 export function set(key, value) {

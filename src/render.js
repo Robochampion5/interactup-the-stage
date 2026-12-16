@@ -326,3 +326,16 @@ export const iconOpen = () => panelOpen();
 /** The nine circles turning round a hub; the quiz lights your matches. */
 export const orbit = (s) =>
   `<div class="orbit" aria-hidden="true"><span class="orbit__hub">You</span><ul>${list(s.circles, (c, i) => `<li data-orbit="${c.id}" style="--i:${i};--n:${s.circles.length}"><span class="orbit__node">${iconFor(c.id)}<span>${esc(c.name)}</span></span></li>`)}</ul></div>`;
+
+/* ---------- networking tools (fictional example profiles only) ---------- */
+const opts = (items, label = (x) => x.label) => list(items, (x) => `<option value="${esc(x.id)}">${esc(label(x))}</option>`);
+const field = (name, text, inner) => `<label class="field"><span class="label">${esc(text)}</span><select name="${name}">${inner}</select></label>`;
+export const peopleForm = (s) => {
+  const n = s.network, t = n.people;
+  return `<p class="eyebrow">${esc(t.eyebrow)}</p><h2 class="panel__title" id="h-people">${esc(t.title)}</h2><p class="panel__sub">${esc(t.sub)}</p>
+  <form class="tool-form" id="people-form">
+    ${field('bg', t.bg, opts(n.backgrounds))}${field('goal', t.goal, opts(n.goals))}${field('city', t.city, opts([...s.cities, n.online], (c) => c.name))}
+    <button class="btn" type="submit">${esc(t.submit)}</button>
+  </form>
+  <div id="people-out" class="people__out" aria-live="polite"></div>`;
+};

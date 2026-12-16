@@ -28,6 +28,14 @@ const ok = (name) => console.log(`ok  ${name}`);
   assert.ok(await page.locator('#portal li').count() >= 9);
   ok('home: sidebar and application portal');
 
+  await page.selectOption('#people-form [name=goal]', 'cofounder');
+  await page.selectOption('#people-form [name=city]', 'bengaluru');
+  await page.click('#people-form button[type=submit]');
+  assert.equal(await page.locator('.person').count(), 3);
+  assert.match(await page.textContent('.person'), /Example profile[\s\S]*You both want a co-founder in Bengaluru/);
+  assert.equal(await page.textContent('.people__cities .is-lit'), 'Bengaluru');
+  ok('find your people: three example profiles with reasons, city lit');
+
   await page.goto(url + 'booth.html');
   await page.waitForSelector('#stage.is-ready', { timeout: 10000 });
   // booth, typed path

@@ -2093,5 +2093,452 @@
       "label": "Impact & Brand",
       "href": "impact.html"
     }
-  ]
+  ],
+  "network": {
+    "_note": "Every person here is fictional: no real names, photos or employers. The UI labels each one \"Example profile\".",
+    "exampleLabel": "Example profile",
+    "sampleLabel": "Sample activity",
+    "backgrounds": [
+      {
+        "id": "student",
+        "label": "Student",
+        "plural": "students"
+      },
+      {
+        "id": "engineer",
+        "label": "Engineer or analyst",
+        "plural": "engineers"
+      },
+      {
+        "id": "designer",
+        "label": "Designer",
+        "plural": "designers"
+      },
+      {
+        "id": "marketer",
+        "label": "Marketer",
+        "plural": "marketers"
+      },
+      {
+        "id": "educator",
+        "label": "Educator",
+        "plural": "educators"
+      },
+      {
+        "id": "founder",
+        "label": "Founder",
+        "plural": "founders"
+      },
+      {
+        "id": "college",
+        "label": "College leader",
+        "plural": "college leaders"
+      },
+      {
+        "id": "company",
+        "label": "Company representative",
+        "plural": "company reps"
+      }
+    ],
+    "audienceBackground": {
+      "student": "student",
+      "professional": "engineer",
+      "founder": "founder",
+      "college": "college"
+    },
+    "goals": [
+      {
+        "id": "mentor",
+        "label": "Find a mentor",
+        "want": "a mentor",
+        "offer": "mentoring",
+        "mutual": false,
+        "initiatives": {
+          "professionals": 3,
+          "inspiretalk": 2,
+          "nutrients": 1
+        }
+      },
+      {
+        "id": "cofounder",
+        "label": "Find a co-founder",
+        "want": "a co-founder",
+        "offer": "a co-founder partnership",
+        "mutual": true,
+        "initiatives": {
+          "startup": 3,
+          "blueprint": 2,
+          "connect": 1
+        }
+      },
+      {
+        "id": "teammate",
+        "label": "Find teammates for a project",
+        "want": "teammates for a project",
+        "offer": "a spot on their project team",
+        "mutual": true,
+        "initiatives": {
+          "blueprint": 3,
+          "live-projects": 2,
+          "core-community": 1
+        }
+      },
+      {
+        "id": "hiring",
+        "label": "Find an internship, or hire",
+        "want": "an internship or a hire",
+        "offer": "internships and hiring",
+        "mutual": false,
+        "initiatives": {
+          "live-projects": 3,
+          "professionals": 2,
+          "branding": 1
+        }
+      },
+      {
+        "id": "speaking",
+        "label": "Practise speaking",
+        "want": "speaking practice",
+        "offer": "speaking practice",
+        "mutual": true,
+        "initiatives": {
+          "fluency-weekend": 3,
+          "core-community": 2,
+          "theatre": 1
+        }
+      },
+      {
+        "id": "partnership",
+        "label": "Start a partnership",
+        "want": "a partnership",
+        "offer": "a partnership",
+        "mutual": true,
+        "initiatives": {
+          "international": 3,
+          "social": 2,
+          "live-projects": 1
+        }
+      }
+    ],
+    "backgroundInitiative": {
+      "student": "core-community",
+      "engineer": "professionals",
+      "designer": "blueprint",
+      "marketer": "branding",
+      "educator": "social",
+      "founder": "startup",
+      "college": "international",
+      "company": "live-projects"
+    },
+    "online": {
+      "id": "online",
+      "name": "Online, anywhere"
+    },
+    "profiles": [
+      {
+        "id": "p1",
+        "role": "Final-year engineering student",
+        "bg": "student",
+        "city": "pune",
+        "seeks": [
+          "cofounder",
+          "hiring"
+        ],
+        "offers": [
+          "teammate"
+        ],
+        "teach": [
+          "Coding"
+        ],
+        "learn": [
+          "Pitching",
+          "Public speaking"
+        ]
+      },
+      {
+        "id": "p2",
+        "role": "Backend engineer at a fintech",
+        "bg": "engineer",
+        "city": "bengaluru",
+        "seeks": [
+          "cofounder",
+          "speaking"
+        ],
+        "offers": [
+          "mentor"
+        ],
+        "teach": [
+          "Coding",
+          "Financial modelling"
+        ],
+        "learn": [
+          "Public speaking"
+        ]
+      },
+      {
+        "id": "p3",
+        "role": "Product designer",
+        "bg": "designer",
+        "city": "bengaluru",
+        "seeks": [
+          "teammate",
+          "speaking"
+        ],
+        "offers": [
+          "mentor"
+        ],
+        "teach": [
+          "UI design"
+        ],
+        "learn": [
+          "Marketing"
+        ]
+      },
+      {
+        "id": "p4",
+        "role": "Growth marketer at a consumer brand",
+        "bg": "marketer",
+        "city": "mumbai",
+        "seeks": [
+          "partnership",
+          "cofounder"
+        ],
+        "offers": [
+          "mentor",
+          "hiring"
+        ],
+        "teach": [
+          "Marketing",
+          "LinkedIn writing"
+        ],
+        "learn": [
+          "Financial modelling"
+        ]
+      },
+      {
+        "id": "p5",
+        "role": "School teacher who runs a debate club",
+        "bg": "educator",
+        "city": "kolkata",
+        "seeks": [
+          "partnership",
+          "speaking"
+        ],
+        "offers": [
+          "mentor"
+        ],
+        "teach": [
+          "Public speaking",
+          "Event hosting"
+        ],
+        "learn": [
+          "Video editing"
+        ]
+      },
+      {
+        "id": "p6",
+        "role": "First-time founder of an ed-tech startup",
+        "bg": "founder",
+        "city": "delhi",
+        "seeks": [
+          "cofounder",
+          "mentor"
+        ],
+        "offers": [
+          "hiring"
+        ],
+        "teach": [
+          "Pitching"
+        ],
+        "learn": [
+          "UI design",
+          "Coding"
+        ]
+      },
+      {
+        "id": "p7",
+        "role": "Student council president",
+        "bg": "college",
+        "city": "delhi",
+        "seeks": [
+          "partnership",
+          "hiring"
+        ],
+        "offers": [
+          "teammate"
+        ],
+        "teach": [
+          "Event hosting"
+        ],
+        "learn": [
+          "Pitching"
+        ]
+      },
+      {
+        "id": "p8",
+        "role": "Campus hiring lead at a consumer company",
+        "bg": "company",
+        "city": "mumbai",
+        "seeks": [
+          "hiring",
+          "partnership"
+        ],
+        "offers": [
+          "hiring",
+          "mentor"
+        ],
+        "teach": [
+          "Research",
+          "LinkedIn writing"
+        ],
+        "learn": [
+          "Video editing"
+        ]
+      },
+      {
+        "id": "p9",
+        "role": "Design student",
+        "bg": "student",
+        "city": "kolkata",
+        "seeks": [
+          "mentor",
+          "teammate"
+        ],
+        "offers": [],
+        "teach": [
+          "Video editing",
+          "UI design"
+        ],
+        "learn": [
+          "LinkedIn writing"
+        ]
+      },
+      {
+        "id": "p10",
+        "role": "Data analyst",
+        "bg": "engineer",
+        "city": "delhi",
+        "seeks": [
+          "speaking",
+          "teammate"
+        ],
+        "offers": [
+          "mentor"
+        ],
+        "teach": [
+          "Research",
+          "Financial modelling"
+        ],
+        "learn": [
+          "Public speaking",
+          "Pitching"
+        ]
+      },
+      {
+        "id": "p11",
+        "role": "Founder of a social impact venture",
+        "bg": "founder",
+        "city": "pune",
+        "seeks": [
+          "partnership",
+          "teammate"
+        ],
+        "offers": [
+          "mentor"
+        ],
+        "teach": [
+          "Pitching",
+          "Event hosting"
+        ],
+        "learn": [
+          "Marketing"
+        ]
+      },
+      {
+        "id": "p12",
+        "role": "Commerce student and content creator",
+        "bg": "student",
+        "city": "bengaluru",
+        "seeks": [
+          "hiring",
+          "speaking"
+        ],
+        "offers": [],
+        "teach": [
+          "Video editing",
+          "LinkedIn writing"
+        ],
+        "learn": [
+          "Financial modelling",
+          "Public speaking"
+        ]
+      }
+    ],
+    "skills": [
+      "Public speaking",
+      "Pitching",
+      "UI design",
+      "Coding",
+      "Marketing",
+      "Financial modelling",
+      "Video editing",
+      "LinkedIn writing",
+      "Research",
+      "Event hosting"
+    ],
+    "tones": {
+      "friendly": {
+        "label": "Friendly",
+        "text": "Hi {to},\n\nI came across your profile through InteractUp and noticed we share an interest in {interest}. I'm {me}, and I'm looking for {ask}. Would you be up for a 15-minute chat this week?\n\nThanks,\n{name}"
+      },
+      "formal": {
+        "label": "Formal",
+        "text": "Dear {to},\n\nI am {me}, part of the InteractUp community. Given our shared interest in {interest}, I would value your perspective on {ask}. Would you be open to a brief call at a time that suits you?\n\nKind regards,\n{name}"
+      },
+      "short": {
+        "label": "Short",
+        "text": "Hi {to}, I'm {me}. We both care about {interest}. I'm looking for {ask}. Open to a 10-minute call? {name}"
+      }
+    },
+    "prompts": [
+      "What is one thing you learned this year that changed how you work?",
+      "What would you build if you had a free weekend and one teammate?",
+      "Which skill do you wish someone had taught you in college?",
+      "What is the hardest feedback you have received, and what did you do with it?",
+      "What does a good first internship or first hire look like to you?",
+      "Which problem in your city would you fix first, and how?"
+    ],
+    "agenda": [
+      [
+        "0–2 min",
+        "Introduce yourselves in one sentence each: what you do and what you want to learn."
+      ],
+      [
+        "2–5 min",
+        "Answer the prompt, one each."
+      ],
+      [
+        "5–8 min",
+        "Find one thing you could help each other with."
+      ],
+      [
+        "8–10 min",
+        "Agree a next step: a resource to share, an intro to make, or a follow-up date."
+      ]
+    ],
+    "people": {
+      "eyebrow": "Find your people",
+      "title": "Meet people who want what you want",
+      "sub": "Pick your background, goal and city. You get the initiatives that fit and three people to talk to. The people are example profiles, not real members.",
+      "bg": "Your background",
+      "goal": "Your goal",
+      "city": "City",
+      "submit": "Show my matches",
+      "inits": "Initiatives that fit",
+      "profiles": "People to meet",
+      "intro": "Write them an intro",
+      "map": "See it on the map",
+      "cities": "Your city on the map"
+    }
+  }
 }
