@@ -15,7 +15,7 @@ async page => {
     await p.goto('${BASE:-http://localhost:5173}$path', { waitUntil: 'load' });
     await p.mouse.wheel(0, 1); await p.waitForTimeout(1800);
     const sel = '$sel';
-    if (sel) await p.evaluate(s => { const e = document.querySelector(s); scrollTo(0, e.getBoundingClientRect().top + scrollY - (innerWidth < 1100 ? (document.querySelector('.bar')?.offsetHeight || 0) : 0)); }, sel);
+    if (sel) await p.evaluate(s => { const e = document.querySelector(s); scrollTo(0, e.getBoundingClientRect().top + scrollY - (innerWidth < 1024 ? (document.querySelector('.bar')?.offsetHeight || 0) : 0)); }, sel);
     else await p.evaluate(() => scrollTo(0, 0));
     await p.waitForTimeout(1500);
     await p.screenshot({ path: 'docs/ui-review/$name-' + w + '-$phase.png' });
