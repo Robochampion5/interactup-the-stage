@@ -31,10 +31,12 @@ export const audienceOptions = (s) => list(Object.entries(s.audiences).filter(([
 export const navCta = (s) => link(s.audiences.student.navCta, 'btn btn--small');
 
 /* ---------- act 1: hero + booth ---------- */
-export const heroEyebrow = (s) => esc(s.hero.eyebrow);
 export const heroH1 = (s) => `${esc(s.hero.h1[0])} <span class="h1__second">${esc(s.hero.h1[1])}</span>`;
-export const heroSub = (s) => esc(s.hero.sub);
-export const heroCtas = (s) => list(s.hero.ctas, (c) => link(c));
+export const heroLead = (s) => esc(s.hero.lead);
+export const heroCtas = (s) => list(s.hero.ctas.slice(0, 2), (c) => link(c));
+// the long description and the extra links wait below the fold, so the hero reads in five seconds
+export const heroMore = (s) =>
+  `<p class="eyebrow">${esc(s.hero.eyebrow)}</p><h2 class="panel__title">About InteractUp</h2><p>${esc(s.hero.sub)}</p><p class="panel__actions">${list(s.hero.ctas.slice(2), (c) => link({ ...c, ghost: false }, 'textlink'))}<a class="textlink" href="booth.html">Open the full speaker booth</a></p>`;
 export const heroPills = (s) => list(s.hero.pills, (p) => `<li><a class="pill" href="${p.href}"><strong>${esc(p.title)}</strong> ${esc(p.line)}</a></li>`);
 export const boothIntro = (s) =>
   `<p class="eyebrow">${esc(s.booth.eyebrow)}</p><h2 class="panel__h" id="h-booth-panel">${esc(s.booth.title)}</h2><p class="panel__sub">${esc(s.booth.sub)}</p>${ticks(s.booth.bullets)}`;
