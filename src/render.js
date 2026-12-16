@@ -288,7 +288,7 @@ export function faqJsonLd(s) {
 }
 
 /* ---------- page headings, worded as on the live site ---------- */
-const head = (eyebrow, title, sub) => `<h1 id="h-page">${esc(title)}</h1><p class="lede">${esc(sub)}</p>`;
+const head = (title, sub) => `<h1 id="h-page">${esc(title)}</h1><p class="lede">${esc(sub)}</p>`;
 export const streakHead = (s) => head(s.ladder.title, s.ladder.sub);
 export const matchHead = (s) => head(s.quiz.title, s.quiz.sub);
 export const galleryHead = (s) => head(s.gallery.title, s.gallery.sub);
@@ -296,10 +296,8 @@ export const newsHead = (s) => head(s.announcements.title, s.announcements.sub);
 export const committeeHead = (s) => head(s.committee.title, s.committee.sub);
 export const startupHead = (s) => head(s.launchpad.title, s.launchpad.sub);
 export const nutrientsHead = (s) => head(s.nutrients.title, s.nutrients.sub);
-// not head(): that helper still takes an eyebrow first, so two arguments print the sub as the title and "undefined" under it
-const pageHead = ({ title, sub }) => `<h1 id="h-page">${esc(title)}</h1><p class="lede">${esc(sub)}</p>`;
-export const impactHead = (s) => pageHead(s.impact);
-export const immersionHead = (s) => pageHead(s.immersion);
+export const impactHead = (s) => head(s.impact.title, s.impact.sub);
+export const immersionHead = (s) => head(s.immersion.title, s.immersion.sub);
 export const programmeHead = (s) => `<h2 id="h-programme">${esc(s.programme.title)}</h2><p class="lede">${esc(s.programme.sub)}</p>`;
 export const faqHead = (s) => `<h2 id="h-faq">${esc(s.faq.title)}</h2><p class="lede">${esc(s.faq.sub)}</p>`;
 
