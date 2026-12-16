@@ -43,6 +43,8 @@ function siteContent() {
       // the share image must exist where the page is served: on Vercel that is its production address
       const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
       if (host) html = html.replace('https://interactup.in/og.jpg', `https://${host}/og.jpg`);
+      // a page that opts out of indexing (404) keeps only its own robots tag
+      if (html.includes('name="robots" content="noindex"')) html = html.replace(/\s*<meta name="robots" content="index[^"]*" \/>/, '');
       return levelHeadings(breadcrumbs(cleanLinks(html)));
     },
     handleHotUpdate({ file, server }) {
