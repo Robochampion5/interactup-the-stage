@@ -1,6 +1,6 @@
 # InteractUp: The Stage
 
-Round 1 submission, InteractUp National Hackathon. A demo redesign of www.interactup.in, not the official website.
+Round 1 submission, InteractUp National Hackathon. A networking-focused redesign of interactup.in. This is a demo, not the official website.
 
 - Live site: https://interactup-the-stage.vercel.app
 - Repository: https://github.com/Robochampion5/interactup-the-stage
@@ -8,77 +8,65 @@ Round 1 submission, InteractUp National Hackathon. A demo redesign of www.intera
 
 ## Concept
 
-InteractUp helps young people find their voice, so the site is built as a stage you can actually use.
+InteractUp helps young people find their voice and their people. The redesign treats the site as a stage you use, not a brochure you read. One 3D theatre runs behind every page: a spotlit microphone, four doors, a staircase, a map of India and a campus. Scrolling the home page flies a camera through it, act by act.
 
-One 3D theatre sits behind every page. On the home page your scroll flies a camera from a spotlit microphone to four lit doorways, over a map of India, up a staircase, past a campus network and home as the house lights come up. Each inner page opens on its own part of that set.
+The brief asked for a networking-focused site, so the core idea is that visitors network on the page itself. In a few minutes someone can speak for 30 seconds, see who they should meet and why, make a networking card, write an intro, propose a skill swap and get paired for a coffee chat. Each tool produces something real to take away: a message, an image, a calendar reminder or a pre-filled WhatsApp chat.
 
-## Who it serves
+## Audiences served
 
-- **Students and young professionals.** Practise at once in the booth, take the three-question circle quiz, see that a lost match only pauses a streak, and join in one tap.
-- **Colleges.** The chapter benefits, three collaboration routes, and a full immersion page with a budget estimator and a ready-to-send proposal.
-- **Companies and brands.** Six live project tracks, the cities they run in, and pre-filled WhatsApp messages.
-- **Founders and aspiring entrepreneurs.** The startup launchpad, co-founder and pitch forms, and Mind Nutrients.
+The "I'm a" switch sits in the navigation, and it pre-fills every tool.
 
-## Features
-
-| Page | What you see | What you can do |
-|---|---|---|
-| Home Lounge | The camera journey through the stage | Pick a doorway to rewire the page, explore cities and project tracks, filter the thirteen initiatives, read the FAQ |
-| Speak Booth | The microphone | Speak or type for 30 seconds and get pace, filler words, fluency and relevance estimates |
-| Immersion | Chapters beside a timeline, over a live network | Filter mind games, step through the itinerary, estimate a cohort budget, send a proposal to WhatsApp |
-| Streak Arena | A staircase you climb by scrolling | Simulate wins and losses, build a LinkedIn post |
-| Circle Matches | Nine circles orbiting you | Answer three questions and watch your matches light up |
-| Event Gallery | Posters and videos | Filter and open them in a lightbox |
-| Committee | Member portraits by tenure | Switch tenure, volunteer through WhatsApp |
-| Announcements, Startup Launch, Mind Nutrients, Impact | Cards over live backdrops, with counting figures | Apply through the live forms |
-
-Every page ends with the portal of all nine live application forms.
+| Audience | What they get first |
+|---|---|
+| Students | The speaker booth, Find your people, the networking card and the circle quiz |
+| Working professionals | Mentoring and hiring matches, the intro composer, the skill swap board |
+| Founders | Co-founder matches, pitch readiness checklist, the startup launchpad |
+| Colleges | The chapter request builder, the 7 college benefits, the official collab chat |
+| Companies and brands | The partnership brief builder, live project tracks, the city map |
 
 ## Design decisions
 
-- **Theatre, not tech.** Warm stage ink (#0F0C0A) with one tungsten lamp colour (#FFB23F).
-- **Familiar structure.** Page names and contents follow the live site, so nobody has to relearn it.
-- **Type with character.** Big Shoulders Display, Limelight, Fraunces italic, DM Mono and Hanken Grotesk, each with one job.
-- **Motion with an off switch.** The 3D answers scroll and input. Inner pages add spotlights and a themed backdrop, and one footer switch stops it all.
-- **The map draws no border.** City nodes sit at true latitude and longitude on a grid.
+- **Do, don't read.** Every networking idea became a working tool with an output, placed inside the section it belongs to. No new pages or routes were added.
+- **Honest by design.** There is no real member data, so every person shown is a fictional role labelled "Example profile", and the activity line is labelled "Sample activity". The UI shows no counts it cannot back up: it says "thousands of members, dozens of campuses", and the live site's raw figures are kept aside for InteractUp to confirm.
+- **Readable in five seconds.** The hero is one headline, one sentence and two buttons. Long descriptions are one-line summaries that open on click. The navigation went from eleven links to five.
+- **Theatre, not tech.** Warm stage ink with one tungsten lamp colour and five typefaces, each with one job.
+- **Motion that answers you.** A line draws between matched skills, the card tilts, a ring fills, a city lights. Looping motion can be paused, and reduced motion gets a still version.
+- **Safe by default.** No backend, no accounts, nothing sent until the visitor presses a button. The admin and demerit tools the live site ships in its public page are not reproduced.
+
+## Features
+
+**Networking tools**
+
+1. **Find your people.** Pick a background, a goal (mentor, co-founder, teammate, internship or hiring, speaking practice, partnership) and a city. You get the three initiatives that fit and three example profiles, each with a one-line reason such as "You both want a co-founder in Bengaluru". The matched city lights on the 3D map.
+2. **Networking card.** Name, role, what you can help with, what you are looking for and city. The card updates as you type and tilts toward the pointer. Download it as a PNG, copy it as text, or let someone scan its QR code.
+3. **Warm intro composer.** Choose a recipient, your ask, a shared interest and a tone (friendly, formal, short). You get an editable message with Copy, LinkedIn and email buttons.
+4. **Skill swap board.** Pick what you can teach and what you want to learn. People who match both ways appear, with lines drawn between the skills that pair up, and "Propose a swap" writes the message.
+5. **Coffee roulette.** Pairs two different backgrounds with an opening question and a 10-minute agenda.
+6. **How we connect.** The map turns into a network of roles; hovering one shows how many introductions it takes to reach them from you.
+7. **Chapter request and partnership brief.** Colleges and companies fill a short form and get a ready-to-send request or a one-page proposal, with copy, email and the official collab chat.
+8. **Pitch readiness, join panels and "Now meet someone".** A founder checklist with a score ring; a join form and calendar reminder on every initiative; and after a booth round, a suggested circle and conversation partner.
+
+**Live speaker booth.** A random topic, a 30-second clock, a waveform from the microphone that drives the 3D mic's glow rings, a live transcript where the browser supports it, and a scorecard: pace, filler words, a fluency estimate and topic relevance. It works by typing when there is no mic, says plainly when permission is denied, labels every score as an estimate, and exports a result card as a PNG.
 
 ## Scroll and 3D approach
 
-- One WebGL canvas (Three.js) behind each page, and one render loop: GSAP's ticker drives Lenis smooth scrolling, ScrollTrigger and the render, in that order.
-- Each scene has a camera keyframe. As the next section enters, the camera flies straight from one keyframe to the next, tied to the scroll position.
-- The door cards and city labels are real HTML buttons placed on the 3D objects every frame, so they work with a keyboard and a screen reader. The doorways move with their heading so the two never collide.
-- The booth's mic level drives the rings on the 3D mic; your streak, chosen door and chosen city drive the scenes the same way.
-- Inner-page backdrops are drawn on a light 2D canvas.
-
-## Problems fixed from the current site
-
-| Current site | The Stage |
-|---|---|
-| Content spread across static HTML, `app.js` defaults and Firebase | One data file holds every figure, person, link and rule, each block tagged with its source |
-| Views switched by script inside one page | Real pages with their own addresses and titles |
-| Admin login, demerit console and passcode fields shipped to every visitor | None of that is in the public pages |
-| Flat neon-on-slate look | One theatre identity with a journey through it |
-
-## Accessibility and performance
-
-- Everything works without the 3D layer: with reduced motion, no WebGL or the footer switch, pages show stills and an SVG map.
-- Launch-ready SEO: per-page titles and descriptions, structured data, sitemap, redirects from the current addresses and a 404 page.
-- Semantic landmarks, one h1 per page, a gap-free heading outline, visible focus, keyboard-operable controls and live regions for results.
-- Lighthouse 13.8 on the production build served locally, all eleven pages: desktop 100 in every category; mobile performance 93 to 100 and 100 in the other three. Simulated phone scores vary between runs.
-- Unit tests for the scoring, streak, quiz, estimator and proposal logic, plus a browser walkthrough that fails on any console error.
+- One animation loop drives everything: GSAP's ticker runs Lenis smooth scrolling, ScrollTrigger and the Three.js render in the same frame.
+- The camera has a keyframe per act and flies straight from one act to the next as you scroll. Inner pages hold the camera on their own act.
+- Interface and 3D share one small state object: the booth's microphone level drives the glow rings, and Find your people lights cities on the map.
+- Three.js loads after the first paint, so the tools work before the 3D arrives. With reduced motion, no WebGL or the footer switch, the page shows still renders, a flat SVG map and the same working tools.
+- Device pixel ratio is capped, phones get a lighter scene, and rendering pauses in a hidden tab. Lighthouse scores 100 on desktop and 92 to 100 on mobile.
 
 ## Challenges
 
-- **Honest scoring.** Browsers transcribe speech differently, so pace and filler words are counted, fluency and relevance are labelled estimates, and there is a typed fallback.
-- **One camera, many screen shapes.** Each scene declares how wide its subject is, and the camera backs off until it fits.
-- **HTML on a moving 3D scene.** Door cards first drifted over their own heading as the page scrolled; the camera now frames the doorways from the heading's position.
-- **Long content without a wall of text.** The immersion page became chapters with a timeline, and reveals and backdrops give the other pages movement.
-- **No invented facts.** The live site has no published partnerships email and a few claims that need checking; they are listed for InteractUp to confirm.
+- **Networking without real members.** Matching needed people to match against. The answer was a small set of fictional profiles with roles, cities, goals and skills, labelled everywhere, plus matching rules simple enough to explain in one line per result.
+- **Keeping 3D and text readable together.** Labels projected from the 3D map could cross the text, and the booth sat on top of the microphone. Text columns now layer above the scene, and tool panels sit on solid cards.
+- **Accessibility across a 3D page.** Shared sections appear at different depths on different pages, so the build sets the heading level each page needs. Every tool is keyboard operable, results are announced, and a sweep checked every page at 360, 390 and 1440 pixels.
+- **Honest content.** The live site's figures and some claims could not be verified, so the UI uses words instead of numbers and lists everything to confirm.
 
 ## What I'd build next
 
-1. A real backend for proposals and applications, alongside WhatsApp.
-2. Streak certificates with verification IDs and a public verification page.
-3. Booth recordings that members choose to share, feeding the gallery.
-4. A properly authenticated area for the core committee.
-5. Hindi and other regional-language versions.
+- Real member profiles with consent, so Find your people and the skill swap match actual people.
+- A small backend for the chapter and partnership requests, with email confirmation instead of drafts.
+- Event calendars per circle once the cadence is confirmed, with one-click .ics subscriptions.
+- Moving the team tools (login, member portal, admin) behind proper authentication.
+- Testing the booth with real users on mid-range Android phones and tuning the scoring.

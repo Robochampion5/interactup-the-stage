@@ -1,154 +1,151 @@
 # InteractUp: The Stage
 
-A demo redesign of [interactup.in](https://www.interactup.in), entered in the InteractUp National Hackathon, Round 1.
+A demo redesign of [interactup.in](https://www.interactup.in), entered in the InteractUp National Hackathon, Round 1: a networking-focused redesign.
 
 **Live demo:** https://interactup-the-stage.vercel.app
 
-> **This is a competition entry, not the official InteractUp website.** The name, logo, copy, people, posters and videos belong to InteractUp and were copied from the live site for this redesign. The forms and WhatsApp buttons are wired to InteractUp's real Google Forms, groups and number, so submitting one reaches them.
+> **This is a competition entry, not the official InteractUp website.** The name, logo, copy, people, posters and videos belong to InteractUp and were copied from the live site for this redesign. The forms and WhatsApp buttons are wired to InteractUp's real Google Forms, groups and number, so sending one reaches them. Every person in the networking tools is a fictional example profile.
 
 ## Concept
 
-InteractUp helps young people find their voice, so the site is a stage you can use. One 3D theatre sits behind every page. On the home page your scroll flies a camera through it; each inner page opens on its own part of the set, with its own live backdrop.
+InteractUp helps young people find their voice and their people, so the site is a stage you use rather than read. One 3D theatre sits behind every page. On the home page your scroll flies a camera through it; each inner page opens on its own part of the set.
+
+Visitors do the networking on the page: they speak into the mic, find people who want what they want, make a card, write an intro, swap skills and get paired for a coffee chat. Everything leaves the page through things people already use: copy, PNG and .ics downloads, email, WhatsApp and LinkedIn. There is no backend and no account.
 
 The home page, top to bottom:
 
-1. **The mic.** A spotlit microphone under the organisation's motto. It sinks through a trapdoor as you leave.
-2. **The four doors.** Pick yours and the pathway and buttons rewire themselves.
-3. **The map.** A node map of India showing where the live projects run.
-4. **The staircase.** The camera climbs it past all thirteen initiatives.
-5. **The campus.** College chapter benefits and the three ways to collaborate.
-6. **Curtain call.** The house lights come up over the FAQ.
+1. **The mic.** The motto, one sentence and two buttons. Below it, the live 30-second speaker booth drives the mic's glow rings.
+2. **The four doors.** Pick yours and the pathway rewires itself. **Find your people** sits here.
+3. **The map.** India's live-project cities. **Show how we connect** turns it into a network of roles and introductions.
+4. **The staircase.** Thirteen initiatives, each with a one-line summary and a join panel.
+5. **The campus.** College benefits, the chapter request builder and the partnership brief builder.
+6. **Curtain call.** The FAQ under the house lights.
 
 ## Features
 
-- **30-second speaker booth**: a topic, a live waveform and a scorecard, with a typed fallback when there is no mic.
-- **Streak Arena**: a staircase you climb by scrolling, a win and loss simulator that never drops your level, and a LinkedIn post builder.
-- **Circle Matches**: a three-question quiz, one question at a time, beside an orbit of the nine circles that lights your matches.
-- **Immersion page**: chapter layout, a learning-cycle timeline, mind-game filter, itinerary tabs, cohort estimator and a proposal that opens WhatsApp.
-- **Event gallery** with filters and a lightbox, **committee** tenure tabs, and a closable sidebar with an "I'm a" switch.
-- **All nine live application forms** on every page.
-- **A house curtain** while the stage loads: once per visit, 4 seconds at most, skippable with any click or key.
+**Networking tools**
+
+| Tool | Where | What it does |
+|---|---|---|
+| Find your people | Home, pathways | Background, goal and city give the three best-fitting initiatives and three example profiles, each with a one-line reason ("You both want a co-founder in Bengaluru"). The city lights on the 3D map. |
+| Networking card | Circle Matches | Name, role, "I can help with", "I'm looking for", city. The preview tilts toward the pointer and updates as you type. Download as PNG, copy as text, QR code to the site made in the browser. |
+| Warm intro composer | Circle Matches | Recipient (an example profile or a role), ask, shared interest and tone give an editable message with Copy, LinkedIn and email. Template-based, no API. |
+| Skill swap board | Circle Matches | "I can teach" and "I want to learn" chips. Two-way matches draw a line between the skills that pair up; "Propose a swap" copies a message. |
+| Coffee roulette | Circle Matches | Pairs two backgrounds at random with an opening question and a 10-minute agenda. |
+| How we connect | Home, map | A graph of the eight roles. Hovering one lights the shortest chain of intros from you ("2 intros to an educator, via a founder"). |
+| Chapter request | Home, campus | Campus size, student interests and the 7 benefits give a request to copy or email, then the official college collab chat on WhatsApp. |
+| Partnership brief | Home, campus | Goal, city and budget band give a one-page proposal preview to copy or email. |
+| Pitch readiness | Startup Launch | Eight ticks fill a score ring; the pitch form is one click away. |
+| Join panels | Every initiative card | Name and reason go out by WhatsApp or email, plus a calendar reminder (.ics). |
+| Now meet someone | After a booth result | The weakest score picks a circle and a kind of person to talk to. |
+
+**Also**
+
+- **30-second speaker booth**: random topic, 30-second clock, live waveform from the Web Audio API driving the 3D mic's rings, live transcript from the Web Speech API, and a scorecard (pace in words per minute, filler words, fluency estimate, topic relevance by keyword overlap). Typed fallback without a mic, a clear permission-denied state, a plain "these are estimates" note, and "Share your result" downloads a PNG.
+- **Five-link navigation** plus the "I'm a" switch, which pre-fills the tools. The other six pages are in the footer. A hairline shows scroll progress and names the act on screen.
+- **Streak Arena**, **Immersion** tools, **Event gallery**, **committee** tabs, the nine live application forms on every page, and a loading curtain.
+- **Sample activity**: one made-up line at a time, labelled, pausable, still under reduced motion.
 - **A still version** of everything for reduced motion, missing WebGL, or the footer switch.
 
 ## Pages
 
-The pages and sidebar names follow the live site. Every page ends with the application portal and footer, as it does there.
+No new pages or routes were added for the networking tools; they live inside existing sections.
 
-| Page | Live view | What is on it | Act of the stage |
-|---|---|---|---|
-| `index.html` | Home Lounge | Hero, questions, competitions, work promise, live projects, initiatives, campus collaboration, FAQ | all but the mic booth |
-| `immersion.html` | Immersion | The full immersion programme | 5 |
-| `booth.html` | Speak Booth | The 30-second booth | 1 |
-| `gallery.html` | Event Gallery | Filters, posters, videos, lightbox | 7 |
-| `streak.html` | Streak Arena | Climbing staircase, streak simulator, LinkedIn post builder | 3 |
-| `matchmaker.html` | Circle Matches | The three-question quiz and circle orbit | 2 |
-| `announcements.html` | Announcements | Three announcements | 7 |
-| `committee.html` | National Core Committee | Tenure tabs, members, benefits | 7 |
-| `startup.html` | Startup Launch | Guidelines and co-founder portal | 6 |
-| `nutrients.html` | Mind Nutrients | How it works and how to apply | 6 |
-| `impact.html` | Impact & Brand (a pop-up on the live site) | Metrics, pillars, hall of fame, testimonials | 4 |
-
-The head, header (sidebar) and footer (with the portal) are shared from `src/partials/`. Card layouts are in `src/cards.css`; type, sidebar, streak arena and page motion styles in `src/theme.css`; icons in `src/icons.js`. A page other than home sets `data-scene="N"` on `<body>` to hold the camera at that act.
-
-Not reproduced: team login, admin and demerit tools, the leaderboard, the randomly generated "peers online" cards, the 3D rotating committee carousel and the events carousel (both are shown as grids).
+| Page | Live view | What is on it |
+|---|---|---|
+| `index.html` | Home Lounge | Hero and booth, Find your people, map and role graph, initiatives with join panels, campus builders, FAQ |
+| `matchmaker.html` | Circle Matches | Circle quiz, intro composer, networking card, skill swap, coffee roulette |
+| `booth.html` | Speak Booth | The booth on its own |
+| `startup.html` | Startup Launch | Guidelines, co-founder portal, pitch readiness |
+| `immersion.html` | Immersion | The full immersion programme |
+| `gallery.html` | Event Gallery | Filters, posters, videos, an invitation to submit a talk |
+| `streak.html` | Streak Arena | Climbing staircase, streak simulator, LinkedIn post builder |
+| `announcements.html` | Announcements | Three announcements and an invitation to send chapter news |
+| `committee.html` | National Core Committee | Tenure tabs, members, benefits |
+| `nutrients.html` | Mind Nutrients | How it works and how to apply |
+| `impact.html` | Impact & Brand | Pillars, hall of fame, testimonials |
 
 ## Run it
 
 ```bash
 npm install
 npm run dev          # http://localhost:5173
-npm test             # unit tests: booth scoring, streak rules, quiz rule, estimator, proposal message, data integrity
-npm run smoke        # with dev server running: drives every module in Chromium, fails on console errors
+npm test             # 17 unit tests: booth scoring, matching, intro graph, builders, .ics, streak rules, data integrity
+npm run smoke        # with the dev server running: drives every tool in Chromium, fails on console errors
 npm run build        # static output in dist/
 ```
 
-Node 20 or later is required. `npx playwright install chromium` is needed once for `npm run smoke`.
+Node 20 or later. Run `npx playwright install chromium` once before `npm run smoke`.
 
 ## Deploy
 
-**Vercel (recommended)**
-1. Push this folder to a GitHub repository.
-2. On vercel.com, choose **Add New → Project** and import the repository. Vercel reads `vercel.json`: build `npm run build`, output `dist`. Keep the framework preset on Vite or Other.
-3. Click **Deploy**. Every later push redeploys, and every pull request gets a preview URL.
-4. To use the real domain, see "Launching on interactup.in" below.
+The live demo deploys from GitHub: every push to `main` goes live on Vercel. To set it up elsewhere, import the repository on vercel.com (it reads `vercel.json`: build `npm run build`, output `dist`), or run `vercel --prod`.
 
-Or from the terminal: `npm i -g vercel && vercel --prod`.
+### Launching on interactup.in
 
-## Launching on interactup.in
+Already handled: the live site's clean addresses with redirects for old paths, canonical URLs, sitemap, robots, share tags, structured data (NGO and organisation, website, FAQ, breadcrumbs), a 404 page, app icons, the Search Console verification file, and self-hosted gallery videos.
 
-The build is set up to replace the current site at `https://interactup.in` (the bare domain; `www` redirects to it today).
+Before switching the domain:
 
-Already handled:
-- The same clean addresses the live sitemap lists (`/booth`, `/immersion` …), with `/committee-benefits`, the old video paths and the old logo path redirected. This needs `vercel.json`, so host on Vercel or recreate those rules.
-- Canonical URLs, sitemap, robots, share tags, structured data (organisation, website, FAQ, breadcrumbs), a 404 page, app icons and manifest.
-- The Google Search Console verification file and tag from the live site.
-- Gallery videos are self-hosted in `public/media/video/`.
-
-Do before switching the domain:
-1. **Keep the team tools somewhere.** The live site's team login, member portal, admin console, demerit tools and leaderboard are not in this build. Replacing the site removes them, so move them behind real authentication first.
-2. Confirm the claims in the table below, especially the profit-endowment line, and which WhatsApp link is current.
-3. Deploy to Vercel, check the preview on a real phone (including the microphone), then add `interactup.in` and `www.interactup.in` under **Settings → Domains**, with `www` redirecting to the bare domain.
-4. In Google Search Console, resubmit `https://interactup.in/sitemap.xml`.
-
-On a Vercel address the link preview image is served from that address; other hosts point it at interactup.in (change it in `vite.config.js`).
+1. Keep the team tools (login, member portal, admin, demerit tools, leaderboard) behind real authentication somewhere else. This build does not include them.
+2. Confirm the items in the table below.
+3. Test on a real phone, including the microphone, then add `interactup.in` and `www.interactup.in` under **Settings → Domains** on Vercel.
+4. Resubmit `https://interactup.in/sitemap.xml` in Google Search Console.
 
 ## Quality
 
-Measured on the production build served locally (16 Dec 2026, Lighthouse 13.8, all eleven pages):
+Measured on the production build served locally, 16 Dec 2026, Lighthouse 13.8:
 
 | | Performance | Accessibility | Best practices | SEO |
 |---|---|---|---|---|
-| Desktop | 100 | 100 | 100 | 100 |
-| Mobile | 93–100 | 100 | 100 | 100 |
+| Desktop (home, Circle Matches, Startup, Gallery, Booth) | 100 | 100 | 100 | 100 |
+| Mobile (same pages) | 92–100 | 100 | 100 | 100 |
 
-Lighthouse's simulated phone is not a real one, and scores vary between runs. Layout shift stayed under 0.1. Scores with the loading curtain were re-measured on six pages. `npm test` runs 6 unit tests and `npm run smoke` drives every tool in Chromium, in both the 3D and reduced-motion paths.
+Layout shift stays at 0.061 or below. A scripted sweep of all 11 pages at 360, 390 and 1440 px, with 3D off and with reduced motion, found no sideways scroll, no console errors and a visible focus ring on every Tab stop. Lighthouse's simulated phone is not a real phone.
 
 ## How it works
 
 | Piece | Where |
 |---|---|
-| All copy, links, people, media paths and rules copied from interactup.in | `data/site.json`, the single source of truth (map: `docs/content-map.md`) |
+| All copy, links, people, sample data and rules | `data/site.json`, the single source of truth (map: `docs/content-map.md`) |
 | Build-time HTML from that data (SEO, no-JS, no-3D) and the heading outline | `src/render.js`, `vite.config.js` |
+| Networking tools, one small module each | `src/networking/` (`match.js` holds the pure rules, tested in `match.test.js`) |
 | One loop: `gsap.ticker` → Lenis → ScrollTrigger → Three.js render | `src/scroll.js`, `src/scene/index.js` |
-| Camera keyframes, flown straight from one act to the next | `src/scene/rig.js` |
-| Mic and trapdoor, spotlight, beam, dust, curtains | `src/scene/stage.js` |
-| Doors (they stay under their heading), staircase, map and campus network | `src/scene/doors.js`, `ladder.js`, `map.js` |
-| Loading curtain | `src/partials/loader.html` |
-| Inner-page backdrops, title ribbon, card reveals, counting figures | `src/fx.js` |
-| 30-second booth (Web Audio + Web Speech, typed fallback) | `src/booth.js` |
-| Audience switch, streak simulator, post builder, quiz, filters, sidebar, immersion tools | `src/ui.js` |
-| Pure logic with tests | `src/logic.js`, `src/logic.test.js` |
-| Design tokens and layout | `src/styles.css`, `src/cards.css`, `src/theme.css` (see `DESIGN.md`) |
-| Stills of the 3D stage for the no-3D path and the share image | `scripts/stills.mjs` → `public/stills/`, `public/og.jpg` |
+| Mic and glow rings, doors, staircase, map | `src/scene/stage.js`, `doors.js`, `ladder.js`, `map.js` |
+| Speaker booth | `src/booth.js`, `src/logic.js` |
+| Audience switch, nav, progress line, quiz, filters, expanding cards | `src/ui.js` |
+| Styles | `src/styles.css`, `src/cards.css`, `src/theme.css`, `src/networking.css` (see `DESIGN.md`) |
 
-**Fallbacks.** An inline script in `<head>` decides before first paint: with `prefers-reduced-motion`, no WebGL, or the footer's "Turn off motion and 3D" switch, the page loads no 3D. It shows still renders, an SVG map and the same working tools. Reduced motion and the switch also stop the 2D backdrops and looping animation. If WebGL fails at runtime or loses its context, the page switches to the still path.
+**State.** Choices live in memory, with `localStorage` (wrapped in try/catch) for the audience, the networking card and the sidebar. Nothing is sent anywhere until the visitor presses a copy, download, email, WhatsApp or LinkedIn button.
 
-**Performance.** Three.js loads after first paint as a separate chunk (145 KB gzip), so the tools are usable before the 3D arrives. Device pixel ratio is capped (2, or 1.5 on low-power devices and for the 2D backdrop). Phones get fewer dust particles and no shadows. There is no post-processing. Rendering pauses when the tab is hidden.
+**Fallbacks.** With reduced motion, no WebGL or the footer's "Turn off motion and 3D" switch, the page loads no 3D: still renders, an SVG map and the same working tools. Every tool works without a microphone.
+
+**Performance.** Three.js loads after first paint as a separate chunk. Device pixel ratio is capped at 2 (1.5 on low-power devices), phones get a lighter scene, rendering pauses when the tab is hidden, and images and videos load lazily.
 
 ## Design decisions
 
-- **One stage, many pages.** Pages and sidebar names follow the live site, so members find what they know. The set, light and type carry across all of them.
-- **Theatre, not tech.** Warm stage ink `#0F0C0A` with one tungsten lamp colour `#FFB23F`, deliberately unlike the old neon-on-slate.
-- **Five faces, each with a job.** Big Shoulders Display for headlines, Limelight for the house name and section titles, Fraunces italic for the spoken voice, DM Mono for ticket print, Hanken Grotesk for reading. All self-hosted.
-- **Motion with a reason, and an off switch.** The camera and staircase follow your scroll and input. Inner pages add a light backdrop so long reading pages don't feel like a wall of text.
-- **The site's words, unchanged.** Figures and claims are shown as the live site publishes them; the doubtful ones are listed below for InteractUp to confirm.
-- **No country outline on the map.** City nodes sit at true latitude and longitude on a graticule, so no border is drawn by hand.
-- **No admin tooling in public markup.** The live page ships its team login, demerit console and passcode fields to every visitor. None of that is here; it belongs behind real authentication.
+- **Do, don't read.** Each networking idea became a tool with a real output, placed in the section it belongs to, instead of a new page.
+- **Honest examples.** No member data exists, so every person is a fictional role labelled "Example profile", and the activity line says "Sample activity". No counts are invented: the UI says "thousands of members, dozens of campuses".
+- **One stage, many pages.** Theatre, not tech: warm ink `#0F0C0A`, one tungsten lamp colour `#FFB23F`, five typefaces each with one job.
+- **Five links, not eleven.** The pages people act on are in the nav; the rest are one scroll away in the footer.
+- **Motion that answers you.** A line draws between matched skills, a card tilts, a ring fills, a city lights. Looping motion has a pause, and reduced motion gets a still version.
+- **No admin tooling in public markup.** The live page ships its team login and demerit console to every visitor; none of that is here.
 
 ## Content to confirm with InteractUp
 
-All copy, links, figures, people and media now come from the live www.interactup.in (copied 16 Dec 2026). The full live-view-to-section map is in [docs/content-map.md](docs/content-map.md). The placeholders left in `data/site.json` start with `[confirm` and never render.
+Placeholders in `data/site.json` start with `[confirm` and never render.
 
 | Item | Current state |
 |---|---|
-| Partnerships email | None published. Mailto links stay hidden until `links.email` is set; every form sends via WhatsApp meanwhile. |
-| WhatsApp community link | The brief gave `LVXuFXetdjK0S8jAUXOZgh` (used for the main "Join" buttons). The live site uses `HrgxdxPQEn9DAlp4PFH6d0` inside initiatives, competitions and the portal, kept as-is. Confirm which is current. |
-| Figures | The UI says "thousands of members, dozens of campuses" and shows no raw numbers. The live site's figures sit in `data/site.json` under `_confirm`, each marked `[confirm]`: 6,000+ members (5,000 in a May 2026 announcement), 45+ campuses and cities, 120+ showcases, 15,000+ connections, 98% confidence gain, 13+ initiatives, 1,200 delegates from 35 campuses, 400+ case outlines, 300+ students helped. |
-| Testimonials, McKinsey/BCG alumni | From the live impact modal. Worth confirming before a public launch. |
-| Committee benefit "Board share & 20-year profit endowment" | Copied verbatim from the live site. For a registered NGO this financial promise needs legal review. |
-| Committee photos for Ankur, Tauheed, Dhruv | The live site shows the logo for them; we show an initial. |
-| Gallery videos | Self-hosted (75 MB). The mock-press reels name public figures; confirm InteractUp wants them public on the new site. |
-| Founding year, NGO registration | Not published; kept out of the schema |
-| Logo | `public/media/logo.webp` copied from the live site; the header still sets the wordmark in type |
-
-Deliberately not copied: team login, member portal, master admin console, demerit/warning tooling, the accountability policy, the leaderboard (internal tooling that should not ship in public markup), the randomised "active peers online" cards (invented people), click sounds and the theme toggle.
+| Member and campus counts | The UI says "thousands of members, dozens of campuses". The live site's figures are kept under `_confirm`: 6,000+ members (5,000 in a May 2026 announcement), 45+ campuses and cities, 120+ showcases, 15,000+ connections, 98% confidence gain, 13+ initiatives, 1,200 delegates from 35 campuses, 400+ case outlines, 300+ students helped. |
+| Contact email | None published. Email buttons open a draft with no recipient; WhatsApp goes to the team number. |
+| Named individual in the copy | Mrs. Shweta Shukla is named as the fluency trainer in circle and announcement copy taken from the live site. Confirm she agrees to be named on the new site. |
+| Immersion programme details | The New Delhi edition, itinerary and the ₹3,000 per student per day starting rate are copied from the live site. Confirm they are current. |
+| Cadence of circles | Not published. The join reminder says the cadence is to be confirmed. |
+| Tier-2/3 hubs | The live site says live projects ran in "Tier-2/3 hubs" without naming the cities, so they are a list entry with no map pin. |
+| WhatsApp community link | The brief gave `LVXuFXetdjK0S8jAUXOZgh`; the live site also uses `HrgxdxPQEn9DAlp4PFH6d0`. Confirm which is current. |
+| Testimonials, McKinsey/BCG alumni | From the live impact modal. |
+| Committee benefit "Board share & 20-year profit endowment" | Copied from the live site; needs legal review for an NGO. |
+| Gallery videos | Self-hosted. The mock-press reels name public figures; confirm they should be public. |
+| Committee photos for Ankur, Tauheed, Dhruv | The live site shows a logo; we show an initial. |
+| Founding year, NGO registration | Not published; kept out of the schema. |
