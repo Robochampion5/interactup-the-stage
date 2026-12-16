@@ -207,6 +207,9 @@ html.still :is(.orbit ul, .orbit__node, .orbit__hub) { animation: none; }
 /* card icons sit in the corner, beside the title, not stacked on top of it */
 .deck :is(.rows > li, .programme__list li):has(> .ico) { position: relative; }
 .deck :is(.rows > li, .programme__list li) > .ico { position: absolute; top: 20px; right: 20px; margin: 0; }
+/* the first two lines beside the icon stop short of it */
+.deck :is(.rows > li, .programme__list li) > :is(.ico + *, .ico + * + *) { padding-right: 52px; }
+.footer__base > .fine { max-width: 60ch; }
 .deck :is(.rows > li, .programme__list li):has(> .ico) :is(h4, h2, .tag) { padding-right: 60px; }
 /* Safari ignores min-height on a native menu list */
 select:not(#audience) { -webkit-appearance: menulist-button; height: 44px; }
