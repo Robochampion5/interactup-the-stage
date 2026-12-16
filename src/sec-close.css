@@ -14,7 +14,7 @@
 }
 .curtaincall__title { font: 800 clamp(2.25rem, 5vw, 4rem)/1 var(--display); text-wrap: balance; }
 .curtaincall__sub { color: var(--house); max-width: 44ch; text-wrap: balance; }
-.curtaincall__go { min-height: 60px; padding: 0 40px; margin-top: 16px; font-size: 1.125rem; }
+.curtaincall__go { min-height: 60px; padding: 0 40px; margin-top: 16px; font-size: 1.0625rem; }
 .curtaincall__links { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 24px; }
 /* scroll-driven, never on a timer */
 @supports (animation-timeline: view()) {

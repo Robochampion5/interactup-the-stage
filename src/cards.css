@@ -6,9 +6,10 @@
 .deck > .panel { background: none; border: 0; padding: 0; }
 /* section headings */
 .deck > .panel > .panel__title, .deck > .panel > h3 { font: 800 clamp(2.25rem, 4.2vw, 3.5rem)/0.95 var(--display); letter-spacing: -0.005em; max-width: 20ch; }
-.deck > .panel > .panel__sub { max-width: 62ch; font-size: 1.125rem; margin-top: 16px; }
+.deck > .panel > .panel__sub { max-width: 46ch; font-size: 1.0625rem; margin-top: 16px; }
 .deck .sub-h { font: 800 1.75rem/1 var(--display); margin-top: 56px; }
-.deck :is(.panel__body, .fine) { max-width: 75ch; }
+.deck :is(.panel__body, .fine) { max-width: 56ch; }
+.deck .panel__sub { max-width: 46ch; }
 .sec__body .deck > .panel { text-shadow: 0 1px 12px var(--ink); }
 
 /* the card */
@@ -27,7 +28,7 @@
 .deck :is(.rows, .programme__list) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 16px; margin-top: 32px; }
 .deck :is(.rows > li, .programme__list li) { padding: 24px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
 .deck :is(.rows > li, .programme__list li) .ico { margin-bottom: 14px; }
-.deck :is(.rows > li, .programme__list li) h4 { font: 800 1.625rem/1.02 var(--display); letter-spacing: 0.005em; }
+.deck :is(.rows > li, .programme__list li) h4 { font: 800 1.5rem/1.02 var(--display); letter-spacing: 0.005em; }
 .deck :is(.rows > li, .programme__list li) .tag { margin: 0; }
 .deck :is(.rows > li, .programme__list li) p:not(.tag) { color: var(--dust); margin: 0; }
 .deck :is(.rows > li, .programme__list li) .textlink { margin-top: auto; padding-top: 12px; }
@@ -52,7 +53,7 @@
 .ticket__stub::before, .ticket__stub::after { content: ''; position: absolute; top: -11px; width: 20px; height: 20px; border-radius: 50%; background: var(--ink); border: 1px solid var(--rigging); }
 .ticket__stub::before { left: -11px; } .ticket__stub::after { right: -11px; }
 .ticket__when { color: var(--dust); font-size: 0.875rem; }
-.ticket__more { margin-left: auto; color: var(--tungsten); font-weight: 600; font-size: 0.9375rem; }
+.ticket__more { margin-left: auto; color: var(--tungsten); font-weight: 600; font-size: 1rem; }
 .ticket[open] .ticket__more { text-decoration: underline; }
 .ticket .details__body { padding: 0 24px 24px; }
 .ticket .kv > div { background: none; border: 0; box-shadow: none; padding: 0; grid-template-columns: 1fr; gap: 4px; }
@@ -74,10 +75,10 @@
 .deck #tracks .tracks { margin-top: 24px; }
 .deck .track { display: grid; grid-template-columns: auto 1fr; column-gap: 16px; align-content: center; padding: 16px; border-radius: 16px; background: var(--ink); }
 .deck .track .ico { grid-row: span 2; align-self: center; }
-.deck .track strong { font-size: 1.125rem; }
+.deck .track strong { font-size: 1.0625rem; }
 .deck .spot { border-radius: 0; padding: 20px 0 0; background: transparent; border: 0; border-top: 1px solid rgb(255 178 63 / 0.35); }
 .deck .spot h3 { font-size: clamp(2.25rem, 4vw, 3.25rem); }
-.deck .spot > p:not(.tag):not(.label) { font-size: 1.125rem; max-width: 55ch; }
+.deck .spot > p:not(.tag):not(.label) { font-size: 1.0625rem; max-width: 55ch; }
 @media (min-width: 900px) {
   .deck :is(#tracks, #games) { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: 32px; align-items: start; }
   .deck :is(#tracks, #games) > * { grid-column: 1 / -1; }
@@ -92,7 +93,7 @@
 .deck .collab .choice { display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto 1fr; gap: 20px; padding: 24px; }
 .deck .collab .choice > span:not(.ico) { grid-column: 1 / -1; grid-row: 2; }
 .deck .collab .choice > .ico:last-child { grid-column: 2; grid-row: 1; background: none; border: 0; }
-.deck .collab strong { font: 800 1.625rem/1.05 var(--display); margin-bottom: 8px; }
+.deck .collab strong { font: 800 1.5rem/1.05 var(--display); margin-bottom: 8px; }
 .deck .kv { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); margin-top: 32px; }
 .deck .kv > div { grid-template-columns: 1fr; align-content: start; gap: 8px; padding: 20px; }
 .deck #immersion .kv dd { font: 800 1.75rem/1.05 var(--display); }
@@ -120,14 +121,14 @@
 .deck .asks li + li { border: 0; }
 .deck .asks li { display: grid; }
 .deck .asks a { padding: 24px; gap: 8px; }
-.deck .asks strong { font: 800 1.625rem/1.05 var(--display); }
+.deck .asks strong { font: 800 1.5rem/1.05 var(--display); }
 
 /* community */
 .deck #impact .figures { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 32px 24px; margin-top: 40px; }
 .deck #impact .figures dd { font-size: clamp(3rem, 5vw, 4.5rem); color: var(--tungsten); }
 .deck .quotes { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); margin-top: 24px; }
 .deck .quotes > li { padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; }
-.deck .quotes blockquote { font-size: 1.1875rem; }
+.deck .quotes blockquote { font-size: 1.25rem; }
 .deck > .gallery, .deck #gallery .gallery { display: block; columns: 4 240px; column-gap: 16px; margin-top: 32px; }
 .deck .gallery li { break-inside: avoid; margin-bottom: 16px; position: relative; text-shadow: none; }
 .deck .gallery figure { border-radius: 18px; overflow: hidden; background: var(--wing); border: 1px solid var(--rigging); }
@@ -147,7 +148,7 @@
 .deck .members h4 { font: 800 1.75rem/1 var(--display); }
 .deck .members li:nth-child(-n + 2) h4 { font-size: clamp(2rem, 4vw, 3.25rem); }
 .deck .members figcaption p:last-child { color: var(--house); }
-@media (max-width: 599px) { .deck .members figcaption { padding: 48px 12px 12px; } .deck .members figcaption p:last-child { font-size: 0.75rem; line-height: 1.35; } .deck .members h4 { font-size: 1.375rem; } }
+@media (max-width: 599px) { .deck .members figcaption { padding: 48px 12px 12px; } .deck .members figcaption p:last-child { font-size: 0.875rem; line-height: 1.35; } .deck .members h4 { font-size: 1.25rem; } }
 .deck #benefits .rows .fine { margin-top: auto; padding-top: 8px; }
 .deck .faq details { max-width: 860px; }
 .deck .streak .kv { grid-template-columns: 1fr; gap: 8px; margin-top: 20px; }
@@ -155,7 +156,7 @@
 /* stat values are sometimes words ("Internships"), so the size has to fit the longest */
 .deck .figures--compact { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .deck .figures--compact div { padding: 20px; min-width: 0; }
-.deck .figures--compact dd { font-size: clamp(1.625rem, 3.4vw, 2.75rem); overflow-wrap: anywhere; }
+.deck .figures--compact dd { font-size: clamp(1.5rem, 3.4vw, 2.75rem); overflow-wrap: anywhere; }
 @media (min-width: 900px) {
   .deck .figures--compact { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .deck .asks { grid-template-columns: 1fr 1fr; }

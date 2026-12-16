@@ -108,7 +108,7 @@ export const trackDefault = (s) => trackDetail(s.liveProjects.tracks[0]);
 export const liveProjectsWa = (s) => esc(wa(s, s.liveProjects.waMessage));
 
 /* ---------- campus + immersion ---------- */
-export const campusIntro = (s) => `<p class="eyebrow">${esc(s.campus.eyebrow)}</p><h2 id="h-campus">${esc(s.campus.title)}</h2><p class="lede">${esc(s.campus.sub)}</p>`;
+export const campusIntro = (s) => `<h2 id="h-campus">${esc(s.campus.title)}</h2><p class="lede">${esc(s.campus.sub)}</p>`;
 export const campusWa = (s) => esc(wa(s, s.campus.waMessage));
 export const campusBenefits = (s) =>
   `<h3 class="panel__title">${esc(s.campus.benefitsTitle)}</h3><p class="panel__sub">${esc(s.campus.benefitsSub)}</p><ol class="rows rows--num">${list(s.campus.benefits, (b, i) => `<li>${iconAt('benefits', i)}<p class="tag">${esc(b.tag)}</p><h4>${esc(b.title)}</h4>${expand(`benefit-${i}`, b.title, b.short, `<p>${esc(b.body)}</p>`)}</li>`)}</ol>`;
@@ -120,19 +120,19 @@ export const immersionIntro = (s) =>
   `${kv(I(s).facts)}<p class="fine">${esc(I(s).tagline)} · Customizable per department · <a class="textlink" href="${esc(s.links.immersionPage)}" target="_blank" rel="noopener">Open the full immersion page</a></p>`;
 export const immersionPedagogy = (s) => {
   const p = I(s).pedagogy;
-  return `<p class="eyebrow">Pedagogical architecture</p><h3 class="panel__title">${esc(p.title)}</h3><p class="panel__sub">${esc(p.sub)}</p>
+  return `<h3 class="panel__title">${esc(p.title)}</h3><p class="panel__sub">${esc(p.sub)}</p>
   <ol class="rows rows--num">${list(p.stages, (x) => `<li>${iconAt('stages', p.stages.indexOf(x))}<h4>${esc(x.title)}</h4><p>${esc(x.body)}</p></li>`)}</ol>
   <h4 class="sub-h">Core competencies & technical capabilities</h4><p class="fine">${esc(p.competenciesNote)}</p><ul class="tags">${list(p.competencies, (c) => `<li>${esc(c)}</li>`)}</ul>`;
 };
 export const immersionWorkshops = (s) => {
   const w = I(s).workshops;
-  return `<p class="eyebrow">Workshops & performance arenas</p><h3 class="panel__title">${esc(w.title)}</h3><p class="panel__sub">${esc(w.sub)}</p>
+  return `<h3 class="panel__title">${esc(w.title)}</h3><p class="panel__sub">${esc(w.sub)}</p>
   <ul class="rows">${list(w.items, (x) => `<li>${iconAt('workshops', w.items.indexOf(x))}<h4>${esc(x.title)}</h4><p>${esc(x.body)}</p></li>`)}</ul>
   <h4 class="sub-h">${esc(w.assessmentTitle)}</h4><p class="panel__body">${esc(w.assessment)}</p><ul class="tags">${list(w.dimensions, (c) => `<li>${esc(c)}</li>`)}</ul>`;
 };
 export const immersionMarket = (s) => {
   const m = I(s).market;
-  return `<p class="eyebrow">Flagship field simulation</p><h3 class="panel__title">${esc(m.title)}</h3><p class="panel__body">${esc(m.body)}</p><ul class="tags">${list(m.skills, (c) => `<li>${esc(c)}</li>`)}</ul>`;
+  return `<h3 class="panel__title">${esc(m.title)}</h3><p class="panel__body">${esc(m.body)}</p><ul class="tags">${list(m.skills, (c) => `<li>${esc(c)}</li>`)}</ul>`;
 };
 export const gameFilters = (s) =>
   `<button type="button" class="chip" aria-pressed="true" data-gcat="all">All (${I(s).games.items.length})</button>` +
@@ -141,23 +141,23 @@ export const gameButtons = (s) =>
   list(I(s).games.items, (g, i) => `<li data-gcat="${g.cat}"><button type="button" class="track" data-game="${i}" aria-pressed="${i === 0}"><strong>${String(i + 1).padStart(2, '0')}. ${esc(g.title)}</strong><span>${esc(g.focus)}</span></button></li>`);
 export const gameDetail = (g) => `<p class="tag">${esc(g.focus)}</p><p class="label">Fit: ${esc(g.fit)}</p><h3>${esc(g.title)}</h3><p>${esc(g.desc)}</p>`;
 export const gameDefault = (s) => gameDetail(I(s).games.items[0]);
-export const gamesIntro = (s) => `<p class="eyebrow">Strategic & technical competitions</p><h3 class="panel__title">${esc(I(s).games.title)}</h3>`;
+export const gamesIntro = (s) => `<h3 class="panel__title">${esc(I(s).games.title)}</h3>`;
 export const gamesNote = (s) => esc(I(s).games.note);
 export const immersionDelhi = (s) => {
   const d = I(s).delhi;
   const place = (p) => `<li><p class="tag">${esc(p.tag)}</p><h4>${esc(p.name)}</h4><p>${esc(p.desc)}</p></li>`;
-  return `<p class="eyebrow">City & cultural exposure</p><h3 class="panel__title">${esc(d.title)}</h3><p class="panel__sub">${esc(d.sub)}</p>
+  return `<h3 class="panel__title">${esc(d.title)}</h3><p class="panel__sub">${esc(d.sub)}</p>
   <ul class="rows">${list(d.featured, place)}</ul>
   <details class="more"><summary>See more destinations (+${d.more.length})</summary><ul class="rows">${list(d.more, place)}</ul></details>
   <h4 class="sub-h">${esc(d.eveningsTitle)}</h4>${ticks(d.evenings)}
   <h4 class="sub-h">${esc(d.afterTitle)}</h4>${ticks(d.after)}<p class="fine">${esc(d.afterNote)}</p>`;
 };
-export const itineraryIntro = (s) => `<p class="eyebrow">Modular schedule</p><h3 class="panel__title">${esc(I(s).itinerary.title)}</h3><p class="panel__sub">${esc(I(s).itinerary.sub)}</p>`;
+export const itineraryIntro = (s) => `<h3 class="panel__title">${esc(I(s).itinerary.title)}</h3><p class="panel__sub">${esc(I(s).itinerary.sub)}</p>`;
 export const dayTabs = (s) =>
   list(I(s).itinerary.days, (d, i) => `<button type="button" class="chip" role="tab" id="tab-day-${d.id}" aria-controls="day-panel" aria-selected="${i === 0}" data-day="${d.id}" tabindex="${i ? -1 : 0}">${esc(d.tab)}</button>`);
 export const dayPanel = (d) => `<h4>${esc(d.title)}</h4>${ticks(d.items)}`;
 export const dayDefault = (s) => dayPanel(I(s).itinerary.days[0]);
-export const estimatorIntro = (s) => `<p class="eyebrow">Institutional investment</p><h3 class="panel__title">${esc(I(s).estimator.title)}</h3><p class="panel__sub">${esc(I(s).estimator.sub)}</p>`;
+export const estimatorIntro = (s) => `<h3 class="panel__title">${esc(I(s).estimator.title)}</h3><p class="panel__sub">${esc(I(s).estimator.sub)}</p>`;
 export const estimatorInputs = (s) => {
   const e = I(s).estimator;
   const range = (id, label, r, unit) => `<div class="field"><label for="${id}">${label} <output id="${id}-val" for="${id}">${r.value} ${unit}</output></label><input id="${id}" type="range" min="${r.min}" max="${r.max}" step="${r.step}" value="${r.value}"></div>`;
@@ -178,7 +178,7 @@ export const launchpad = (s) => {
 };
 export const nutrients = (s) => {
   const n = s.nutrients;
-  return `<p class="eyebrow">${esc(n.eyebrow)}</p><h3 class="panel__title">${esc(n.title)}</h3><p class="panel__sub">${esc(n.sub)}</p>
+  return `<h3 class="panel__title">${esc(n.title)}</h3><p class="panel__sub">${esc(n.sub)}</p>
   <h4 class="sub-h">${esc(n.howTitle)}</h4><p class="panel__body">${esc(n.how)}</p>${ticks(n.points)}
   <h4 class="sub-h">${esc(n.applyTitle)}</h4><p class="panel__body">${esc(n.apply)}</p><p class="panel__actions">${link(n.cta)}</p>`;
 };
@@ -282,18 +282,18 @@ export function faqJsonLd(s) {
 }
 
 /* ---------- page headings, worded as on the live site ---------- */
-const head = (eyebrow, title, sub) => `<p class="eyebrow">${esc(eyebrow)}</p><h1 id="h-page">${esc(title)}</h1><p class="lede">${esc(sub)}</p>`;
-export const streakHead = (s) => head(s.ladder.eyebrow, s.ladder.title, s.ladder.sub);
-export const matchHead = (s) => head('Find a circle', s.quiz.title, s.quiz.sub);
-export const galleryHead = (s) => head(s.gallery.eyebrow, s.gallery.title, s.gallery.sub);
-export const newsHead = (s) => head(s.announcements.eyebrow, s.announcements.title, s.announcements.sub);
-export const committeeHead = (s) => head(s.committee.eyebrow, s.committee.title, s.committee.sub);
-export const startupHead = (s) => head(s.launchpad.eyebrow, s.launchpad.title, s.launchpad.sub);
-export const nutrientsHead = (s) => head(s.nutrients.eyebrow, s.nutrients.title, s.nutrients.sub);
-export const impactHead = (s) => head(s.impact.eyebrow, s.impact.title, s.impact.sub);
-export const immersionHead = (s) => head(s.immersion.eyebrow, s.immersion.title, s.immersion.sub);
-export const programmeHead = (s) => `<p class="eyebrow">${esc(s.programme.eyebrow)}</p><h2 id="h-programme">${esc(s.programme.title)}</h2><p class="lede">${esc(s.programme.sub)}</p>`;
-export const faqHead = (s) => `<p class="eyebrow">${esc(s.faq.eyebrow)}</p><h2 id="h-faq">${esc(s.faq.title)}</h2><p class="lede">${esc(s.faq.sub)}</p>`;
+const head = (eyebrow, title, sub) => `<h1 id="h-page">${esc(title)}</h1><p class="lede">${esc(sub)}</p>`;
+export const streakHead = (s) => head(s.ladder.title, s.ladder.sub);
+export const matchHead = (s) => head(s.quiz.title, s.quiz.sub);
+export const galleryHead = (s) => head(s.gallery.title, s.gallery.sub);
+export const newsHead = (s) => head(s.announcements.title, s.announcements.sub);
+export const committeeHead = (s) => head(s.committee.title, s.committee.sub);
+export const startupHead = (s) => head(s.launchpad.title, s.launchpad.sub);
+export const nutrientsHead = (s) => head(s.nutrients.title, s.nutrients.sub);
+export const impactHead = (s) => head(s.impact.title, s.impact.sub);
+export const immersionHead = (s) => head(s.immersion.title, s.immersion.sub);
+export const programmeHead = (s) => `<h2 id="h-programme">${esc(s.programme.title)}</h2><p class="lede">${esc(s.programme.sub)}</p>`;
+export const faqHead = (s) => `<h2 id="h-faq">${esc(s.faq.title)}</h2><p class="lede">${esc(s.faq.sub)}</p>`;
 
 export const arenaTiers = (s) =>
   list(s.ladder.levels, (l, i) => `<li data-step="${i}" data-metal="${l.name.split(' ')[0].toLowerCase()}"><span class="medal" aria-hidden="true">${l.name.split(' ')[1]}</span><strong>${esc(l.name)}</strong><span class="mono">${esc(l.badge)}</span></li>`);
@@ -319,7 +319,7 @@ const opts = (items, label = (x) => x.label) => list(items, (x) => `<option valu
 const field = (name, text, inner) => `<label class="field"><span class="label">${esc(text)}</span><select name="${name}">${inner}</select></label>`;
 export const peopleForm = (s) => {
   const n = s.network, t = n.people;
-  return `<p class="eyebrow">${esc(t.eyebrow)}</p><h2 class="panel__title" id="h-people">${esc(t.title)}</h2><p class="panel__sub">${esc(t.sub)}</p>
+  return `<h2 class="panel__title" id="h-people">${esc(t.title)}</h2><p class="panel__sub">${esc(t.sub)}</p>
   <form class="tool-form" id="people-form">
     ${field('bg', t.bg, opts(n.backgrounds))}${field('goal', t.goal, opts(n.goals))}${field('city', t.city, opts([...s.cities, n.online], (c) => c.name))}
     <button class="btn" type="submit">${esc(t.submit)}</button>
@@ -447,7 +447,7 @@ export const chapterTool = (s) => builder(s.builders.chapter, 'chapter');
 export const briefTool = (s) => builder(s.builders.brief, 'brief');
 export const pitchCheck = (s) => {
   const p = s.pitchCheck;
-  return `<p class="eyebrow">${esc(p.eyebrow)}</p><h2 class="panel__title" id="h-pitch">${esc(p.title)}</h2><p class="panel__sub">${esc(p.sub)}</p>
+  return `<h2 class="panel__title" id="h-pitch">${esc(p.title)}</h2><p class="panel__sub">${esc(p.sub)}</p>
   <div class="pitch__grid"><fieldset class="pitch__list"><legend class="sr-only">${esc(p.title)}</legend>${list(p.items, (x, i) => `<label class="pitch__item"><input type="checkbox" value="${i}"> <span>${esc(x)}</span></label>`)}</fieldset>
   <div class="pitch__score"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle class="pitch__arc" cx="60" cy="60" r="52" pathLength="100"/></svg>
   <p class="pitch__num"><span id="pitch-num">0</span><small>%</small></p><p class="label">${esc(p.scoreLabel)}</p></div></div>

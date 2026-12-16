@@ -28,12 +28,12 @@
 #booth-type:hover { color: var(--house); }
 #hero-ctas .btn { background: transparent; color: var(--house); border-color: rgb(244 236 225 / 0.32); }
 #hero-ctas .btn:hover { background: rgb(244 236 225 / 0.06); border-color: var(--house); }
-#hero-ctas .btn ~ .btn { padding: 0; border: 0; border-radius: 4px; background: none; font-weight: 500; font-size: 0.9375rem; text-decoration: underline; text-decoration-color: rgb(244 236 225 / 0.35); text-underline-offset: 4px; }
+#hero-ctas .btn ~ .btn { padding: 0; border: 0; border-radius: 4px; background: none; font-weight: 500; font-size: 1rem; text-decoration: underline; text-decoration-color: rgb(244 236 225 / 0.35); text-underline-offset: 4px; }
 #hero-ctas .btn ~ .btn:hover { text-decoration-color: var(--tungsten); transform: none; }
 
 /* result scorecard */
 .score__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
-.score__badge { font: 500 0.8125rem var(--mono); color: var(--tungsten); border: 1px solid rgb(255 178 63 / 0.45); border-radius: 999px; padding: 4px 12px; }
+.score__badge { font: 500 0.875rem var(--mono); color: var(--tungsten); border: 1px solid rgb(255 178 63 / 0.45); border-radius: 999px; padding: 4px 12px; }
 #booth-result .score { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
 #booth-result .score > div { display: flex; flex-direction: column; justify-content: space-between; gap: 4px; padding: 12px; border-radius: 12px; background: var(--ink); border: 1px solid var(--rigging); }
 #booth-result .score dd { margin: 0; }

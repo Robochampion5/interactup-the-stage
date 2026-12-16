@@ -16,11 +16,11 @@
 .sec--map .sec__title:has(.city-detail:not(:empty, [hidden])) .map__stage { margin-right: 356px; }
 
 .seg { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--rigging); border-radius: 12px; background: var(--ink); }
-.seg button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 8px; background: transparent; color: var(--dust); font-weight: 600; font-size: 0.9375rem; cursor: pointer; }
+.seg button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 8px; background: transparent; color: var(--dust); font-weight: 600; font-size: 1rem; cursor: pointer; }
 .seg button:hover { color: var(--house); }
 .seg button[aria-pressed='true'] { background: var(--rigging); color: var(--house); }
 
-.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0; padding: 0; list-style: none; font-size: 0.8125rem; color: var(--dust); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0; padding: 0; list-style: none; font-size: 0.875rem; color: var(--dust); }
 .legend li { display: flex; align-items: center; gap: 8px; }
 .legend--graph, .graph-on .legend--cities, .graph-on .map__controls .map__tools, .graph-on .cities { display: none; }
 .graph-on .legend--graph { display: flex; }
