@@ -1,1 +1,17 @@
 /* C9: sub-page consistency, group 1; scope rules with body[data-page="..."] */
+
+/* announcements and 404: home's rhythm, a lit band under a full first screen and a lit portal */
+body:is([data-page="announcements.html"], [data-page="404.html"]) #portal { background: radial-gradient(ellipse 60% 320px at 50% 0, rgb(255 178 63 / 0.14), transparent), var(--lit); }
+
+html.has-3d body[data-page="announcements.html"] main .sec :is(.sec__pin, .sec__title) { min-height: 100svh; }
+html.no-3d body[data-page="announcements.html"] main .sec :is(.sec__pin, .sec__title) { min-height: 0; }
+body[data-page="announcements.html"] .sec__body { background: var(--lit); box-shadow: 0 0 0 100vmax var(--lit); clip-path: inset(0 -100vmax); padding-block: 72px; }
+/* room for the open sidebar belongs to the title screen only, so the band lines up with the portal and footer */
+@media (min-width: 1200px) {
+  html.nav-auto.has-3d body[data-page="announcements.html"] main > section:first-of-type { padding-left: 0; }
+  html.nav-auto.has-3d body[data-page="announcements.html"] .sec__pin { padding-left: 180px; }
+}
+
+/* a short page: one full screen, so the forms never peek out from under the open sidebar */
+body[data-page="404.html"] main :is(.sec__pin, .sec__title) { min-height: 100svh; }
+body[data-page="404.html"] main .sec__title { justify-content: center; padding-block: calc(var(--bar-h) + 56px) 56px; }
