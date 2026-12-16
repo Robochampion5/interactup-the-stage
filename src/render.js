@@ -308,7 +308,7 @@ export const tenureTabs = (s) =>
 export const tenureEmpty = (s) => esc(s.committee.pastNote);
 export const startupCards = (s) => {
   const l = s.launchpad;
-  return `<ul class="rows rows--two"><li>${iconFor('startup')}<h2>${esc(l.guidelinesTitle)}</h2><p>${esc(l.guidelines)}</p>${kv(l.items)}</li><li>${iconFor('professionals')}<h2>${esc(l.portalTitle)}</h2><p>${esc(l.portal)}</p><p class="panel__actions">${link(l.cta)}</p></li></ul>`;
+  return `<ul class="rows rows--two"><li>${iconFor('startup')}<h2>${esc(l.guidelinesTitle)}</h2><p>${esc(l.guidelines)}</p>${kv(l.items)}</li><li>${iconFor('professionals')}<h2>${esc(l.portalTitle)}</h2><p>${esc(l.portal)}</p><p class="panel__actions">${link(l.cta)}<a class="btn btn--ghost" href="/#pitch">Check if your pitch is ready</a></p></li></ul>`;
 };
 export const nutrientCards = (s) => {
   const n = s.nutrients;

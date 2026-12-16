@@ -1,1 +1,41 @@
 /* C9: sub-page consistency, group 5; scope rules with body[data-page="..."] */
+
+/* startup: the home page's lit closing band, and no boxes inside the two cards */
+body[data-page="startup.html"] #portal { background: radial-gradient(ellipse 60% 320px at 50% 0, rgb(255 178 63 / 0.14), transparent), var(--lit); }
+body[data-page="startup.html"] .sec__body { padding-bottom: 72px; }
+body[data-page="startup.html"] .deck .rows--two { align-items: start; }
+body[data-page="startup.html"] .deck .rows--two .kv { gap: 0; }
+body[data-page="startup.html"] .deck .rows--two .kv > div:is(div, .is-hot, :hover) { padding: 16px 0 0; margin-top: 16px; background: none; border: 0; border-top: 1px solid var(--rigging); border-radius: 0; box-shadow: none; transform: none; }
+body[data-page="startup.html"] .deck .rows--two .panel__actions { gap: 12px; }
+body[data-page="startup.html"] .deck .rows--two .btn { margin-top: 8px; }
+@media (max-width: 599px) {
+  body[data-page="startup.html"] .deck .rows.rows--two > li { padding: 20px; }
+  body[data-page="startup.html"] .deck .rows--two h2 { font-size: 1.25rem; }
+}
+
+/* streak: the staircase is dimmed behind the arena; the post builder is a lit band, so the stairs never run through its form */
+body[data-page="streak.html"] .sec__body { padding-bottom: 0; background: linear-gradient(transparent, rgb(15 12 10 / 0.72) 240px); }
+body[data-page="streak.html"] .deck > .panel.postlab { background: var(--lit); box-shadow: 0 0 0 100vmax var(--lit); clip-path: inset(0 -100vmax); padding-block: 72px; text-shadow: none; }
+body[data-page="startup.html"] .deck .rows--two .btn { justify-content: center; text-align: center; padding-inline: 16px; }
+@media (max-width: 599px) {
+  /* the icon takes its own line, so the card titles never break inside "check-in" */
+  body[data-page="startup.html"] .deck .rows--two > li > .ico { position: static; margin-bottom: 8px; }
+  body[data-page="startup.html"] .deck .rows.rows--two > li > h2 { padding-right: 0; text-wrap: wrap; }
+}
+
+/* without the stage the heading takes only its own height, as on the home page */
+html.no-3d body[data-page="startup.html"] :is(.sec__pin, .sec__title),
+html.no-3d body[data-page="streak.html"] :is(.sec__pin, .sec__title) { min-height: 0; }
+
+/* phones: the fixed stage must not show through the scroller's gutter beside the closing blocks */
+@media (max-width: 1023px) {
+  body[data-page="startup.html"] :is(#portal, .footer) { position: relative; z-index: 1; clip-path: inset(0 -100vmax); }
+  body[data-page="streak.html"] :is(#portal, .footer) { position: relative; z-index: 1; clip-path: inset(0 -100vmax); }
+  body[data-page="startup.html"] #portal { box-shadow: 0 0 0 100vmax var(--lit); }
+  body[data-page="streak.html"] #portal,
+  body:is([data-page="startup.html"], [data-page="streak.html"]) .footer { background-color: var(--ink); box-shadow: 0 0 0 100vmax var(--ink); }
+}
+body[data-page="streak.html"] #post-milestone { text-overflow: ellipsis; }
+/* 360px: the level name no longer pushes the arena past its column */
+body[data-page="streak.html"] .arena { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 374px) { body[data-page="streak.html"] .arena__level { font-size: 2.5rem; } }

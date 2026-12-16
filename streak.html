@@ -20,7 +20,7 @@
       </div>
       <div class="sec__body wrap">
         <div class="deck">
-          <div class="arena" id="streak">
+          <div class="arena" id="streak" data-rail="Streak arena">
             <div class="arena__board">
               <p class="mono">Current level</p>
               <p class="arena__level" id="st-level" aria-live="polite"><!-- @ladderStart --></p>
@@ -38,7 +38,7 @@
 <form class="panel postlab" id="posts" aria-labelledby="h-posts">
             <!-- @postsIntro -->
             <div class="field"><label for="post-milestone">Select your accomplishment</label><select id="post-milestone"><!-- @postOptions --></select></div>
-            <div class="field"><label for="post-win">Describe your win in 1 sentence</label><input id="post-win" maxlength="180" placeholder="e.g. I spoke for two minutes without notes"></div>
+            <div class="field"><label for="post-win">Describe your win in 1 sentence</label><input id="post-win" maxlength="180" placeholder="e.g. I spoke without notes"></div>
             <p class="panel__actions"><button type="submit" class="btn">Generate post</button></p>
             <p class="postlab__empty">Your post preview appears here.</p>
             <div class="output" id="post-out" hidden>
