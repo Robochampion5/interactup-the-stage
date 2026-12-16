@@ -29,3 +29,8 @@
 | 27 | docs/SUBMISSION-CHECKLIST.md | DONE | Written to match the built site |
 | 21 | Full verification | DONE | docs/verification/README.md; real mic and calendar import still need a person |
 | 22 | Honesty audit | DONE | Built text searched; unknowns listed in README |
+
+## Second pass, 16 Dec 2026
+- Intro signs with the card's name; one name field.
+- "Meet someone" rebuilt as the networking table (src/bench.css, src/networking/bench.js).
+- Phone fixes, shared render loop, audit fixes, live check via playwright-cli, documents updated.

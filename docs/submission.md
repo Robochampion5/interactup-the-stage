@@ -31,7 +31,7 @@ The "I'm a" switch sits in the navigation. It changes the hero headline and butt
 - **Honest by design.** There is no real member data, so every person shown is a fictional role labelled "Example profile", and the activity line is labelled "Sample activity". The UI shows no counts it cannot back up: it says "thousands of members, dozens of campuses", and the live site's raw figures are kept aside for InteractUp to confirm.
 - **Readable in five seconds.** The hero is the headline and the booth, so the first thing a visitor can do is speak. Long descriptions are one-line summaries that open on click. The navigation went from eleven links to five.
 - **Theatre, not tech.** Warm stage ink with one tungsten lamp colour and five typefaces, each with one job.
-- **Motion that answers you.** A line draws between matched skills, the card tilts, a ring fills, a city lights. Nothing decorative loops on a timer in the page, and reduced motion gets a still version.
+- **Motion that answers you.** A line draws between matched skills, the card tilts, a ring fills, a city lights. The only drifting elements are the six example-profile shapes around the networking table, which stop on hover or focus and with reduced motion.
 - **Safe by default.** No backend, no accounts, nothing sent until the visitor presses a button. The admin and demerit tools the live site ships in its public page are not reproduced.
 
 ## Features
@@ -39,10 +39,10 @@ The "I'm a" switch sits in the navigation. It changes the hero headline and butt
 **Networking tools** (all on the home page)
 
 1. **Find your people.** Pick a background, a goal (mentor, co-founder, teammate, internship or hiring, speaking practice, partnership) and a city. You get the three initiatives that fit and three example profiles, each with a one-line reason such as "You both want a co-founder in Bengaluru". The matched city lights on the 3D map.
-2. **Networking card.** Name, role, what you can help with, what you are looking for and city. The card updates as you type and tilts toward the pointer. Download it as a PNG, copy it as text, or let someone scan its QR code.
-3. **Warm intro composer.** Choose a recipient, your ask, a shared interest and a tone (friendly, formal, short). You get an editable message with Copy, LinkedIn and email buttons.
-4. **Skill swap board.** Pick what you can teach and what you want to learn. People who match both ways appear, with lines drawn between the skills that pair up, and "Propose a swap" writes the message.
-5. **Coffee roulette.** Pairs two different backgrounds with an opening question and a 10-minute agenda.
+2. **The networking table.** Four tools behind one tab switcher, with the inputs in the middle and a live preview beside them (below them on a phone). Six labelled example profiles sit around it; choosing one opens an intro to that person.
+3. **Make a card.** Name, role, what you can help with, what you are looking for and city. The card updates as you type and tilts toward the pointer. Download it as a PNG, copy it as text, or let someone scan its QR code.
+4. **Write an intro.** Choose a recipient, your ask, a shared interest and a tone (friendly, formal, short). The message appears as a chat bubble under the recipient's card, signed with your name from the card, with Copy, LinkedIn and email buttons.
+5. **Swap skills and Coffee roulette.** Skill swap draws lines between your skills and the example profiles that match both ways, and writes the proposal. Coffee roulette flips two different backgrounds together with an opening question and a 10-minute agenda.
 6. **The map and How we connect.** City buttons show what runs where; the map turns into a network of roles; hovering one shows how many introductions it takes to reach them from you.
 7. **Chapter request and partnership brief.** Colleges and companies fill a short form and get a ready-to-send request or a one-page proposal, with copy, email and the official collab chat.
 8. **Pitch readiness, join panels and "Now meet someone".** A founder checklist with a score ring; a join form and calendar reminder on every initiative; and after a booth round, a suggested circle and conversation partner.
@@ -61,9 +61,9 @@ The "I'm a" switch sits in the navigation. It changes the hero headline and butt
 
 ## Accessibility and performance
 
-- Every tool works by keyboard, results are announced through live regions, and focus is always visible.
+- Every tool works by keyboard, the table's tabs move with the arrow keys, results are announced through live regions, and focus is always visible.
 - axe-core reports no WCAG 2.1 A/AA violations on any page at 360 px with reduced motion. Press targets are 44 px.
-- Lighthouse on the live home page: 100 for performance, accessibility, best practices and SEO, on both mobile and desktop. First load is 334 KiB on mobile and 479 KiB on desktop.
+- Lighthouse on the live home page: performance 98 on mobile and 97 on desktop, and 100 for accessibility, best practices and SEO. First load is 339 KiB on mobile and 484 KiB on desktop.
 - Not tested: a real phone, a real microphone, a screen reader, Firefox.
 
 ## Challenges

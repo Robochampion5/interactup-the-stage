@@ -17,7 +17,7 @@ The home page, top to bottom (the rail on the right edge jumps between these):
 1. **Speaking booth.** The motto, then the live 30-second booth, which drives the glow rings on the 3D mic.
 2. **Pathways.** Pick students, professionals, builders or colleges and the panel rewires itself. Founders get a pitch-readiness check here.
 3. **Find your people.** Background, goal and city give three initiatives and three example profiles.
-4. **Meet someone.** Networking card, warm intro, skill swap and coffee roulette.
+4. **Meet someone.** One networking table with four tabs: Make a card, Write an intro, Swap skills and Coffee roulette.
 5. **Live projects and map.** India's live-project cities. **Show how we connect** turns it into a network of roles and introductions.
 6. **Initiatives.** Thirteen of them, each with a one-line summary and a join panel.
 7. **Colleges** and **Partners.** College benefits, the chapter request builder and the partnership brief builder.
@@ -28,12 +28,13 @@ The home page, top to bottom (the rail on the right edge jumps between these):
 | Feature | Where (home page) | What it does |
 |---|---|---|
 | 30-second speaker booth | Under the headline | Random topic, clock, live waveform (Web Audio), live transcript where the browser supports it, and estimated pace, filler words, fluency and topic relevance. Typed fallback, clear permission-denied state, result card as PNG. |
-| Now meet someone | After a booth result | Suggests a circle and a kind of person, and pre-fills the intro composer. |
+| Now meet someone | After a booth result | Suggests a circle and a kind of person, and opens the intro tab with both filled in. |
 | Find your people | Pathways | Three initiatives and three example profiles, each with a reason. The city lights on the map. |
-| Networking card | Meet someone | Live preview that tilts, PNG download, copy as text, QR code to the site made in the browser. The "I'm a" switch pre-fills the role. |
-| Warm intro composer | Meet someone | Recipient, ask, shared interest and tone give an editable message: Copy, LinkedIn, email. Template-based. |
-| Skill swap board | Meet someone | Two-way matches with a line between the skills that pair up; "Propose a swap" shows and copies a message. |
-| Coffee roulette | Meet someone | Two different backgrounds, a conversation prompt and a 10-minute agenda. |
+| Networking table | Meet someone | A keyboard-operable tab switcher, the active tool's inputs and a live preview side by side (stacked on phones). Six "Example profile" shapes around it open an intro to that person. |
+| Networking card | Make a card tab | Live preview that tilts, PNG download, copy as text, QR code to the site made in the browser. The "I'm a" switch pre-fills the role. |
+| Warm intro composer | Write an intro tab | Recipient, ask, shared interest and tone give an editable message, signed with the name on the card: Copy, LinkedIn, email. Template-based. |
+| Skill swap board | Swap skills tab | A graph of your skills and the example profiles that match both ways; pick one and "Propose a swap" writes and copies the message. |
+| Coffee roulette | Coffee roulette tab | Two different backgrounds, a conversation prompt and a 10-minute agenda. |
 | Map and "How we connect" | Live projects | City panels, a role graph with intro paths ("2 intros to a founder"), a list without 3D. |
 | Pitch readiness | Pathways | Eight checks fill a score ring; links to the existing pitch form. |
 | Chapter request and partnership brief | Colleges, Partners | Short form to a ready-to-send request or one-page proposal. |
@@ -84,14 +85,14 @@ Before switching the domain:
 
 ## Quality
 
-Lighthouse on the live site, 16 Dec 2026:
+Lighthouse 12 on the live site, 16 Dec 2026:
 
 | Page | Mobile perf | Desktop perf | Accessibility, best practices, SEO | First load (mobile / desktop) |
 |---|---|---|---|---|
-| Home | 100 | 100 | 100 | 334 / 479 KiB |
-| Find a circle | 100 | 100 | 100 | 286 / 431 KiB |
-| Immersion | 99 | 100 | 100 | 373 / 518 KiB |
-| Gallery | 96 | 88 (photo columns shift slightly as images load; CLS 0.11) | 100 | 506 / 1,164 KiB |
+| Home | 98 | 97 | 100 | 339 / 484 KiB |
+| Find a circle | 99 | 100 | 100 | 290 / 435 KiB |
+| Immersion | 100 | 100 | 100 | 377 / 522 KiB |
+| Gallery | 100 | 98 | 100 | 510 / 1,168 KiB |
 
 The whole `dist/` folder is about 77 MB, almost all of it gallery videos, which download only when played. These are lab scores; no real phone has been tested.
 
@@ -109,7 +110,7 @@ Also checked: axe-core reports no WCAG 2.1 A/AA violations on any page at 360 px
 | Speaker booth | `src/booth.js`, `src/logic.js` |
 | Audience switch, nav, quiz, filters, expanding cards | `src/ui.js` |
 | Page rail | `src/ui/side-scroller.js` |
-| Styles | `src/styles.css`, `src/cards.css`, `src/theme.css`, `src/networking.css` (see `DESIGN.md`) |
+| Styles | `src/styles.css`, `src/cards.css`, `src/theme.css`, `src/networking.css`, `src/bench.css` (see `DESIGN.md`) |
 
 **State.** Choices live in memory, with `localStorage` (wrapped in try/catch) for the audience, the networking card, the sidebar and the motion switch. Nothing is sent anywhere until the visitor presses a copy, download, email, WhatsApp or LinkedIn button.
 
@@ -123,7 +124,7 @@ Also checked: axe-core reports no WCAG 2.1 A/AA violations on any page at 360 px
 - **Honest examples.** No member data exists, so every person is a fictional role labelled "Example profile", and the activity line says "Sample activity". No counts are invented: the UI says "thousands of members, dozens of campuses".
 - **One stage, many pages.** Theatre, not tech: warm ink `#0F0C0A`, one tungsten lamp colour `#FFB23F`, five typefaces each with one job.
 - **Five links, not eleven.** The pages people act on are in the nav; the rest are one scroll away in the footer.
-- **Motion that answers you.** A line draws between matched skills, a card tilts, a ring fills, a city lights. Nothing decorative loops on a timer in the page, and reduced motion gets a still version.
+- **Motion that answers you.** A line draws between matched skills, a card tilts, a ring fills, a city lights. The one exception is the six example-profile shapes, which drift slowly around the networking table; they stop on hover or focus and stay still with reduced motion.
 - **No admin tooling in public markup.** The live page ships its team login and demerit console to every visitor; none of that is here.
 
 ## Content to confirm with InteractUp
