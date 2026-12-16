@@ -12,22 +12,22 @@
 <body class="page" data-scene="1" data-page="matchmaker.html">
   <!-- %header -->
   <main id="main">
-    <section class="act act--doors" id="matchmaker-act" data-act="1" aria-labelledby="h-page">
-      <div class="act__pin">
-        <div class="act__title wrap">
-          <div class="col"><!-- @matchHead --></div>
+    <section class="match" data-act="1" aria-labelledby="h-page">
+      <div class="wrap match__grid">
+        <div class="match__intro">
+          <!-- @matchHead -->
+          <!-- @orbit -->
         </div>
-      </div>
-      <div class="act__body wrap">
         <div class="deck">
-<form class="panel quiz" id="quiz" aria-labelledby="h-quiz">
+          <form class="panel quiz" id="quiz" aria-label="Circle quiz">
+            <ol class="steps" aria-hidden="true"><li class="on"></li><li></li><li></li></ol>
             <!-- @quiz -->
+            <p class="quiz__nav"><button type="button" class="textlink" id="quiz-back" hidden>Back</button><button type="button" class="btn" id="quiz-next" hidden>Next</button></p>
             <div class="quiz__result" id="quiz-result" aria-live="polite" hidden></div>
           </form>
         </div>
       </div>
     </section>
-
   </main>
 
   <!-- %footer -->

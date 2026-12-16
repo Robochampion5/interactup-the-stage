@@ -91,21 +91,42 @@ export function initQuiz(site) {
   const qs = $$('.quiz__q', form);
   const out = $('#quiz-result');
   form.addEventListener('submit', (e) => e.preventDefault());
-  form.addEventListener('change', (e) => {
-    const i = qs.indexOf(e.target.closest('.quiz__q'));
-    if (i < qs.length - 1) { qs[i + 1].hidden = false; return; }
-    const answer = (id) => $(`input[name="q-${id}"]:checked`, form)?.value;
+  const next = $('#quiz-next'), back = $('#quiz-back');
+  const dots = $$('.steps li', form), nodes = $$('[data-orbit]');
+  let at = 0;
+  const answer = (id) => $(`input[name="q-${id}"]:checked`, form)?.value;
+  const show = (i) => {
+    at = i;
+    qs.forEach((q, j) => { q.hidden = j !== i; });
+    dots.forEach((d, j) => d.classList.toggle('on', j <= i));
+    back.hidden = i <= 0;
+    next.hidden = i < 0 || !$('input:checked', qs[i]);
+    next.textContent = i === qs.length - 1 ? 'Show my circles' : 'Next';
+  };
+  const finish = () => {
     const picks = recommend(site.quiz, site.circles, { profile: answer('profile'), priority: answer('priority') });
+    qs.forEach((q) => { q.hidden = true; });
+    next.hidden = back.hidden = true;
     out.hidden = false;
-    out.innerHTML = `<h4 class="label">Your curated initiatives match</h4><ol>${picks.map((p) => `<li>${circleCard(p)}</li>`).join('')}</ol>
+    out.innerHTML = `<h2 class="label">Your curated initiatives match</h2><ol>${picks.map((p) => `<li>${circleCard(p)}</li>`).join('')}</ol>
       <p class="panel__actions">${link({ label: 'Join the WhatsApp community', href: site.links.whatsappCommunity })}<button type="button" class="textlink" id="quiz-restart">Restart quiz</button></p>`;
+    nodes.forEach((n) => n.classList.toggle('hit', picks.some((p) => p.id === n.dataset.orbit)));
+    nodes[0]?.closest('.orbit').classList.add('is-matched');
     $('#quiz-restart').addEventListener('click', () => {
       form.reset();
-      qs.forEach((q, j) => { q.hidden = j > 0; });
       out.hidden = true;
+      nodes.forEach((n) => n.classList.remove('hit'));
+      nodes[0]?.closest('.orbit').classList.remove('is-matched');
+      show(0);
       $('input', qs[0]).focus();
     });
-  });
+  };
+  const forward = () => (at < qs.length - 1 ? show(at + 1) : finish());
+  form.addEventListener('change', () => { next.hidden = false; });
+  // a tap moves straight on; keyboard users (click.detail 0) choose with arrows, then press Next
+  form.addEventListener('click', (e) => { if (e.detail && e.target.matches('input[type="radio"]')) setTimeout(forward, 180); });
+  next.addEventListener('click', forward);
+  back.addEventListener('click', () => show(at - 1));
 }
 
 export function initFilters() {

@@ -23,7 +23,7 @@ export function startScroll(acts, fixed) {
   if (fixed != null) {
     const page = ScrollTrigger.create({ trigger: acts[0], start: 'top top', end: 'bottom bottom' });
     const local = (i) => (i === fixed ? page.progress : +(i < fixed));
-    return { f: fixed, seg: { a: fixed, b: fixed, t: 0 }, local, pinned: local };
+    return { f: fixed, seg: { a: fixed, b: fixed, t: 0 }, local, pinned: () => pinProgress(acts[0]) };
   }
   const num = acts.map((el) => +el.dataset.act);
   const travel = acts.map((el, i) => (i ? ScrollTrigger.create({ trigger: el, start: 'top bottom', end: 'top top' }) : null));
@@ -37,13 +37,15 @@ export function startScroll(acts, fixed) {
       const i = travel.findLastIndex((st) => st && st.progress > 0);
       return i < 0 ? { a: num[0], b: num[0], t: 0 } : { a: num[i - 1], b: num[i], t: travel[i].progress };
     },
-    /** 0 to 1 while an act's title stays stuck on screen */
-    pinned(n) {
-      const pin = acts[num.indexOf(n)]?.firstElementChild;
-      if (!pin) return 0;
-      return Math.min(1, Math.max(0, -pin.getBoundingClientRect().top / Math.max(1, pin.offsetHeight - innerHeight)));
-    },
+    pinned: (n) => pinProgress(acts[num.indexOf(n)]),
   };
+}
+
+/** 0 to 1 while an act's title stays stuck on screen */
+function pinProgress(act) {
+  const pin = act?.firstElementChild;
+  if (!pin) return 0;
+  return Math.min(1, Math.max(0, -pin.getBoundingClientRect().top / Math.max(1, pin.offsetHeight - innerHeight)));
 }
 
 export function scrollToTarget(target) {

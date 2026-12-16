@@ -34,7 +34,6 @@ export function buildLadder({ scene, site, state, lowPower }) {
   const PER = 2; // two boards per level
   const levels = site.ladder.levels;
   const N = levels.length * PER;
-  const home = document.body.classList.contains('home');
   const at = (i, out = new THREE.Vector3()) => out.set(14 + Math.sin(i * 0.55) * 0.35, 0.25 + i * 0.5, -1 - i * 0.85);
   const metals = levels.map((l) => METAL[l.name.split(' ')[0].toLowerCase()]);
   const group = new THREE.Group();
@@ -85,8 +84,8 @@ export function buildLadder({ scene, site, state, lowPower }) {
   spot.castShadow = !lowPower;
   scene.add(spot, spot.target);
 
-  let paused = state.paused, streak = state.streak;
-  bus.addEventListener('streak', () => { streak = state.streak; });
+  let paused = state.paused, streak = state.streak, played = false; // once you play, your wins drive the climb
+  bus.addEventListener('streak', () => { streak = state.streak; played = true; });
   bus.addEventListener('paused', () => { paused = state.paused; });
 
   const p = new THREE.Vector3(), q = new THREE.Vector3(), tint = new THREE.Color();
@@ -101,7 +100,7 @@ export function buildLadder({ scene, site, state, lowPower }) {
       if (!group.visible) return;
       time += dt;
 
-      const goal = Math.min(N, Math.max(streak * PER, home ? smooth(clamp(scroll.pinned(2) * 1.08)) * N : 0));
+      const goal = Math.min(N, played ? streak * PER : smooth(clamp(scroll.pinned(2) * 1.08)) * N);
       climb = damp(climb, goal, 7, dt);
 
       steps.forEach((s, i) => {

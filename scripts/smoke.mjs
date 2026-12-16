@@ -62,8 +62,10 @@ const ok = (name) => console.log(`ok  ${name}`);
 
   // quiz (live rule: priority decides)
   await page.goto(url + 'matchmaker.html');
-  for (const [q, v] of [['profile', 'founder'], ['priority', 'business'], ['commitment', 'high']]) await page.check(`input[name="q-${q}"][value="${v}"]`);
+  for (const [q, v] of [['profile', 'founder'], ['priority', 'business'], ['commitment', 'high']]) await page.locator(`.quiz__q:not([hidden]) input[name="q-${q}"][value="${v}"]`).check();
+  await page.waitForSelector('#quiz-result li');
   assert.equal(await page.locator('#quiz-result li').count(), 3);
+  assert.equal(await page.locator('.orbit li.hit').count(), 3);
   assert.match(await page.textContent('#quiz-result'), /Start-Up Group[\s\S]*Blueprint Syndicate/);
   ok('quiz recommends');
 

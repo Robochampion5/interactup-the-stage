@@ -9,6 +9,7 @@ import './cards.css';
 import './theme.css';
 import site from '../data/site.json';
 import { initBooth } from './booth.js';
+import { initFx } from './fx.js';
 import { startScroll, wireAnchors } from './scroll.js';
 import { state } from './state.js';
 import { initAudience, initChrome, initCities, initFilters, initImmersion, initLadder, initPosts, initQuiz } from './ui.js';
@@ -25,6 +26,7 @@ initQuiz(site);
 initFilters();
 initCities(site);
 initImmersion(site);
+initFx();
 wireAnchors();
 const scroll = startScroll(acts, document.body.dataset.scene && +document.body.dataset.scene);
 

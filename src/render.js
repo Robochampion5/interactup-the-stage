@@ -309,3 +309,6 @@ export const nutrientCards = (s) => {
 export const boothHead = (s) => boothIntro(s).replace(/<(\/?)h2\b/g, '<$1h1');
 export const iconClose = () => panelClose();
 export const iconOpen = () => panelOpen();
+/** The nine circles turning round a hub; the quiz lights your matches. */
+export const orbit = (s) =>
+  `<div class="orbit" aria-hidden="true"><span class="orbit__hub">You</span><ul>${list(s.circles, (c, i) => `<li data-orbit="${c.id}" style="--i:${i};--n:${s.circles.length}"><span class="orbit__node">${iconFor(c.id)}<span>${esc(c.name)}</span></span></li>`)}</ul></div>`;
