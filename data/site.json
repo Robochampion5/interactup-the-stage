@@ -4,11 +4,11 @@
     "name": "InteractUp",
     "tagline": "Accelerating Potential",
     "motto": "You don't have to be great to start, but you have to start to be great.",
-    "description": "Free global public speaking & leadership community. Overcome stage fear, practice impromptu speaking and live debates online, and grow with 6,000+ speakers worldwide.",
+    "description": "Free global public speaking & leadership community. Overcome stage fear, practice impromptu speaking and live debates online, and grow with thousands of speakers worldwide.",
     "about": "A global community of student builders and creative minds, upskilling, networking, and growing beyond limits.",
     "url": "https://interactup.in",
-    "members": "6,000+",
-    "campuses": "45+",
+    "members": "[confirm] 6,000+",
+    "campuses": "[confirm] 45+",
     "founded": "[confirm: founding year]",
     "registration": "[confirm: NGO registration type and number]",
     "copyright": "InteractUp Community. All rights reserved. Created for students and builders."
@@ -113,7 +113,7 @@
   ],
   "hero": {
     "_from": "view-home hero",
-    "eyebrow": "Global & pan-India ecosystem · 6,000+ members · 45+ campuses",
+    "eyebrow": "Global & pan-India ecosystem · thousands of members · dozens of campuses",
     "h1": [
       "You don't have to be great to start,",
       "but you have to start to be great."
@@ -240,11 +240,11 @@
   },
   "stats": [
     {
-      "num": "6,000+",
+      "num": "Thousands",
       "label": "Community members pan-India"
     },
     {
-      "num": "45+",
+      "num": "Dozens",
       "label": "Campus chapters & reach"
     },
     {
@@ -307,7 +307,7 @@
       {
         "title": "National Impact & Achievements Showcase",
         "badge": "Brand Impact & Footprint",
-        "desc": "6,000+ Community Members across 45+ Premier Campuses • 120+ Public Speaking & Debate Showcases. Discover how InteractUp builds real leadership, live projects & national impact across India.",
+        "desc": "Thousands of community members across dozens of campuses, with public speaking and debate showcases nationwide. Discover how InteractUp builds real leadership, live projects & national impact across India.",
         "cta": {
           "label": "View impact report",
           "href": "impact.html"
@@ -769,7 +769,7 @@
   ],
   "programme": {
     "_from": "view-home 'Everything under one roof' (13 initiative cards)",
-    "eyebrow": "13+ specialized ecosystems",
+    "eyebrow": "Specialized ecosystems",
     "title": "Everything under one roof",
     "sub": "From conquering stage fear and financial valuation to live industry projects and global exchanges—every initiative is built for holistic growth.",
     "categories": [
@@ -887,7 +887,7 @@
   "liveProjects": {
     "_from": "view-home live projects section + app.js LIVE_PROJECT_TRACKS",
     "eyebrow": "Live projects & real-world execution",
-    "reach": "Pan-India reach (45+ cities)",
+    "reach": "Pan-India reach across dozens of cities",
     "title": "Hands-on live projects beyond textbooks",
     "sub": "Bridging academics and the real corporate world—our vetted pan-India cohorts of multidisciplinary student leaders across all branches execute structured on-ground assignments across Indian cities.",
     "cityNote": "Live projects have run across Delhi NCR, Mumbai, Bengaluru, Pune, Kolkata and Tier-2/3 hubs.",
@@ -926,17 +926,17 @@
         "kind": "Pan-India track",
         "line": "Primary field surveys, retail checks & youth consumer insights",
         "status": "Pan-India live project track",
-        "cohort": "45+ Campus Research Network",
+        "cohort": "Pan-India Campus Research Network",
         "desc": "Structured primary field surveys, retail shelf-checks, competitor benchmarking, and authentic Gen-Z / campus consumer insights gathered across Tier-1, Tier-2 & Tier-3 cities."
       },
       {
         "id": "campus-activation",
         "name": "Campus Activation & Youth Awareness",
         "kind": "Pan-India track",
-        "line": "45+ campus outreach, product launches & brand awareness drives",
+        "line": "Campus outreach, product launches & brand awareness drives",
         "status": "Pan-India live project track",
         "cohort": "National Corporate & Skill Teams",
-        "desc": "High-trust youth awareness campaigns, campus ambassador sprints, product sampling, and interactive workshops reaching 6,000+ community members across premier Indian colleges."
+        "desc": "High-trust youth awareness campaigns, campus ambassador sprints, product sampling, and interactive workshops reaching thousands of community members across premier Indian colleges."
       },
       {
         "id": "managed-competitions",
@@ -1033,7 +1033,7 @@
   "collab": {
     "_from": "modal 'Collaborate with InteractUp'",
     "title": "Collaborate with InteractUp",
-    "sub": "Choose how your college or organization would like to partner with InteractUp's pan-India network (6,000+ members across 45+ campuses):",
+    "sub": "Choose how your college or organization would like to partner with InteractUp's pan-India network (thousands of members across dozens of campuses):",
     "choices": [
       {
         "id": "college",
@@ -1553,8 +1553,8 @@
       {
         "tag": "Global achievement",
         "date": "May 2026",
-        "title": "InteractUp Crosses 5,000 Confident Builders",
-        "body": "We are thrilled to celebrate reaching 5,000 active members in our virtual community! Together, we have solved over 400 business casing outlines and helped 300+ students conquer stage anxiety."
+        "title": "InteractUp Reaches a New Membership Milestone",
+        "body": "We are thrilled to celebrate reaching thousands of active members in our virtual community! Together, we have solved hundreds of business case outlines and helped hundreds of students conquer stage anxiety."
       }
     ]
   },
@@ -1943,33 +1943,23 @@
     "_from": "modal 'InteractUp National Impact & Brand Legacy' (app.js impactContent)",
     "eyebrow": "Institutional impact & brand report",
     "title": "Where nervous talkers become national leaders",
-    "sub": "Pan-India Ecosystem Across 6,000+ Members & 45+ Campuses — Audited Execution, Leadership & Industry Collaboration",
+    "sub": "Pan-India Ecosystem Across Thousands of Members & Dozens of Campuses — Audited Execution, Leadership & Industry Collaboration",
     "lead": "InteractUp was founded on a clear institutional mission: eliminate stage anxiety, replace transactional networking with high-trust capability building, and empower students across every academic stream, working professionals, and builders across India.",
     "metrics": [
       {
-        "num": "6,000+",
+        "num": "Thousands",
         "label": "Community Members",
-        "sub": "Pan-India across 45+ institutions & cities"
+        "sub": "Pan-India across dozens of institutions & cities"
       },
       {
-        "num": "120+",
-        "label": "National Showcases",
-        "sub": "Impromptu & parliamentary debate formats"
-      },
-      {
-        "num": "45+",
+        "num": "Dozens",
         "label": "Campus Chapters",
         "sub": "Universities & colleges across all disciplines"
       },
       {
-        "num": "15,000+",
-        "label": "Verified Connections",
-        "sub": "Zero business-card transactional bias"
-      },
-      {
-        "num": "98%",
-        "label": "Confidence Gain",
-        "sub": "Reported within first 3 speaking cohorts"
+        "num": "Nationwide",
+        "label": "Speaking Showcases",
+        "sub": "Impromptu & parliamentary debate formats"
       }
     ],
     "pillars": [
@@ -1994,7 +1984,7 @@
       {
         "tag": "Flagship Event",
         "title": "National Inter-College Impromptu Debate Championship",
-        "body": "Over 1,200 delegates from across 35 campuses competed in spontaneous clash rounds, adjudicated by seasoned debate masters and corporate alumni."
+        "body": "Delegates from campuses across India competed in spontaneous clash rounds, adjudicated by seasoned debate masters and corporate alumni."
       },
       {
         "tag": "Community Outreach",
@@ -2022,13 +2012,13 @@
       },
       {
         "initials": "TM",
-        "quote": "The Connect Circles saved my mental health during placement season. Having a group of 6,000+ supportive peers behind you makes you unstoppable.",
+        "quote": "The Connect Circles saved my mental health during placement season. Having a group of thousands of supportive peers behind you makes you unstoppable.",
         "name": "Tanvi M.",
         "role": "Core Committee Member"
       }
     ],
     "ctaTitle": "Ready to experience the movement?",
-    "ctaBody": "Join 6,000+ ambitious students across every stream and working professionals across India. Participate in our next speaking showcase or bring an InteractUp chapter to your college.",
+    "ctaBody": "Join thousands of ambitious students across every stream and working professionals across India. Participate in our next speaking showcase or bring an InteractUp chapter to your college.",
     "ctas": [
       {
         "label": "Join the WhatsApp community",
@@ -2053,7 +2043,7 @@
       },
       {
         "q": "Can students and working professionals anywhere in the world join?",
-        "a": "Yes. Alongside 45+ campus chapters across India, InteractUp International hosts online monthly global meets and open speaking cohorts so participants worldwide can speak, network, and collaborate across time zones."
+        "a": "Yes. Alongside dozens of campus chapters across India, InteractUp International hosts online monthly global meets and open speaking cohorts so participants worldwide can speak, network, and collaborate across time zones."
       },
       {
         "q": "How does InteractUp help overcome stage fear and speaking anxiety?",
@@ -2066,5 +2056,19 @@
     ],
     "socialTitle": "Connect with InteractUp",
     "socialSub": "Official community updates, live project announcements & campus highlights."
+  },
+  "_confirm": {
+    "_note": "Raw figures from the live site, kept out of the UI until InteractUp confirms them. See README, Content to confirm.",
+    "members": "[confirm] 6,000+",
+    "campuses": "[confirm] 45+",
+    "cities": "[confirm] 45+",
+    "showcases": "[confirm] 120+",
+    "verifiedConnections": "[confirm] 15,000+",
+    "confidenceGain": "[confirm] 98% within first 3 speaking cohorts",
+    "initiatives": "[confirm] 13+",
+    "milestoneMembers": "[confirm] 5,000 (May 2026)",
+    "caseOutlines": "[confirm] 400+",
+    "studentsHelped": "[confirm] 300+",
+    "championshipDelegates": "[confirm] 1,200+ delegates from 35 campuses"
   }
 }

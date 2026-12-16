@@ -143,8 +143,8 @@ All copy, links, figures, people and media now come from the live www.interactup
 |---|---|
 | Partnerships email | None published. Mailto links stay hidden until `links.email` is set; every form sends via WhatsApp meanwhile. |
 | WhatsApp community link | The brief gave `LVXuFXetdjK0S8jAUXOZgh` (used for the main "Join" buttons). The live site uses `HrgxdxPQEn9DAlp4PFH6d0` inside initiatives, competitions and the portal, kept as-is. Confirm which is current. |
-| Member count | The live site says "6,000+" everywhere except one May 2026 announcement ("crosses 5,000"). Both are shown as published. |
-| Impact report figures and testimonials | 120+ showcases, 15,000+ connections, 98% confidence gain, the 1,200-delegate championship, McKinsey/BCG alumni, and three testimonials come from the live impact modal. Worth confirming before a public launch. |
+| Figures | The UI says "thousands of members, dozens of campuses" and shows no raw numbers. The live site's figures sit in `data/site.json` under `_confirm`, each marked `[confirm]`: 6,000+ members (5,000 in a May 2026 announcement), 45+ campuses and cities, 120+ showcases, 15,000+ connections, 98% confidence gain, 13+ initiatives, 1,200 delegates from 35 campuses, 400+ case outlines, 300+ students helped. |
+| Testimonials, McKinsey/BCG alumni | From the live impact modal. Worth confirming before a public launch. |
 | Committee benefit "Board share & 20-year profit endowment" | Copied verbatim from the live site. For a registered NGO this financial promise needs legal review. |
 | Committee photos for Ankur, Tauheed, Dhruv | The live site shows the logo for them; we show an initial. |
 | Gallery videos | Self-hosted (75 MB). The mock-press reels name public figures; confirm InteractUp wants them public on the new site. |
