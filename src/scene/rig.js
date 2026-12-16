@@ -21,6 +21,7 @@ export function createRig(camera) {
   const a = new THREE.Vector3(), b = new THREE.Vector3(), la = new THREE.Vector3(), lb = new THREE.Vector3();
   const tmp = new THREE.Vector3();
   const sm = { x: 0, y: 0 };
+  const back = [];
 
   function key(i, local, aspect, pos, look) {
     const k = K[i];
@@ -33,6 +34,7 @@ export function createRig(camera) {
     }
     const need = k.span / (TAN_HALF_FOV * aspect);
     const dist = pos.distanceTo(look);
+    back[i] = Math.max(0, need - dist);
     if (need > dist) pos.sub(look).multiplyScalar(need / dist).add(look);
     return k;
   }
@@ -41,7 +43,7 @@ export function createRig(camera) {
     update(f, local, pointer, dt, w, h) {
       const aspect = w / h;
       const i = Math.min(Math.floor(f), K.length - 2);
-      const t = smooth(clamp(f - i));
+      const x = clamp(f - i), t = (x + smooth(x)) / 2; // half-eased: never stops while you scroll
       const ka = key(i, local, aspect, a, la);
       const kb = key(i + 1, local, aspect, b, lb);
       sm.x = damp(sm.x, pointer.x, 3, dt);
@@ -52,6 +54,7 @@ export function createRig(camera) {
       const sx = sa[0] + (sb[0] - sa[0]) * t, sy = sa[1] + (sb[1] - sa[1]) * t;
       camera.setViewOffset(w, h, sx * w, sy * h, w, h);
       camera.updateMatrixWorld();
+      return back[i] + (back[i + 1] - back[i]) * t;
     },
   };
 }

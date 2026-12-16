@@ -494,3 +494,9 @@ input[type='range'] { width: 100%; min-height: 44px; accent-color: var(--tungste
   .has-3d .doors.is-projected .door__line { display: none; }
   .has-3d .doors.is-projected .door__label { font-size: 1.0625rem; }
 }
+
+/* Home: one screen per act, so the camera is always travelling. Sub-pages: a short stage, then content. */
+.home .act__pin, .page .act__pin { height: auto; min-height: 100svh; }
+.page .act__title h1 { font-size: clamp(2.75rem, 5vw, 4.5rem); }
+.has-3d .act__title h1 { text-shadow: 0 0 24px var(--ink), 0 0 8px rgb(15 12 10 / 0.9); }
+.booth__topic { margin-top: 20px; }

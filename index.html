@@ -1,178 +1,61 @@
 <!doctype html>
 <html lang="en-IN">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- %head -->
   <title>InteractUp: free public speaking and debate community, India</title>
   <meta name="description" content="Free global public speaking & leadership community. Overcome stage fear, practice impromptu speaking and live debates, and grow with 6,000+ speakers." />
   <link rel="canonical" href="https://www.interactup.in/" />
-  <meta name="theme-color" content="#0F0C0A" />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="InteractUp" />
-  <meta property="og:title" content="InteractUp: you don't have to be great to start" />
-  <meta property="og:description" content="A 100% free public speaking & leadership community for students, professionals and founders. Try the 30-second speaker booth." />
+  <meta property="og:title" content="InteractUp: free public speaking and debate community, India" />
+  <meta property="og:description" content="Free global public speaking & leadership community. Overcome stage fear, practice impromptu speaking and live debates, and grow with 6,000+ speakers." />
   <meta property="og:url" content="https://www.interactup.in/" />
-  <meta property="og:image" content="https://www.interactup.in/og.jpg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="A vintage microphone under a single spotlight on a dark stage" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <script>
-    // Decide the 3D path before first paint so nothing flashes or shifts.
-    (function () {
-      var d = document.documentElement, off = false;
-      try { off = localStorage.getItem('iu-3d') === 'off'; } catch (e) {}
-      var rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var gl = false;
-      try { var c = document.createElement('canvas'); gl = !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) {}
-      d.className = 'js ' + (off || rm || !gl ? 'no-3d' : 'has-3d');
-    })();
-  </script>
   <!-- @jsonLd -->
 </head>
-<body>
-  <a class="skip" href="#main">Skip to content</a>
-
-  <header class="bar">
-    <div class="bar__row wrap">
-      <a class="wordmark" href="#booth" aria-label="InteractUp, back to the top">InteractUp</a>
-      <nav class="bar__nav" id="site-nav" aria-label="Main">
-        <ul><!-- @navLinks --></ul>
-        <label class="aud">
-          <span class="aud__label">I'm a</span>
-          <select id="audience" aria-label="I'm a"><!-- @audienceOptions --></select>
-        </label>
-      </nav>
-      <span class="bar__cta" data-aud-cta><!-- @navCta --></span>
-      <button class="bar__menu" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-    </div>
-    <div class="acts wrap"><!-- @actBar --></div>
-  </header>
-
+<body class="home">
+  <!-- %header -->
   <main id="main">
-    <!-- Act 1: the mic (live: view-home hero + view-booth) -->
     <section class="act act--hero" id="booth" data-act="0" aria-labelledby="h-hero">
       <div class="wrap hero">
         <div class="col">
           <p class="eyebrow"><!-- @heroEyebrow --></p>
           <h1 id="h-hero"><!-- @heroH1 --></h1>
           <p class="lede"><!-- @heroSub --></p>
-          <p class="panel__actions"><!-- @heroCtas --></p>
-          <ul class="pills" aria-label="Jump to"><!-- @heroPills --></ul>
-
-          <div class="panel booth" id="booth-panel" aria-labelledby="h-booth-panel">
-            <!-- @boothIntro -->
-            <div class="booth__topic">
-              <p class="label">Your impromptu topic</p>
-              <p class="booth__topic-text" id="topic"><!-- @firstTopic --></p>
-              <button type="button" class="textlink" id="new-topic">Give me another topic</button>
-            </div>
-            <div class="booth__live" hidden>
-              <div class="booth__timer"><span id="timer" class="num">30</span><span class="booth__timer-unit">s</span></div>
-              <canvas class="booth__wave" id="wave" width="600" height="80" aria-hidden="true"></canvas>
-              <p class="booth__transcript" id="transcript" aria-live="off"></p>
-            </div>
-            <div class="booth__typed" hidden>
-              <label for="typed" class="label" id="typed-label">Type what you'd say</label>
-              <textarea id="typed" rows="4" placeholder="Start with the topic in your first sentence…"></textarea>
-            </div>
-            <div class="booth__actions">
-              <button type="button" class="btn" id="booth-start">Start 30s challenge</button>
-              <button type="button" class="btn btn--ghost" id="booth-stop" hidden>Stop and score</button>
-              <button type="button" class="textlink" id="booth-type">No mic? Type instead</button>
-            </div>
-            <p class="booth__status" id="booth-status" role="status"></p>
-            <div class="booth__result" id="booth-result" aria-live="polite" hidden></div>
-            <p class="fine">Scores are estimates from your browser's speech recognition. Nothing is recorded or sent anywhere.</p>
-          </div>
+          <p class="panel__actions"><!-- @heroCtas --><a class="textlink" href="speak.html">Try the 30-second speaker booth</a></p>
         </div>
       </div>
     </section>
 
-    <!-- Act 2: the doors (live: 'Our work promise', stats, competitions) -->
     <section class="act act--doors" id="doors" data-act="1" aria-labelledby="h-doors">
       <div class="act__pin">
         <div class="act__title wrap">
           <p class="eyebrow">Our work promise</p>
           <h2 id="h-doors">Development & happiness</h2>
-          <p class="lede">Dedicated pathways built to accelerate career readiness, real-world execution, and authentic growth for every member. Pick yours.</p>
+          <p class="lede">Pick your pathway.</p>
           <div class="doors" role="group" aria-label="Choose your pathway"><!-- @doorButtons --></div>
-        </div>
-      </div>
-      <div class="act__body wrap">
-        <div class="col">
-          <div class="panel" id="paths" aria-live="polite"><!-- @pathsDefault --></div>
-          <div class="panel">
-            <h3 class="panel__title">Our impact</h3>
-            <dl class="figures figures--compact"><!-- @stats --></dl>
-          </div>
-          <div class="panel">
-            <h3 class="panel__title">Questions we hear</h3>
-            <ul class="asks"><!-- @questions --></ul>
-          </div>
-          <div class="panel" id="competitions"><!-- @competitions --></div>
+          <p class="panel__actions"><a class="btn" href="pathways.html">See your pathway</a></p>
         </div>
       </div>
     </section>
 
-    <!-- Act 3: the ladder (live: view-streak, view-matchmaker, initiatives) -->
     <section class="act act--ladder" id="ladder" data-act="2" aria-labelledby="h-ladder">
       <div class="act__pin">
-        <div class="act__title wrap"><div class="col"><!-- @ladderIntro --></div></div>
-      </div>
-      <div class="act__body wrap">
-        <div class="col">
-          <div class="panel streak" id="streak" aria-labelledby="h-streak">
-            <h3 class="panel__title" id="h-streak">Streak simulator</h3>
-            <!-- @ladderBullets -->
+        <div class="act__title wrap">
+          <div class="col" id="streak">
+            <!-- @ladderIntro -->
             <ol class="streak__steps" aria-hidden="true"><!-- @ladderSteps --></ol>
-            <dl class="stats">
+            <dl class="stats" aria-live="polite">
               <div><dt>Current level</dt><dd id="st-level"><!-- @ladderStart --></dd></div>
               <div><dt>Win streak</dt><dd class="num" id="st-streak">0</dd></div>
             </dl>
             <div class="panel__actions">
               <button type="button" class="btn" data-sim="win">Win match</button>
               <button type="button" class="btn btn--ghost" data-sim="loss">Lose match</button>
-              <button type="button" class="textlink" data-sim="reset">Reset</button>
+              <a class="textlink" href="circles.html">Circles and initiatives</a>
             </div>
-            <h4 class="sub-h">Simulation feed</h4>
-            <div role="log" aria-live="polite"><ol class="feed" id="st-feed"><li><!-- @ladderWelcome --></li></ol></div>
-          </div>
-
-          <form class="panel" id="posts" aria-labelledby="h-posts">
-            <!-- @postsIntro -->
-            <div class="field"><label for="post-milestone">Select your accomplishment</label><select id="post-milestone"><!-- @postOptions --></select></div>
-            <div class="field"><label for="post-win">Describe your win in 1 sentence</label><input id="post-win" maxlength="180" placeholder="e.g. I spoke for two minutes without notes"></div>
-            <p class="panel__actions"><button type="submit" class="btn">Generate post</button></p>
-            <div class="output" id="post-out" hidden>
-              <article class="proposal"><p class="proposal__who"><strong>InteractUp Student Builder</strong> Upskilling in soft skills & impromptu debating</p><pre id="post-text"></pre></article>
-              <div class="output__actions"><button type="button" class="btn btn--ghost" id="post-copy">Copy post content</button><span class="fine" role="status" id="post-copied"></span></div>
-            </div>
-          </form>
-
-          <form class="panel quiz" id="quiz" aria-labelledby="h-quiz">
-            <!-- @quizIntro -->
-            <!-- @quiz -->
-            <div class="quiz__result" id="quiz-result" aria-live="polite" hidden></div>
-          </form>
-
-          <div class="panel programme" id="programme">
-            <!-- @programmeIntro -->
-            <div class="chips" role="group" aria-label="Filter initiatives"><!-- @categoryFilters --></div>
-            <ul class="programme__list"><!-- @programme --></ul>
-          </div>
-
-          <div class="panel circles" id="circles">
-            <h3 class="panel__title">Join a circle</h3>
-            <p class="panel__sub">Costs, commitment and the form for each.</p>
-            <!-- @circles -->
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Act 4: live projects map (live: home live projects section) -->
     <section class="act act--map" id="map" data-act="3" aria-labelledby="h-map">
       <div class="act__pin">
         <div class="act__title wrap">
@@ -185,164 +68,45 @@
             <div class="panel panel--tight city-detail" id="city-detail" aria-live="polite">
               <p class="fine"><!-- @cityNote --></p>
             </div>
-          </div>
-        </div>
-      </div>
-      <div class="act__body wrap">
-        <div class="col">
-          <div class="panel" id="tracks">
-            <h3 class="panel__title">Past & active live project tracks</h3>
-            <p class="panel__sub">Select a track to preview it.</p>
-            <ul class="tracks"><!-- @trackButtons --></ul>
-            <div class="spot" id="track-detail" aria-live="polite"><!-- @trackDefault --></div>
-            <p class="panel__actions"><a class="btn" href="<!-- @liveProjectsWa -->" target="_blank" rel="noopener">Explore live project collaborations</a><a class="textlink" href="#committee">Meet national committees</a></p>
+            <p class="panel__actions"><a class="btn" href="projects.html">See the live projects</a></p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Act 5: the campus (live: campus collab + immersion.html) -->
     <section class="act act--campus" id="campus" data-act="4" aria-labelledby="h-campus">
       <div class="act__pin">
-        <div class="act__title wrap"><div class="col">
-          <!-- @campusIntro -->
-          <p class="panel__actions"><a class="btn" href="<!-- @campusWa -->" target="_blank" rel="noopener">Open a college collab</a><a class="btn btn--ghost" href="#collab">Request partner chapter details</a></p>
-        </div></div>
-      </div>
-      <div class="act__body wrap">
-        <div class="col">
-          <div class="panel"><!-- @campusBenefits --></div>
-          <div class="panel" id="collab"><!-- @collab --></div>
-          <div class="panel" id="immersion"><!-- @immersionIntro --></div>
-          <div class="panel"><!-- @immersionPedagogy --></div>
-          <div class="panel"><!-- @immersionWorkshops --></div>
-          <div class="panel"><!-- @immersionMarket --></div>
-          <div class="panel" id="games">
-            <!-- @gamesIntro -->
-            <div class="chips" role="group" aria-label="Filter mind games"><!-- @gameFilters --></div>
-            <ul class="tracks"><!-- @gameButtons --></ul>
-            <div class="spot" id="game-detail" aria-live="polite"><!-- @gameDefault --></div>
-            <p class="fine"><!-- @gamesNote --></p>
-          </div>
-          <div class="panel"><!-- @immersionDelhi --></div>
-          <div class="panel" id="itinerary">
-            <!-- @itineraryIntro -->
-            <div class="chips" role="tablist" aria-label="Programme days"><!-- @dayTabs --></div>
-            <div class="spot" id="day-panel" role="tabpanel" aria-labelledby="tab-day-1"><!-- @dayDefault --></div>
-          </div>
-          <div class="panel" id="estimator">
-            <!-- @estimatorIntro -->
-            <!-- @estimatorInputs -->
-            <dl class="figures figures--two">
-              <div><dd id="est-per"><!-- @estPerStudent --></dd><dt>Starting rate per student</dt></div>
-              <div><dd id="est-total"><!-- @estTotal --></dd><dt>Estimated cohort total (starting)</dt></div>
-            </dl>
-            <p class="fine"><!-- @estNote --></p>
-            <h4 class="sub-h">All-inclusive programme coverage</h4>
-            <!-- @coverage -->
-            <h4 class="sub-h">Institutional & student learning outcomes</h4>
-            <!-- @outcomes -->
-          </div>
-          <form class="panel builder" id="proposal" aria-labelledby="h-proposal">
-            <!-- @proposalIntro -->
-            <div class="field"><label for="p-univ">University / college name</label><input id="p-univ" name="univ" autocomplete="organization" required></div>
-            <div class="field-row">
-              <div class="field"><label for="p-coord">Faculty / coordinator</label><input id="p-coord" name="coord" autocomplete="name" required></div>
-              <div class="field"><label for="p-email">Official email</label><input id="p-email" name="email" type="email" autocomplete="email" required></div>
-            </div>
-            <div class="field-row">
-              <div class="field"><label for="p-phone">Phone / WhatsApp number</label><input id="p-phone" name="phone" type="tel" autocomplete="tel" required></div>
-              <div class="field"><label for="p-cohort">Cohort size</label><input id="p-cohort" name="cohort" type="number" min="15" max="1000" value="20" required></div>
-            </div>
-            <div class="field"><label for="p-month">Preferred month</label><input id="p-month" name="month" placeholder="e.g. February 2027"></div>
-            <button type="submit" class="btn">Continue to WhatsApp</button>
-            <p class="fine" id="proposal-note" role="status"></p>
-          </form>
+        <div class="act__title wrap">
+          <div class="col"><!-- @campusIntro -->
+          <p class="panel__actions"><a class="btn" href="campus.html">Campus and immersion</a></p></div>
         </div>
       </div>
     </section>
 
-    <!-- Act 6: the builders (live: view-startup, view-nutrients, application portal) -->
     <section class="act act--partners" id="partners" data-act="5" aria-labelledby="h-partners">
       <div class="act__pin">
-        <div class="act__title wrap"><div class="col"><!-- @launchpadIntro --></div></div>
-      </div>
-      <div class="act__body wrap">
-        <div class="col">
-          <div class="panel" id="launchpad"><!-- @launchpad --></div>
-          <div class="panel" id="nutrients"><!-- @nutrients --></div>
-          <div class="panel" id="portal"><!-- @portal --></div>
+        <div class="act__title wrap">
+          <div class="col"><!-- @launchpadIntro -->
+          <p class="panel__actions"><a class="btn" href="builders.html">Launchpad and applications</a></p></div>
         </div>
       </div>
     </section>
 
-    <!-- Act 7: curtain call (live: announcements, impact report, gallery, committee, FAQ) -->
     <section class="act act--curtain" id="curtain" data-act="6" aria-labelledby="h-curtain">
-      <div class="act__pin act__pin--short">
-        <div class="act__title wrap"><div class="col">
+      <div class="act__pin">
+        <div class="act__title wrap">
+          <div class="col">
           <h2 id="h-curtain"><!-- @curtainTitle --></h2>
           <p class="lede"><!-- @curtainBody --></p>
-          <p class="panel__actions"><!-- @curtainCtas --></p>
-        </div></div>
-      </div>
-      <div class="act__body wrap">
-        <div class="col">
-          <div class="panel" id="announcements"><!-- @announcements --></div>
-          <div class="panel" id="impact"><!-- @impact --></div>
-        </div>
-        <div class="panel wide" id="gallery">
-          <!-- @galleryIntro -->
-          <div class="chips" role="group" aria-label="Filter gallery"><!-- @galleryFilters --></div>
-          <ul class="gallery"><!-- @gallery --></ul>
-          <p class="fine">Videos stream from interactup.in and load only when you press play.</p>
-        </div>
-        <div class="panel wide" id="committee">
-          <!-- @committeeIntro -->
-          <ul class="members"><!-- @committee --></ul>
-          <p class="fine"><!-- @committeePast --></p>
-        </div>
-        <div class="col">
-          <div class="panel"><!-- @committeeBenefits --></div>
-          <div class="panel faq" id="faq">
-            <!-- @faqIntro -->
-            <!-- @faq -->
-            <!-- @socials -->
+          <p class="panel__actions"><!-- @curtainCtas --><a class="textlink" href="community.html">Gallery and committee</a></p>
           </div>
         </div>
       </div>
     </section>
+
   </main>
 
-  <footer class="footer">
-    <div class="wrap footer__grid">
-      <div>
-        <p class="wordmark wordmark--big">InteractUp</p>
-        <p class="footer__motto"><!-- @about --></p>
-        <p class="footer__motto"><!-- @motto --></p>
-      </div>
-      <div>
-        <h2 class="label">Quick navigation</h2>
-        <ul class="footer__links">
-          <li><a class="textlink" href="#doors">About</a></li>
-          <li><a class="textlink" href="#programme">Initiatives</a></li>
-          <li><a class="textlink" href="#streak">Streak ladder</a></li>
-          <li><a class="textlink" href="#quiz">Find your circle</a></li>
-          <li><a class="textlink" href="#committee">Core committee</a></li>
-          <li><a class="textlink" href="#portal">Application portal</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2 class="label">Join the ecosystem</h2>
-        <p class="fine">Have specific partnership queries? Reach our team:</p>
-        <ul class="footer__links"><!-- @contactLinks --></ul>
-        <ul class="footer__links">
-          <li><button type="button" class="textlink" id="toggle-3d">Turn off 3D</button></li>
-        </ul>
-        <p class="fine">© <!-- @year --> <!-- @copyright --></p>
-      </div>
-    </div>
-  </footer>
-
+  <!-- %footer -->
   <script type="module" src="/src/main.js"></script>
 </body>
 </html>

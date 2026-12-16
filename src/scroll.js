@@ -12,12 +12,18 @@ let lenis = null;
  *  f        fractional act index, 0 at the hero, +1 as each next act's top travels from viewport bottom to top
  *  local[i] progress through act i (its top at viewport top → its bottom at viewport top)
  */
-export function startScroll(acts, onAct) {
+export function startScroll(acts, onAct, fixed) {
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     lenis = new Lenis({ autoRaf: false, lerp: 0.09 });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add((t) => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
+  }
+  // Sub-pages hold the camera at their own act; page scroll drives that act's progress.
+  if (fixed != null) {
+    const page = ScrollTrigger.create({ trigger: acts[0], start: 'top top', end: 'bottom bottom' });
+    onAct(fixed);
+    return { f: fixed, local: (i) => (i === fixed ? page.progress : +(i < fixed)) };
   }
   const travel = acts.map((el, i) => (i ? ScrollTrigger.create({ trigger: el, start: 'top bottom', end: 'top top' }) : null));
   const local = acts.map((el) => ScrollTrigger.create({ trigger: el, start: 'top top', end: 'bottom top' }));

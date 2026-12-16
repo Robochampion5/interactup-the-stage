@@ -28,7 +28,7 @@ export function initAudience(site) {
     select.value = key;
     $$('[data-door]').forEach((d) => d.setAttribute('aria-pressed', String(d.dataset.door === key)));
     $('[data-aud-cta]').innerHTML = link(a.navCta, 'btn btn--small');
-    $('#paths').innerHTML = paths(a);
+    if ($('#paths')) $('#paths').innerHTML = paths(a);
   };
   select.addEventListener('change', () => apply(select.value));
   $$('[data-door]').forEach((d) => d.addEventListener('click', () => apply(d.dataset.door)));
@@ -58,7 +58,8 @@ export function initLadder(site) {
     });
     $('#st-level').textContent = s.level < 0 ? start : levels[s.level].name;
     $('#st-streak').textContent = s.streak;
-    if (s.event === 'reset') feed.innerHTML = `<li>${esc(site.ladder.welcome)}</li>`;
+    if (!feed) { /* home shows the steps only */ }
+    else if (s.event === 'reset') feed.innerHTML = `<li>${esc(site.ladder.welcome)}</li>`;
     else {
       feed.insertAdjacentHTML('beforeend', `<li class="feed--${b.dataset.sim}"><strong>${b.dataset.sim === 'win' ? 'Win' : 'Loss'}:</strong> ${esc(lines[s.event](s))}</li>`);
       feed.scrollTop = feed.scrollHeight;
@@ -72,6 +73,7 @@ export function initLadder(site) {
 /** LinkedIn post builder: the live templates, copied to the clipboard on request. */
 export function initPosts(site) {
   const form = $('#posts'), out = $('#post-out'), text = $('#post-text'), note = $('#post-copied');
+  if (!form) return;
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const m = site.posts.milestones.find((x) => x.id === $('#post-milestone').value);
@@ -87,6 +89,7 @@ export function initPosts(site) {
 /** Find your circle: three questions, the live matching rule, live apply links. */
 export function initQuiz(site) {
   const form = $('#quiz');
+  if (!form) return;
   const qs = $$('.quiz__q', form);
   const out = $('#quiz-result');
   form.addEventListener('submit', (e) => e.preventDefault());
@@ -117,6 +120,8 @@ export function initFilters() {
     const on = games.find((li) => !li.hidden && $('[aria-pressed="true"]', li)) || games.find((li) => !li.hidden);
     $('button', on).click();
   });
+  const linked = location.hash && document.getElementById(location.hash.slice(1));
+  if (linked?.tagName === 'DETAILS') linked.open = true;
   // Opening a circle from a hero question link should show it expanded.
   addEventListener('hashchange', () => { const d = document.getElementById(location.hash.slice(1)); if (d?.tagName === 'DETAILS') d.open = true; });
   $$('a[href^="#circle-"]').forEach((a) => a.addEventListener('click', () => { document.getElementById(a.hash.slice(1)).open = true; }));
@@ -138,6 +143,7 @@ export function initCities(site) {
 
 /** Immersion: itinerary tabs, cohort estimator, proposal to WhatsApp. */
 export function initImmersion(site) {
+  if (!$('#estimator')) return;
   const im = site.immersion;
   const tabs = $$('#itinerary [role="tab"]');
   const show = (t) => {
@@ -184,7 +190,7 @@ export function actIndicator(site) {
   const segs = $$('[data-seg]');
   const n = $('.acts__n'), name = $('.acts__name');
   const links = $$('.bar__nav a');
-  const navFor = { booth: '#booth', ladder: '#ladder', map: '#map', campus: '#campus', partners: '#campus', curtain: '#committee' };
+  const navFor = { booth: 'speak.html', ladder: 'circles.html', map: 'projects.html', campus: 'campus.html', partners: 'campus.html', curtain: 'community.html#committee' };
   return (i) => {
     segs.forEach((s, j) => { s.classList.toggle('is-now', j === i); s.classList.toggle('is-past', j < i); });
     n.textContent = `Act ${i + 1} of ${site.acts.length}`;

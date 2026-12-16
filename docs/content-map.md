@@ -4,6 +4,21 @@ The live site is a single page with 12 "views" switched by a sidebar, plus modal
 
 Copied 16 Dec 2026 from `index.html`, `app.js` and `immersion.html` on interactup.in. Each block in `site.json` has a `_from` note naming its live source.
 
+## Pages
+
+| Page | Act on home | What is on it |
+|---|---|---|
+| `index.html` | all seven, one screen each | The 3D journey, with a link out from every act |
+| `speak.html` | 1, the mic | 30-second speaker booth |
+| `pathways.html` | 2, the doors | Pathways, impact figures, questions, competitions |
+| `circles.html` | 3, the ladder | Streak simulator, post builder, quiz, initiatives, circles |
+| `projects.html` | 4, the map | Cities and live project tracks |
+| `campus.html` | 5, the campus | Collaboration and the immersion programme |
+| `builders.html` | 6, the builders | Launchpad, Mind Nutrients, application portal |
+| `community.html` | 7, curtain call | Announcements, impact report, gallery, committee, FAQ |
+
+The head, header and footer are shared from `src/partials/`. A sub-page sets `data-scene="N"` on `<body>`, which holds the camera at that act while page scroll drives the act's progress. Where the text below names an in-page anchor such as `#quiz`, it now lives on the page listed here.
+
 ## Where each live view went
 
 | Live view (sidebar) | Act / anchor here | `site.json` key | Renderer (`src/render.js`) | Behaviour (`src/ui.js`, `src/booth.js`) |

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <!-- %head -->
+  <title>Campus chapters and immersion programme | InteractUp</title>
+  <meta name="description" content="College collaboration options and the Delhi immersion programme: itinerary, cost estimator and proposal." />
+  <link rel="canonical" href="https://www.interactup.in/campus.html" />
+  <meta property="og:title" content="Campus chapters and immersion programme | InteractUp" />
+  <meta property="og:description" content="College collaboration options and the Delhi immersion programme: itinerary, cost estimator and proposal." />
+  <meta property="og:url" content="https://www.interactup.in/campus.html" />
+</head>
+<body class="page" data-scene="4">
+  <!-- %header -->
+  <main id="main">
+    <!-- Act 5: the campus (live: campus collab + immersion.html) -->
+    <section class="act act--campus" id="campus" data-act="4" aria-labelledby="h-campus">
+      <div class="act__pin">
+        <div class="act__title wrap"><div class="col">
+          <!-- @campusIntro -->
+          <p class="panel__actions"><a class="btn" href="<!-- @campusWa -->" target="_blank" rel="noopener">Open a college collab</a><a class="btn btn--ghost" href="campus.html#collab">Request partner chapter details</a></p>
+        </div></div>
+      </div>
+      <div class="act__body wrap">
+        <div class="col">
+          <div class="panel"><!-- @campusBenefits --></div>
+          <div class="panel" id="collab"><!-- @collab --></div>
+          <div class="panel" id="immersion"><!-- @immersionIntro --></div>
+          <div class="panel"><!-- @immersionPedagogy --></div>
+          <div class="panel"><!-- @immersionWorkshops --></div>
+          <div class="panel"><!-- @immersionMarket --></div>
+          <div class="panel" id="games">
+            <!-- @gamesIntro -->
+            <div class="chips" role="group" aria-label="Filter mind games"><!-- @gameFilters --></div>
+            <ul class="tracks"><!-- @gameButtons --></ul>
+            <div class="spot" id="game-detail" aria-live="polite"><!-- @gameDefault --></div>
+            <p class="fine"><!-- @gamesNote --></p>
+          </div>
+          <div class="panel"><!-- @immersionDelhi --></div>
+          <div class="panel" id="itinerary">
+            <!-- @itineraryIntro -->
+            <div class="chips" role="tablist" aria-label="Programme days"><!-- @dayTabs --></div>
+            <div class="spot" id="day-panel" role="tabpanel" aria-labelledby="tab-day-1"><!-- @dayDefault --></div>
+          </div>
+          <div class="panel" id="estimator">
+            <!-- @estimatorIntro -->
+            <!-- @estimatorInputs -->
+            <dl class="figures figures--two">
+              <div><dd id="est-per"><!-- @estPerStudent --></dd><dt>Starting rate per student</dt></div>
+              <div><dd id="est-total"><!-- @estTotal --></dd><dt>Estimated cohort total (starting)</dt></div>
+            </dl>
+            <p class="fine"><!-- @estNote --></p>
+            <h4 class="sub-h">All-inclusive programme coverage</h4>
+            <!-- @coverage -->
+            <h4 class="sub-h">Institutional & student learning outcomes</h4>
+            <!-- @outcomes -->
+          </div>
+          <form class="panel builder" id="proposal" aria-labelledby="h-proposal">
+            <!-- @proposalIntro -->
+            <div class="field"><label for="p-univ">University / college name</label><input id="p-univ" name="univ" autocomplete="organization" required></div>
+            <div class="field-row">
+              <div class="field"><label for="p-coord">Faculty / coordinator</label><input id="p-coord" name="coord" autocomplete="name" required></div>
+              <div class="field"><label for="p-email">Official email</label><input id="p-email" name="email" type="email" autocomplete="email" required></div>
+            </div>
+            <div class="field-row">
+              <div class="field"><label for="p-phone">Phone / WhatsApp number</label><input id="p-phone" name="phone" type="tel" autocomplete="tel" required></div>
+              <div class="field"><label for="p-cohort">Cohort size</label><input id="p-cohort" name="cohort" type="number" min="15" max="1000" value="20" required></div>
+            </div>
+            <div class="field"><label for="p-month">Preferred month</label><input id="p-month" name="month" placeholder="e.g. February 2027"></div>
+            <button type="submit" class="btn">Continue to WhatsApp</button>
+            <p class="fine" id="proposal-note" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- %footer -->
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

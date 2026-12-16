@@ -13,6 +13,7 @@ export function initBooth(site) {
     live: document.querySelector('.booth__live'), typedBox: document.querySelector('.booth__typed'), typed: $('typed'),
     timer: $('timer'), wave: $('wave'), transcript: $('transcript'), status: $('booth-status'), result: $('booth-result'),
   };
+  if (!el.start) return;
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   let topicIdx = 0;
   let run = null; // { mode, t0, stream, ctx, analyser, rec, finalText, interim, tick }

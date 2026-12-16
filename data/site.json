@@ -42,11 +42,11 @@
   ],
 
   "nav": [
-    { "label": "Booth", "href": "#booth" },
-    { "label": "Circles", "href": "#ladder" },
-    { "label": "Live projects", "href": "#map" },
-    { "label": "Partner with us", "href": "#campus" },
-    { "label": "Committee", "href": "#committee" }
+    { "label": "Booth", "href": "speak.html" },
+    { "label": "Circles", "href": "circles.html" },
+    { "label": "Live projects", "href": "projects.html" },
+    { "label": "Partner with us", "href": "campus.html" },
+    { "label": "Committee", "href": "community.html#committee" }
   ],
 
   "hero": {
@@ -55,20 +55,20 @@
     "h1": ["You don't have to be great to start,", "but you have to start to be great."],
     "sub": "A 100% free global public speaking & leadership community built for students across every discipline (Engineering, Medical, Law, Management, Commerce, Arts & Sciences), working professionals, and founders to conquer stage fear, master impromptu speaking and debates, execute live industry projects, and connect worldwide.",
     "ctas": [
-      { "label": "Find your circle", "href": "#quiz" },
+      { "label": "Find your circle", "href": "circles.html#quiz" },
       { "label": "Join official WhatsApp", "href": "https://chat.whatsapp.com/LVXuFXetdjK0S8jAUXOZgh", "ghost": true },
       { "label": "Follow on LinkedIn", "href": "https://www.linkedin.com/company/interactup/", "ghost": true }
     ],
     "pills": [
-      { "title": "For students", "line": "Free clubs & debates", "href": "#programme" },
-      { "title": "For colleges", "line": "Campus chapters", "href": "#campus" },
-      { "title": "Live projects", "line": "Pan-India execution", "href": "#map" }
+      { "title": "For students", "line": "Free clubs & debates", "href": "circles.html#programme" },
+      { "title": "For colleges", "line": "Campus chapters", "href": "campus.html" },
+      { "title": "Live projects", "line": "Pan-India execution", "href": "projects.html" }
     ],
     "questions": [
-      { "q": "Do you want to make friends?", "sub": "Connect with genuine, supportive student builders in curated wellness circles.", "href": "#circle-connect-circle" },
-      { "q": "Want to improve public speaking?", "sub": "Crush stage anxiety and speaking fear in Mrs. Shweta Shukla's small-group fluency sessions.", "href": "#circle-fluency-sessions" },
-      { "q": "Ready to eliminate stage fear?", "sub": "Join our weekend active debates, impromptu games, and certified showcases.", "href": "#circle-weekend-sessions" },
-      { "q": "Looking for organic networking?", "sub": "Exchange referrals, operations skills, and build zero-ego career alliances.", "href": "#doors" }
+      { "q": "Do you want to make friends?", "sub": "Connect with genuine, supportive student builders in curated wellness circles.", "href": "circles.html#circle-connect-circle" },
+      { "q": "Want to improve public speaking?", "sub": "Crush stage anxiety and speaking fear in Mrs. Shweta Shukla's small-group fluency sessions.", "href": "circles.html#circle-fluency-sessions" },
+      { "q": "Ready to eliminate stage fear?", "sub": "Join our weekend active debates, impromptu games, and certified showcases.", "href": "circles.html#circle-weekend-sessions" },
+      { "q": "Looking for organic networking?", "sub": "Exchange referrals, operations skills, and build zero-ego career alliances.", "href": "pathways.html" }
     ]
   },
 
@@ -81,7 +81,7 @@
       "title": "Students",
       "body": "Leadership skills, future-ready skills, CV building & interview crack prep, live projects, internships, freelancing opportunities, volunteering opportunities, and resource materials with the latest AI updates.",
       "navCta": { "label": "Join free", "href": "https://chat.whatsapp.com/LVXuFXetdjK0S8jAUXOZgh" },
-      "next": { "label": "Find your circle", "href": "#quiz" }
+      "next": { "label": "Find your circle", "href": "circles.html#quiz" }
     },
     "professional": {
       "short": "Professionals",
@@ -99,7 +99,7 @@
       "title": "Startups & builders",
       "body": "Funding opportunities, latest ecosystem exposure, startup summits, business exposure & meetups, pitching competitions, plus a testing ground where new ideas are tried & tested internationally and by interested builders.",
       "navCta": { "label": "Submit pitch deck", "href": "https://forms.gle/HYiU5XBBmQqhFTzx6" },
-      "next": { "label": "See the startup launchpad", "href": "#launchpad" }
+      "next": { "label": "See the startup launchpad", "href": "builders.html#launchpad" }
     },
     "college": {
       "short": "Colleges",
@@ -107,8 +107,8 @@
       "door": "Campus chapters & live projects",
       "title": "Colleges & companies",
       "body": "Partner with our National Committees to bring verified campus visibility, student-support R&D, live industry projects, curated internships, and international delegation pathways directly to students across every academic stream on your campus.",
-      "navCta": { "label": "Collaborate", "href": "#collab" },
-      "next": { "label": "See college chapter benefits", "href": "#campus" }
+      "navCta": { "label": "Collaborate", "href": "campus.html#collab" },
+      "next": { "label": "See college chapter benefits", "href": "campus.html" }
     }
   },
 
@@ -131,7 +131,7 @@
       { "title": "Impromptu debates & Stage Presence", "badge": "Active Competition", "desc": "Ditch the stage fright! Register for this quick, fun impromptu speaking challenge. Get a surprise topic, share your ideas in 2 minutes, and claim your certified winner badge. 100% friendly and supportive.", "cta": { "label": "Register", "href": "https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0" } },
       { "title": "Connect Circle Wellness Mixer", "badge": "Live Workshop", "desc": "Looking to make authentic friends? Jump into our next curated wellness session! Share stories, play bonding games, and connect with people who support your mental health and soft-skills goals.", "cta": { "label": "Register", "href": "https://forms.gle/EJ5njy2RpcLyCZdo7" } },
       { "title": "Collaborative Soft Skills Casing Challenge", "badge": "Ongoing Challenge", "desc": "Solve practical business and social problems in friendly groups of 3. Excellent for learning team leadership, building active communication skills, and gaining confident collaboration experience.", "cta": { "label": "Register", "href": "https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0" } },
-      { "title": "National Impact & Achievements Showcase", "badge": "Brand Impact & Footprint", "desc": "6,000+ Community Members across 45+ Premier Campuses • 120+ Public Speaking & Debate Showcases. Discover how InteractUp builds real leadership, live projects & national impact across India.", "cta": { "label": "View impact report", "href": "#impact" } }
+      { "title": "National Impact & Achievements Showcase", "badge": "Brand Impact & Footprint", "desc": "6,000+ Community Members across 45+ Premier Campuses • 120+ Public Speaking & Debate Showcases. Discover how InteractUp builds real leadership, live projects & national impact across India.", "cta": { "label": "View impact report", "href": "community.html#impact" } }
     ]
   },
 
@@ -505,7 +505,7 @@
     "title": "Announcements & newsletters",
     "sub": "Stay updated with live community milestones, debate schedules, and open workshop slots.",
     "items": [
-      { "tag": "Active slots", "date": "May 2026", "title": "Mrs. Shukla's Fluency Chapters: Mon/Wed Slots Open", "body": "Mrs. Shweta Shukla has opened 2 remaining slot allocations for the intensive impromptu speaking and operations coaching batches. Batch sizes are strictly capped at 4 people to maximize diagnostics.", "cta": { "label": "Book slot allocation", "href": "#portal" } },
+      { "tag": "Active slots", "date": "May 2026", "title": "Mrs. Shukla's Fluency Chapters: Mon/Wed Slots Open", "body": "Mrs. Shweta Shukla has opened 2 remaining slot allocations for the intensive impromptu speaking and operations coaching batches. Batch sizes are strictly capped at 4 people to maximize diagnostics.", "cta": { "label": "Book slot allocation", "href": "builders.html#portal" } },
       { "tag": "Community update", "date": "May 2026", "title": "Connect Circle: City Chapter Bangalore Meetup", "body": "Announcing the offline Bangalore Chapter mixer for students and professionals across all streams next weekend. Exchange zero-ego referrals, share CV diagnostics, and build real human support chapters.", "cta": { "label": "Request invite", "href": "https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0" } },
       { "tag": "Global achievement", "date": "May 2026", "title": "InteractUp Crosses 5,000 Confident Builders", "body": "We are thrilled to celebrate reaching 5,000 active members in our virtual community! Together, we have solved over 400 business casing outlines and helped 300+ students conquer stage anxiety." }
     ]

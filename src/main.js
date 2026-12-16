@@ -20,7 +20,7 @@ initFilters();
 initCities(site);
 initImmersion(site);
 wireAnchors();
-const scroll = startScroll(acts, actIndicator(site));
+const scroll = startScroll(acts, actIndicator(site), document.body.dataset.scene && +document.body.dataset.scene);
 
 // The 3D stage loads after first paint, so every module above works before (and without) it.
 function fallback(err) {

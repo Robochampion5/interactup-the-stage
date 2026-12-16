@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <!-- %head -->
+  <title>Live projects | InteractUp</title>
+  <meta name="description" content="InteractUp past and active live project tracks and the cities they reach." />
+  <link rel="canonical" href="https://www.interactup.in/projects.html" />
+  <meta property="og:title" content="Live projects | InteractUp" />
+  <meta property="og:description" content="InteractUp past and active live project tracks and the cities they reach." />
+  <meta property="og:url" content="https://www.interactup.in/projects.html" />
+</head>
+<body class="page" data-scene="3">
+  <!-- %header -->
+  <main id="main">
+    <!-- Act 4: live projects map (live: home live projects section) -->
+    <section class="act act--map" id="map" data-act="3" aria-labelledby="h-map">
+      <div class="act__pin">
+        <div class="act__title wrap">
+          <div class="cities" role="group" aria-label="Cities">
+            <!-- @citySvg -->
+            <!-- @cityButtons -->
+          </div>
+          <div class="col">
+            <!-- @mapIntro -->
+            <div class="panel panel--tight city-detail" id="city-detail" aria-live="polite">
+              <p class="fine"><!-- @cityNote --></p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="act__body wrap">
+        <div class="col">
+          <div class="panel" id="tracks">
+            <h3 class="panel__title">Past & active live project tracks</h3>
+            <p class="panel__sub">Select a track to preview it.</p>
+            <ul class="tracks"><!-- @trackButtons --></ul>
+            <div class="spot" id="track-detail" aria-live="polite"><!-- @trackDefault --></div>
+            <p class="panel__actions"><a class="btn" href="<!-- @liveProjectsWa -->" target="_blank" rel="noopener">Explore live project collaborations</a><a class="textlink" href="community.html#committee">Meet national committees</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- %footer -->
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

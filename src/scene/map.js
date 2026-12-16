@@ -43,7 +43,7 @@ export function buildMap({ scene, site, state, canvas }) {
     node.position.copy(p); glow.position.copy(p); pillar.position.copy(p);
     glow.scale.setScalar(1.5);
     group.add(node, glow, pillar);
-    return { id: c.id, p, node, glow, pillar, lit: 0, el: container.querySelector(`[data-city="${c.id}"]`) };
+    return { id: c.id, p, node, glow, pillar, lit: 0, el: container?.querySelector(`[data-city="${c.id}"]`) };
   });
 
   const arcMat = new THREE.LineBasicMaterial(additive(C.tungsten, 0.7));
@@ -92,7 +92,7 @@ export function buildMap({ scene, site, state, canvas }) {
       satLineMat.opacity = campus * 0.5;
       briefMat.opacity = smooth(range(f, 4.4, 4.95)) * (1 - smooth(range(f, 5.4, 5.9))) * 0.85;
 
-      if (f < 2.1 || f > 3.95) return;
+      if (!container || f < 2.1 || f > 3.95) return;
       placeLabels(container, nodes.map((n) => ({ el: n.el, point: n.p, show: n.lit > 0.5, flip: true })), camera, canvas.clientWidth, canvas.clientHeight, textCol);
     },
   };

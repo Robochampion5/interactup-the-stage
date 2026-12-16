@@ -262,10 +262,17 @@ export function jsonLd(s) {
     sameAs: [s.links.instagram, s.links.linkedin],
     ...(isConfirmed(s.links.email) ? { email: s.links.email } : {}),
   };
-  const faqLd = {
+  return `<script type="application/ld+json">${JSON.stringify(data)}</script>`;
+}
+
+function faqLd(s) {
+  return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: s.faq.items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
   };
-  return `<script type="application/ld+json">${JSON.stringify(data)}</script><script type="application/ld+json">${JSON.stringify(faqLd)}</script>`;
+}
+
+export function faqJsonLd(s) {
+  return `<script type="application/ld+json">${JSON.stringify(faqLd(s))}</script>`;
 }

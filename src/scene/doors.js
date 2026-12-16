@@ -46,7 +46,7 @@ export function buildDoors({ scene, site, state, canvas }) {
     g.updateMatrixWorld();
     return {
       g, key: keys[i], glow, spill, i: 0.5,
-      el: container.querySelector(`[data-door="${keys[i]}"]`),
+      el: container?.querySelector(`[data-door="${keys[i]}"]`),
       anchor: new THREE.Vector3(0, 0.35, 0.2).applyMatrix4(g.matrixWorld),
       left: new THREE.Vector3(-0.82, 1.5, 0).applyMatrix4(g.matrixWorld),
       right: new THREE.Vector3(0.82, 1.5, 0).applyMatrix4(g.matrixWorld),
@@ -62,7 +62,7 @@ export function buildDoors({ scene, site, state, canvas }) {
         d.glow.material.uniforms.uI.value = d.i;
         d.spill.material.uniforms.uI.value = d.i;
       }
-      if (f < 0.2 || f > 2.2) return;
+      if (!container || f < 0.2 || f > 2.2) return;
       const w = canvas.clientWidth, h = canvas.clientHeight;
       placeLabels(container, doors.map((d) => ({
         el: d.el, point: d.anchor, show: f > 0.5 && f < 1.7,
