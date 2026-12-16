@@ -195,7 +195,7 @@ export async function downloadCard(r, typed, topic) {
     const x = 64 + i * 272;
     g.strokeStyle = '#3B322B'; g.lineWidth = 2; g.strokeRect(x, 330, 248, 170);
     g.fillStyle = '#A89C8F'; g.font = '500 22px "Hanken Grotesk Variable", sans-serif'; g.fillText(k, x + 24, 372);
-    g.fillStyle = '#FFB23F'; g.font = '800 64px "Big Shoulders Display Variable", sans-serif'; g.fillText(v, x + 24, 460);
+    g.fillStyle = '#FFB23F'; g.font = '800 64px "Big Shoulders Display Variable", sans-serif'; g.fillText(v, x + 24, 460, 200); // squeeze long values such as "254 wpm" into the box
   });
   g.fillStyle = '#A89C8F'; g.font = '400 22px "Hanken Grotesk Variable", sans-serif';
   g.fillText('Scores are estimates from a browser transcript. Try it at interactup.in', 64, 570);
