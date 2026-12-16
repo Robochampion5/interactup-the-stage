@@ -41,6 +41,7 @@ No AI runs on the live site. The booth scores, matches, intros, roulette pairing
 | Lucide (`lucide-static`) | 1.x | ISC | Icons |
 | Playwright | dev only | Apache-2.0 | Screenshots, smoke tests, accessibility sweep |
 | Lighthouse | 13.8, dev only | Apache-2.0 | Performance, accessibility, best practices and SEO checks |
+| axe-core, jsQR, ical.js | test only, not shipped | MPL-2.0 / Apache-2.0 / MPL-2.0 | Accessibility rules, decoding the QR code, parsing the .ics file during verification |
 | Node.js test runner | built in | MIT | 17 unit tests |
 
 Hosting: Vercel, deployed from GitHub.

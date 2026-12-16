@@ -14,7 +14,7 @@ The brief asked for a networking-focused site, so the core idea is that visitors
 
 ## Audiences served
 
-The "I'm a" switch sits in the navigation, and it pre-fills every tool.
+The "I'm a" switch sits in the navigation. It changes the hero headline and buttons, the proof list and the form hints, and pre-selects the matching tool's background and goal. It remembers the choice.
 
 | Audience | What they get first |
 |---|---|
@@ -42,7 +42,7 @@ The "I'm a" switch sits in the navigation, and it pre-fills every tool.
 3. **Warm intro composer.** Choose a recipient, your ask, a shared interest and a tone (friendly, formal, short). You get an editable message with Copy, LinkedIn and email buttons.
 4. **Skill swap board.** Pick what you can teach and what you want to learn. People who match both ways appear, with lines drawn between the skills that pair up, and "Propose a swap" writes the message.
 5. **Coffee roulette.** Pairs two different backgrounds with an opening question and a 10-minute agenda.
-6. **How we connect.** The map turns into a network of roles; hovering one shows how many introductions it takes to reach them from you.
+6. **The map and How we connect.** City buttons show what runs where; the map turns into a network of roles; hovering one shows how many introductions it takes to reach them from you.
 7. **Chapter request and partnership brief.** Colleges and companies fill a short form and get a ready-to-send request or a one-page proposal, with copy, email and the official collab chat.
 8. **Pitch readiness, join panels and "Now meet someone".** A founder checklist with a score ring; a join form and calendar reminder on every initiative; and after a booth round, a suggested circle and conversation partner.
 
@@ -54,7 +54,7 @@ The "I'm a" switch sits in the navigation, and it pre-fills every tool.
 - The camera has a keyframe per act and flies straight from one act to the next as you scroll. Inner pages hold the camera on their own act.
 - Interface and 3D share one small state object: the booth's microphone level drives the glow rings, and Find your people lights cities on the map.
 - Three.js loads after the first paint, so the tools work before the 3D arrives. With reduced motion, no WebGL or the footer switch, the page shows still renders, a flat SVG map and the same working tools.
-- Device pixel ratio is capped, phones get a lighter scene, and rendering pauses in a hidden tab. Lighthouse scores 100 on desktop and 92 to 100 on mobile.
+- Device pixel ratio is capped, phones get a lighter scene, and rendering pauses in a hidden tab. Lighthouse scores 99 to 100 on desktop and 87 to 100 on mobile across all 11 pages.
 
 ## Challenges
 

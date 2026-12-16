@@ -1,17 +1,17 @@
 # Graph Report - InteractUp  (2026-12-16)
 
 ## Corpus Check
-- 51 files · ~55,668 words
+- 51 files · ~56,603 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 3 file(s) not represented in the graph (top: (none) 1, .webmanifest 1, .xml 1)
 
 ## Summary
-- 441 nodes · 1012 edges · 22 communities (20 shown, 2 thin omitted)
-- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 19 edges (avg confidence: 0.95)
+- 431 nodes · 1004 edges · 21 communities (19 shown, 2 thin omitted)
+- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 20 edges (avg confidence: 0.94)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `ed7b29e5`
+- Built from commit: `ff4f9e95`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -25,7 +25,6 @@
 - index.js
 - icons.js
 - link
-- fx.js
 - InteractUp: The Stage
 - Product
 - InteractUp: The Stage
@@ -40,73 +39,69 @@
 - Content map: live interactup.in → The Stage
 
 ## God Nodes (most connected - your core abstractions)
-1. `esc()` - 124 edges
+1. `esc()` - 112 edges
 2. `I()` - 22 edges
 3. `link()` - 19 edges
 4. `Where each live view went` - 16 edges
-5. `initBooth()` - 12 edges
-6. `iconAt()` - 12 edges
-7. `smooth()` - 12 edges
-8. `copyText()` - 11 edges
-9. `head()` - 11 edges
-10. `buildMap()` - 11 edges
+5. `smooth()` - 12 edges
+6. `initBooth()` - 12 edges
+7. `iconAt()` - 12 edges
+8. `head()` - 11 edges
+9. `damp()` - 11 edges
+10. `copyText()` - 11 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Every outbound connection` --references--> `waLink()`  [INFERRED]
-  docs/content-map.md → src/logic.js
 - `Where each live view went` --references--> `audiences()`  [INFERRED]
   docs/content-map.md → src/render.js
 - `Where each live view went` --references--> `programme()`  [INFERRED]
   docs/content-map.md → src/render.js
-- `Every outbound connection` --references--> `circles()`  [INFERRED]
+- `Where each live view went` --references--> `launchpad()`  [INFERRED]
   docs/content-map.md → src/render.js
-- `Where each live view went` --references--> `circles()`  [INFERRED]
+- `Where each live view went` --references--> `nutrients()`  [INFERRED]
+  docs/content-map.md → src/render.js
+- `Where each live view went` --references--> `announcements()`  [INFERRED]
   docs/content-map.md → src/render.js
 
 ## Import Cycles
 - None detected.
 
-## Communities (22 total, 2 thin omitted)
+## Communities (21 total, 2 thin omitted)
 
 ### Community 0 - "esc"
-Cohesion: 0.05
-Nodes (45): arenaTiers(), audienceOptions(), campusIntro(), categoryFilters(), chips(), cityButtons(), cityNote(), committeeIntro() (+37 more)
+Cohesion: 0.07
+Nodes (31): arenaTiers(), campusIntro(), chips(), cityButtons(), cityList(), cityNote(), copyright(), esc() (+23 more)
 
 ### Community 1 - "package.json"
 Cohesion: 0.05
 Nodes (34): dependencies, @fontsource/dm-mono@^5.3.1, @fontsource/limelight@^5.3.1, @fontsource-variable/big-shoulders-display@^5.3.1, @fontsource-variable/fraunces@^5.3.2, @fontsource-variable/hanken-grotesk@^5.3.1, lenis@^1.3.30, lucide-static@^1.92.0 (+26 more)
 
 ### Community 2 - "main.js"
-Cohesion: 0.12
-Nodes (32): initBooth(), begin(), drawWave(), finish(), frame(), render(), showTypedScore(), startRecognition() (+24 more)
+Cohesion: 0.10
+Nodes (42): downloadCard(), initBooth(), begin(), drawWave(), finish(), frame(), render(), showTypedScore() (+34 more)
 
 ### Community 3 - "render.js"
-Cohesion: 0.10
-Nodes (22): coverage(), dayDefault(), dayPanel(), dayTabs(), estimatorInputs(), estimatorIntro(), estNote(), estPerStudent() (+14 more)
+Cohesion: 0.12
+Nodes (16): dayTabs(), estimatorInputs(), estimatorIntro(), estNote(), estPerStudent(), estTotal(), gameButtons(), gameDefault() (+8 more)
 
 ### Community 4 - "Design System: InteractUp"
 Cohesion: 0.22
 Nodes (8): Colour, Components, Design System: InteractUp, Do and don't, Layout, Motion, Overview, Type
 
 ### Community 5 - "iconAt"
-Cohesion: 0.14
-Nodes (19): Every outbound connection, Where each live view went, iconAt(), announcements(), campusWa(), collab(), committee(), committeeBenefits() (+11 more)
+Cohesion: 0.13
+Nodes (20): Every outbound connection, Where each live view went, iconAt(), campusWa(), circles(), collab(), committee(), committeeBenefits() (+12 more)
 
 ### Community 6 - "index.js"
-Cohesion: 0.16
-Nodes (33): three, citySvg(), mapXY(), buildDoors(), underHeading(), lightMat(), spillMat(), startScene() (+25 more)
+Cohesion: 0.15
+Nodes (34): three, citySvg(), mapXY(), buildDoors(), underHeading(), lightMat(), spillMat(), startScene() (+26 more)
 
 ### Community 7 - "icons.js"
 Cohesion: 0.31
 Nodes (8): arrow(), byId, panelClose(), panelOpen(), sets, svg(), iconClose(), iconOpen()
 
 ### Community 8 - "link"
-Cohesion: 0.16
-Nodes (14): curtainCtas(), heroCtas(), heroMore(), immersionIntro(), kv(), ladderBullets(), launchpad(), link() (+6 more)
-
-### Community 9 - "fx.js"
-Cohesion: 0.16
-Nodes (13): gsap@^3.15.1, gsap, backdrop(), count(), initFx(), motifs, ribbon(), split() (+5 more)
+Cohesion: 0.13
+Nodes (16): announcements(), boothHead(), boothIntro(), coverage(), curtainCtas(), dayDefault(), dayPanel(), heroCtas() (+8 more)
 
 ### Community 10 - "InteractUp: The Stage"
 Cohesion: 0.17
@@ -122,7 +117,7 @@ Nodes (8): Audiences served, Challenges, Concept, Design decisions, Features, In
 
 ### Community 13 - "Tools and AI disclosure"
 Cohesion: 0.25
-Nodes (7): AI, Browser APIs, Claude Code skills (instruction packs) used, Content sources, Fonts, Libraries (all open source), Tools and AI disclosure
+Nodes (7): AI, Browser APIs, Claude Code skills (instruction packs) used, Content sources, Fonts, Technologies and libraries (all open source), Tools and AI disclosure
 
 ### Community 14 - "The Stage: design and scroll choreography plan"
 Cohesion: 0.29
@@ -130,19 +125,19 @@ Nodes (6): Act storyboard, Architecture, Critique against generic defaults, Pale
 
 ### Community 15 - "render.js"
 Cohesion: 0.09
-Nodes (31): about(), actBar(), audiences(), boothHead(), boothIntro(), BOUNDS, briefTool(), builder() (+23 more)
+Nodes (30): about(), audienceOptions(), audiences(), BOUNDS, briefTool(), builder(), cardTool(), categoryFilters() (+22 more)
 
 ### Community 17 - "vercel.json"
 Cohesion: 0.29
 Nodes (6): buildCommand, cleanUrls, headers, outputDirectory, redirects, trailingSlash
 
 ### Community 19 - "main.js"
-Cohesion: 0.07
-Nodes (50): RFC-5545, downloadCard(), meetPanel(), wrap(), acts, scroll, buildDoc(), initBuilders() (+42 more)
+Cohesion: 0.06
+Nodes (59): RFC-5545, gsap@^3.15.1, gsap, backdrop(), count(), initFx(), motifs, ribbon() (+51 more)
 
 ### Community 20 - "iconFor"
-Cohesion: 0.18
-Nodes (11): iconFor(), campusBenefits(), circleCard(), circles(), expand(), ext(), navLinks(), nutrientCards() (+3 more)
+Cohesion: 0.17
+Nodes (12): iconFor(), campusBenefits(), expand(), immersionIntro(), kv(), ladderBullets(), launchpad(), navLinks() (+4 more)
 
 ### Community 21 - "Content map: live interactup.in → The Stage"
 Cohesion: 0.40
@@ -157,14 +152,14 @@ Nodes (4): Content map: live interactup.in → The Stage, How the motion hangs o
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `esc()` connect `esc` to `main.js`, `render.js`, `iconAt`, `link`, `render.js`, `main.js`, `iconFor`?**
-  _High betweenness centrality (0.133) - this node is a cross-community bridge._
+  _High betweenness centrality (0.122) - this node is a cross-community bridge._
 - **Are the 15 inferred relationships involving `Where each live view went` (e.g. with `announcements()` and `audiences()`) actually correct?**
   _`Where each live view went` has 15 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `RFC-5545` to the rest of the system?**
   _1 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `esc` be split into smaller, more focused modules?**
-  _Cohesion score 0.047474747474747475 - nodes in this community are weakly interconnected._
-- **Why does `gsap` connect `fx.js` to `package.json`, `main.js`, `index.js`?**
+  _Cohesion score 0.07096774193548387 - nodes in this community are weakly interconnected._
+- **Why does `gsap` connect `main.js` to `package.json`, `main.js`, `index.js`?**
   _High betweenness centrality (0.033) - this node is a cross-community bridge._
 - **Should `package.json` be split into smaller, more focused modules?**
   _Cohesion score 0.05180388529139685 - nodes in this community are weakly interconnected._

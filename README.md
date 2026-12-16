@@ -32,6 +32,7 @@ The home page, top to bottom:
 | Warm intro composer | Circle Matches | Recipient (an example profile or a role), ask, shared interest and tone give an editable message with Copy, LinkedIn and email. Template-based, no API. |
 | Skill swap board | Circle Matches | "I can teach" and "I want to learn" chips. Two-way matches draw a line between the skills that pair up; "Propose a swap" copies a message. |
 | Coffee roulette | Circle Matches | Pairs two backgrounds at random with an opening question and a 10-minute agenda. |
+| City buttons | Home, map | Six buttons (five cities and Tier-2/3 hubs) show the project tracks and example profiles there. The 3D labels do the same where they are in view. |
 | How we connect | Home, map | A graph of the eight roles. Hovering one lights the shortest chain of intros from you ("2 intros to an educator, via a founder"). |
 | Chapter request | Home, campus | Campus size, student interests and the 7 benefits give a request to copy or email, then the official college collab chat on WhatsApp. |
 | Partnership brief | Home, campus | Goal, city and budget band give a one-page proposal preview to copy or email. |
@@ -42,7 +43,7 @@ The home page, top to bottom:
 **Also**
 
 - **30-second speaker booth**: random topic, 30-second clock, live waveform from the Web Audio API driving the 3D mic's rings, live transcript from the Web Speech API, and a scorecard (pace in words per minute, filler words, fluency estimate, topic relevance by keyword overlap). Typed fallback without a mic, a clear permission-denied state, a plain "these are estimates" note, and "Share your result" downloads a PNG.
-- **Five-link navigation** plus the "I'm a" switch, which pre-fills the tools. The other six pages are in the footer. A hairline shows scroll progress and names the act on screen.
+- **Five-link navigation** to the main pages plus the "I'm a" switch. The switch changes the hero headline, sentence and buttons, the pathway proof list, the join button and the form hints, and pre-selects background and goal. The other six pages are in the footer. A hairline shows scroll progress and names the act on screen.
 - **Streak Arena**, **Immersion** tools, **Event gallery**, **committee** tabs, the nine live application forms on every page, and a loading curtain.
 - **Sample activity**: one made-up line at a time, labelled, pausable, still under reduced motion.
 - **A still version** of everything for reduced motion, missing WebGL, or the footer switch.
@@ -94,14 +95,16 @@ Before switching the domain:
 
 ## Quality
 
-Measured on the production build served locally, 16 Dec 2026, Lighthouse 13.8:
+Measured on the production build served locally, 16 Dec 2026, Lighthouse 13.8, all 11 pages:
 
 | | Performance | Accessibility | Best practices | SEO |
 |---|---|---|---|---|
-| Desktop (home, Circle Matches, Startup, Gallery, Booth) | 100 | 100 | 100 | 100 |
-| Mobile (same pages) | 92–100 | 100 | 100 | 100 |
+| Desktop | 99–100 | 100 | 100 | 100 |
+| Mobile | 87–100 | 100 | 100 | 100 |
 
-Layout shift stays at 0.061 or below. A scripted sweep of all 11 pages at 360, 390 and 1440 px, with 3D off and with reduced motion, found no sideways scroll, no console errors and a visible focus ring on every Tab stop. Lighthouse's simulated phone is not a real phone.
+Layout shift stays under 0.1. Page weight is about 420–640 KB on a phone (about 1.1 MB for the gallery on desktop); videos download only when played.
+
+Also checked: axe-core (WCAG 2.1 A and AA) reports no violations on any page at 1440 and 390 px or with reduced motion; a keyboard walk reaches every control with a visible ring (the immersion day tabs use arrow keys); no sideways scroll at 360 px; the browser test passes in Chromium and WebKit. Not tested: Firefox, a real phone, a real screen reader. Lighthouse's simulated phone is not a real phone.
 
 ## How it works
 
@@ -139,6 +142,7 @@ Placeholders in `data/site.json` start with `[confirm` and never render.
 |---|---|
 | Member and campus counts | The UI says "thousands of members, dozens of campuses". The live site's figures are kept under `_confirm`: 6,000+ members (5,000 in a May 2026 announcement), 45+ campuses and cities, 120+ showcases, 15,000+ connections, 98% confidence gain, 13+ initiatives, 1,200 delegates from 35 campuses, 400+ case outlines, 300+ students helped. |
 | Contact email | None published. Email buttons open a draft with no recipient; WhatsApp goes to the team number. |
+| Audience headlines and proof lines | New wording written for the redesign from the site's audience descriptions. Confirm the tone and claims. |
 | Named individual in the copy | Mrs. Shweta Shukla is named as the fluency trainer in circle and announcement copy taken from the live site. Confirm she agrees to be named on the new site. |
 | Immersion programme details | The New Delhi edition, itinerary and the ₹3,000 per student per day starting rate are copied from the live site. Confirm they are current. |
 | Cadence of circles | Not published. The join reminder says the cadence is to be confirmed. |
