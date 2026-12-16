@@ -101,9 +101,10 @@ export function initBooth(site) {
     const { analyser, buf } = run;
     analyser.getByteTimeDomainData(buf);
     const c = el.wave, g = c.getContext('2d');
-    const w = (c.width = c.clientWidth * devicePixelRatio), h = (c.height = c.clientHeight * devicePixelRatio);
+    const dpr = Math.min(devicePixelRatio, 2);
+    const w = (c.width = c.clientWidth * dpr), h = (c.height = c.clientHeight * dpr);
     let sum = 0;
-    g.lineWidth = 2 * devicePixelRatio;
+    g.lineWidth = 2 * dpr;
     g.strokeStyle = '#ffb23f';
     g.beginPath();
     for (let i = 0; i < buf.length; i += 4) {
