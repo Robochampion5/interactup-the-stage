@@ -1,47 +1,16 @@
-<!-- House curtain. Inline so it paints before anything else; shown only when head.html adds html.loading. -->
+<!-- House curtain: a 0.75s reveal over an already usable page, never waiting on anything.
+     Inline so it paints first; shown only when head.html adds html.loading. -->
 <style>
   #loader { display: none; }
-  html.loading { overflow: hidden; background: #0f0c0a; }
-  html.loading #loader { display: grid; place-items: center; position: fixed; inset: 0; z-index: 1000; overflow: hidden; text-align: center; animation: ld-failsafe 0s 6s forwards; }
-  @keyframes ld-failsafe { to { visibility: hidden; } }
-  .ld-curtain { position: absolute; top: 0; bottom: 0; width: 50.5%; background: linear-gradient(rgb(0 0 0 / .1), rgb(0 0 0 / .65)), repeating-linear-gradient(90deg, #3d100d 0, #8a2a22 4.5vw, #52160f 7vw, #2a0b09 9vw); box-shadow: 0 0 60px #000; transition: translate 900ms cubic-bezier(.7, 0, .2, 1); }
-  .ld-curtain--l { left: 0; } .ld-curtain--r { right: 0; scale: -1 1; }
-  .ld-sign { position: relative; box-sizing: border-box; width: min(88vw, 430px); height: 228px; padding: 36px 0; border-radius: 24px; background: rgb(15 12 10 / .9); border: 1px solid #3b322b; box-shadow: 0 0 90px 20px rgb(255 178 63 / .28); transition: opacity 300ms, scale 400ms; }
-  .ld-name { margin: 0; height: 80px; white-space: nowrap; font: 400 clamp(2.25rem, 9vw, 4rem)/80px Limelight, 'Arial Narrow', sans-serif; color: #f4ece1; }
-  .ld-tag { margin: 8px 0 24px; height: 28px; white-space: nowrap; font: italic 340 1.125rem/1.4 'Fraunces Variable', Georgia, serif; color: #ffc66e; }
-  .ld-bulbs { display: flex; justify-content: center; gap: 12px; }
-  .ld-bulbs i { width: 9px; height: 9px; border-radius: 50%; background: #ffb23f; box-shadow: 0 0 10px 2px rgb(255 178 63 / .7); animation: ld-chase 900ms infinite; }
-  .ld-bulbs i:nth-child(3n+2) { animation-delay: 300ms; } .ld-bulbs i:nth-child(3n) { animation-delay: 600ms; }
-  @keyframes ld-chase { 40%, 100% { opacity: .2; box-shadow: none; } }
-  html.opening #loader { pointer-events: none; }
-  html.opening .ld-sign { opacity: 0; scale: 1.08; }
-  html.opening .ld-curtain--l { translate: -100% 0; } html.opening .ld-curtain--r { translate: 100% 0; }
+  html.loading #loader { display: grid; place-items: center; position: fixed; inset: 0; z-index: 1000; overflow: hidden; pointer-events: none; animation: ld-out 0s 750ms forwards; }
+  .ld-curtain { position: absolute; top: 0; bottom: 0; width: 50.5%; background: linear-gradient(rgb(0 0 0 / .1), rgb(0 0 0 / .65)), repeating-linear-gradient(90deg, #3d100d 0, #8a2a22 4.5vw, #52160f 7vw, #2a0b09 9vw); box-shadow: 0 0 60px #000; animation: ld-part 650ms 100ms cubic-bezier(.7, 0, .2, 1) forwards; }
+  .ld-curtain--l { left: 0; --ld-to: -110%; } .ld-curtain--r { right: 0; scale: -1 1; --ld-to: 110%; }
+  .ld-name { position: relative; margin: 0; padding: .4em .8em; border-radius: 24px; background: rgb(15 12 10 / .9); border: 1px solid #3b322b; box-shadow: 0 0 90px 20px rgb(255 178 63 / .28); white-space: nowrap; font: 400 clamp(2.25rem, 9vw, 4rem)/1.25 Limelight, 'Arial Narrow', sans-serif; color: #f4ece1; animation: ld-fade 300ms 250ms forwards; }
+  @keyframes ld-part { to { translate: var(--ld-to) 0; } }
+  @keyframes ld-fade { to { opacity: 0; scale: 1.08; } }
+  @keyframes ld-out { to { visibility: hidden; } }
 </style>
 <div id="loader" aria-hidden="true">
   <div class="ld-curtain ld-curtain--l"></div><div class="ld-curtain ld-curtain--r"></div>
-  <div class="ld-sign">
-    <p class="ld-name">InteractUp</p>
-    <p class="ld-tag">Taking your seat…</p>
-    <div class="ld-bulbs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  </div>
+  <p class="ld-name">InteractUp</p>
 </div>
-<script>
-  // Curtain up when the stage is drawn: at least 0.9s so it reads as intentional, at most 4s.
-  (function () {
-    var d = document.documentElement;
-    if (!d.classList.contains('loading')) return;
-    var start = Date.now(), done = false, timer;
-    function open() {
-      if (done) return;
-      done = true; clearInterval(timer);
-      d.classList.add('opening');
-      setTimeout(function () { d.classList.remove('loading', 'opening'); }, 950);
-    }
-    timer = setInterval(function () {
-      var t = Date.now() - start;
-      if (t > 4000 || (t > 900 && (document.querySelector('#stage.is-ready') || d.classList.contains('no-3d')))) open();
-    }, 100);
-    addEventListener('pointerdown', open, { once: true });
-    addEventListener('keydown', open, { once: true });
-  })();
-</script>
