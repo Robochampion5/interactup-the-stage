@@ -98,6 +98,13 @@ const ok = (name) => console.log(`ok  ${name}`);
   assert.match(await page.textContent('#quiz-result'), /Start-Up Group[\s\S]*Blueprint Syndicate/);
   ok('quiz recommends');
 
+  await page.fill('#card-form [name=name]', 'Test Person');
+  assert.equal(await page.textContent('#ncard [data-f=name]'), 'Test Person');
+  assert.ok(await page.locator('#ncard-qr svg path').count());
+  const [png] = await Promise.all([page.waitForEvent('download'), page.click('#card-png')]);
+  assert.equal(png.suggestedFilename(), 'interactup-card.png');
+  ok('networking card: live preview, QR, PNG');
+
   // filters, tenure tabs, lightbox
   await page.goto(url + 'index.html');
   await page.locator('#programme-act .chip[data-cat="exec"]').dispatchEvent('click');

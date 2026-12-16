@@ -2539,6 +2539,31 @@
       "intro": "Write them an intro",
       "map": "See it on the map",
       "cities": "Your city on the map"
+    },
+    "card": {
+      "eyebrow": "Networking card",
+      "title": "Make a card people can scan",
+      "sub": "Fill it in and the card updates as you type. Download it, copy it as text, or let someone scan the code to open this site.",
+      "fields": {
+        "name": "Your name",
+        "role": "What you do",
+        "help": "I can help with",
+        "seek": "I'm looking for",
+        "city": "City"
+      },
+      "placeholders": {
+        "name": "Your name",
+        "role": "Second-year design student",
+        "help": "Figma prototypes, poster design",
+        "seek": "A co-founder for a campus app",
+        "city": "Pune"
+      },
+      "download": "Download card as PNG",
+      "copy": "Copy card as text",
+      "copied": "Card copied to your clipboard.",
+      "copyFail": "Copy did not work in this browser. Select the text below and copy it.",
+      "downloaded": "Card downloaded as interactup-card.png.",
+      "scan": "Scan to open InteractUp"
     }
   }
 }

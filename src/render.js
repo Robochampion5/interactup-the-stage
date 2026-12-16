@@ -339,3 +339,20 @@ export const peopleForm = (s) => {
   </form>
   <div id="people-out" class="people__out" aria-live="polite"></div>`;
 };
+const input = (name, text, ph, tag = 'input') =>
+  `<label class="field"><span class="label">${esc(text)}</span>${tag === 'input' ? `<input name="${name}" placeholder="${esc(ph)}" autocomplete="${name === 'name' ? 'name' : 'off'}" maxlength="60">` : `<textarea name="${name}" rows="3" placeholder="${esc(ph)}"></textarea>`}</label>`;
+export const cardTool = (s) => {
+  const c = s.network.card, f = c.fields, p = c.placeholders;
+  return `<p class="eyebrow">${esc(c.eyebrow)}</p><h2 class="panel__title" id="h-card">${esc(c.title)}</h2><p class="panel__sub">${esc(c.sub)}</p>
+  <div class="ncard__grid">
+    <form class="tool-form tool-form--stack" id="card-form">${['name', 'role', 'help', 'seek', 'city'].map((k) => input(k, f[k], p[k])).join('')}</form>
+    <div class="ncard__stage"><article class="ncard" id="ncard" aria-label="Card preview">
+      <p class="ncard__brand">InteractUp</p>
+      <h3 class="ncard__name" data-f="name">${esc(p.name)}</h3><p class="ncard__role"><span data-f="role">${esc(p.role)}</span> · <span data-f="city">${esc(p.city)}</span></p>
+      <dl class="ncard__kv"><div><dt>${esc(f.help)}</dt><dd data-f="help">${esc(p.help)}</dd></div><div><dt>${esc(f.seek)}</dt><dd data-f="seek">${esc(p.seek)}</dd></div></dl>
+      <figure class="ncard__qr"><div id="ncard-qr"></div><figcaption>${esc(c.scan)}</figcaption></figure>
+    </article></div>
+  </div>
+  <p class="panel__actions"><button type="button" class="btn" id="card-png">${esc(c.download)}</button><button type="button" class="btn btn--ghost" id="card-copy">${esc(c.copy)}</button></p>
+  <p class="fine" id="card-status" role="status"></p>`;
+};
