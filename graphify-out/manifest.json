@@ -36,9 +36,9 @@
     "semantic_hash": ""
   },
   "src/booth.js": {
-    "mtime": 1797404477.225997,
-    "seen": 1797405918.961708,
-    "ast_hash": "b33a412ce906ed84dbced3f0d175b1b5",
+    "mtime": 1797408634.0418851,
+    "seen": 1797409226.608979,
+    "ast_hash": "11d5034abcb75f9d685df1193f842801",
     "semantic_hash": ""
   },
   "src/cards.css": {
@@ -108,9 +108,9 @@
     "semantic_hash": ""
   },
   "src/scene/rig.js": {
-    "mtime": 1797406798.9698625,
-    "seen": 1797408030.791667,
-    "ast_hash": "c381209fadc3555dfba5a3bb2e680638",
+    "mtime": 1797408836.2064872,
+    "seen": 1797409226.608995,
+    "ast_hash": "474d593a2f53e8c051b78949ad257990",
     "semantic_hash": ""
   },
   "src/scene/stage.js": {
@@ -120,9 +120,9 @@
     "semantic_hash": ""
   },
   "src/scene/util.js": {
-    "mtime": 1797406836.4269886,
-    "seen": 1797408030.791668,
-    "ast_hash": "d296f61c94038ed4677eb3f3c46fb4a9",
+    "mtime": 1797408634.0414975,
+    "seen": 1797409226.6089962,
+    "ast_hash": "3fa80d66b96ce029132ababfefa6fcaf",
     "semantic_hash": ""
   },
   "src/scroll.js": {
@@ -669,6 +669,96 @@
     "mtime": 1797401861.6068676,
     "seen": 1797405918.961772,
     "ast_hash": "c8b24bdc37e78f5b1d506e5e8c362916",
+    "semantic_hash": ""
+  },
+  "docs/verification/README.md": {
+    "mtime": 1797409225.8209062,
+    "seen": 1797409226.609008,
+    "ast_hash": "cd56945aa4da1b4cd301ab2e1ccba3fc",
+    "semantic_hash": ""
+  },
+  "docs/verification/booth-results-1440.png": {
+    "mtime": 1797409116.1066463,
+    "seen": 1797409226.609018,
+    "ast_hash": "80d2ca64d5ef7c857d21647ada56cbf4",
+    "semantic_hash": ""
+  },
+  "docs/verification/booth-results-390.png": {
+    "mtime": 1797409116.1097243,
+    "seen": 1797409226.6090188,
+    "ast_hash": "547c83fd1838e3c20333290b99599e57",
+    "semantic_hash": ""
+  },
+  "docs/verification/booth-share-card-1440.png": {
+    "mtime": 1797409116.1125784,
+    "seen": 1797409226.6090188,
+    "ast_hash": "cd2c0cbbd9c95353fe43ca476ad7d4ad",
+    "semantic_hash": ""
+  },
+  "docs/verification/find-your-people-1440.png": {
+    "mtime": 1797409116.1154482,
+    "seen": 1797409226.60902,
+    "ast_hash": "a0f573a4ffe623316f817c7a22fe950c",
+    "semantic_hash": ""
+  },
+  "docs/verification/find-your-people-390.png": {
+    "mtime": 1797409116.117688,
+    "seen": 1797409226.60902,
+    "ast_hash": "de136a3674ab237164758997e41071b7",
+    "semantic_hash": ""
+  },
+  "docs/verification/map-1440.png": {
+    "mtime": 1797409116.1267598,
+    "seen": 1797409226.609021,
+    "ast_hash": "e96b007d28d76dc5b8a4d0e28914b975",
+    "semantic_hash": ""
+  },
+  "docs/verification/map-390.png": {
+    "mtime": 1797409116.1307557,
+    "seen": 1797409226.609021,
+    "ast_hash": "e68fdb3db99df5c783a395a5c57db7c4",
+    "semantic_hash": ""
+  },
+  "docs/verification/map-graph-1440.png": {
+    "mtime": 1797409116.1288023,
+    "seen": 1797409226.609022,
+    "ast_hash": "a2f5d144f9acac6577317a5455b29ce2",
+    "semantic_hash": ""
+  },
+  "docs/verification/mic-rings-silence.png": {
+    "mtime": 1797408603.1022255,
+    "seen": 1797409226.609022,
+    "ast_hash": "5ca9806c940c7cc4dd4db569f0fc9e53",
+    "semantic_hash": ""
+  },
+  "docs/verification/mic-rings-tone.png": {
+    "mtime": 1797408603.1042402,
+    "seen": 1797409226.609023,
+    "ast_hash": "280fd430e719fd9f51240ae6225d3772",
+    "semantic_hash": ""
+  },
+  "docs/verification/mobile-hero-390.png": {
+    "mtime": 1797409116.1328087,
+    "seen": 1797409226.609023,
+    "ast_hash": "078d48a0cd99088de608c628ac5f9498",
+    "semantic_hash": ""
+  },
+  "docs/verification/networking-card-1440.png": {
+    "mtime": 1797409116.1199486,
+    "seen": 1797409226.609024,
+    "ast_hash": "a66632601de35eacba0f77931b602fd0",
+    "semantic_hash": ""
+  },
+  "docs/verification/networking-card-390.png": {
+    "mtime": 1797409116.1220512,
+    "seen": 1797409226.609025,
+    "ast_hash": "804154f09ab3859a20d0f0761e2d3c55",
+    "semantic_hash": ""
+  },
+  "docs/verification/networking-card-download-1440.png": {
+    "mtime": 1797409116.1244087,
+    "seen": 1797409226.609025,
+    "ast_hash": "8057e0da89278cfebba3ee1cdaf4f7c7",
     "semantic_hash": ""
   },
   "package-lock.json": {
