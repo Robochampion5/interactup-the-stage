@@ -86,7 +86,6 @@ export const circles = (s) =>
 /* ---------- live projects ---------- */
 export const mapIntro = (s) =>
   `<p class="eyebrow">${esc(s.liveProjects.eyebrow)} · ${esc(s.liveProjects.reach)}</p><h2 id="h-map">${esc(s.liveProjects.title)}</h2><p class="lede">${esc(s.liveProjects.sub)}</p>`;
-export const cityNote = (s) => esc(s.liveProjects.cityNote);
 export const cityButtons = (s) =>
   list(s.cities, (c) => {
     const { x, y } = mapXY(c.lat, c.lon);
@@ -430,7 +429,10 @@ export const roleGraph = (s) => {
   ${list(n.backgrounds, (b) => `<button type="button" class="rolegraph__node" data-role="${b.id}" style="--x:${at[b.id].x.toFixed(1)}%;--y:${at[b.id].y.toFixed(1)}%">${esc(b.label)}</button>`)}</div>
   <p class="rolegraph__say" id="rolegraph-say" aria-live="polite">${esc(g.hint)}</p></div>`;
 };
-export const graphToggle = (s) => `<button type="button" class="btn btn--ghost btn--small" id="graph-toggle" aria-pressed="false" aria-controls="rolegraph">${esc(s.network.graph.show)}</button>`;
+export const graphToggle = (s) => `<div class="seg" role="group" aria-label="Map view"><button type="button" id="graph-cities" aria-pressed="true">${esc(s.network.graph.cities)}</button><button type="button" id="graph-toggle" aria-pressed="false" aria-controls="rolegraph">${esc(s.network.graph.connections)}</button></div>`;
+const key = (view, items) => `<ul class="legend legend--${view}" aria-label="Legend">${list(items, ([mark, text]) => `<li><span class="legend__${mark}" aria-hidden="true"></span>${text}</li>`)}</ul>`;
+export const mapLegend = () => key('cities', [['city', 'City'], ['line', 'Connection'], ['match', 'Your people match']]) +
+  key('graph', [['line', 'Chain from you'], ['link', 'Typical introduction'], ['city', 'You'], ['match', 'Your people match']]);
 // every city as a plain button beside the map, so none depends on where the 3D camera happens to put its label
 export const cityList = (s) => list([...s.cities, s.network.hubs], (c) => `<button type="button" class="chip city-chip" data-city="${c.id}" aria-pressed="false">${esc(c.name)}</button>`);
 /** Chapter request and partnership brief share one form shape (data/site.json builders). */

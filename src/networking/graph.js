@@ -3,7 +3,7 @@ import { introGraph, introPath } from './match.js';
 
 const a = (label) => `${/^[aeiou]/i.test(label) ? 'an' : 'a'} ${label.toLowerCase()}`;
 
-/** "Show how we connect": swaps the city view for the role network; a role lights its shortest intro chain from you. */
+/** The "Connections" view: swaps the city view for the role network; a role lights its shortest intro chain from you. */
 export function initGraph(site) {
   const toggle = document.getElementById('graph-toggle');
   if (!toggle) return;
@@ -12,14 +12,16 @@ export function initGraph(site) {
   const label = (id) => n.backgrounds.find((b) => b.id === id).label;
   const me = () => state.people?.bg || n.audienceBackground[state.audience] || 'student';
 
-  toggle.addEventListener('click', () => {
-    const on = toggle.getAttribute('aria-pressed') !== 'true';
+  const cities = document.getElementById('graph-cities');
+  const view = (on) => {
     toggle.setAttribute('aria-pressed', String(on));
-    toggle.textContent = on ? g.hide : g.show;
+    cities.setAttribute('aria-pressed', String(!on));
     box.hidden = !on; detail.hidden = on;
     document.documentElement.classList.toggle('graph-on', on);
     mark();
-  });
+  };
+  toggle.addEventListener('click', () => view(true));
+  cities.addEventListener('click', () => view(false));
 
   const mark = (to) => {
     const you = me();

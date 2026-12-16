@@ -62,7 +62,7 @@ const ok = (name) => console.log(`ok  ${name}`);
   await page.locator('[data-role=educator]').focus();
   assert.match(await page.textContent('#rolegraph-say'), /^\d intros? to an educator/);
   assert.ok(await page.locator('.rolegraph__plot line.is-on').count() >= 1);
-  await page.locator('#graph-toggle').dispatchEvent('click');
+  await page.locator('#graph-cities').dispatchEvent('click');
   await page.locator('.city-chip[data-city=hubs]').click();
   assert.match(await page.textContent('#city-detail'), /Tier-2\/3 hubs/);
   ok('map: how we connect graph, intro paths, tier-2/3 hubs');

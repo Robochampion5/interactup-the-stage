@@ -187,13 +187,19 @@ export function initCities(site) {
     const ask = waLink(site.links.teamNumber, `${lp.waMessage} (City: ${c.name})`);
     const people = n.profiles.filter((p) => p.city === c.id);
     // what runs there: the pan-India tracks, and the example profiles based in this city
-    detail.innerHTML = `<h3>${esc(c.name)}</h3><p>${esc(lp.cityNote)}</p>
+    detail.innerHTML = `<h3>${esc(c.name)}</h3>
       <p class="label">${esc(t.tracks)}</p><p>${esc(lp.tracks.map((x) => x.name).join(' · '))}</p>
       <p class="label">${esc(t.people)}</p>${people.length ? `<ul class="city-detail__people">${people.map((p) => `<li><span class="tag">${esc(n.exampleLabel)}</span> ${esc(p.role)}</li>`).join('')}</ul>` : `<p class="fine">${esc(t.none)}</p>`}
       <a class="textlink" href="${esc(ask)}" target="_blank" rel="noopener">${esc(t.ask.replace('{city}', c.name))}</a>`;
   });
   // registered after pressGroup so it has the last word: every button for the picked city reads pressed
   all.forEach((x) => x.addEventListener('click', () => all.forEach((y) => y.setAttribute('aria-pressed', String(y.dataset.city === x.dataset.city)))));
+  // hover or focus a chip or a node: both light up
+  const hot = (id) => all.forEach((x) => x.classList.toggle('is-hot', x.dataset.city === id));
+  all.forEach((b) => {
+    ['pointerenter', 'focus'].forEach((e) => b.addEventListener(e, () => hot(b.dataset.city)));
+    ['pointerleave', 'blur'].forEach((e) => b.addEventListener(e, () => hot()));
+  });
   pressGroup($$('[data-track]'), (b) => { $('#track-detail').innerHTML = trackDetail(lp.tracks.find((t) => t.id === b.dataset.track)); });
   pressGroup($$('[data-game]'), (b) => { $('#game-detail').innerHTML = gameDetail(site.immersion.games.items[+b.dataset.game]); });
 }

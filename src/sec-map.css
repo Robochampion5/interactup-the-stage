@@ -1,1 +1,66 @@
 /* map section */
+/* intro and controls on top, the map across the full width below */
+.sec--map { --link: #4fd1c5; }
+.sec--map .sec__title {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas: 'intro controls' 'stage stage'; gap: 16px 48px; height: 100svh; padding: 72px 0 24px;
+}
+.map__intro { grid-area: intro; }
+.map__intro h2 { font-size: clamp(2.5rem, 4.4vw, 4rem); }
+.map__controls { grid-area: controls; align-self: end; display: grid; gap: 12px; justify-items: start; }
+.map__controls .map__tools { margin: 0; gap: 8px; }
+.map__stage { grid-area: stage; position: relative; display: grid; min-height: 0; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+.map__stage > * { grid-area: 1 / 1; }
+.sec--map .city-detail { grid-area: stage; justify-self: end; align-self: start; width: 340px; max-height: 100%; min-height: 0; margin: 0; overflow: auto; z-index: 2; }
+.sec--map .city-detail:empty { display: none; }
+.sec--map .sec__title:has(.city-detail:not(:empty, [hidden])) .map__stage { margin-right: 356px; }
+
+.seg { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--rigging); border-radius: 12px; background: var(--ink); }
+.seg button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 8px; background: transparent; color: var(--dust); font-weight: 600; font-size: 0.9375rem; cursor: pointer; }
+.seg button:hover { color: var(--house); }
+.seg button[aria-pressed='true'] { background: var(--rigging); color: var(--house); }
+
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0; padding: 0; list-style: none; font-size: 0.8125rem; color: var(--dust); }
+.legend li { display: flex; align-items: center; gap: 8px; }
+.legend--graph, .graph-on .legend--cities, .graph-on .map__controls .map__tools, .graph-on .cities { display: none; }
+.graph-on .legend--graph { display: flex; }
+.legend__city, .legend__match { width: 10px; height: 10px; border-radius: 50%; background: var(--tungsten); }
+.legend__match { background: var(--house); box-shadow: 0 0 0 2px var(--ink), 0 0 0 3px var(--tungsten); }
+.legend__line, .legend__link { width: 20px; height: 2px; background: var(--link); }
+.legend__link { background: var(--dust); }
+
+.sec--map .map2d__arcs path { stroke: var(--link); stroke-opacity: 0.8; }
+.sec--map .rolegraph__plot line.is-on { stroke: var(--link); }
+/* Mumbai and Pune are close: nudge their labels apart */
+[data-city='mumbai'] .city__name { translate: 0 -6px; }
+[data-city='pune'] .city__name { translate: 0 6px; }
+.city.is-hot .city__dot { transform: scale(1.35); }
+.city.is-hot .city__name { box-shadow: 0 0 0 1px var(--house); }
+.city-chip.is-hot { border-color: var(--house); color: var(--house); }
+.city-chip[aria-pressed='true'].is-hot { color: var(--ink); }
+
+.sec--map .rolegraph {
+  margin: 0; min-height: 0; overflow: auto; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto 1fr;
+  gap: 8px 24px; align-content: start;
+}
+.sec--map .rolegraph[hidden] { display: none; }
+.rolegraph > * { grid-column: 1; margin: 0; }
+.sec--map .rolegraph__plot { grid-column: 2; grid-row: 1 / -1; width: min(460px, 44svh); margin: 0; }
+
+.no-3d .sec--map .cities { height: 100%; max-width: 100%; aspect-ratio: 1; justify-self: center; }
+
+/* narrow or short screens: the section scrolls normally, map before the chips */
+@media (max-width: 899px), (max-height: 699px) {
+  .sec--map .sec__pin { height: auto; }
+  .sec--map .sec__title {
+    position: relative; height: auto; min-height: 100svh; grid-template-columns: minmax(0, 1fr); grid-template-rows: none;
+    grid-template-areas: 'intro' 'stage' 'controls' 'detail'; align-content: start; padding: calc(var(--bar-h) + 24px) 0 24px;
+  }
+  .map__stage { min-height: min(360px, 56svh); }
+  .sec--map .city-detail { grid-area: detail; justify-self: stretch; width: auto; max-height: none; }
+  .sec--map .sec__title:has(.city-detail) .map__stage { margin-right: 0; }
+  .sec--map .rolegraph { display: block; overflow: visible; }
+  .sec--map .rolegraph[hidden] { display: none; }
+  .sec--map .rolegraph__plot { width: min(100%, 460px); margin: 16px auto 8px; }
+}
+@media (max-width: 899px) { .no-3d .sec--map .cities { height: auto; width: 100%; } }

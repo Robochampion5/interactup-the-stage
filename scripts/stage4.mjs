@@ -78,10 +78,10 @@ for (const [label, opts] of [['no WebGL', { noGl: true }], ['motion switch off',
   assert.equal(await page.locator('#people-out .person').count(), 3);
   await page.click('#tab-roulette');
   await page.click('#spin');
+  assert.ok(await page.locator('.map2d').isVisible());
   await page.click('#graph-toggle');
   await page.locator('[data-role=founder]').focus();
   assert.match(await page.textContent('#rolegraph-say'), /intro/);
-  assert.ok(await page.locator('.map2d').isVisible());
   console.log(`ok  ${label}: booth, people, roulette, network list, flat map`);
   await page.context().close();
 }

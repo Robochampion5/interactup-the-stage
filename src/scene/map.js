@@ -1,10 +1,11 @@
 import * as THREE from 'three';
 import { mapXY } from '../render.js';
 import { bus } from '../state.js';
-import { C, damp, glowTexture, placeLabels, range, smooth } from './util.js';
+import { C, clamp, damp, glowTexture, placeLabels, range, smooth, toScreen } from './util.js';
 
 const Y = 18, W = 18, CZ = -14;
 const toWorld = (lat, lon) => { const { x, y } = mapXY(lat, lon); return new THREE.Vector3((x - 0.5) * W, Y, CZ + (y - 0.5) * W); };
+const LINK = 0x4fd1c5; // teal, for connection lines only (--link in sec-map.css)
 const additive = (color, opacity) => ({ color, transparent: true, opacity, blending: THREE.AdditiveBlending, depthWrite: false });
 
 function arc(a, b, mat) {
@@ -34,7 +35,6 @@ export function buildMap({ scene, site, state, canvas }) {
   const nodeGeo = new THREE.SphereGeometry(0.16, 20, 14), pillarGeo = new THREE.CylinderGeometry(0.02, 0.02, 1.6, 6);
   pillarGeo.translate(0, 0.8, 0);
   const container = document.querySelector('.cities');
-  const textCol = document.querySelector('.sec--map .col');
   const nodes = site.cities.map((c) => {
     const p = toWorld(c.lat, c.lon);
     const node = new THREE.Mesh(nodeGeo, new THREE.MeshBasicMaterial({ color: 0xe8962a }));
@@ -43,10 +43,10 @@ export function buildMap({ scene, site, state, canvas }) {
     node.position.copy(p); glow.position.copy(p); pillar.position.copy(p);
     glow.scale.setScalar(1.5);
     group.add(node, glow, pillar);
-    return { id: c.id, p, node, glow, pillar, lit: 0, el: container?.querySelector(`[data-city="${c.id}"]`) };
+    return { id: c.id, p, at: p.clone(), node, glow, pillar, lit: 0, el: container?.querySelector(`[data-city="${c.id}"]`) };
   });
 
-  const arcMat = new THREE.LineBasicMaterial(additive(C.tungsten, 0.7));
+  const arcMat = new THREE.LineBasicMaterial(additive(LINK, 0.8));
   const hubArcs = nodes.slice(1).map((n) => { const l = arc(nodes[0].p, n.p, arcMat); group.add(l); return l; });
 
   // campus satellites around each hub (illustrative, not a count)
@@ -64,7 +64,7 @@ export function buildMap({ scene, site, state, canvas }) {
   group.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(satLines), satLineMat));
 
   // partner arcs fan out from the picked city (Delhi until one is picked)
-  const briefMat = new THREE.LineBasicMaterial(additive(C.tungsten, 0));
+  const briefMat = new THREE.LineBasicMaterial(additive(LINK, 0));
   let briefArcs = [];
   const placeBrief = () => {
     briefArcs.forEach((l) => { group.remove(l); l.geometry.dispose(); });
@@ -74,18 +74,58 @@ export function buildMap({ scene, site, state, canvas }) {
   placeBrief();
   bus.addEventListener('city', placeBrief);
 
+  // size and slide the map so the city nodes fill the .cities box, wherever the camera is
+  const centre = nodes.reduce((v, n) => v.add(n.p), new THREE.Vector3()).divideScalar(nodes.length);
+  const to = centre.clone(), v = new THREE.Vector3();
+  let scale = 1;
+  const onPlane = (x, y, camera, w, h) => {
+    v.set((x / w) * 2 - 1, 1 - (y / h) * 2, 0.5).unproject(camera).sub(camera.position);
+    return v.multiplyScalar((Y - camera.position.y) / v.y).add(camera.position).clone();
+  };
+  const bounds = (camera, w, h) => {
+    const at = nodes.map((n) => toScreen(v.copy(n.p).sub(centre).multiplyScalar(scale).add(to).clone(), camera, w, h));
+    const xs = at.map((a) => a.x), ys = at.map((a) => a.y);
+    const x = Math.min(...xs), y = Math.min(...ys), bw = Math.max(...xs) - x, bh = Math.max(...ys) - y;
+    return { cx: x + bw / 2, cy: y + bh / 2, bw, bh };
+  };
+  const fit = (camera) => {
+    const box = container.getBoundingClientRect(), view = canvas.getBoundingClientRect();
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    // left labels (Mumbai) need room; the other side only needs the dot's margin
+    const padL = Math.min(96, box.width * 0.27), padR = Math.min(64, box.width * 0.05);
+    const roomW = box.width - padL - padR, roomH = box.height - 72;
+    if (roomW <= 0 || roomH <= 0) return;
+    const x = box.left - view.left + padL + roomW / 2, y = Math.max(h * 0.05, box.top - view.top + box.height / 2 + 12);
+    camera.updateMatrixWorld();
+    for (let i = 0; i < 3; i++) {
+      const size = bounds(camera, w, h);
+      scale = clamp(scale * Math.min(roomW / size.bw, roomH / size.bh), 0.4, 2.4);
+      const b = bounds(camera, w, h);
+      to.add(onPlane(x, y, camera, w, h).sub(onPlane(b.cx, b.cy, camera, w, h)));
+    }
+  };
+
   return {
     update(dt, f, local, _pointer, camera) {
       const m = f + local(3) * 0.8;
+      // full fit on this section, easing back to the true size for campus and partners
+      const on = container && f > 2.1 && f < 4;
+      if (on) fit(camera);
+      const k = on ? 1 - smooth(range(f, 3.4, 4)) : 0;
+      group.scale.setScalar(1 + (scale - 1) * k);
+      group.position.copy(centre).lerp(to, k).addScaledVector(centre, -group.scale.x);
       nodes.forEach((n, i) => {
         const target = smooth(range(m, 2.55 + i * 0.05, 2.75 + i * 0.05));
-        const sel = n.id === state.city || !!state.people?.people.some((m) => m.profile.city === n.id); // Find your people matches glow too
+        const sel = n.id === state.city || n.el?.classList.contains('is-hot') || !!state.people?.people.some((m) => m.profile.city === n.id); // Find your people matches glow too
         n.lit = damp(n.lit, target * (sel ? 1.6 : 1), 10, dt);
-        n.node.scale.setScalar(Math.max(0.001, n.lit));
+        const size = 1 / group.scale.x; // the fit spreads the cities apart, it does not fatten them
+        n.node.scale.setScalar(Math.max(0.001, n.lit * size));
+        n.glow.scale.setScalar(1.5 * size);
+        n.pillar.scale.x = n.pillar.scale.z = size;
         n.glow.material.opacity = Math.min(1, n.lit) * 0.3;
-        n.pillar.scale.y = Math.max(0.001, n.lit);
+        n.pillar.scale.y = Math.max(0.001, n.lit * size);
       });
-      const draw = smooth(range(m, 2.8, 3.25));
+      const draw = smooth(range(m, 2.6, 3)); // fully drawn when the section rests
       hubArcs.forEach((l) => l.geometry.setDrawRange(0, Math.floor(49 * draw)));
       const campus = smooth(range(f, 3.4, 3.95)) * (1 - smooth(range(f, 5.4, 5.9)));
       satMat.opacity = campus * 0.8;
@@ -93,7 +133,8 @@ export function buildMap({ scene, site, state, canvas }) {
       briefMat.opacity = smooth(range(f, 4.4, 4.95)) * (1 - smooth(range(f, 5.4, 5.9))) * 0.85;
 
       if (!container || f < 2.1 || f > 3.95) return;
-      placeLabels(container, nodes.map((n) => ({ el: n.el, point: n.p, show: n.lit > 0.5, flip: true })), camera, canvas.clientWidth, canvas.clientHeight, textCol);
+      group.updateMatrixWorld();
+      placeLabels(container, nodes.map((n) => ({ el: n.el, point: n.node.getWorldPosition(n.at), show: n.lit > 0.5 })), camera, canvas.clientWidth, canvas.clientHeight);
     },
   };
 }

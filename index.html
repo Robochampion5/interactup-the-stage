@@ -72,19 +72,20 @@
     <section class="sec sec--map" id="map" data-cam="3" data-rail="Live projects and map" aria-labelledby="h-map">
       <div class="sec__pin">
         <div class="sec__title wrap">
-          <div class="cities" role="group" aria-label="Cities">
-            <!-- @citySvg -->
-            <!-- @cityButtons -->
-          </div>
-          <div class="col">
-            <!-- @mapIntro -->
-            <p class="map__tools" role="group" aria-label="Pick a city"><!-- @cityList --></p>
-            <p class="map__tools"><!-- @graphToggle --></p>
-            <div class="panel panel--tight city-detail" id="city-detail" aria-live="polite">
-              <p class="fine"><!-- @cityNote --></p>
+          <div class="map__intro"><!-- @mapIntro --></div>
+          <div class="map__stage">
+            <div class="cities" role="group" aria-label="Cities">
+              <!-- @citySvg -->
+              <!-- @cityButtons -->
             </div>
             <!-- @roleGraph -->
           </div>
+          <div class="map__controls">
+            <!-- @graphToggle -->
+            <p class="map__tools" role="group" aria-label="Pick a city"><!-- @cityList --></p>
+            <!-- @mapLegend -->
+          </div>
+          <div class="panel panel--tight city-detail" id="city-detail" aria-live="polite" data-lenis-prevent></div>
         </div>
       </div>
       <div class="sec__body wrap">

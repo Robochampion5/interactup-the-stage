@@ -244,13 +244,7 @@ textarea:hover, input:hover, .field select:hover { border-color: #5a4d43; }
 .has-3d .cities { position: absolute; inset: 0; pointer-events: none; }
 .has-3d .cities .city { left: 0; top: 0; pointer-events: auto; transform: translate3d(var(--dx, -999px), var(--dy, 0), 0) translate(var(--tx, -11px), -50%); }
 .has-3d .cities:not(.is-projected) .city { visibility: hidden; }
-.no-3d .sec--map .sec__title { justify-content: center; }
-.no-3d .cities { width: min(100%, 520px); aspect-ratio: 1; margin: 0 0 32px; border: 1px solid var(--rigging); border-radius: var(--r-panel); background: rgb(28 23 20 / 0.6); }
-@media (min-width: 900px) {
-  .no-3d .sec--map .sec__title { flex-direction: row; align-items: center; gap: 48px; }
-  .no-3d .cities { flex: 1; margin: 0; max-width: 560px; }
-  .no-3d .sec--map .col { flex: none; }
-}
+.no-3d .cities { border: 1px solid var(--rigging); border-radius: var(--r-panel); background: rgb(28 23 20 / 0.6); }
 
 /* ---------- faq ---------- */
 .faq details { border-top: 1px solid var(--rigging); }

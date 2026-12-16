@@ -2712,8 +2712,8 @@
       ]
     },
     "graph": {
-      "show": "Show how we connect",
-      "hide": "Show the cities",
+      "cities": "Cities",
+      "connections": "Connections",
       "title": "Who introduces whom",
       "sub": "Each line is a typical introduction: someone in one role offers what someone in the other is looking for, taken from the example profiles. Hover or focus a role to see how many intros it takes to reach them.",
       "you": "You",

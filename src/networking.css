@@ -56,7 +56,6 @@
 .rolegraph__node.is-you { background: var(--tungsten); border-color: var(--tungsten); color: var(--ink); font-weight: 600; }
 .rolegraph__say { min-height: 3em; color: var(--house); }
 /* the text column sits above the projected 3D labels, so a long city card is never crossed by one */
-.sec--map .sec__title > .col { position: relative; z-index: 2; }
 
 /* chapter request + partnership brief: form beside a paper preview */
 .opts { display: flex; flex-wrap: wrap; gap: 8px; border: 0; padding: 0; margin: 0; }
