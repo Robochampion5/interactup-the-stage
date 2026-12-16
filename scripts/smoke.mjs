@@ -114,7 +114,7 @@ const ok = (name) => console.log(`ok  ${name}`);
   assert.match(await page.textContent('#gallery'), /Your talk could be here/);
   await page.locator('#gallery .chip[data-gal="all"]').dispatchEvent('click');
   await page.locator('.gallery__open').first().click();
-  assert.ok(await page.locator('#lightbox img').isVisible());
+  await page.locator('#lightbox img').waitFor({ state: 'visible' }); // the full image arrives over the network
   await page.keyboard.press('Escape');
   await page.goto(url + 'committee.html');
   await page.locator('[data-tenure="1"]').dispatchEvent('click');
