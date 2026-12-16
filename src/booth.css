@@ -1,1 +1,10 @@
 /* speaking booth and hero actions */
+
+/* one dominant action: the booth's start button. The hero CTAs step back (ui.js re-renders them per audience, so this is CSS). */
+#booth-start { flex: 1 0 100%; min-height: 56px; font-size: 1.125rem; }
+#booth-type { color: var(--dust); font-size: 0.875rem; margin-inline: auto; }
+#booth-type:hover { color: var(--house); }
+#hero-ctas .btn { background: transparent; color: var(--house); border-color: rgb(244 236 225 / 0.32); }
+#hero-ctas .btn:hover { background: rgb(244 236 225 / 0.06); border-color: var(--house); }
+#hero-ctas .btn ~ .btn { padding: 0; border: 0; border-radius: 4px; background: none; font-weight: 500; font-size: 0.9375rem; text-decoration: underline; text-decoration-color: rgb(244 236 225 / 0.35); text-underline-offset: 4px; }
+#hero-ctas .btn ~ .btn:hover { text-decoration-color: var(--tungsten); transform: none; }
