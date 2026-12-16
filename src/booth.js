@@ -35,6 +35,7 @@ export function initBooth(site) {
     el.result.hidden = true;
     note(el.status, '');
     pending(false);
+    if (mode === 'mic' && !SR) { mode = 'typed'; note(el.status, "Voice input isn't supported in this browser, so type your answer instead.", 'empty'); } // no speech API (iOS Safari, Firefox): typing is the default
     const mine = (run = { mode, finalText: '', interim: '' });
     if (mode === 'mic') {
       let stream, error;
@@ -61,8 +62,7 @@ export function initBooth(site) {
       run.analyser.fftSize = 1024;
       run.ctx.createMediaStreamSource(run.stream).connect(run.analyser);
       run.buf = new Uint8Array(run.analyser.fftSize);
-      if (SR) startRecognition();
-      else note(el.status, "Your browser can't transcribe speech. Speak anyway, then type roughly what you said to get a score.", 'error');
+      startRecognition();
     }
     el.live.hidden = false;
     el.typedBox.hidden = mode !== 'typed';
