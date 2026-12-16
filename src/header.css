@@ -30,7 +30,7 @@
   .bar__here button { width: 100%; min-height: 44px; padding: 0; border: 0; background: none; color: var(--house); text-align: left; cursor: pointer; }
   html.menu-open { overflow: hidden; }
 }
-@media (max-width: 380px) { .bar__row { gap: 8px; padding-inline: 14px; } .bar__cta .btn, .bar__menu { padding-inline: 14px; } }
+@media (max-width: 420px) { .bar__row { gap: 8px; padding-inline: 12px; } .bar__cta .btn, .bar__menu { padding-inline: 12px; } }
 
 @media (min-width: 1024px) {
   :root { --side: 84px; --bar-h: 0px; }

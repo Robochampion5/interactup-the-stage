@@ -125,7 +125,7 @@ const ok = (name) => console.log(`ok  ${name}`);
   // doors rewire the page and persist
   await page.locator('[data-door="founder"]').dispatchEvent('click');
   assert.match(await page.textContent('#paths'), /Startups & builders/);
-  assert.match(await page.textContent('[data-aud-cta]'), /Open the pitch form/);
+  assert.match(await page.textContent('[data-aud-cta]'), /Pitch form/);
   await page.reload();
   assert.equal(await page.inputValue('#audience'), 'founder');
   ok('audience switch persists');
