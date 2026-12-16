@@ -119,19 +119,19 @@ export const immersionIntro = (s) =>
   `${kv(I(s).facts)}<p class="fine">${esc(I(s).tagline)} · Customizable per department · <a class="textlink" href="${esc(s.links.immersionPage)}" target="_blank" rel="noopener">Open the full immersion page</a></p>`;
 export const immersionPedagogy = (s) => {
   const p = I(s).pedagogy;
-  return `<p class="eyebrow">01 · Pedagogical architecture</p><h3 class="panel__title">${esc(p.title)}</h3><p class="panel__sub">${esc(p.sub)}</p>
+  return `<p class="eyebrow">Pedagogical architecture</p><h3 class="panel__title">${esc(p.title)}</h3><p class="panel__sub">${esc(p.sub)}</p>
   <ol class="rows rows--num">${list(p.stages, (x) => `<li>${iconAt('stages', p.stages.indexOf(x))}<h4>${esc(x.title)}</h4><p>${esc(x.body)}</p></li>`)}</ol>
   <h4 class="sub-h">Core competencies & technical capabilities</h4><p class="fine">${esc(p.competenciesNote)}</p><ul class="tags">${list(p.competencies, (c) => `<li>${esc(c)}</li>`)}</ul>`;
 };
 export const immersionWorkshops = (s) => {
   const w = I(s).workshops;
-  return `<p class="eyebrow">02 · Workshops & performance arenas</p><h3 class="panel__title">${esc(w.title)}</h3><p class="panel__sub">${esc(w.sub)}</p>
+  return `<p class="eyebrow">Workshops & performance arenas</p><h3 class="panel__title">${esc(w.title)}</h3><p class="panel__sub">${esc(w.sub)}</p>
   <ul class="rows">${list(w.items, (x) => `<li>${iconAt('workshops', w.items.indexOf(x))}<h4>${esc(x.title)}</h4><p>${esc(x.body)}</p></li>`)}</ul>
   <h4 class="sub-h">${esc(w.assessmentTitle)}</h4><p class="panel__body">${esc(w.assessment)}</p><ul class="tags">${list(w.dimensions, (c) => `<li>${esc(c)}</li>`)}</ul>`;
 };
 export const immersionMarket = (s) => {
   const m = I(s).market;
-  return `<p class="eyebrow">03 · Flagship field simulation</p><h3 class="panel__title">${esc(m.title)}</h3><p class="panel__body">${esc(m.body)}</p><ul class="tags">${list(m.skills, (c) => `<li>${esc(c)}</li>`)}</ul>`;
+  return `<p class="eyebrow">Flagship field simulation</p><h3 class="panel__title">${esc(m.title)}</h3><p class="panel__body">${esc(m.body)}</p><ul class="tags">${list(m.skills, (c) => `<li>${esc(c)}</li>`)}</ul>`;
 };
 export const gameFilters = (s) =>
   `<button type="button" class="chip" aria-pressed="true" data-gcat="all">All (${I(s).games.items.length})</button>` +
@@ -145,18 +145,18 @@ export const gamesNote = (s) => esc(I(s).games.note);
 export const immersionDelhi = (s) => {
   const d = I(s).delhi;
   const place = (p) => `<li><p class="tag">${esc(p.tag)}</p><h4>${esc(p.name)}</h4><p>${esc(p.desc)}</p></li>`;
-  return `<p class="eyebrow">04 · City & cultural exposure</p><h3 class="panel__title">${esc(d.title)}</h3><p class="panel__sub">${esc(d.sub)}</p>
+  return `<p class="eyebrow">City & cultural exposure</p><h3 class="panel__title">${esc(d.title)}</h3><p class="panel__sub">${esc(d.sub)}</p>
   <ul class="rows">${list(d.featured, place)}</ul>
   <details class="more"><summary>See more destinations (+${d.more.length})</summary><ul class="rows">${list(d.more, place)}</ul></details>
   <h4 class="sub-h">${esc(d.eveningsTitle)}</h4>${ticks(d.evenings)}
   <h4 class="sub-h">${esc(d.afterTitle)}</h4>${ticks(d.after)}<p class="fine">${esc(d.afterNote)}</p>`;
 };
-export const itineraryIntro = (s) => `<p class="eyebrow">05 · Modular schedule</p><h3 class="panel__title">${esc(I(s).itinerary.title)}</h3><p class="panel__sub">${esc(I(s).itinerary.sub)}</p>`;
+export const itineraryIntro = (s) => `<p class="eyebrow">Modular schedule</p><h3 class="panel__title">${esc(I(s).itinerary.title)}</h3><p class="panel__sub">${esc(I(s).itinerary.sub)}</p>`;
 export const dayTabs = (s) =>
   list(I(s).itinerary.days, (d, i) => `<button type="button" class="chip" role="tab" id="tab-day-${d.id}" aria-controls="day-panel" aria-selected="${i === 0}" data-day="${d.id}" tabindex="${i ? -1 : 0}">${esc(d.tab)}</button>`);
 export const dayPanel = (d) => `<h4>${esc(d.title)}</h4>${ticks(d.items)}`;
 export const dayDefault = (s) => dayPanel(I(s).itinerary.days[0]);
-export const estimatorIntro = (s) => `<p class="eyebrow">06 · Institutional investment</p><h3 class="panel__title">${esc(I(s).estimator.title)}</h3><p class="panel__sub">${esc(I(s).estimator.sub)}</p>`;
+export const estimatorIntro = (s) => `<p class="eyebrow">Institutional investment</p><h3 class="panel__title">${esc(I(s).estimator.title)}</h3><p class="panel__sub">${esc(I(s).estimator.sub)}</p>`;
 export const estimatorInputs = (s) => {
   const e = I(s).estimator;
   const range = (id, label, r, unit) => `<div class="field"><label for="${id}">${label} <output id="${id}-val" for="${id}">${r.value} ${unit}</output></label><input id="${id}" type="range" min="${r.min}" max="${r.max}" step="${r.step}" value="${r.value}"></div>`;
