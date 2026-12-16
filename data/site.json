@@ -2629,6 +2629,7 @@
       "copied": "Card copied to your clipboard.",
       "copyFail": "Copy did not work in this browser. Select the text below and copy it.",
       "downloaded": "Card downloaded as interactup-card.png.",
+      "downloadFail": "The card could not be downloaded. Screenshot the preview instead.",
       "updated": "Card preview updated:",
       "scan": "Scan to open InteractUp"
     },

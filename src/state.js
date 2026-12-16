@@ -13,6 +13,13 @@ export function set(key, value) {
   bus.dispatchEvent(new Event(key));
 }
 
+/** Status line. A kind (loading, denied, error, empty) gives it the shared look in states.css. */
+export function note(el, text, kind) {
+  el.textContent = text;
+  if (kind) el.dataset.state = kind;
+  else delete el.dataset.state;
+}
+
 /** Reduced motion, or the footer's motion switch. */
 export const isStill = () => matchMedia('(prefers-reduced-motion: reduce)').matches || store.get('iu-3d') === 'off';
 export const store = {

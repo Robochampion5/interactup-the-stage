@@ -1,1 +1,14 @@
-/* C6: empty, loading, error, mic-denied and no-WebGL states */
+/* C6: one look for every loading, denied, error and empty state. The words carry the meaning; the dot only marks the kind. */
+[data-state] { position: relative; margin-top: 12px; padding: 12px 16px 12px 36px; border: 1px solid var(--rigging); border-radius: 12px; background: var(--ink); color: var(--house); font-size: 1rem; line-height: 1.5; text-align: left; }
+[data-state]::before { content: ''; position: absolute; left: 16px; top: calc(12px + 0.75em - 4px); width: 8px; height: 8px; box-sizing: border-box; border-radius: 50%; background: var(--tungsten); }
+[data-state='empty']::before { background: none; border: 1.5px solid var(--dust); }
+[data-state='loading']::before { background: none; border: 1.5px solid var(--tungsten); border-right-color: transparent; animation: state-spin 900ms linear infinite; }
+[data-state]:empty { display: none; }
+@keyframes state-spin { to { rotate: 1turn; } }
+@media (prefers-reduced-motion: reduce) { [data-state='loading']::before { animation: none; border-right-color: var(--tungsten); } }
+html.still [data-state='loading']::before { animation: none; border-right-color: var(--tungsten); }
+
+#booth-start[aria-busy] { cursor: progress; }
+.gallery figure > [data-state] { margin: 12px; }
+.footer__base > [data-state] { flex-basis: 100%; grid-column: 1 / -1; }
+.footer__base > [role=status]:empty { position: absolute; margin: 0; }

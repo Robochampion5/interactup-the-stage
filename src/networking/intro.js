@@ -1,5 +1,5 @@
 import { esc, peerShape } from '../render.js';
-import { bus, state } from '../state.js';
+import { bus, state, note } from '../state.js';
 import { openTool } from './bench.js';
 import { fillTemplate } from './match.js';
 import { copyText, linkedin, mailto } from './share.js';
@@ -87,7 +87,7 @@ export function initIntro(site) {
     openTool('intro');
     write();
     form.ask.focus({ preventScroll: true });
-    status.textContent = t.filled;
+    note(status, t.filled);
   });
 
   document.getElementById('intro-copy').addEventListener('click', () => copyText(text.value, status, t.copied, t.copyFail));

@@ -1,5 +1,5 @@
 import qrcode from 'qrcode-generator';
-import { state, bus, isStill, store } from '../state.js';
+import { bus, isStill, note, state, store } from '../state.js';
 import { copyText, download } from './share.js';
 
 const KEYS = ['name', 'role', 'help', 'seek', 'city'];
@@ -67,8 +67,12 @@ export function initCard(site) {
   };
   document.getElementById('card-copy').addEventListener('click', () => copyText(text(), status, c.copied, c.copyFail));
   document.getElementById('card-png').addEventListener('click', async () => {
-    download(await drawCard(values(), c, qr), 'interactup-card.png');
-    status.textContent = c.downloaded;
+    try {
+      download(await drawCard(values(), c, qr), 'interactup-card.png');
+      note(status, c.downloaded);
+    } catch {
+      note(status, c.downloadFail, 'error');
+    }
   });
 }
 

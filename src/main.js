@@ -45,7 +45,7 @@ import { initBench } from './networking/bench.js';
 import { initSideScroller } from './ui/side-scroller.js';
 import { initHeader } from './ui/header.js';
 import { startScroll, wireAnchors } from './scroll.js';
-import { state } from './state.js';
+import { isStill, note, state } from './state.js';
 import { initAudience, initChrome, initCities, initFilters, initImmersion, initLadder, initExpand, initPosts, initQuiz } from './ui.js';
 
 const root = document.documentElement;
@@ -79,13 +79,21 @@ initSideScroller();
 initMotion();
 const scroll = startScroll(stops, document.body.dataset.scene && +document.body.dataset.scene);
 
+// A browser that cannot draw 3D gets the still version: say so beside the motion switch.
+const no3d = Object.assign(document.createElement('p'), { className: 'fine', role: 'status' });
+document.querySelector('.footer__base')?.append(no3d);
+const sayNo3d = () => note(no3d, '3D is not available in this browser, so you are seeing the still version. Everything else works.', 'error');
+
 // The 3D stage loads after first paint, so every module above works before (and without) it.
 function fallback(err) {
   if (err) console.warn('3D stage unavailable, showing the still version.', err);
   root.classList.replace('has-3d', 'no-3d');
   document.getElementById('stage')?.remove();
+  sayNo3d();
 }
-if (root.classList.contains('has-3d')) {
+if (!root.classList.contains('has-3d')) {
+  if (!isStill()) requestAnimationFrame(sayNo3d); // still by choice needs no notice
+} else {
   const load = () => import('./scene/index.js').then((m) => m.startScene({ site, scroll, state, onLost: fallback })).catch(fallback);
   const idle = () => ('requestIdleCallback' in window ? requestIdleCallback(load, { timeout: 1200 }) : setTimeout(load, 300));
   // phones see the still first; building the scene waits for the first touch, scroll or key press

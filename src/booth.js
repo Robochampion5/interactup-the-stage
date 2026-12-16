@@ -2,7 +2,7 @@ import gsap from 'gsap';
 import { scoreTalk } from './logic.js';
 import { meetNext } from './networking/match.js';
 import { esc } from './render.js';
-import { isStill, set } from './state.js';
+import { isStill, note, set } from './state.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -31,19 +31,27 @@ export function initBooth(site) {
   el.stop.addEventListener('click', () => finish());
 
   async function begin(mode) {
-    if (run) return;
+    if (run && !(run.pending && mode === 'typed')) return; // typing is the way out of a pending prompt
     el.result.hidden = true;
-    el.status.textContent = '';
-    delete el.status.dataset.state;
-    run = { mode, finalText: '', interim: '' };
+    note(el.status, '');
+    pending(false);
+    const mine = (run = { mode, finalText: '', interim: '' });
     if (mode === 'mic') {
+      let stream, error;
+      pending(true);
       try {
-        run.stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       } catch (err) {
-        el.status.textContent = err?.name === 'NotAllowedError'
+        error = err;
+      }
+      if (run !== mine) return stream?.getTracks().forEach((t) => t.stop()); // the visitor typed instead
+      pending(false);
+      run.stream = stream;
+      if (error) {
+        note(el.status, error.name === 'NotAllowedError'
           ? 'Microphone permission was denied. Type your answer instead, or allow the mic in your browser\'s site settings and press Go again. The clock still runs.'
-          : 'No microphone found, so type your answer instead. The clock still runs.';
-        el.status.dataset.state = 'denied';
+          : error.name === 'NotFoundError' ? 'No microphone found, so type your answer instead. The clock still runs.'
+          : 'The microphone could not be opened, so type your answer instead. The clock still runs.', 'denied');
         run.mode = mode = 'typed';
       }
     }
@@ -54,7 +62,7 @@ export function initBooth(site) {
       run.ctx.createMediaStreamSource(run.stream).connect(run.analyser);
       run.buf = new Uint8Array(run.analyser.fftSize);
       if (SR) startRecognition();
-      else el.status.textContent = "Your browser can't transcribe speech. Speak anyway, then type roughly what you said to get a score.";
+      else note(el.status, "Your browser can't transcribe speech. Speak anyway, then type roughly what you said to get a score.", 'error');
     }
     el.live.hidden = false;
     el.typedBox.hidden = mode !== 'typed';
@@ -70,6 +78,22 @@ export function initBooth(site) {
     run.t0 = performance.now();
     run.tick = () => frame();
     gsap.ticker.add(run.tick);
+  }
+
+  // the browser's permission prompt can sit unanswered: say so, and keep "Type instead" open
+  function pending(on) {
+    if (on) {
+      run.pending = true;
+      run.label = goLabel.textContent;
+      goLabel.textContent = 'Waiting for mic';
+      note(el.status, 'Waiting for microphone permission. Allow it in your browser\'s prompt, or type instead.', 'loading');
+    } else if (run?.pending) {
+      run.pending = false;
+      goLabel.textContent = run.label;
+      note(el.status, '');
+    }
+    el.start.toggleAttribute('aria-busy', on);
+    el.start.setAttribute('aria-disabled', String(on));
   }
 
   function startRecognition() {
@@ -89,10 +113,14 @@ export function initBooth(site) {
       el.transcript.textContent = run.finalText + interim;
     };
     rec.onerror = (e) => {
-      if (e.error === 'not-allowed' || e.error === 'service-not-allowed') el.status.textContent = 'Speech recognition is blocked here. Type what you said when the clock stops.';
+      if (e.error === 'no-speech' || e.error === 'aborted') return;
+      rec.failed = true; // network or permission: restarting would only fail again
+      note(el.status, e.error === 'not-allowed' || e.error === 'service-not-allowed'
+        ? 'Speech recognition is blocked here. Type what you said when the clock stops.'
+        : 'Speech transcription stopped working. Keep speaking, then type roughly what you said.', 'error');
     };
     // Chrome ends recognition after a pause; restart while the clock runs.
-    rec.onend = () => { if (run && run.rec === rec && !run.done) try { rec.start(); } catch { /* already started */ } };
+    rec.onend = () => { if (run && run.rec === rec && !run.done && !rec.failed) try { rec.start(); } catch { /* already started */ } };
     run.rec = rec;
     try { rec.start(); } catch { /* ignore double start */ }
   }
@@ -155,7 +183,7 @@ export function initBooth(site) {
     if (finished.mode === 'mic' && !spoken) {
       // No transcript (unsupported browser or silence): let them type it so the round still counts.
       el.typedBox.hidden = false;
-      el.status.textContent = SR ? 'We could not hear any words. Type what you said, then score it.' : 'Type roughly what you said, then score it.';
+      note(el.status, SR ? 'We could not hear any words. Type what you said, then score it.' : 'Type roughly what you said, then score it.', 'empty');
       showTypedScore(seconds, true);
       return;
     }
@@ -171,7 +199,7 @@ export function initBooth(site) {
   }
 
   function render(r, typed, text) {
-    el.status.textContent = '';
+    note(el.status, '');
     el.result.hidden = false;
     const chips = Object.entries(r.fillerWords).map(([w, n]) => `<li>"${esc(w)}" <span>×${n}</span></li>`).join('');
     // the count-up is decoration: screen readers get the final figure once
@@ -189,9 +217,20 @@ export function initBooth(site) {
       ${text?.trim() ? `<details class="score__said"><summary>Captured speech</summary><p>${esc(text.trim())}</p></details>` : ''}
       <ul class="ticks score__tips">${r.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
       ${meetPanel(site, r)}
-      <p class="panel__actions"><button type="button" class="btn" data-share>Share your result</button><a class="btn btn--ghost" href="${esc(site.links.whatsappShareGroup)}" target="_blank" rel="noopener">Share on WhatsApp</a><button type="button" class="textlink" data-again>Try again</button></p>`;
+      <p class="panel__actions"><button type="button" class="btn" data-share>Share your result</button><a class="btn btn--ghost" href="${esc(site.links.whatsappShareGroup)}" target="_blank" rel="noopener">Share on WhatsApp</a><button type="button" class="textlink" data-again>Try again</button></p>
+      <p class="fine" role="status" data-share-note></p>`;
     if (!isStill()) el.result.querySelectorAll('[data-count]').forEach((n) => gsap.fromTo(n, { textContent: 0 }, { textContent: +n.dataset.count, duration: 0.9, ease: 'power3.out', snap: { textContent: 1 } }));
-    el.result.querySelector('[data-share]').addEventListener('click', async () => (await import('./booth-card.js')).downloadCard(r, typed, topics[topicIdx].text));
+    const say = el.result.querySelector('[data-share-note]'), topic = topics[topicIdx].text;
+    el.result.querySelector('[data-share]').addEventListener('click', async () => {
+      note(say, 'Making your result card…', 'loading');
+      try {
+        await (await import('./booth-card.js')).downloadCard(r, typed, topic);
+        note(say, 'Card downloaded as interactup-booth-result.png.');
+      } catch {
+        // a failed import stays failed until a reload
+        note(say, 'The result card could not be made. Screenshot this result, or check your connection, reload the page and try another round.', 'error');
+      }
+    });
     el.result.querySelector('[data-again]').addEventListener('click', () => { el.result.hidden = true; el.newTopic.click(); el.start.focus(); });
   }
 }

@@ -1,6 +1,7 @@
 import { buildPost, estimate, inr, LADDER_START, ladderStep, proposalMessage, recommend, waLink } from './logic.js';
+import { copyText } from './networking/share.js';
 import { circleCard, dayPanel, esc, gameDetail, headline, link, navButton, paths, trackDetail } from './render.js';
-import { isStill, set, store } from './state.js';
+import { isStill, note, set, store } from './state.js';
 
 const $ = (s, root = document) => root.querySelector(s);
 const $$ = (s, root = document) => [...root.querySelectorAll(s)];
@@ -83,17 +84,17 @@ export function initLadder(site) {
 
 /** LinkedIn post builder: the live templates, copied to the clipboard on request. */
 export function initPosts(site) {
-  const form = $('#posts'), out = $('#post-out'), text = $('#post-text'), note = $('#post-copied');
+  const form = $('#posts'), out = $('#post-out'), text = $('#post-text'), copied = $('#post-copied');
   if (!form) return;
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const m = site.posts.milestones.find((x) => x.id === $('#post-milestone').value);
     text.textContent = buildPost(m.template, $('#post-win').value, site.posts.fallbackWin);
-    note.textContent = '';
+    note(copied, '');
     out.hidden = false;
   });
   $('#post-copy').addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(text.textContent); note.textContent = 'Copied.'; } catch { note.textContent = 'Copy blocked. Select the text above instead.'; }
+    copyText(text.textContent, copied, 'Copied.', 'Copy blocked. Select the text above instead.');
   });
 }
 
@@ -149,6 +150,22 @@ export function initFilters() {
     $('.members').hidden = !now;
     $('#tenure-empty').hidden = now;
   });
+  // a poster or reel that fails to load says so where it was
+  $$('.gallery img, .gallery video').forEach((m) => {
+    const video = m.tagName === 'VIDEO';
+    const fail = () => {
+      const fig = m.closest('figure');
+      let say = $('[role="status"]', fig);
+      if (!say) $('figcaption', fig).before((say = Object.assign(document.createElement('p'), { role: 'status' })));
+      if (video) m.load(); // back to the poster, so play tries again
+      else m.closest('button').hidden = true;
+      // next frame: a live region has to exist before its text does, or nothing is announced
+      requestAnimationFrame(() => note(say, video ? 'This video did not load. Check your connection, then press play again.' : 'This image did not load. Check your connection and reload the page.', 'error'));
+    };
+    m.addEventListener('error', fail);
+    if (video) m.addEventListener('playing', () => m.closest('figure').querySelector('[role="status"]')?.remove());
+    else if (m.complete && !m.naturalWidth) fail(); // failed before this script ran
+  });
   // gallery lightbox
   const box = $('#lightbox');
   $$('.gallery__open').forEach((o) => o.addEventListener('click', () => {
@@ -189,7 +206,7 @@ export function initCities(site) {
     // what runs there: the pan-India tracks, and the example profiles based in this city
     detail.innerHTML = `<h3>${esc(c.name)}</h3>
       <p class="label">${esc(t.tracks)}</p><p>${esc(lp.tracks.map((x) => x.name).join(' · '))}</p>
-      <p class="label">${esc(t.people)}</p>${people.length ? `<ul class="city-detail__people">${people.map((p) => `<li><span class="tag">${esc(n.exampleLabel)}</span> ${esc(p.role)}</li>`).join('')}</ul>` : `<p class="fine">${esc(t.none)}</p>`}
+      <p class="label">${esc(t.people)}</p>${people.length ? `<ul class="city-detail__people">${people.map((p) => `<li><span class="tag">${esc(n.exampleLabel)}</span> ${esc(p.role)}</li>`).join('')}</ul>` : `<p class="fine" data-state="empty">${esc(t.none)}</p>`}
       <a class="textlink" href="${esc(ask)}" target="_blank" rel="noopener">${esc(t.ask.replace('{city}', c.name))}</a>`;
   });
   // registered after pressGroup so it has the last word: every button for the picked city reads pressed

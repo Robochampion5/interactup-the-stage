@@ -1,4 +1,5 @@
 import { esc } from '../render.js';
+import { note } from '../state.js';
 import { fillTemplate } from './match.js';
 import { download, mailto, whatsapp } from './share.js';
 
@@ -56,7 +57,7 @@ export function initJoin(site) {
     form.querySelector('[data-ics]').addEventListener('click', () => {
       const ics = icsFile({ title: fillTemplate(j.icsTitle, { name: item.name }), body: fillTemplate(j.icsBody, { name: item.name, community: site.links.whatsappCommunity }), day: form.day.value || inWeek, uid: `${item.id}-${Date.now()}@interactup` });
       download(URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })), `interactup-${item.id}.ics`);
-      form.querySelector('[role=status]').textContent = j.icsDone;
+      note(form.querySelector('[role=status]'), j.icsDone);
     });
   });
 }

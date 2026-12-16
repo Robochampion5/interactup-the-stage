@@ -1,13 +1,14 @@
 // Ways out of the page: clipboard, file download, mailto, WhatsApp, LinkedIn. No backend.
+import { note } from '../state.js';
 
 /** Copies text; reports through the given live region either way. */
 export async function copyText(text, status, ok, fail) {
   try {
     await navigator.clipboard.writeText(text);
-    status.textContent = ok;
+    note(status, ok);
     return true;
   } catch {
-    status.textContent = fail;
+    note(status, fail, 'error');
     return false;
   }
 }

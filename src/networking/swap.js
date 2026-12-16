@@ -1,3 +1,4 @@
+import { note } from '../state.js';
 import { esc } from '../render.js';
 import { fillTemplate, skillSwaps } from './match.js';
 import { copyText } from './share.js';
@@ -39,9 +40,11 @@ export function initSwap(site) {
     say.textContent = !ready ? t.hint : !matches.length ? t.none
       : matches.map((m) => `${m.profile.role} teaches you ${join(m.gives)} and wants ${join(m.takes)}.`).join(' ');
     say.classList.toggle('is-said', matches.length > 0);
+    if (ready && !matches.length) say.dataset.state = 'empty';
+    else delete say.dataset.state;
     propose.disabled = !chosen;
   };
-  const clear = () => { box.hidden = true; status.textContent = ''; };
+  const clear = () => { box.hidden = true; note(status, ''); };
   document.querySelector('.swap__pick').addEventListener('click', (e) => {
     const b = e.target.closest('.chip');
     if (!b) return;

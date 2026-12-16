@@ -456,7 +456,7 @@ export const pitchCheck = (s) => {
 };
 export const galleryInvite = (s) => {
   const v = s.invite, href = esc(`https://wa.me/${s.links.teamNumber}?text=${encodeURIComponent(v.galleryMsg)}`);
-  return `<p class="invite invite--empty" id="gallery-empty" hidden>${esc(v.galleryEmpty)} <a class="textlink" href="${href}" target="_blank" rel="noopener">${esc(v.galleryCta)}</a></p>
+  return `<p class="invite invite--empty" data-state="empty" id="gallery-empty" hidden>${esc(v.galleryEmpty)} <a class="textlink" href="${href}" target="_blank" rel="noopener">${esc(v.galleryCta)}</a></p>
   <div class="invite"><h3 class="panel__title">${esc(v.galleryTitle)}</h3><p>${esc(v.galleryBody)}</p><a class="btn btn--small" href="${href}" target="_blank" rel="noopener">${esc(v.galleryCta)}</a></div>`;
 };
 export const ticker = (s) => {
