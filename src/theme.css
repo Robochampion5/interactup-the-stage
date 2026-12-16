@@ -243,3 +243,9 @@ html.has-3d body[data-page="streak.html"] .act__title { min-height: 100svh; }
 @media (max-width: 999px) { .match__intro { display: contents; } .match .orbit { order: 1; justify-self: center; } }
 .deck #proposal > .btn { margin-top: 20px; }
 html.still :is(.orbit ul, .orbit__node, .orbit__hub) { animation: none; }
+
+/* ---------- scroll progress: one hairline and the act on stage ---------- */
+.progress { position: fixed; z-index: 21; top: var(--bar-h); left: var(--side, 0px); right: 0; height: 2px; pointer-events: none; }
+.progress__fill { position: absolute; inset: 0; background: var(--tungsten); transform: scaleX(var(--p, 0)); transform-origin: left; }
+.progress__act { position: absolute; top: 10px; right: var(--pad, 16px); padding: 4px 10px; border-radius: 999px; background: rgb(15 12 10 / 0.82); border: 1px solid var(--rigging); font: 500 0.75rem/1.4 'DM Mono', monospace; color: var(--house); white-space: nowrap; }
+.progress__act[hidden] { display: none; }

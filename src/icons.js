@@ -6,10 +6,11 @@ const byId = {
   inspiretalk: 'Crown', theatre: 'Drama', branding: 'UserRoundPlus', blueprint: 'Puzzle', startup: 'Rocket', connect: 'HeartHandshake', social: 'HandHeart', international: 'Globe',
   'connect-circle': 'HeartHandshake', 'fluency-sessions': 'Mic', 'linkedin-branding': 'UserRoundPlus', 'mind-nutrients': 'Brain', 'startup-group': 'Rocket',
   'blueprint-syndicate': 'Puzzle', 'theatre-group': 'Drama', 'interactup-social': 'HandHeart', 'weekend-sessions': 'Swords',
+  'index.html': 'Landmark', 'immersion.html': 'GraduationCap', 'booth.html': 'Mic', 'gallery.html': 'Images', 'streak.html': 'Trophy', 'matchmaker.html': 'HeartHandshake',
+  'announcements.html': 'Megaphone', 'committee.html': 'Users', 'startup.html': 'Rocket', 'nutrients.html': 'Brain', 'impact.html': 'ChartColumn',
   'mystery-audit': 'Eye', 'fixed-asset-audit': 'Boxes', 'stock-audit': 'PackageSearch', 'market-research': 'Search', 'campus-activation': 'Megaphone', 'managed-competitions': 'Trophy',
 };
 const sets = {
-  nav: ['Landmark', 'GraduationCap', 'Mic', 'Images', 'Trophy', 'HeartHandshake', 'Megaphone', 'Users', 'Rocket', 'Brain', 'ChartColumn'],
   benefits: ['Trophy', 'FlaskConical', 'Building2', 'GraduationCap', 'Plane', 'Sparkles', 'Gift'],
   collab: ['GraduationCap', 'ClipboardCheck', 'Trophy'],
   stages: ['Target', 'MessagesSquare', 'Eye', 'FileText'],

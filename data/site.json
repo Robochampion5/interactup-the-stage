@@ -71,44 +71,20 @@
       "href": "index.html"
     },
     {
-      "label": "Immersion",
-      "href": "immersion.html"
-    },
-    {
       "label": "Speak Booth",
       "href": "booth.html"
-    },
-    {
-      "label": "Event Gallery",
-      "href": "gallery.html"
-    },
-    {
-      "label": "Streak Arena",
-      "href": "streak.html"
     },
     {
       "label": "Circle Matches",
       "href": "matchmaker.html"
     },
     {
-      "label": "Announcements",
-      "href": "announcements.html"
+      "label": "Immersion",
+      "href": "immersion.html"
     },
     {
       "label": "National Core Committee",
       "href": "committee.html"
-    },
-    {
-      "label": "Startup Launch",
-      "href": "startup.html"
-    },
-    {
-      "label": "Mind Nutrients",
-      "href": "nutrients.html"
-    },
-    {
-      "label": "Impact & Brand",
-      "href": "impact.html"
     }
   ],
   "hero": {
@@ -2070,5 +2046,31 @@
     "caseOutlines": "[confirm] 400+",
     "studentsHelped": "[confirm] 300+",
     "championshipDelegates": "[confirm] 1,200+ delegates from 35 campuses"
-  }
+  },
+  "navMore": [
+    {
+      "label": "Event Gallery",
+      "href": "gallery.html"
+    },
+    {
+      "label": "Streak Arena",
+      "href": "streak.html"
+    },
+    {
+      "label": "Announcements",
+      "href": "announcements.html"
+    },
+    {
+      "label": "Startup Launch",
+      "href": "startup.html"
+    },
+    {
+      "label": "Mind Nutrients",
+      "href": "nutrients.html"
+    },
+    {
+      "label": "Impact & Brand",
+      "href": "impact.html"
+    }
+  ]
 }

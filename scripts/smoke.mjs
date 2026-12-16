@@ -21,7 +21,9 @@ const ok = (name) => console.log(`ok  ${name}`);
   ok('3D stage loaded');
 
   // home follows the live Home Lounge; the sidebar lists the live site's pages
-  assert.equal(await page.locator('#site-nav a').count(), 11);
+  assert.equal(await page.locator('#site-nav a').count(), 5);
+  assert.equal(await page.locator('.footer__links a[href]').count() >= 6, true, 'the other pages sit in the footer');
+  assert.match(await page.locator('.progress__act').textContent(), /^Act 1 · /);
   assert.equal(await page.locator('[data-seg]').count(), 0, 'no progress bar');
   assert.ok(await page.locator('#portal li').count() >= 9);
   ok('home: sidebar and application portal');

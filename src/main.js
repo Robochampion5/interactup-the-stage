@@ -12,12 +12,13 @@ import { initBooth } from './booth.js';
 import { initFx } from './fx.js';
 import { startScroll, wireAnchors } from './scroll.js';
 import { state } from './state.js';
-import { initAudience, initChrome, initCities, initFilters, initImmersion, initLadder, initPosts, initQuiz } from './ui.js';
+import { initAudience, initChrome, initCities, initFilters, initImmersion, initLadder, initPosts, initProgress, initQuiz } from './ui.js';
 
 const root = document.documentElement;
 const acts = [...document.querySelectorAll('[data-act]')];
 
 initChrome();
+initProgress(site);
 initAudience(site);
 initBooth(site);
 initLadder(site);

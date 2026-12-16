@@ -22,7 +22,8 @@ export function mapXY(lat, lon) {
 }
 
 /* ---------- chrome ---------- */
-export const navLinks = (s) => list(s.nav, (n, i) => `<li><a href="${n.href}">${iconAt('nav', i)}<span>${esc(n.label)}</span></a></li>`);
+export const navLinks = (s) => list(s.nav, (n) => `<li><a href="${n.href}">${iconFor(n.href)}<span>${esc(n.label)}</span></a></li>`);
+export const navMore = (s) => list(s.navMore, (n) => `<li><a class="textlink" href="${n.href}">${esc(n.label)}</a></li>`);
 export const actBar = (s) =>
   `<ol class="acts__segs" aria-hidden="true">${list(s.acts, (a) => `<li data-seg="${a.n - 1}"></li>`)}</ol>` +
   `<p class="acts__label"><span class="acts__n">Act 1 of ${s.acts.length}</span> <span class="acts__name">${esc(s.acts[0].name)}</span></p>`;
