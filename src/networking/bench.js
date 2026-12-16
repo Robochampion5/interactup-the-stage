@@ -27,6 +27,16 @@ function wire(bench) {
   const orient = () => strip.setAttribute('aria-orientation', narrow.matches ? 'horizontal' : 'vertical');
   narrow.addEventListener('change', orient);
   orient();
+  // on a phone "Meet someone" shows the preview right under the tabs; moved in the DOM so tab order matches
+  if (bench.closest('#meet')) {
+    const phone = matchMedia('(max-width: 760px)');
+    const place = () => ids.forEach((id) => {
+      const panel = document.getElementById(id), out = panel.querySelector('.bench__out');
+      if (phone.matches) panel.prepend(out); else panel.append(out);
+    });
+    phone.addEventListener('change', place);
+    place();
+  }
 
   const open = (id) => {
     if (!ids.includes(id)) return;
