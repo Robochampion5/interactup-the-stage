@@ -281,12 +281,39 @@ export function initExpand() {
     btn.setAttribute('aria-expanded', String(open));
     btn.firstChild.nodeValue = open ? 'Show less' : 'Read more'; // keeps the hidden card name after it
     const card = btn.closest('li'), from = card?.offsetHeight;
-    document.getElementById(btn.getAttribute('aria-controls')).hidden = !open;
+    const target = document.getElementById(btn.getAttribute('aria-controls'));
+    if (btn.hasAttribute('data-clamp')) target.classList.toggle('is-clamped', !open); // in-place clamp
+    else target.hidden = !open;
     // the card glides to its new height instead of snapping
     if (card && !isStill()) card.animate({ height: [`${from}px`, `${card.offsetHeight}px`], overflow: ['clip', 'clip'] }, { duration: 280, easing: 'ease' });
   };
   document.addEventListener('click', (e) => {
-    const btn = e.target.closest('.more-btn') || (!e.target.closest('a, button, input, select, textarea, label, form, dialog') && e.target.closest('li')?.querySelector(':scope > .more-btn'));
+    const btn = e.target.closest('.more-btn') || (!e.target.closest('a, button, input, select, textarea, label, form, dialog') && e.target.closest('li')?.querySelector(':scope > .more-btn:not([data-clamp])'));
     if (btn) toggle(btn);
   });
+  initClamp();
+}
+
+/** Card paragraphs: two lines, then Read more only where the text is actually cut off. */
+const CLAMP = '.rows > li:not(:has(> .more-btn)) > p:not(.tag, .fine, .sum, .panel__sub)';
+let clampSeq = 0;
+function fitClamp(p) {
+  let btn = p._more;
+  const open = !!btn && btn.getAttribute('aria-expanded') === 'true';
+  p.classList.toggle('is-clamped', !open);
+  const cut = !open && p.scrollHeight > p.clientHeight + 1;
+  if (!open && !cut) { btn?.remove(); p._more = null; return; }
+  if (btn) return;
+  p.id ||= `clamp-${++clampSeq}`;
+  btn = Object.assign(document.createElement('button'), { type: 'button', className: 'more-btn', textContent: 'Read more' });
+  btn.setAttribute('aria-expanded', 'false');
+  btn.setAttribute('aria-controls', p.id);
+  btn.setAttribute('data-clamp', '');
+  p.after(btn);
+  p._more = btn;
+}
+function initClamp() {
+  const ro = new ResizeObserver((entries) => entries.forEach((e) => { if (e.target.clientWidth) fitClamp(e.target); }));
+  document.querySelectorAll(CLAMP).forEach((p) => ro.observe(p));
+  document.fonts?.ready.then(() => document.querySelectorAll(CLAMP).forEach(fitClamp)); // web fonts change line counts
 }
