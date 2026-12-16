@@ -164,3 +164,11 @@
 .ticker__line { flex: 1 1 240px; min-height: 1.5em; color: var(--house); }
 .ticker__btn { min-height: 44px; padding: 0 12px; border: 0; background: none; color: var(--tungsten); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 .ticker .fine { flex-basis: 100%; }
+
+/* audit pass: readable measure, no orphans, no card inside a card for the ticker */
+.deck > .panel > p:not(.eyebrow):not(.tag), .panel__body { max-width: 68ch; }
+p { text-wrap: pretty; }
+h4 { text-wrap: balance; }
+.ticker { border: 0; border-bottom: 1px solid var(--rigging); border-radius: 0; padding: 0 0 12px; }
+/* focus lands inside the native video controls, which :focus-visible on the element misses */
+video:focus-within { outline: 2px solid var(--tungsten); outline-offset: 3px; }

@@ -76,7 +76,7 @@
 .deck .track { display: grid; grid-template-columns: auto 1fr; column-gap: 16px; align-content: center; padding: 16px; border-radius: 16px; background: var(--ink); }
 .deck .track .ico { grid-row: span 2; align-self: center; }
 .deck .track strong { font-size: 1.125rem; }
-.deck .spot { border-radius: 20px; padding: clamp(24px, 3vw, 40px); background: radial-gradient(120% 90% at 50% 0%, rgb(255 178 63 / 0.2), transparent 70%), var(--ink); border-color: rgb(255 178 63 / 0.35); }
+.deck .spot { border-radius: 0; padding: 20px 0 0; background: transparent; border: 0; border-top: 1px solid rgb(255 178 63 / 0.35); }
 .deck .spot h3 { font-size: clamp(2.25rem, 4vw, 3.25rem); }
 .deck .spot > p:not(.tag):not(.label) { font-size: 1.125rem; max-width: 55ch; }
 @media (min-width: 900px) {
@@ -116,7 +116,7 @@
 .deck .figures--two dd { font-size: clamp(2.5rem, 4.5vw, 3.75rem); }
 
 /* pathways */
-.deck > #paths { border-radius: 24px; border: 1px solid rgb(255 178 63 / 0.4); background: radial-gradient(90% 140% at 0% 0%, rgb(255 178 63 / 0.18), transparent 65%), var(--wing); padding: clamp(24px, 4vw, 48px); text-shadow: none; }
+.deck > #paths { border-radius: 24px; border: 1px solid rgb(255 178 63 / 0.4); background: var(--wing); padding: clamp(24px, 4vw, 48px); text-shadow: none; }
 .deck .figures--compact { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; }
 .deck .figures--compact div { padding: 24px; border-radius: 18px; border: 1px solid var(--rigging); background: var(--wing); text-shadow: none; }
 .deck .figures--compact dd { font-size: 2.75rem; color: var(--tungsten); }

@@ -257,7 +257,7 @@
       {
         "title": "Impromptu debates & Stage Presence",
         "badge": "Active Competition",
-        "desc": "Ditch the stage fright! Register for this quick, fun impromptu speaking challenge. Get a surprise topic, share your ideas in 2 minutes, and claim your certified winner badge. 100% friendly and supportive.",
+        "desc": "Beat stage fright. Register for this quick, fun impromptu speaking challenge. Get a surprise topic, share your ideas in 2 minutes, and claim your certified winner badge. 100% friendly and supportive.",
         "cta": {
           "label": "Register",
           "href": "https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0"
@@ -266,7 +266,7 @@
       {
         "title": "Connect Circle Wellness Mixer",
         "badge": "Live Workshop",
-        "desc": "Looking to make authentic friends? Jump into our next curated wellness session! Share stories, play bonding games, and connect with people who support your mental health and soft-skills goals.",
+        "desc": "Looking to make authentic friends? Join our next curated wellness session. Share stories, play bonding games, and connect with people who support your mental health and soft-skills goals.",
         "cta": {
           "label": "Register",
           "href": "https://forms.gle/EJ5njy2RpcLyCZdo7"
@@ -294,7 +294,7 @@
   },
   "booth": {
     "_from": "view-booth + app.js genZTopics",
-    "eyebrow": "Stage anxiety annihilator",
+    "eyebrow": "Beat stage fright in 30 seconds",
     "title": "The 30-second speaker booth",
     "sub": "Ditch the speech jitters. Click \"Start Challenge\", get a spontaneous Gen-Z topic, speak for 30 seconds, and get an instant confidence diagnostic scorecard.",
     "bullets": [
@@ -457,7 +457,7 @@
     "bullets": [
       {
         "k": "Pauses on loss",
-        "v": "Losing does NOT reset your rank! Your level is saved."
+        "v": "Losing does not reset your rank. Your level is saved."
       },
       {
         "k": "Resume journey",
@@ -495,7 +495,7 @@
         "badge": "Gold Medal Level 1 (Max)"
       }
     ],
-    "welcome": "Welcome to the InteractUp Streak Simulator! Win or lose matches to view our locked progress system in action."
+    "welcome": "This is the InteractUp streak simulator. Win or lose matches to view our locked progress system in action."
   },
   "posts": {
     "_from": "view-streak 'Viral LinkedIn portfolio builder' + app.js postsTemplates",
@@ -981,7 +981,7 @@
     "sub": "Partner with our National Committees to bring verified campus visibility, student-support R&D, live industry projects, curated internships, and international delegation pathways directly to students across every academic stream on your campus.",
     "waMessage": "Hi InteractUp team, we are from a college and want to explore opening an InteractUp College Collaboration / Campus Chapter & skill development sessions for our students.",
     "benefitsTitle": "Benefits that you cannot ignore",
-    "benefitsSub": "What partner colleges unlock for students across every discipline, plus ongoing opportunities disclosed directly to official chapters.",
+    "benefitsSub": "What partner colleges get for students across every discipline, plus ongoing opportunities disclosed directly to official chapters.",
     "benefits": [
       {
         "tag": "Skill & leadership",
@@ -1516,7 +1516,7 @@
       },
       {
         "name": "Professionals Network (Corporate & Referrals)",
-        "desc": "Submit details to unlock cross-industry corporate chapters and referrals across every domain.",
+        "desc": "Submit your details to join cross-industry corporate chapters and get referrals in every domain.",
         "url": "https://forms.gle/LbWEk6DzjZNLBHP2A"
       }
     ]
@@ -1551,7 +1551,7 @@
         "tag": "Global achievement",
         "date": "May 2026",
         "title": "InteractUp Reaches a New Membership Milestone",
-        "body": "We are thrilled to celebrate reaching thousands of active members in our virtual community! Together, we have solved hundreds of business case outlines and helped hundreds of students conquer stage anxiety."
+        "body": "We are thrilled to celebrate reaching thousands of active members in our virtual community. Together, we have solved hundreds of business case outlines and helped hundreds of students conquer stage anxiety."
       }
     ]
   },
@@ -1760,7 +1760,7 @@
         "cat": "workshops",
         "tag": "Workshops & meetups",
         "title": "CV Review & Mock Interviews",
-        "desc": "One-on-one resume feedback directories and casing nutrients to unlock top-tier jobs."
+        "desc": "One-on-one resume feedback and case practice for top-tier jobs."
       },
       {
         "id": "meetup_bangalore",

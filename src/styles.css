@@ -253,7 +253,7 @@ textarea:hover, input:hover, .field select:hover { border-color: #5a4d43; }
 
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .chip {
-  min-height: 44px; padding: 0 16px; border-radius: var(--r-chip); border: 1px solid var(--rigging); background: transparent;
+  min-height: 44px; padding: 0 16px; border-radius: var(--r-chip); border: 1px solid var(--rigging); background: rgb(15 12 10 / 0.9);
   color: var(--dust); font-weight: 600; font-size: 0.9375rem; cursor: pointer; transition: color 200ms var(--ease), background 200ms var(--ease), border-color 200ms var(--ease);
 }
 .chip:hover { color: var(--house); border-color: #5a4d43; }
