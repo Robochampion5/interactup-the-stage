@@ -189,3 +189,5 @@
 /* two-up pages: the longer card gets the room, the call to action sits centred beside it */
 @media (min-width: 1000px) { .deck .rows.rows--two { grid-template-columns: 7fr 5fr; } .deck .rows.rows--two > li:last-child { justify-content: center; } }
 .deck .rows--two .btn { margin-top: 16px; }
+/* "Thousands" and "Internships" stay whole in a half-width tile on a phone */
+@media (max-width: 480px) { .deck .figures--compact div { padding: 14px; } .deck .figures--compact dd { font-size: clamp(1.25rem, 6.4vw, 1.75rem); overflow-wrap: normal; } }

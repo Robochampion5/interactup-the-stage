@@ -105,7 +105,8 @@ h4 { font-size: 1.0625rem; font-weight: 600; }
 
 @media (max-width: 1099px) {
   .bar__row { gap: 12px; }
-  .bar__cta { margin-left: auto; }
+  .bar__cta { margin-left: auto; white-space: nowrap; }
+  .bar__row .wordmark { flex: none; }
   .bar__menu {
     display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px;
     border: 1px solid var(--rigging); background: transparent; color: var(--house); font-weight: 600; cursor: pointer;
@@ -258,7 +259,7 @@ textarea:hover, input:hover, .field select:hover { border-color: #5a4d43; }
 .sec--doors .sec__title, .sec--map .sec__title { overflow: clip; }
 .sec--doors .sec__title { justify-content: flex-start; align-items: center; text-align: center; }
 .sec--doors .lede { margin-inline: auto; }
-.doors { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; width: 100%; max-width: 760px; margin-top: 32px; }
+.doors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; max-width: 760px; margin-top: 32px; }
 @media (min-width: 720px) { .doors { grid-template-columns: repeat(4, 1fr); } }
 .door {
   display: grid; gap: 4px; text-align: left; padding: 16px; border-radius: 12px; border: 1px solid var(--rigging);

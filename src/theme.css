@@ -175,8 +175,6 @@ html.has-3d #initiatives .sec__pin { height: 280svh; }
 .split__body .rows--num { display: flex; flex-direction: column; gap: 14px; padding-left: 40px; position: relative; }
 .split__body .rows--num::before, .split__body .rows--num::after { content: ''; position: absolute; left: 10px; top: 0; bottom: 0; width: 3px; border-radius: 2px; background: var(--rigging); }
 .split__body .rows--num::after { background: var(--tungsten); transform-origin: top; transform: scaleY(var(--fill, 1)); box-shadow: 0 0 16px rgb(255 178 63 / 0.7); }
-.split__body .rows--num li { display: grid; grid-template-columns: auto 1fr; column-gap: 18px; }
-.split__body .rows--num li .ico { grid-row: span 2; margin: 0; }
 .split__body .rows--num li::after { content: ''; position: absolute; left: -35px; top: 34px; width: 13px; height: 13px; border-radius: 50%; background: var(--tungsten); box-shadow: 0 0 0 4px var(--ink); z-index: 1; }
 .split__body .tags li { transition: transform 200ms var(--ease), border-color 200ms var(--ease); }
 .split__body .tags li:hover { transform: translateY(-3px); border-color: var(--tungsten); }
@@ -237,7 +235,7 @@ html.still :is(.orbit ul, .orbit__node, .orbit__hub) { animation: none; }
 .home .hero h1 { font-size: clamp(2.25rem, 3.4vw, 3.25rem); }
 .home .booth .booth__topic { margin-top: 14px; }
 #booth-panel, .panel.tool { scroll-margin-top: calc(var(--bar-h) + 16px); }
-@media (max-width: 899px) { .home .booth { padding: 18px; } .has-3d.home .hero, .has-3d .home .hero { padding-top: 34svh; } }
+@media (max-width: 899px) { .home .booth { padding: 18px; } .has-3d.home .hero, .has-3d .home .hero { padding-top: calc(var(--bar-h) + 32px); align-items: flex-start; } }
 
 /* phones: the still stands in until the 3D stage has drawn, then the stage fades in over it */
 @media (max-width: 768px) { .has-3d.home .sec--hero { background: linear-gradient(to bottom, transparent 40%, var(--ink) 62%), url('/stills/hero-tall.jpg') center top / 100% auto no-repeat; } .has-3d.home:has(#stage.is-ready) .sec--hero { background: none; } }
@@ -247,3 +245,7 @@ html.still :is(.orbit ul, .orbit__node, .orbit__hub) { animation: none; }
 .deck :is(.rows > li, .programme__list li):has(> .ico) :is(h4, h2, .tag) { padding-right: 60px; }
 /* Safari ignores min-height on a native menu list */
 select:not(#audience) { -webkit-appearance: menulist-button; height: 44px; }
+/* two doors across on a 360px phone: "Professionals" has to fit its half */
+@media (max-width: 420px) { .home .doors:not(.is-projected) .door { padding-inline: 8px; } .home .doors:not(.is-projected) .door__label { font-size: 1.25rem; } }
+/* 360px header: logo, Join free and Menu share one line */
+@media (max-width: 380px) { .bar__row { gap: 8px; padding-inline: 14px; } .bar .wordmark { font-size: 1.5rem; } .bar .bar__cta .btn, .bar a.btn.bar__cta { padding-inline: 14px; } .bar__menu { padding-inline: 14px; } }

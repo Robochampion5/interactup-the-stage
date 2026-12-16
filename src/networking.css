@@ -133,3 +133,5 @@ li { text-wrap: pretty; }
 .no-3d .rolegraph__plot { width: auto; aspect-ratio: auto; display: grid; gap: 8px; }
 .no-3d .rolegraph__plot svg { display: none; }
 .no-3d .rolegraph__node { position: static; transform: none; max-width: none; text-align: left; }
+/* on a phone the document preview stacks label over value instead of squeezing the value */
+@media (max-width: 480px) { .doc dl div { grid-template-columns: minmax(0, 1fr); gap: 0; } .doc { padding: 20px; } }
