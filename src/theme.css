@@ -249,3 +249,7 @@ html.still :is(.orbit ul, .orbit__node, .orbit__hub) { animation: none; }
 .progress__fill { position: absolute; inset: 0; background: var(--tungsten); transform: scaleX(var(--p, 0)); transform-origin: left; }
 .progress__act { position: absolute; top: 10px; right: var(--pad, 16px); padding: 4px 10px; border-radius: 999px; background: rgb(15 12 10 / 0.82); border: 1px solid var(--rigging); font: 500 0.75rem/1.4 'DM Mono', monospace; color: var(--house); white-space: nowrap; }
 .progress__act[hidden] { display: none; }
+
+/* home booth: a solid card on the hero's text side, so the mic and its rings stay in view beside it */
+.home .deck > .booth { margin: 0 0 0 auto; width: min(100%, 640px); padding: 28px; background: rgb(28 23 20 / 0.94); border: 1px solid var(--rigging); border-radius: 20px; }
+@media (max-width: 899px) { .home .deck > .booth { padding: 20px; } }

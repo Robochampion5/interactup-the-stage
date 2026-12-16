@@ -46,6 +46,25 @@ const ok = (name) => console.log(`ok  ${name}`);
   await page.waitForSelector('#booth-result:not([hidden])');
   ok('booth mic path ends cleanly with a fallback');
 
+  // the same booth sits in the home hero; denied mic → typed, then the result card downloads as a PNG
+  {
+    const denied = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    const p2 = await denied.newPage();
+    watch(p2);
+    await p2.addInitScript(() => { navigator.mediaDevices.getUserMedia = () => Promise.reject(new DOMException('no', 'NotAllowedError')); });
+    await p2.goto(url);
+    await p2.click('#booth-start');
+    assert.match(await p2.textContent('#booth-status'), /permission was denied/);
+    await p2.fill('#typed', 'I think festivals bring the food and people of my hometown together.');
+    await p2.click('#booth-stop');
+    await p2.waitForSelector('#booth-result .score');
+    assert.match(await p2.textContent('#booth-result'), /estimates/);
+    const [file] = await Promise.all([p2.waitForEvent('download'), p2.click('[data-share]')]);
+    assert.equal(file.suggestedFilename(), 'interactup-booth-result.png');
+    await denied.close();
+  }
+  ok('home booth: permission denied, typed score, result PNG');
+
   await page.goto(url + 'streak.html');
   // ladder: live rules (loss zeroes the streak, keeps the level; next win reclaims)
   for (const a of ['win', 'win', 'loss']) await page.click(`[data-sim="${a}"]`);

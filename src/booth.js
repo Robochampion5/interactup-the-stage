@@ -15,13 +15,15 @@ export function initBooth(site) {
   };
   if (!el.start) return;
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  let topicIdx = 0;
+  let topicIdx = -1;
   let run = null; // { mode, t0, stream, ctx, analyser, rec, finalText, interim, tick }
 
-  el.newTopic.addEventListener('click', () => {
+  const nextTopic = () => {
     topicIdx = (topicIdx + 1 + Math.floor(Math.random() * (topics.length - 1))) % topics.length;
     el.topic.textContent = topics[topicIdx].text;
-  });
+  };
+  nextTopic(); // a random topic on every visit
+  el.newTopic.addEventListener('click', nextTopic);
   el.start.addEventListener('click', () => begin('mic'));
   el.type.addEventListener('click', () => begin('typed'));
   el.stop.addEventListener('click', () => finish());
@@ -30,12 +32,16 @@ export function initBooth(site) {
     if (run) return;
     el.result.hidden = true;
     el.status.textContent = '';
+    delete el.status.dataset.state;
     run = { mode, finalText: '', interim: '' };
     if (mode === 'mic') {
       try {
         run.stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      } catch {
-        el.status.textContent = 'No microphone available, so type your answer instead. The clock still runs.';
+      } catch (err) {
+        el.status.textContent = err?.name === 'NotAllowedError'
+          ? 'Microphone permission was denied. Type your answer instead, or allow the mic in your browser\'s site settings and press Go again. The clock still runs.'
+          : 'No microphone found, so type your answer instead. The clock still runs.';
+        el.status.dataset.state = 'denied';
         run.mode = mode = 'typed';
       }
     }
@@ -150,6 +156,7 @@ export function initBooth(site) {
     const fillerList = Object.entries(r.fillerWords).map(([w, n]) => `"${esc(w)}" ×${n}`).join(', ');
     el.result.innerHTML = `
       <h3 class="label">Your up-skilling diagnostic</h3>
+      <p class="fine">These scores are estimates: a browser's guess from a short transcript, not a judge's verdict.</p>
       <dl class="score">
         <div><dt>Fluency score</dt><dd>${r.fluency}<small>/100</small></dd></div>
         <div><dt>Topic relevance</dt><dd>${r.relevance}<small>/100</small></dd></div>
@@ -160,7 +167,47 @@ export function initBooth(site) {
       ${typed ? '<p class="fine">Pace is not measured when you type.</p>' : ''}
       ${text?.trim() ? `<details class="score__said"><summary>Captured speech</summary><p>${esc(text.trim())}</p></details>` : ''}
       <ul class="ticks score__tips">${r.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
-      <p class="panel__actions"><a class="btn" href="${esc(site.links.whatsappShareGroup)}" target="_blank" rel="noopener">Share on WhatsApp</a><button type="button" class="btn btn--ghost" data-again>Try again</button></p>`;
+      <p class="panel__actions"><button type="button" class="btn" data-share>Share your result</button><a class="btn btn--ghost" href="${esc(site.links.whatsappShareGroup)}" target="_blank" rel="noopener">Share on WhatsApp</a><button type="button" class="textlink" data-again>Try again</button></p>`;
+    el.result.querySelector('[data-share]').addEventListener('click', () => downloadCard(r, typed, topics[topicIdx].text));
     el.result.querySelector('[data-again]').addEventListener('click', () => { el.result.hidden = true; el.newTopic.click(); el.start.focus(); });
   }
+}
+
+/** Draws the scorecard on a 1200x630 canvas in the site's colours and downloads it as a PNG. */
+export async function downloadCard(r, typed, topic) {
+  await document.fonts.ready;
+  const c = document.createElement('canvas');
+  c.width = 1200; c.height = 630;
+  const g = c.getContext('2d');
+  g.fillStyle = '#0F0C0A'; g.fillRect(0, 0, 1200, 630);
+  const spot = g.createRadialGradient(980, 120, 10, 980, 120, 520);
+  spot.addColorStop(0, 'rgba(255,178,63,0.28)'); spot.addColorStop(1, 'rgba(255,178,63,0)');
+  g.fillStyle = spot; g.fillRect(0, 0, 1200, 630);
+  g.fillStyle = '#FFB23F'; g.font = '400 44px Limelight, serif'; g.fillText('InteractUp', 64, 100);
+  g.fillStyle = '#A89C8F'; g.font = '500 22px "DM Mono", monospace'; g.fillText('30-SECOND SPEAKER BOOTH', 64, 150);
+  g.fillStyle = '#F4ECE1'; g.font = '700 40px "Big Shoulders Display Variable", sans-serif';
+  wrap(g, topic, 64, 210, 1072, 46, 2);
+  const cells = [['Fluency', `${r.fluency}/100`], ['Topic relevance', `${r.relevance}/100`], ['Pace', typed ? 'typed' : `${r.wpm} wpm`], ['Filler words', String(r.fillers)]];
+  cells.forEach(([k, v], i) => {
+    const x = 64 + i * 272;
+    g.strokeStyle = '#3B322B'; g.lineWidth = 2; g.strokeRect(x, 330, 248, 170);
+    g.fillStyle = '#A89C8F'; g.font = '500 22px "Hanken Grotesk Variable", sans-serif'; g.fillText(k, x + 24, 372);
+    g.fillStyle = '#FFB23F'; g.font = '800 64px "Big Shoulders Display Variable", sans-serif'; g.fillText(v, x + 24, 460);
+  });
+  g.fillStyle = '#A89C8F'; g.font = '400 22px "Hanken Grotesk Variable", sans-serif';
+  g.fillText('Scores are estimates from a browser transcript. Try it at interactup.in', 64, 570);
+  const a = document.createElement('a');
+  a.download = 'interactup-booth-result.png';
+  a.href = c.toDataURL('image/png');
+  a.click();
+}
+
+function wrap(g, text, x, y, max, lh, lines) {
+  const out = [];
+  let line = '';
+  for (const w of text.split(' ')) {
+    if (g.measureText(`${line} ${w}`).width > max && line) { out.push(line); line = w; } else line = line ? `${line} ${w}` : w;
+  }
+  out.push(line);
+  out.slice(0, lines).forEach((l, i) => g.fillText(i === lines - 1 && out.length > lines ? `${l}…` : l, x, y + i * lh));
 }
