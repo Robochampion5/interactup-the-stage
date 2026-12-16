@@ -115,3 +115,43 @@
 .deck.portal#portal { display: block; }
 @media (max-width: 1099px) { .bar__row { padding-inline: var(--pad); } }
 .deck .rows--two .ticks li { border: 0; padding: 0 0 0 20px; margin-top: 8px; }
+
+/* ---------- sidebar: closable, and roomy enough for the audience picker ---------- */
+.bar__hide, .side-open { display: none; }
+@media (min-width: 1100px) {
+  :root { --side: 288px; }
+  .aud { flex-direction: column; align-items: stretch; gap: 8px; }
+  .aud__label { padding-left: 4px; white-space: nowrap; }
+  .aud select { width: 100%; }
+  .bar .wordmark { align-self: flex-start; }
+  .bar__hide, .side-open { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 14px; background: none; cursor: pointer; }
+  .bar__row { position: relative; }
+  .bar__hide { position: absolute; top: 22px; right: 12px; }
+  .side-open { position: fixed; left: 16px; top: 16px; z-index: 25; }
+  html:not(.side-off) .side-open, html.side-off .bar { display: none; }
+  html.side-off { --side: 0px; }
+}
+
+/* ---------- doors: each card is its doorway ---------- */
+.has-3d .home .doors.is-projected, .has-3d .doors.is-projected { position: absolute; inset: 0; max-width: none; margin: 0; display: block; pointer-events: none; }
+.has-3d .home .doors.is-projected .door, .has-3d .doors.is-projected .door {
+  position: absolute; left: 0; top: 0; width: var(--dw, 180px); height: var(--dh, 260px); padding: 10px 8px; pointer-events: auto;
+  display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; text-align: center; border-radius: 4px;
+  background: rgb(15 12 10 / 0.42); transform: translate3d(var(--dx, -999px), var(--dy, 0), 0);
+}
+.has-3d .doors.is-projected .door:hover { background: rgb(15 12 10 / 0.2); }
+.has-3d .doors.is-projected .door[aria-pressed='true'] { background: rgb(40 24 6 / 0.5); box-shadow: 0 0 0 1px var(--tungsten); }
+.has-3d .doors.is-projected .door__label { font-size: clamp(1rem, calc(var(--dw) / 8), 2rem); text-shadow: 0 1px 10px var(--ink); }
+.has-3d .doors.is-projected .door__line { display: block; color: var(--house); font-size: clamp(0.75rem, calc(var(--dw) / 16), 1rem); text-shadow: 0 1px 8px var(--ink); }
+@media (min-width: 1100px) {
+  .bar__row { gap: 28px; }
+  .bar__hide { top: 16px; right: 8px; }
+}
+@media (min-width: 1100px) and (max-height: 860px) {
+  .bar__row { gap: 20px; padding-block: 18px; }
+  .bar__hide { top: 10px; }
+  .bar__nav { gap: 12px; }
+  .bar__nav a { min-height: 36px; }
+  .bar__nav a .ico { width: 28px; height: 28px; }
+  .aud { padding-top: 12px; gap: 4px; }
+}

@@ -18,5 +18,6 @@
       var gl = false;
       try { var c = document.createElement('canvas'); gl = !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) {}
       d.className = 'js ' + (off || rm || !gl ? 'no-3d' : 'has-3d');
+      try { if (localStorage.getItem('iu-side') === 'off') d.className += ' side-off'; } catch (e) {}
     })();
   </script>

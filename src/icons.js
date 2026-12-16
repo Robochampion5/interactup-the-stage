@@ -25,3 +25,5 @@ const svg = (name) => `<span class="ico" aria-hidden="true">${L[name].replace(/<
 export const iconFor = (id) => svg(byId[id] || 'Sparkles');
 export const iconAt = (set, i) => svg(sets[set][i % sets[set].length]);
 export const arrow = () => svg('ArrowUpRight');
+export const panelClose = () => svg('PanelLeftClose');
+export const panelOpen = () => svg('PanelLeftOpen');

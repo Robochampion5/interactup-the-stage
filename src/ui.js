@@ -198,6 +198,14 @@ export function initImmersion(site) {
 }
 
 export function initChrome() {
+  const setSide = (off) => {
+    document.documentElement.classList.toggle('side-off', off);
+    store.set('iu-side', off ? 'off' : 'on');
+    dispatchEvent(new Event('resize')); // the 3D canvas and scroll positions follow the new width
+    $(off ? '.side-open' : '.bar__hide').focus();
+  };
+  $('.bar__hide').addEventListener('click', () => setSide(true));
+  $('.side-open').addEventListener('click', () => setSide(false));
   $(`#site-nav a[href="${document.body.dataset.page}"]`)?.setAttribute('aria-current', 'page');
   const menu = $('.bar__menu'), nav = $('#site-nav');
   const close = () => { nav.classList.remove('is-open'); menu.setAttribute('aria-expanded', 'false'); };

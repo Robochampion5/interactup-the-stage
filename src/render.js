@@ -1,7 +1,7 @@
 // Pure HTML-string renderers. Run at build time (vite.config.js replaces <!-- @name --> markers)
 // and in the browser for re-renders, so they must not touch the DOM.
 
-import { arrow, iconAt, iconFor } from './icons.js';
+import { arrow, iconAt, iconFor, panelClose, panelOpen } from './icons.js';
 
 export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 export const isConfirmed = (v) => v != null && !String(v).startsWith('[confirm');
@@ -307,3 +307,5 @@ export const nutrientCards = (s) => {
   return `<ul class="rows rows--two"><li>${iconFor('nutrients')}<h2>${esc(n.howTitle)}</h2><p>${esc(n.how)}</p>${ticks(n.points)}</li><li>${iconFor('connect')}<h2>${esc(n.applyTitle)}</h2><p>${esc(n.apply)}</p><p class="panel__actions">${link(n.cta)}</p></li></ul>`;
 };
 export const boothHead = (s) => boothIntro(s).replace(/<(\/?)h2\b/g, '<$1h1');
+export const iconClose = () => panelClose();
+export const iconOpen = () => panelOpen();
