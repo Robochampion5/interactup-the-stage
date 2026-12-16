@@ -45,14 +45,17 @@ const ok = (name) => console.log(`ok  ${name}`);
   assert.equal(await page.getAttribute('#ticker-btn', 'aria-pressed'), 'true');
   ok('sample activity: labelled and pausable');
 
-  await page.locator('#init-theatre .more-btn').click();
+  await page.locator('#init-theatre .join-open').click();
   await page.fill('#init-theatre-more-n', 'Test');
   await page.locator('#init-theatre .join .label').first().click(); // clicking inside the form must not close the card
-  assert.ok(await page.locator('#init-theatre .more-body').isVisible());
+  assert.ok(await page.locator('#init-theatre .drawer').isVisible());
   assert.match(await page.getAttribute('#init-theatre [data-wa]', 'href'), /join%20Theatre%20Group/);
   const [ics] = await Promise.all([page.waitForEvent('download'), page.click('#init-theatre [data-ics]')]);
   assert.equal(ics.suggestedFilename(), 'interactup-theatre.ics');
-  ok('initiative join panel: WhatsApp, email, .ics');
+  await page.keyboard.press('Escape');
+  assert.ok(!(await page.locator('#init-theatre .drawer').isVisible()));
+  assert.ok(await page.locator('#init-theatre .join-open').evaluate((b) => b === document.activeElement));
+  ok('initiative join drawer: WhatsApp, email, .ics, Escape returns focus');
 
   await page.locator('#graph-toggle').dispatchEvent('click');
   assert.ok(await page.locator('#rolegraph').isVisible());

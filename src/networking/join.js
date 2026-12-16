@@ -24,20 +24,29 @@ export function icsFile({ title, body, day, uid }) {
     `DTSTART:${stamp(start)}`, `DTEND:${stamp(end)}`, `SUMMARY:${escIcs(title)}`, `DESCRIPTION:${escIcs(body)}`, 'END:VEVENT', 'END:VCALENDAR'].map(fold).join('\r\n');
 }
 
-/** Join panel inside every initiative card's open text: WhatsApp, email and an .ics reminder. */
+/** A Join button on every initiative card opens a drawer: WhatsApp, email and an .ics reminder. */
 export function initJoin(site) {
   const j = site.join, inWeek = new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10);
   document.querySelectorAll('.programme__list li .more-body').forEach((body) => {
     const item = site.programme.items.find((i) => `init-${i.id}-more` === body.id);
     if (!item) return;
     const f = (k) => `${body.id}-${k}`;
-    body.insertAdjacentHTML('beforeend', `<form class="join" aria-label="${esc(fillTemplate(j.title, { name: item.name }))}">
+    const title = esc(fillTemplate(j.title, { name: item.name }));
+    const card = body.closest('li');
+    card.insertAdjacentHTML('beforeend', `<button type="button" class="btn btn--small join-open" aria-haspopup="dialog">Join<span class="sr-only"> ${esc(item.name)}</span></button>
+      <dialog class="drawer" aria-labelledby="${f('t')}" data-lenis-prevent><div class="drawer__in">
+      <div class="drawer__head"><h3 id="${f('t')}">${title}</h3><button type="button" class="btn btn--small btn--ghost" data-close>Close</button></div>
+      <form class="join" aria-label="${title}">
       <label class="field"><span class="label">${esc(j.name)}</span><input id="${f('n')}" name="person" autocomplete="name"></label>
       <label class="field"><span class="label">${esc(j.why)}</span><input id="${f('w')}" name="why" placeholder="${esc(j.whyPh)}"></label>
       <label class="field"><span class="label">${esc(j.date)}</span><input id="${f('d')}" name="day" type="date" value="${inWeek}"></label>
       <p class="join__out"><a class="btn btn--small" data-wa target="_blank" rel="noopener" href="#">${esc(j.wa)}</a><a class="btn btn--small btn--ghost" data-mail href="#">${esc(j.email)}</a><button type="button" class="textlink" data-ics>${esc(j.ics)}</button></p>
-      <p class="fine" role="status"></p></form>`);
-    const form = body.querySelector('.join');
+      <p class="fine" role="status"></p></form></div></dialog>`);
+    const drawer = card.querySelector('.drawer');
+    // showModal gives Escape, the focus trap and focus back to the Join button
+    card.querySelector('.join-open').addEventListener('click', () => drawer.showModal());
+    drawer.addEventListener('click', (e) => (e.target === drawer || e.target.closest('[data-close]')) && drawer.close());
+    const form = card.querySelector('.join');
     const text = () => fillTemplate(j.message, { name: item.name, person: form.person.value, why: form.why.value });
     const links = () => { form.querySelector('[data-wa]').href = whatsapp(text(), site.links.teamNumber); form.querySelector('[data-mail]').href = mailto(fillTemplate(j.title, { name: item.name }), text()); };
     form.addEventListener('input', links);

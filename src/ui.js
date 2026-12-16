@@ -1,6 +1,6 @@
 import { buildPost, estimate, inr, LADDER_START, ladderStep, proposalMessage, recommend, waLink } from './logic.js';
 import { circleCard, dayPanel, esc, gameDetail, headline, link, navButton, paths, trackDetail } from './render.js';
-import { set, store } from './state.js';
+import { isStill, set, store } from './state.js';
 
 const $ = (s, root = document) => root.querySelector(s);
 const $$ = (s, root = document) => [...root.querySelectorAll(s)];
@@ -257,10 +257,13 @@ export function initExpand() {
     const open = btn.getAttribute('aria-expanded') !== 'true';
     btn.setAttribute('aria-expanded', String(open));
     btn.firstChild.nodeValue = open ? 'Show less' : 'Read more'; // keeps the hidden card name after it
+    const card = btn.closest('li'), from = card?.offsetHeight;
     document.getElementById(btn.getAttribute('aria-controls')).hidden = !open;
+    // the card glides to its new height instead of snapping
+    if (card && !isStill()) card.animate({ height: [`${from}px`, `${card.offsetHeight}px`], overflow: ['clip', 'clip'] }, { duration: 280, easing: 'ease' });
   };
   document.addEventListener('click', (e) => {
-    const btn = e.target.closest('.more-btn') || (!e.target.closest('a, button, input, select, textarea, label, form') && e.target.closest('li')?.querySelector(':scope > .more-btn'));
+    const btn = e.target.closest('.more-btn') || (!e.target.closest('a, button, input, select, textarea, label, form, dialog') && e.target.closest('li')?.querySelector(':scope > .more-btn'));
     if (btn) toggle(btn);
   });
 }

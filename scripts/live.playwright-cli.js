@@ -42,11 +42,12 @@ async (page) => {
   const lit = await p.textContent('.people__cities .is-lit'), match = await p.locator('.city-chip.is-match').count();
   rec('people-map', match > 0 && !!lit, `lit ${lit}, ${match} city buttons marked`);
 
-  await p.locator('#init-theatre .more-btn').click();
+  await p.locator('#init-theatre .join-open').click();
   await p.fill('#init-theatre-more-n', 'Asha');
   const [ics] = await Promise.all([p.waitForEvent('download'), p.click('#init-theatre [data-ics]')]);
   await ics.saveAs(`${dir}join-${engine}.ics`);
   rec('ics-download', ics.suggestedFilename().endsWith('.ics'), ics.suggestedFilename());
+  await p.keyboard.press('Escape');
 
   await p.locator('#tab-card').focus();
   const seq = [];

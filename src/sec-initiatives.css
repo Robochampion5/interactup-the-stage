@@ -1,1 +1,32 @@
 /* initiatives section */
+
+/* equal cards in every row and every filter; the button row sits on the floor of the card */
+.deck .programme__list li { min-height: 18rem; padding-bottom: 20px; }
+.deck .programme__list li > .more-body:not([hidden]) { animation: join-fade 280ms var(--ease); }
+.join-open { position: absolute; right: 20px; bottom: 20px; min-height: 44px; }
+@keyframes join-fade { from { opacity: 0; } }
+
+/* Join drawer: from the right, or from the bottom on phones */
+.drawer { position: fixed; inset: 0 0 0 auto; margin: 0; padding: 0; width: min(420px, 100%); max-width: none; height: 100dvh; max-height: none; overflow: auto; overscroll-behavior: contain; border: 0; border-left: 1px solid var(--rigging); background: #16110e; color: var(--house); cursor: auto; text-align: left; }
+.drawer::backdrop { background: rgb(0 0 0 / 0.65); }
+.drawer[open] { animation: drawer-in 280ms var(--ease); }
+.drawer__in { min-height: 100%; padding: 24px; }
+.drawer__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.drawer__head h3 { font: 800 1.625rem/1.05 var(--display); }
+.drawer .btn { min-height: 44px; }
+.drawer .join { border-top: 0; padding-top: 0; }
+@keyframes drawer-in { from { translate: 100% 0; } }
+@media (max-width: 599px) {
+  .drawer { inset: auto 0 0; width: 100%; height: auto; max-height: 88dvh; border-left: 0; border-top: 1px solid var(--rigging); }
+  .drawer__in { min-height: 0; }
+  @keyframes drawer-in { from { translate: 0 100%; } }
+}
+@media (prefers-reduced-motion: reduce) { .drawer[open], .deck .programme__list li > .more-body:not([hidden]) { animation: none; } }
+
+/* below the wide layout the heading takes the top of the stage on solid ink; the stairs keep the band under it */
+@media (max-width: 1199px) {
+  html.has-3d #initiatives .sec__title { justify-content: flex-start; overflow: clip; }
+  html.has-3d #initiatives .sec__title::before { display: none; }
+  html.has-3d #initiatives .sec__title .col { position: relative; }
+  html.has-3d #initiatives .sec__title .col::before { content: ''; position: absolute; z-index: -1; inset: -100vh -100vw -72px; background: linear-gradient(to top, transparent, var(--ink) 80px); }
+}

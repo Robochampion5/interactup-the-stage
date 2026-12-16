@@ -93,13 +93,6 @@
 .join .field { margin: 0; display: grid; gap: 4px; }
 .join input { width: 100%; }
 .join__out { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
-.deck .programme__list > li:first-child .join { border-color: rgb(15 12 10 / 0.25); }
-.deck .programme__list > li:first-child .join input { background: rgb(15 12 10 / 0.08); border-color: rgb(15 12 10 / 0.3); color: var(--ink); }
-.deck .programme__list > li:first-child .join .btn { background: var(--ink); color: var(--house); border-color: var(--ink); }
-/* an open initiative takes the whole row, so its neighbours keep their size */
-.deck .programme__list > li:has(> .more-body:not([hidden])) { grid-column: 1 / -1; }
-.programme__list .join { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); align-items: end; }
-.programme__list .join > p { grid-column: 1 / -1; }
 
 /* invitations in empty or open slots, and the sample activity line */
 .invite { margin-top: 24px; padding: 24px; border: 1px dashed rgb(255 178 63 / 0.5); border-radius: 16px; display: grid; gap: 10px; justify-items: start; }

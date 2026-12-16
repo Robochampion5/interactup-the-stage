@@ -35,6 +35,7 @@ export function buildLadder({ scene, site, state, lowPower }) {
   const levels = site.ladder.levels;
   const N = levels.length * PER;
   const at = (i, out = new THREE.Vector3()) => out.set(14 + Math.sin(i * 0.55) * 0.35, 0.25 + i * 0.5, -1 - i * 0.85);
+  const named = document.body.dataset.page === 'streak.html'; // on the home page the stairs are decoration, clear of the text
   const metals = levels.map((l) => METAL[l.name.split(' ')[0].toLowerCase()]);
   const group = new THREE.Group();
   scene.add(group);
@@ -55,7 +56,7 @@ export function buildLadder({ scene, site, state, lowPower }) {
 
   // per level: sign, landing pulse
   const tiers = levels.map((l, k) => {
-    const label = sign(l.name, metals[k]);
+    const label = named ? sign(l.name, metals[k]) : new THREE.Object3D();
     label.position.copy(at(k * PER + 1)).add(new THREE.Vector3(2.35, 0.45, 0));
     const ring = new THREE.Mesh(new THREE.RingGeometry(0.62, 0.7, 48), new THREE.MeshBasicMaterial({ color: metals[k], ...additive, opacity: 0, side: THREE.DoubleSide }));
     ring.rotation.x = -Math.PI / 2;
@@ -123,7 +124,7 @@ export function buildLadder({ scene, site, state, lowPower }) {
         tier.pulse = Math.min(1, tier.pulse + dt * 1.1);
         tier.ring.scale.setScalar(1 + tier.pulse * 2.6);
         tier.ring.material.opacity = (1 - tier.pulse) * 0.9;
-        tier.label.material.opacity = damp(tier.label.material.opacity, (reached ? 1 : 0.22) * w, 8, dt);
+        if (named) tier.label.material.opacity = damp(tier.label.material.opacity, (reached ? 1 : 0.22) * w, 8, dt);
       });
 
       // the ball arcs from board to board

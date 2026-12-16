@@ -74,7 +74,7 @@ export const circleCard = (c) =>
 
 export const categoryFilters = (s) =>
   `<button type="button" class="chip" aria-pressed="true" data-cat="all">All initiatives (${s.programme.items.length})</button>` +
-  list(s.programme.categories, (c) => `<button type="button" class="chip" aria-pressed="false" data-cat="${c.id}">${esc(c.name)}</button>`);
+  list(s.programme.categories, (c) => `<button type="button" class="chip" aria-pressed="false" data-cat="${c.id}">${esc(c.name)} (${s.programme.items.filter((i) => i.cat === c.id).length})</button>`);
 export const programme = (s) =>
   list(s.programme.items, (i) => `<li data-cat="${i.cat}" id="init-${i.id}">${iconFor(i.id)}<p class="tag">${esc(i.tag)}</p><h4>${esc(i.name)}</h4>${expand(`init-${i.id}`, i.name, i.short, `<p>${esc(i.line)}</p>`)}</li>`);
 export const circles = (s) =>

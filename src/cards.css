@@ -34,9 +34,9 @@
 .deck .rows--num li::before { content: none; }
 .deck .rows--num li { padding-left: 24px; }
 /* the lead card of a showcase grid is in the spotlight */
-.deck :is(.programme__list, #portal .rows) > li:first-child { background: var(--tungsten); border-color: var(--tungsten); color: var(--ink); }
-.deck :is(.programme__list, #portal .rows) > li:first-child :is(p, .tag, h4, .textlink, .fine, .more-btn) { color: var(--ink) !important; }
-.deck :is(.programme__list, #portal .rows) > li:first-child .ico { background: var(--ink); border-color: var(--ink); }
+.deck #portal .rows > li:first-child { background: var(--tungsten); border-color: var(--tungsten); color: var(--ink); }
+.deck #portal .rows > li:first-child :is(p, .tag, h4, .textlink, .fine, .more-btn) { color: var(--ink) !important; }
+.deck #portal .rows > li:first-child .ico { background: var(--ink); border-color: var(--ink); }
 @media (min-width: 1200px) {
   .deck :is(.programme__list, #benefits .rows, #campus-benefits .rows) { grid-template-columns: repeat(4, 1fr); }
   .deck :is(#benefits, #campus-benefits) .rows > li:first-child { grid-column: span 2; }
@@ -176,14 +176,14 @@
 
 /* lead card: a 2x2 block, so 9 and 13 cards close into full rows */
 @media (min-width: 1200px) {
-  .deck :is(.programme__list, #portal .rows) > li:first-child { grid-column: span 2; grid-row: span 2; justify-content: flex-end; }
-  .deck :is(.programme__list, #portal .rows) > li:first-child h4 { font-size: 2.5rem; }
-  .deck :is(.programme__list, #portal .rows) > li:first-child .ico { margin-bottom: auto; }
-  .deck :is(.programme__list, #portal .rows) > li:first-child :is(.textlink, .more-btn) { margin-top: 0; }
+  .deck #portal .rows > li:first-child { grid-column: span 2; grid-row: span 2; justify-content: flex-end; }
+  .deck #portal .rows > li:first-child h4 { font-size: 2.5rem; }
+  .deck #portal .rows > li:first-child .ico { margin-bottom: auto; }
+  .deck #portal .rows > li:first-child :is(.textlink, .more-btn) { margin-top: 0; }
   .deck .rows:has(> li:nth-child(4):last-child) { grid-template-columns: repeat(4, 1fr); }
 }
 @media (min-width: 700px) and (max-width: 1199px) {
-  .deck :is(.programme__list, #portal .rows) > li:first-child { grid-column: span 2; }
+  .deck #portal .rows > li:first-child { grid-column: span 2; }
   .deck .rows:has(> li:nth-child(4):last-child) { grid-template-columns: repeat(2, 1fr); }
 }
 /* two-up pages: the longer card gets the room, the call to action sits centred beside it */
