@@ -49,3 +49,12 @@ test('booth → meet next: weakest score decides, a clean round goes to a founde
   assert.equal(meetNext(net.meet, { fluency: 80, relevance: 20 }).bg, 'student');
   assert.equal(meetNext(net.meet, { fluency: 80, relevance: 80 }).bg, 'founder');
 });
+
+test('intro graph links every background, and paths count introductions', async () => {
+  const { introGraph, introPath } = await import('./match.js');
+  const edges = introGraph(net);
+  for (const b of net.backgrounds) assert.ok(edges.some((e) => e.a === b.id || e.b === b.id), b.id);
+  assert.deepEqual(introPath(edges, 'student', 'student'), ['student']);
+  for (const b of net.backgrounds) assert.ok(introPath(edges, 'student', b.id), `student reaches ${b.id}`);
+  console.log(edges.length, 'edges', introPath(edges, 'student', 'founder'), introPath(edges, 'designer', 'educator'));
+});

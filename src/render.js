@@ -2,6 +2,7 @@
 // and in the browser for re-renders, so they must not touch the DOM.
 
 import { arrow, iconAt, iconFor, panelClose, panelOpen } from './icons.js';
+import { introGraph } from './networking/match.js';
 
 export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 export const isConfirmed = (v) => v != null && !String(v).startsWith('[confirm');
@@ -387,3 +388,14 @@ export const rouletteTool = (s) => {
   <div id="roulette-out" aria-live="polite"></div>
   <p class="fine" id="roulette-status" role="status"></p>`;
 };
+/** Role network for "Show how we connect": nodes on a ring, a line for each typical introduction. */
+export const roleGraph = (s) => {
+  const n = s.network, g = n.graph, edges = introGraph(n);
+  const at = Object.fromEntries(n.backgrounds.map((b, i) => { const a = (i / n.backgrounds.length) * Math.PI * 2 - Math.PI / 2; return [b.id, { x: 50 + Math.cos(a) * 38, y: 50 + Math.sin(a) * 38 }]; }));
+  return `<div class="rolegraph" id="rolegraph" hidden><h3 class="label">${esc(g.title)}</h3><p class="fine">${esc(g.sub)}</p>
+  <div class="rolegraph__plot"><svg viewBox="0 0 100 100" aria-hidden="true">${list(edges, (e) => `<line data-a="${e.a}" data-b="${e.b}" x1="${at[e.a].x.toFixed(1)}" y1="${at[e.a].y.toFixed(1)}" x2="${at[e.b].x.toFixed(1)}" y2="${at[e.b].y.toFixed(1)}"/>`)}</svg>
+  ${list(n.backgrounds, (b) => `<button type="button" class="rolegraph__node" data-role="${b.id}" style="--x:${at[b.id].x.toFixed(1)}%;--y:${at[b.id].y.toFixed(1)}%">${esc(b.label)}</button>`)}</div>
+  <p class="rolegraph__say" id="rolegraph-say" aria-live="polite">${esc(g.hint)}</p></div>`;
+};
+export const graphToggle = (s) => `<button type="button" class="btn btn--ghost btn--small" id="graph-toggle" aria-pressed="false" aria-controls="rolegraph">${esc(s.network.graph.show)}</button>`;
+export const hubsButton = (s) => `<button type="button" class="city city--hubs" data-city="${s.network.hubs.id}" aria-pressed="false"><span class="city__dot" aria-hidden="true"></span><span class="city__name">${esc(s.network.hubs.name)}</span></button>`;

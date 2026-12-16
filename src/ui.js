@@ -165,10 +165,16 @@ export function initCities(site) {
   const detail = $('#city-detail');
   const lp = site.liveProjects;
   pressGroup($$('.city'), (b) => {
-    const c = site.cities.find((x) => x.id === b.dataset.city);
-    set('city', c.id);
+    const n = site.network, t = n.cityDetail;
+    const c = site.cities.find((x) => x.id === b.dataset.city) || n.hubs;
+    if (c !== n.hubs) set('city', c.id);
     const ask = waLink(site.links.teamNumber, `${lp.waMessage} (City: ${c.name})`);
-    detail.innerHTML = `<h3>${esc(c.name)}</h3><p>${esc(lp.cityNote)}</p><a class="textlink" href="${esc(ask)}" target="_blank" rel="noopener">Ask about a live project in ${esc(c.name)}</a>`;
+    const people = n.profiles.filter((p) => p.city === c.id);
+    // what runs there: the pan-India tracks, and the example profiles based in this city
+    detail.innerHTML = `<h3>${esc(c.name)}</h3><p>${esc(lp.cityNote)}</p>
+      <p class="label">${esc(t.tracks)}</p><p>${esc(lp.tracks.map((x) => x.name).join(' · '))}</p>
+      <p class="label">${esc(t.people)}</p>${people.length ? `<ul class="city-detail__people">${people.map((p) => `<li><span class="tag">${esc(n.exampleLabel)}</span> ${esc(p.role)}</li>`).join('')}</ul>` : `<p class="fine">${esc(t.none)}</p>`}
+      <a class="textlink" href="${esc(ask)}" target="_blank" rel="noopener">${esc(t.ask.replace('{city}', c.name))}</a>`;
   });
   pressGroup($$('[data-track]'), (b) => { $('#track-detail').innerHTML = trackDetail(lp.tracks.find((t) => t.id === b.dataset.track)); });
   pressGroup($$('[data-game]'), (b) => { $('#game-detail').innerHTML = gameDetail(site.immersion.games.items[+b.dataset.game]); });

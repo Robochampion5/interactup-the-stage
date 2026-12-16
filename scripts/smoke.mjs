@@ -36,6 +36,16 @@ const ok = (name) => console.log(`ok  ${name}`);
   assert.equal(await page.textContent('.people__cities .is-lit'), 'Bengaluru');
   ok('find your people: three example profiles with reasons, city lit');
 
+  await page.locator('#graph-toggle').dispatchEvent('click');
+  assert.ok(await page.locator('#rolegraph').isVisible());
+  await page.locator('[data-role=educator]').focus();
+  assert.match(await page.textContent('#rolegraph-say'), /^\d intros? to an educator/);
+  assert.ok(await page.locator('.rolegraph__plot line.is-on').count() >= 1);
+  await page.locator('#graph-toggle').dispatchEvent('click');
+  await page.locator('.city[data-city=hubs]').dispatchEvent('click');
+  assert.match(await page.textContent('#city-detail'), /Tier-2\/3 hubs/);
+  ok('map: how we connect graph, intro paths, tier-2/3 hubs');
+
   await page.goto(url + 'booth.html');
   await page.waitForSelector('#stage.is-ready', { timeout: 10000 });
   // booth, typed path

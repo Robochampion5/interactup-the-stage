@@ -49,3 +49,30 @@ export const fillTemplate = (text, v) => text.replace(/\{(\w+)\}/g, (m, k) => (v
 
 /** After a booth round: which circle to join and which kind of person to talk to next. */
 export const meetNext = (meet, score) => meet.rules.find((r) => r.when === 'always' || score[r.when] < r.below);
+
+/** Typical introductions between backgrounds: someone in a offers what someone in b is looking for. */
+export function introGraph(net) {
+  const edges = new Map(); // "a|b" sorted → goal ids
+  const add = (a, b, g) => { if (a === b) return; const k = [a, b].sort().join('|'); edges.set(k, [...new Set([...(edges.get(k) || []), g])]); };
+  for (const g of net.goals) for (const p of net.profiles) for (const q of net.profiles) {
+    if (p.offers.includes(g.id) && q.seeks.includes(g.id)) add(p.bg, q.bg, g.id);
+  }
+  return [...edges].map(([k, goals]) => ({ a: k.split('|')[0], b: k.split('|')[1], goals }));
+}
+
+/** Shortest chain of introductions from one background to another (breadth-first). */
+export function introPath(edges, from, to) {
+  const prev = new Map([[from, null]]), queue = [from];
+  while (queue.length) {
+    const x = queue.shift();
+    if (x === to) break;
+    for (const e of edges) {
+      const y = e.a === x ? e.b : e.b === x ? e.a : null;
+      if (y && !prev.has(y)) { prev.set(y, x); queue.push(y); }
+    }
+  }
+  if (!prev.has(to)) return null;
+  const path = [];
+  for (let x = to; x !== null; x = prev.get(x)) path.unshift(x);
+  return path;
+}

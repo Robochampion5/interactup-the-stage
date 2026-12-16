@@ -2644,6 +2644,27 @@
           "why": "Your answer held together. Test it on a founder, who will push back like an investor would."
         }
       ]
+    },
+    "graph": {
+      "show": "Show how we connect",
+      "hide": "Show the cities",
+      "title": "Who introduces whom",
+      "sub": "Each line is a typical introduction: someone in one role offers what someone in the other is looking for, taken from the example profiles. Hover or focus a role to see how many intros it takes to reach them.",
+      "you": "You",
+      "hint": "Pick a role to see the shortest chain of intros from you.",
+      "self": "This is you.",
+      "one": "1 intro to {who}: they can offer {offer}.",
+      "many": "{n} intros to {who}, via {via}."
+    },
+    "cityDetail": {
+      "tracks": "Live project tracks that run pan-India, including here",
+      "people": "Example profiles based here",
+      "none": "No example profiles here yet.",
+      "ask": "Ask about a live project in {city}"
+    },
+    "hubs": {
+      "id": "hubs",
+      "name": "Tier-2/3 hubs"
     }
   }
 }
