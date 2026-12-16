@@ -177,3 +177,4 @@ video:focus-within { outline: 2px solid var(--tungsten); outline-offset: 3px; }
 /* 44px targets */
 .bar .wordmark, a.wordmark { display: inline-flex; align-items: center; min-height: 44px; }
 button.textlink { min-width: 44px; }
+li { text-wrap: pretty; }

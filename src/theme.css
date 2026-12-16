@@ -55,7 +55,7 @@
 /* marquee bulbs round the scoreboard */
 .arena__board::before { content: ''; position: absolute; inset: 10px; border-radius: 20px; border: 5px dotted rgb(255 198 110 / 0.75); pointer-events: none; }
 .arena__level { font: 400 clamp(3rem, 9vw, 7rem)/1.05 var(--marquee); color: var(--tungsten); margin: 12px 0; }
-.arena__streak { font: 500 1rem var(--mono); color: var(--dust); }
+.arena__streak { font: 500 1rem var(--mono); color: var(--house); }
 .arena__streak .num { font: 400 2.5rem var(--marquee); color: var(--house); margin-right: 8px; }
 .arena__board .panel__actions { justify-content: center; }
 .arena__tiers { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; align-items: end; margin-top: 16px; }
@@ -63,8 +63,8 @@
 .arena__tiers li[data-metal="silver"] { --metal: #cfd6de; }
 .arena__tiers li[data-metal="gold"] { --metal: #ffc94d; }
 .arena__tiers strong { font: 800 1.375rem/1 var(--display); }
-.arena__tiers .mono { font-size: 0.6875rem; color: var(--dust); }
-.medal { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; border: 3px solid var(--metal); outline: 1px dashed var(--metal); outline-offset: 5px; margin: 6px 0 10px; font: 400 2rem var(--marquee); color: var(--metal); opacity: 0.55; transition: opacity 400ms var(--ease), background 400ms var(--ease); }
+.arena__tiers .mono { font-size: 0.75rem; color: var(--dust); }
+.medal { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; border: 3px solid var(--metal); outline: 1px dashed var(--metal); outline-offset: 5px; margin: 6px 0 10px; font: 400 2rem var(--marquee); color: var(--metal); opacity: 0.85; transition: opacity 400ms var(--ease), background 400ms var(--ease); }
 .arena__tiers li.is-lit { border-color: var(--metal); transform: translateY(-6px); }
 .arena__tiers li.is-lit .medal { background: var(--metal); color: var(--ink); opacity: 1; }
 .arena__tiers li.is-paused { border-style: dashed; border-color: var(--metal); }
