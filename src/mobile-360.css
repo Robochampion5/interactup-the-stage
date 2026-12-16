@@ -11,6 +11,8 @@
   .field input { padding-inline: 10px; }
   .field input::placeholder { font-size: 0.8125rem; }
   html.nav-open .aud select { padding-inline: 8px; }
+  /* tool selects: a little less padding and type so long profile labels show more of their text */
+  .field select { padding-inline: 10px 26px; font-size: 0.9375rem; }
 
   /* the left-hand label (Mumbai) stays inside the frame */
   .sec--map .city__name { padding-inline: 8px; }
