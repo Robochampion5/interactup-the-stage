@@ -20,3 +20,5 @@
 | 16 | Copy pass | DONE | Dense paragraphs shortened, hype words cut, buttons name what happens |
 | 17 | Performance | DONE | Lighthouse mobile 88, desktop 99; accessibility 100 both; 470 KiB first load; DPR capped, 30 fps and 3D on first touch on phones |
 | 18 | impeccable audit and unslop | DONE | Removed looping orbit and hub pulse; icons beside titles; detector's remaining flags: nested cards (tool previews), heading levels (set with aria-level), intentional stage glow |
+| 19 | SEO | DONE | scripts/seo.mjs: unique titles and descriptions, canonicals in sitemap, social cards, JSON-LD, robots |
+| 20 | Accessibility | DONE | scripts/stage4.mjs: axe 0 violations, keyboard walk, 44px targets, 360px, reduced motion, no WebGL, motion off |
