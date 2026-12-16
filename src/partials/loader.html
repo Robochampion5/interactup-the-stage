@@ -25,7 +25,7 @@
 <script>
   // Ready: DOM parsed and fonts settled, at most 1s. Never waits for the 3D scene.
   (function () {
-    var t = setTimeout(go, 1000), done = false;
+    var t = setTimeout(go, Math.max(0, 1000 - performance.now())), done = false; // the 1s cap counts from navigation start
     function go() { if (!done) { done = true; clearTimeout(t); document.body.classList.add('ready'); } }
     new Promise(function (r) { document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', r) : r(); })
       .then(function () { return document.fonts ? document.fonts.ready : 0; })
