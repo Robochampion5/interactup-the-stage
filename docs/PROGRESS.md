@@ -8,3 +8,9 @@
 | 4 | Nav labels | DONE | Home, Speaking booth, Find a circle, College immersion, Our committee |
 | 5 | Named person and edition | DONE | Name removed from all copy; New Delhi edition marked [confirm with InteractUp] on the immersion page |
 | 6 | Console warnings | DONE | PCFShadowMap; stage1.mjs: zero errors or warnings |
+| 7 | Networking card | DONE | Home #card; stage2.mjs: audience pre-fills role, PNG, copy, QR decodes to the site |
+| 8 | Warm intro composer | DONE | Home #intro; "Write an intro" on example profiles pre-fills; mailto and LinkedIn URLs checked |
+| 9 | Skill swap board | DONE | Home #swap; two-way matches with drawn lines; proposal shown and copied |
+| 10 | Coffee roulette | DONE | Home #roulette; two different backgrounds, agenda, copy |
+| 11 | Now meet someone | DONE | Booth result suggests a circle and partner and pre-fills the composer |
+| 12 | Pitch readiness | DONE | Home #pitch, after the pathways; score and pitch form link |

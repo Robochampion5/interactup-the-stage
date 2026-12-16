@@ -1,3 +1,4 @@
+import { scrollToTarget } from '../scroll.js';
 import { state, store } from '../state.js';
 import { fillTemplate } from './match.js';
 import { copyText, linkedin, mailto } from './share.js';
@@ -9,8 +10,6 @@ export function initIntro(site) {
   const form = document.getElementById('intro-form');
   if (!form) return;
   const n = site.network, t = n.intro, text = document.getElementById('intro-text'), status = document.getElementById('intro-status');
-  const to = new URLSearchParams(location.search).get('to'); // from Find your people's "Write them an intro"
-  if (to && n.profiles.some((p) => p.id === to)) form.to.value = to;
   const card = (() => { try { return JSON.parse(store.get('iu-card')) || {}; } catch { return {}; } })();
   if (card.name) form.name.value = card.name;
   const me = () => card.role || n.backgrounds.find((b) => b.id === n.audienceBackground[state.audience])?.label || '';
@@ -25,6 +24,17 @@ export function initIntro(site) {
   form.addEventListener('submit', (e) => e.preventDefault());
   text.addEventListener('input', () => { document.getElementById('intro-mail').href = mailto(t.subject, text.value); });
   write();
+
+  // "Write them an intro" on an example profile (Find your people, booth results) fills the composer here
+  document.addEventListener('click', (e) => {
+    const to = e.target.closest('[data-intro]')?.dataset.intro;
+    if (!to) return;
+    form.to.value = to;
+    write();
+    form.ask.focus({ preventScroll: true });
+    scrollToTarget('#intro');
+    status.textContent = t.filled;
+  });
 
   document.getElementById('intro-copy').addEventListener('click', () => copyText(text.value, status, t.copied, t.copyFail));
   document.getElementById('intro-li').addEventListener('click', async () => {

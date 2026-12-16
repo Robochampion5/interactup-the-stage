@@ -27,7 +27,7 @@ export function initPeople(site) {
       <h3 class="label">${esc(t.profiles)}</h3>
       <ul class="people__list">${people.map(({ profile: p, reason, city }) => `
         <li class="person"><p class="tag">${esc(net.exampleLabel)}</p><h4>${esc(p.role)}</h4><p class="fine">${esc(city)}</p>
-        <p class="person__why">${esc(reason)}</p><a class="textlink" href="/matchmaker?to=${p.id}#intro">${esc(t.intro)}</a></li>`).join('')}</ul>
+        <p class="person__why">${esc(reason)}</p><button type="button" class="textlink" data-intro="${p.id}">${esc(t.intro)}</button></li>`).join('')}</ul>
       <h3 class="label">${esc(t.cities)}</h3>
       <ul class="people__cities">${site.cities.map((c) => `<li${c.id === pick.city ? ' class="is-lit" aria-current="true"' : ''}>${esc(c.name)}</li>`).join('')}<li${pick.city === net.online.id ? ' class="is-lit" aria-current="true"' : ''}>${esc(net.online.name)}</li></ul>
       ${pick.city !== net.online.id ? `<p><a class="textlink" href="#map">${esc(t.map)}</a></p>` : ''}`;

@@ -23,12 +23,13 @@ export function initCard(site) {
   document.getElementById('ncard-qr').innerHTML = svg(qr);
 
   const saved = (() => { try { return JSON.parse(store.get('iu-card')) || {}; } catch { return {}; } })();
-  const bgLabel = () => site.network.backgrounds.find((b) => b.id === site.network.audienceBackground[state.audience])?.label;
+  const roles = Object.entries(site.audiences).filter(([k]) => k[0] !== '_').map(([, a]) => a.label);
+  // the audience switcher fills the role; anything the visitor typed themselves is left alone
+  const prefill = () => { if (!form.role.value || roles.includes(form.role.value)) form.role.value = site.audiences[state.audience].label; };
   KEYS.forEach((k) => { if (saved[k]) form[k].value = saved[k]; });
   const values = () => Object.fromEntries(KEYS.map((k) => [k, form[k].value.trim()]));
   const paint = () => {
     const v = values();
-    if (!v.role && !form.role.dataset.touched) form.role.placeholder = bgLabel() || c.placeholders.role;
     card.querySelectorAll('[data-f]').forEach((el) => {
       const k = el.dataset.f;
       el.textContent = v[k] || form[k].placeholder;
@@ -38,7 +39,8 @@ export function initCard(site) {
   };
   form.addEventListener('input', (e) => { e.target.dataset.touched = '1'; paint(); });
   form.addEventListener('submit', (e) => e.preventDefault());
-  bus.addEventListener('audience', paint);
+  bus.addEventListener('audience', () => { prefill(); paint(); });
+  prefill();
   paint();
 
   // tilt toward the pointer: shows the card is a physical thing you can hand over

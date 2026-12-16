@@ -221,6 +221,6 @@ function meetPanel(site, r) {
   const circle = site.programme.items.find((i) => i.id === next.circle), bg = n.backgrounds.find((b) => b.id === next.bg);
   const person = n.profiles.find((p) => p.bg === next.bg);
   return `<div class="meet"><h3 class="label">${esc(m.title)}</h3><p>${esc(next.why)}</p>
-    <ul class="meet__steps"><li><span class="label">${esc(m.circle)}</span><a class="textlink" href="/#init-${circle.id}">${esc(circle.name)}</a></li>
-    <li><span class="label">${esc(m.partner)}</span><span>${esc(bg.label)}</span> <a class="textlink" href="/matchmaker?to=${person.id}#intro">${esc(m.intro)}</a></li></ul></div>`;
+    <ul class="meet__steps"><li><span class="label">${esc(m.circle)}</span><a class="textlink" href="#init-${circle.id}">${esc(circle.name)}</a></li>
+    <li><span class="label">${esc(m.partner)}</span><span>${esc(bg.label)}</span> <button type="button" class="textlink" data-intro="${person.id}">${esc(m.intro)}</button></li></ul></div>`;
 }

@@ -33,6 +33,10 @@ export function initSwap(site) {
     const b = e.target.closest('[data-propose]');
     if (!b) return;
     const msg = fillTemplate(t.message, { gives: join(b.dataset.gives.split('|')), takes: join(b.dataset.takes.split('|')) });
+    const li = b.closest('li.swap__match');
+    let box = li.querySelector('textarea');
+    if (!box) { li.insertAdjacentHTML('beforeend', `<textarea class="swap__msg" rows="7" aria-label="${esc(t.messageLabel)}"></textarea>`); box = li.querySelector('textarea'); }
+    box.value = msg;
     copyText(msg, status, t.copied, t.copyFail);
   });
 }
