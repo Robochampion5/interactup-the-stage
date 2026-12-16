@@ -52,7 +52,9 @@ export function createRig(camera) {
   }
 
   return {
-    update({ a: i, b: j, t: x }, progress, pointer, dt, w, h, box) {
+    // w, h: the content area between the gutters; screen: the whole canvas (W) and its gutter offset (gx)
+    update({ a: i, b: j, t: x }, progress, pointer, dt, w, h, box, screen = {}) {
+      const W = screen.W ?? w, gx = screen.gx ?? 0;
       const aspect = w / h;
       const t = (x + smooth(x)) / 2; // half-eased: never stops while you scroll
       const ka = { ...key(i, progress, aspect, a, la, box, w, h) };
@@ -63,7 +65,7 @@ export function createRig(camera) {
       camera.lookAt(tmp.lerpVectors(la, lb, t));
       const sa = aspect < 1 ? ka.mshift : ka.shift, sb = aspect < 1 ? kb.mshift : kb.shift;
       const sx = sa[0] + (sb[0] - sa[0]) * t, sy = sa[1] + (sb[1] - sa[1]) * t;
-      camera.setViewOffset(w, h, sx * w, sy * h, w, h);
+      camera.setViewOffset(W, h, gx + sx * w, sy * h, W, h);
       camera.updateMatrixWorld();
       return back[i] + (back[j] - back[i]) * t;
     },

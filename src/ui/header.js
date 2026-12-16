@@ -23,13 +23,18 @@ export function initHeader() {
     toggle.setAttribute('aria-label', label);
     toggle.querySelector('.bar__text').textContent = open ? 'Collapse' : 'Expand';
   };
+  let moving = 0;
   toggle.addEventListener('click', () => {
     choice = root.classList.contains('nav-open') ? 'closed' : 'open';
     store.set('iu-nav', choice);
+    root.classList.add('nav-moving'); // will-change only while the pill moves
+    clearTimeout(moving); moving = setTimeout(() => root.classList.remove('nav-moving'), 460);
     paint();
     dispatchEvent(new Event('resize')); // the 3D canvas and scroll positions follow the new width
   });
-  addEventListener('scroll', paint, { passive: true });
+  // auto open and close follow the scroll only once it settles, so the pill never flickers while scrolling
+  let settle = 0;
+  addEventListener('scroll', () => { clearTimeout(settle); settle = setTimeout(paint, 180); }, { passive: true });
   roomy.addEventListener('change', paint);
   paint();
 

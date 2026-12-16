@@ -35,15 +35,26 @@ export function startScene({ site, scroll, state, onLost }) {
   const mic = document.querySelector('.home .hero__mic');
   const measure = () => {
     const r = mic?.getBoundingClientRect();
-    micBox = r?.height ? { x: r.left - canvas.offsetLeft, y: r.top + scrollY, width: r.width, height: r.height } : null;
+    micBox = r?.height ? { x: r.left - gutterL, y: r.top + scrollY, width: r.width, height: r.height } : null;
   };
   const watch = mic && new ResizeObserver(measure);
   watch?.observe(mic.closest('.hero'));
+  // the canvas spans the whole screen; the camera frames only the part between the gutters, so the scene
+  // runs on underneath the rail and the content keeps the same composition. Follows the gutter as it animates.
+  let gutterL = -1, gutterR = -1;
+  const frame = () => {
+    const cs = getComputedStyle(document.body), l = parseFloat(cs.paddingLeft) || 0, r = parseFloat(cs.paddingRight) || 0;
+    if (l === gutterL && r === gutterR) return;
+    gutterL = l; gutterR = r;
+    // the vertical field of view sets the scale, so the scene keeps its size; the rig sets the centre
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  };
   const resize = () => {
     w = canvas.clientWidth; h = canvas.clientHeight;
     renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
+    gutterL = -1;
+    frame();
     measure();
   };
   resize();
@@ -61,6 +72,7 @@ export function startScene({ site, scroll, state, onLost }) {
   let owed = 0;
   const tick = (_time, deltaMs) => {
     if (covering.size) return;
+    frame(); // cheap when the gutters have not moved
     owed += deltaMs;
     if (lowPower && owed < 30) return; // about 30 frames a second on phones and small machines
     const dt = Math.min(owed / 1000, 0.1);
@@ -70,7 +82,7 @@ export function startScene({ site, scroll, state, onLost }) {
     const overMap = smooth(range(f, 2.2, 2.8)) * (1 - smooth(range(f, 5.2, 5.7)));
     scene.fog.near = 16 + overMap * 6;
     scene.fog.far = 50 - overMap * 16;
-    const back = rig.update(scroll.seg, scroll.pinned, pointer, dt, w, h, micBox) * overMap;
+    const back = rig.update(scroll.seg, scroll.pinned, pointer, dt, w - gutterL - gutterR, h, micBox, { W: w, gx: (gutterR - gutterL) / 2 }) * overMap;
     scene.fog.near += back;
     scene.fog.far += back;
     for (const p of parts) p.update(dt, f, scroll.local, pointer, camera, scroll);
