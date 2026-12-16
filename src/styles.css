@@ -451,7 +451,6 @@ input[type='range'] { width: 100%; min-height: 44px; accent-color: var(--tungste
 
 /* ---------- phones ---------- */
 @media (max-width: 899px) {
-  .has-3d .hero { align-items: flex-end; padding-top: 44svh; }
   /* phones: title on top, the scene framed below it, so no section opens on a screen of empty ink */
   .sec__title { justify-content: flex-start; padding-bottom: 8svh; }
   .sec__pin { height: 150svh; }
@@ -468,12 +467,8 @@ input[type='range'] { width: 100%; min-height: 44px; accent-color: var(--tungste
     var(--ink);
 }
 .no-3d .sec__pin { height: auto; }
-/* a still render of the stage (scripts/stills.mjs) stands in for the live scene */
-.no-3d .sec--hero { background: linear-gradient(to bottom, transparent 75%, var(--ink)), url('/stills/hero-wide.jpg') left center / cover no-repeat; }
-@media (max-width: 899px) {
-  .no-3d .sec--hero { background: linear-gradient(to bottom, transparent 40%, var(--ink) 62%), url('/stills/hero-tall.jpg') center top / 100% auto no-repeat; }
-  .no-3d .hero { align-items: flex-end; padding-top: 44svh; }
-}
+/* a still render of the stage (scripts/stills.mjs) stands in for the live scene, sized to the first screen */
+.no-3d .hero { background: linear-gradient(to bottom, transparent 75%, var(--ink)), url('/stills/hero-wide.jpg') left center / cover no-repeat; }
 .no-3d .sec__title { position: static; min-height: 0; padding: 120px 0 40px; }
 .no-3d .sec__body { padding-bottom: 72px; }
 

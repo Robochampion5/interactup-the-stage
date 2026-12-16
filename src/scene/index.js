@@ -30,12 +30,21 @@ export function startScene({ site, scroll, state, onLost }) {
   const parts = [buildStage(ctx), buildDoors(ctx), buildLadder(ctx), buildMap(ctx)];
   const rig = createRig(camera);
 
-  let w = 0, h = 0;
+  let w = 0, h = 0, micBox = null;
+  // where the hero keeps room for the mic (narrow screens), as it sits at the top of the page
+  const mic = document.querySelector('.home .hero__mic');
+  const measure = () => {
+    const r = mic?.getBoundingClientRect();
+    micBox = r?.height ? { x: r.left - canvas.offsetLeft, y: r.top + scrollY, width: r.width, height: r.height } : null;
+  };
+  const watch = mic && new ResizeObserver(measure);
+  watch?.observe(mic.closest('.hero'));
   const resize = () => {
     w = canvas.clientWidth; h = canvas.clientHeight;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
+    measure();
   };
   resize();
   addEventListener('resize', resize);
@@ -55,7 +64,7 @@ export function startScene({ site, scroll, state, onLost }) {
     const overMap = smooth(range(f, 2.2, 2.8)) * (1 - smooth(range(f, 5.2, 5.7)));
     scene.fog.near = 16 + overMap * 6;
     scene.fog.far = 50 - overMap * 16;
-    const back = rig.update(scroll.seg, scroll.pinned, pointer, dt, w, h) * overMap;
+    const back = rig.update(scroll.seg, scroll.pinned, pointer, dt, w, h, micBox) * overMap;
     scene.fog.near += back;
     scene.fog.far += back;
     for (const p of parts) p.update(dt, f, scroll.local, pointer, camera, scroll);
@@ -68,6 +77,7 @@ export function startScene({ site, scroll, state, onLost }) {
 
   function dispose() {
     gsap.ticker.remove(tick);
+    watch?.disconnect();
     removeEventListener('resize', resize);
     removeEventListener('pointermove', onPointer);
     document.removeEventListener('visibilitychange', onVisibility);

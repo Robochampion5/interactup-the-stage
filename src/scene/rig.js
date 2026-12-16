@@ -23,8 +23,20 @@ export function createRig(camera) {
   const sm = { x: 0, y: 0 };
   const back = [];
 
-  function key(i, progress, aspect, pos, look) {
-    const k = K[i];
+  // the hero with a mic box (narrow screens): aim at the mic and slide the view so it lands in the box
+  const framed = { ...K[0], pos: new THREE.Vector3(), look: new THREE.Vector3() };
+  function frameMic({ x, y, width, height }, w, h) {
+    const tall = height > width * 1.3; // a column shows the whole stand, a band shows the head and rings
+    const at = tall ? 1.05 : 1.68, world = tall ? 2.5 : 1.15;
+    framed.look.set(0, at, 0);
+    framed.pos.set(0, at + 0.25, Math.max(3, (world * h) / height / (2 * TAN_HALF_FOV)));
+    framed.shift = framed.mshift = [0.5 - (x + width / 2) / w, 0.5 - (y + height / 2) / h];
+    framed.span = 0;
+    return framed;
+  }
+
+  function key(i, progress, aspect, pos, look, box, w, h) {
+    const k = i === 0 && box ? frameMic(box, w, h) : K[i];
     pos.copy(k.pos);
     look.copy(k.look);
     if (k.rise) {
@@ -34,17 +46,17 @@ export function createRig(camera) {
     }
     const need = k.span / (TAN_HALF_FOV * aspect);
     const dist = pos.distanceTo(look);
-    back[i] = Math.max(0, need - dist);
+    back[i] = Math.max(0, need - dist, k === framed ? dist - 4.4 : 0); // the fog backs off with the camera
     if (need > dist) pos.sub(look).multiplyScalar(need / dist).add(look);
     return k;
   }
 
   return {
-    update({ a: i, b: j, t: x }, progress, pointer, dt, w, h) {
+    update({ a: i, b: j, t: x }, progress, pointer, dt, w, h, box) {
       const aspect = w / h;
       const t = (x + smooth(x)) / 2; // half-eased: never stops while you scroll
-      const ka = key(i, progress, aspect, a, la);
-      const kb = key(j, progress, aspect, b, lb);
+      const ka = { ...key(i, progress, aspect, a, la, box, w, h) };
+      const kb = key(j, progress, aspect, b, lb, box, w, h);
       sm.x = damp(sm.x, pointer.x, 3, dt);
       sm.y = damp(sm.y, pointer.y, 3, dt);
       camera.position.lerpVectors(a, b, t).add(tmp.set(sm.x * 0.22, sm.y * 0.1, 0));

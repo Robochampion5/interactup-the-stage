@@ -235,10 +235,30 @@ html.still :is(.orbit ul, .orbit__node, .orbit__hub) { animation: none; }
 .home .hero h1 { font-size: clamp(2.25rem, 3.4vw, 3.25rem); }
 .home .booth .booth__topic { margin-top: 14px; }
 #booth-panel, .panel.tool { scroll-margin-top: calc(var(--bar-h) + 16px); }
-@media (max-width: 899px) { .home .booth { padding: 18px; } .has-3d.home .hero, .has-3d .home .hero { padding-top: calc(var(--bar-h) + 32px); align-items: flex-start; } }
+@media (max-width: 899px) { .home .booth { padding: 18px; } }
 
 /* phones: the still stands in until the 3D stage has drawn, then the stage fades in over it */
-@media (max-width: 768px) { .has-3d.home .sec--hero { background: linear-gradient(to bottom, transparent 40%, var(--ink) 62%), url('/stills/hero-tall.jpg') center top / 100% auto no-repeat; } .has-3d.home:has(#stage.is-ready) .sec--hero { background: none; } }
+
+/* below 900px the mic has its own box in the hero: a still at first paint, then the camera frames the live mic into it */
+.hero__mic { display: none; }
+@media (max-width: 899px) {
+  .home .hero { background:none; }
+  .home.home .sec--hero { background: radial-gradient(90% 60% at 50% 0%, rgb(255 178 63 / 0.14), transparent 70%); }
+  .home .hero { align-items: flex-start; padding: calc(var(--bar-h) + 16px) 0 32px; }
+  .hero__mic { display: block; height: clamp(170px, 25svh, 260px); margin: 8px 0 -8px;
+    background: url('/stills/hero-tall.jpg') center 16% / auto 420% no-repeat;
+    -webkit-mask-image: radial-gradient(closest-side, #000 60%, transparent); mask-image: radial-gradient(closest-side, #000 60%, transparent);
+    transition: opacity 600ms var(--ease); }
+  .home .booth { margin-top: 12px; }
+  body:has(#stage.is-ready) .hero__mic { opacity: 0; }
+}
+@media (min-width: 560px) and (max-width: 899px) {
+  .home .hero { align-items: center; }
+  .home .hero .col { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: 20px; }
+  .home .hero .col > * { grid-column: 2; }
+  .home .hero .col > h1 { grid-column: 1 / -1; margin-bottom: 8px; }
+  .home .hero .col > .hero__mic { grid-column: 1; grid-row: 2 / span 3; height: auto; margin: 0; background-size: auto 140%; background-position: center 18%; }
+}
 /* card icons sit in the corner, beside the title, not stacked on top of it */
 .deck :is(.rows > li, .programme__list li):has(> .ico) { position: relative; }
 .deck :is(.rows > li, .programme__list li) > .ico { position: absolute; top: 20px; right: 20px; margin: 0; }
