@@ -6,7 +6,7 @@
 }
 .wordmark, .wordmark--big { font-family: var(--marquee); font-weight: 400; letter-spacing: 0; }
 .h1__second, .h2__second { font-family: var(--serif); font-style: italic; font-weight: 380; font-size: 0.78em; line-height: 1.04; color: var(--tungsten-hi); margin-top: 0.12em; }
-.lede, .deck > .panel > .panel__sub, .deck .quotes blockquote, .panel__sub, .door__line { font-family: var(--serif); font-style: italic; font-weight: 340; }
+.lede, .deck > .panel > .panel__sub, .deck .quotes blockquote, .panel__sub { font-family: var(--serif); font-style: italic; font-weight: 340; }
 .lede { color: #cbbfb1; }
 .eyebrow, .tag, .label, .badge, .mono, .ticket__when, .figures dt, .footer h2 { font-family: var(--mono); letter-spacing: 0; }
 .eyebrow, .tag { font-weight: 500; }
@@ -21,8 +21,6 @@
 /* ---------- doors: title above, choices below, the 3D doors between ---------- */
 .sec--doors.sec .sec__title { justify-content: space-between; padding-bottom: 6svh; }
 .home .doors__head { text-align: center; }
-.home .sec--doors .doors { max-width: 900px; margin: 0; align-items: stretch; }
-.home .door { text-align: center; justify-items: center; align-content: start; }
 
 /* portal sits under every page, as on the live site */
 .portal { position: relative; z-index: 1; display: block; background: var(--ink); border-top: 1px solid var(--rigging); padding: 96px 0; }
@@ -91,19 +89,6 @@
 }
 .deck.portal#portal { display: block; }
 .deck .rows--two .ticks li { border: 0; padding: 0 0 0 20px; margin-top: 8px; }
-
-/* ---------- doors: each card is its doorway ---------- */
-.has-3d .home .doors.is-projected, .has-3d .doors.is-projected { position: absolute; inset: 0; max-width: none; margin: 0; display: block; pointer-events: none; }
-.has-3d .home .doors.is-projected .door, .has-3d .doors.is-projected .door {
-  position: absolute; left: 0; top: 0; width: var(--dw, 180px); height: var(--dh, 260px); padding: 10px 8px; pointer-events: auto;
-  display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; text-align: center; border-radius: 4px;
-  background: rgb(15 12 10 / 0.82); transform: translate3d(var(--dx, -999px), var(--dy, 0), 0);
-}
-.has-3d .doors.is-projected .door:hover { background: rgb(15 12 10 / 0.7); }
-.has-3d .doors.is-projected .door[aria-pressed='true'] { background: linear-gradient(rgb(58 34 8 / 0.9), rgb(30 18 6 / 0.9)); box-shadow: 0 0 0 2px var(--tungsten); }
-.has-3d .doors.is-projected .door__label { font-size: clamp(1.25rem, calc(var(--dw) / 6.6), 2.5rem); }
-/* upright and near-white: italic serif was hard to read over the lit doorway */
-.has-3d .doors.is-projected .door__line { display: block; color: #fff; font: 500 clamp(0.875rem, calc(var(--dw) / 13), 1.1875rem)/1.4 var(--text); }
 
 /* the initiatives title holds while you scroll, so the staircase has time to climb */
 html.has-3d #initiatives .sec__pin { height: 280svh; }
@@ -225,5 +210,3 @@ html.still :is(.orbit ul, .orbit__node, .orbit__hub) { animation: none; }
 .deck :is(.rows > li, .programme__list li):has(> .ico) :is(h4, h2, .tag) { padding-right: 60px; }
 /* Safari ignores min-height on a native menu list */
 select:not(#audience) { -webkit-appearance: menulist-button; height: 44px; }
-/* two doors across on a 360px phone: "Professionals" has to fit its half */
-@media (max-width: 420px) { .home .doors:not(.is-projected) .door { padding-inline: 8px; } .home .doors:not(.is-projected) .door__label { font-size: 1.25rem; } }

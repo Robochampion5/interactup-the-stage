@@ -34,12 +34,12 @@ export function buildDoors({ scene, site, state, canvas }) {
   const post = new THREE.BoxGeometry(0.16, 3.1, 0.32), lintel = new THREE.BoxGeometry(1.96, 0.2, 0.32);
 
   const container = document.querySelector('.doors');
-  const wide = matchMedia('(min-width: 900px)'); // narrower screens keep the cards in a row below
+  const wide = matchMedia('(min-width: 900px)'); // narrower screens keep the buttons in a snap row below
 
   const doors = [-4.8, -1.6, 1.6, 4.8].map((x, i) => {
     const g = new THREE.Group();
     g.position.set(x, 0, -6);
-    g.scale.setScalar(1.4); // big enough to carry a card
+    g.scale.setScalar(1.4); // big enough to read from the back of the stage
     [-0.9, 0.9].forEach((px) => { const m = new THREE.Mesh(post, frame); m.position.set(px, 1.55, 0); g.add(m); });
     const top = new THREE.Mesh(lintel, frame); top.position.y = 3.1; g.add(top);
     const glow = new THREE.Mesh(new THREE.PlaneGeometry(1.64, 3.0), lightMat()); glow.position.set(0, 1.5, -0.05); g.add(glow);
@@ -64,7 +64,8 @@ export function buildDoors({ scene, site, state, canvas }) {
     if (!weight) return;
     const [tl, , bl] = doors[0].corners;
     const height = toScreen(bl, camera, w, h).y - toScreen(tl, camera, w, h).y;
-    const room = h - (head.offsetTop + head.offsetHeight) - 40; // below the heading once it has settled at the top
+    const plate = Math.max(0, ...doors.map((d) => d.el?.firstElementChild.offsetHeight || 0));
+    const room = h - (head.offsetTop + head.offsetHeight) - plate - 40; // below the settled heading, above the name plates
     const fit = Math.min(1, room / (height * 1.1));
     camera.zoom = 1 + (fit - 1) * weight;
     camera.updateProjectionMatrix();
@@ -78,7 +79,8 @@ export function buildDoors({ scene, site, state, canvas }) {
       for (const d of doors) {
         d.g.visible = f < 2.3 || f > 4.9; // out of shot over the map; keeps its glow from bleeding through
         const reveal = 0.12 + 0.88 * range(f, 0.35, 0.85);
-        d.i = damp(d.i, (d.key === state.audience ? 1 : 0.22) * reveal, 5, dt);
+        const lit = d.key === state.audience ? 1 : d.el?.matches(':hover, :focus-visible') ? 0.7 : 0.18;
+        d.i = damp(d.i, lit * reveal, 8, dt);
         d.glow.material.uniforms.uI.value = d.i;
         d.spill.material.uniforms.uI.value = d.i;
       }

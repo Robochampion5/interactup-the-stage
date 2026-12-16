@@ -1,1 +1,35 @@
-/* doors section */
+/* doors section: one button per doorway. The plate is the visible control; on the 3D stage the button
+   also covers its doorway, so pointing at the door lights it. */
+.doors { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; width: 100%; max-width: 900px; margin: 32px 0 0; }
+.door { display: flex; flex-direction: column; padding: 0; border: 0; background: none; color: inherit; text-align: center; cursor: pointer; border-radius: 12px; }
+.door:focus-visible { outline: 2px solid var(--tungsten); outline-offset: 3px; }
+.door__plate { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 8px; border-radius: 12px;
+  border: 1px solid var(--rigging); background: rgb(28 23 20 / 0.94); transition: background-color 200ms var(--ease), border-color 200ms var(--ease), color 200ms var(--ease); }
+.door__label { font: 800 1.5rem/1 var(--display); }
+.door__line { color: var(--dust); font: 500 0.875rem/1.4 var(--text); }
+.door:is(:hover, :focus-visible) .door__plate { border-color: var(--tungsten); }
+.door[aria-pressed='true'] .door__plate { background: var(--tungsten); border-color: var(--tungsten); color: var(--ink); }
+.door[aria-pressed='true'] .door__line { color: var(--ink); }
+
+/* phones: a snap row with the next button peeking in */
+@media (max-width: 719px) {
+  .doors { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(68%, 230px); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 6px; }
+  .door { scroll-snap-align: center; }
+}
+
+/* no live stage: draw the doorways, lit the same way */
+.no-3d .door::before { content: ''; height: clamp(96px, 16vw, 210px); margin: 0 10% 8px; border: 8px solid #2c231c; border-bottom: 0;
+  background: linear-gradient(to top, #ffad42, #3a2408); filter: brightness(0.28); transition: filter 200ms var(--ease); }
+.no-3d .door:is(:hover, :focus-visible)::before { filter: brightness(0.65); }
+.no-3d .door[aria-pressed='true']::before { filter: none; }
+
+/* 3D: the scene places each button on its doorway */
+.has-3d .doors.is-projected { position: absolute; inset: 0; max-width: none; margin: 0; padding: 0; display: block; overflow: visible; pointer-events: none; }
+.has-3d .doors.is-projected .door { position: absolute; left: 0; top: 0; width: var(--dw, 180px); padding-top: var(--dh, 260px); border-radius: 4px; pointer-events: auto;
+  transform: translate3d(var(--dx, -999px), var(--dy, 0), 0); }
+.has-3d .doors.is-projected .door__plate { margin-top: 8px; padding: 12px 6px; }
+.has-3d .doors.is-projected .door__label { font-size: clamp(1.25rem, calc(var(--dw) / 7), 2rem); }
+
+/* the pathway panel fades its new content in when the audience changes */
+.has-3d #paths > * { animation: door-swap 320ms var(--ease); }
+@keyframes door-swap { from { opacity: 0; } }

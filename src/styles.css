@@ -222,24 +222,6 @@ textarea:hover, input:hover, .field select:hover { border-color: #5a4d43; }
 .sec--doors .sec__title, .sec--map .sec__title { overflow: clip; }
 .sec--doors .sec__title { justify-content: flex-start; align-items: center; text-align: center; }
 .sec--doors .lede { margin-inline: auto; }
-.doors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; max-width: 760px; margin-top: 32px; }
-@media (min-width: 720px) { .doors { grid-template-columns: repeat(4, 1fr); } }
-.door {
-  display: grid; gap: 4px; text-align: left; padding: 16px; border-radius: 12px; border: 1px solid var(--rigging);
-  background: rgb(28 23 20 / 0.9); cursor: pointer; transition: border-color 200ms var(--ease), background 200ms var(--ease);
-}
-.door:hover { border-color: var(--dust); }
-.door[aria-pressed='true'] { border-color: var(--tungsten); background: rgb(40 30 18 / 0.95); }
-.door__label { font: 800 1.75rem/1 var(--display); letter-spacing: 0; }
-.door[aria-pressed='true'] .door__label { color: var(--tungsten); }
-.door__line { font-size: 0.875rem; color: var(--dust); line-height: 1.4; }
-/* 3D: doors are projected onto the lit doorways by the scene */
-.has-3d .doors.is-projected { position: absolute; inset: 0; max-width: none; margin: 0; display: block; pointer-events: none; }
-.has-3d .doors.is-projected .door {
-  position: absolute; left: 0; top: 0; width: var(--dw, 180px); pointer-events: auto; text-align: center; justify-items: center;
-  transform: translate3d(var(--dx, -999px), var(--dy, 0), 0) translate(-50%, 0);
-}
-
 /* ---------- map ---------- */
 .city-detail { margin-top: 24px; min-height: 120px; }
 .city-detail h3 { font: 800 2rem/1 var(--display); letter-spacing: 0; }
@@ -439,12 +421,6 @@ input[type='range'] { width: 100%; min-height: 44px; accent-color: var(--tungste
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
 @media (hover: none) { .btn:hover { transform: none; } }
-
-@media (max-width: 719px) {
-  .has-3d .doors.is-projected .door { padding: 12px 8px; }
-  .has-3d .doors.is-projected .door__line { display: none; }
-  .has-3d .doors.is-projected .door__label { font-size: 1.0625rem; }
-}
 
 /* Home: one screen per section, so the camera is always travelling. Sub-pages: a short stage, then content. */
 .home .sec__pin, .page .sec__pin { height: auto; min-height: 100svh; }

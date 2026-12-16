@@ -48,7 +48,7 @@ export const firstTopic = (s) => esc(s.booth.topics[0].text);
 /* ---------- doors ---------- */
 const audiences = (s) => Object.entries(s.audiences).filter(([k]) => k[0] !== '_');
 export const doorButtons = (s) =>
-  list(audiences(s), ([k, a]) => `<button type="button" class="door" data-door="${k}" aria-pressed="false"><span class="door__label">${esc(a.short)}</span><span class="door__line">${esc(a.door)}</span></button>`);
+  list(audiences(s), ([k, a]) => `<button type="button" class="door" data-door="${k}" aria-pressed="${k === 'student'}"><span class="door__plate"><span class="door__label">${esc(a.short)}</span><span class="door__line">${esc(a.door)}</span></span></button>`);
 export const paths = (a) => `<h3 class="panel__title">${esc(a.title)}</h3><p class="panel__sub">${esc(a.door)}</p><p class="panel__body">${esc(a.body)}</p><ul class="ticks" id="aud-proof">${a.proof.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p class="panel__actions">${link(a.next)}</p>`;
 export const pathsDefault = (s) => paths(s.audiences.student);
 export const questions = (s) => list(s.hero.questions, (q) => `<li><a href="${q.href}"><strong>${esc(q.q)}</strong><span>${esc(q.sub)}</span></a></li>`);

@@ -1,5 +1,5 @@
 import { buildPost, estimate, inr, LADDER_START, ladderStep, proposalMessage, recommend, waLink } from './logic.js';
-import { circleCard, dayPanel, esc, gameDetail, headline, link, paths, trackDetail } from './render.js';
+import { circleCard, dayPanel, esc, gameDetail, headline, link, navButton, paths, trackDetail } from './render.js';
 import { set, store } from './state.js';
 
 const $ = (s, root = document) => root.querySelector(s);
@@ -27,6 +27,9 @@ export function initAudience(site) {
     if (save) store.set('iu-audience', key);
     select.value = key;
     $$('[data-door]').forEach((d) => d.setAttribute('aria-pressed', String(d.dataset.door === key)));
+    // the phone's snap row: keep the chosen door in view (no-op when the row does not scroll)
+    const door = $(`.door[data-door="${key}"]`);
+    if (door) door.parentElement.scrollLeft = door.offsetLeft - (door.parentElement.clientWidth - door.offsetWidth) / 2;
     $('[data-aud-cta]').innerHTML = navButton(a.navCta);
     if ($('#paths')) $('#paths').innerHTML = paths(a);
     if ($('#h-hero')) {
