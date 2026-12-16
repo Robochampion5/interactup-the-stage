@@ -1,3 +1,27 @@
 /* Phone rules owned by the subpages subagent. Everything stays inside this query. */
 @media (max-width: 760px) {
+  /* one rhythm: a title under the bar, then 32px above and below every section */
+  html body.page:not([data-page="404.html"]) .sec__title { padding-block: calc(var(--bar-h) + env(safe-area-inset-top) + var(--m-s5)) var(--m-s5); }
+  html body.page .sec__body { padding-block: 0; }
+  html body.page .sec__body .deck { gap: 0; }
+  html body.page .sec__body .deck > :is(.panel:not(#quiz), .arena) { padding-block: var(--m-s5); }
+  html body.page:not([data-page="committee.html"]) .sec__body .deck > :first-child:not(#quiz) { padding-top: var(--m-s2); }
+  html body.page #portal { padding-block: var(--m-s5); row-gap: 0; }
+  /* the lit closing band reaches the screen edge past the progress rail */
+  html body.page #portal { box-shadow: 0 0 0 100vmax var(--lit); clip-path: inset(0 -100vmax); }
+
+  /* type: one heading scale, running text at 16px or more */
+  html body.page :is(main h1, .sec__title h1) { font-size: clamp(2.25rem, 11vw, 2.75rem); }
+  html body.page :is(.deck > .panel > :is(.panel__title, h2, h3), .split__head .panel__title, #portal .panel__title, .deck .spot h3, .deck > :is(#posts, #estimator, #proposal) > .panel__title) { font-size: clamp(1.75rem, 8vw, 2.25rem); }
+  html body.page :is(main, #portal) :is(.fine, .tags li, .feed, .feed li, dt, dt small, figcaption p, .panel__body, .ticket__when) { font-size: 1rem; }
+
+  /* the big figures stay one per row, or the long words are cut at 430px */
+  html body.page .deck #impact .figures { grid-template-columns: minmax(0, 1fr); }
+
+  /* matchmaker: the title, its line, the quiz and the orbit sit 24px apart */
+  html body.page .match__grid { row-gap: var(--m-s4); }
+  html body.page .match__intro > p { margin-top: 0; }
+
+  /* one card padding */
+  html body.page .deck :is(.rows > li, .rows.rows--two > li, .programme__list li) { padding: var(--m-s4); }
 }
