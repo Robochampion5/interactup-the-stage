@@ -227,7 +227,7 @@ export function initChrome() {
   };
   $('.bar__hide').addEventListener('click', () => setSide(true));
   $('.side-open').addEventListener('click', () => setSide(false));
-  $(`#site-nav a[href="${document.body.dataset.page}"]`)?.setAttribute('aria-current', 'page');
+  $(`#site-nav a[href="/${document.body.dataset.page.replace(/(index)?\.html$/, '')}"]`)?.setAttribute('aria-current', 'page');
   const menu = $('.bar__menu'), nav = $('#site-nav');
   const close = () => { nav.classList.remove('is-open'); menu.setAttribute('aria-expanded', 'false'); };
   menu.addEventListener('click', () => {

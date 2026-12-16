@@ -14,6 +14,18 @@ function levelHeadings(html) {
   });
 }
 
+// The host serves /booth from booth.html, the same addresses the live site already has indexed.
+const cleanLinks = (html) => html.replace(/href="\/?([a-z]+)\.html(#[\w-]+)?"/g, (m, page, hash = '') => `href="/${page === 'index' ? '' : page}${hash}"`);
+
+function breadcrumbs(html) {
+  const url = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+  const name = html.match(/<title>([^<|]+?)\s*\|/)?.[1];
+  if (!url || !name) return html;
+  const crumbs = [['Home', `${new URL(url).origin}/`], [name, url]];
+  const data = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map(([n, item], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item })) };
+  return html.replace('</head>', `<script type="application/ld+json">${JSON.stringify(data)}</script>\n</head>`);
+}
+
 function siteContent() {
   return {
     name: 'site-content',
@@ -27,7 +39,7 @@ function siteContent() {
         if (!R[name]) throw new Error(`render.js has no export "${name}"`);
         return R[name](site);
       });
-      return levelHeadings(html);
+      return levelHeadings(breadcrumbs(cleanLinks(html)));
     },
     handleHotUpdate({ file, server }) {
       if (file.endsWith('site.json') || file.endsWith('render.js') || file.includes('/partials/')) server.ws.send({ type: 'full-reload' });
@@ -40,6 +52,6 @@ export default defineConfig({
   build: {
     target: 'es2022',
     chunkSizeWarningLimit: 700,
-    rollupOptions: { input: ['index', 'immersion', 'booth', 'gallery', 'streak', 'matchmaker', 'announcements', 'committee', 'startup', 'nutrients', 'impact'].map((p) => `${p}.html`) },
+    rollupOptions: { input: ['index', 'immersion', 'booth', 'gallery', 'streak', 'matchmaker', 'announcements', 'committee', 'startup', 'nutrients', 'impact', '404'].map((p) => `${p}.html`) },
   },
 });

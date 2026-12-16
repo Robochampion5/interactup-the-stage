@@ -62,6 +62,7 @@ Every page ends with the portal of all nine live application forms.
 ## Accessibility and performance
 
 - Everything works without the 3D layer: with reduced motion, no WebGL or the footer switch, pages show stills and an SVG map.
+- Launch-ready SEO: per-page titles and descriptions, structured data, sitemap, redirects from the current addresses and a 404 page.
 - Semantic landmarks, one h1 per page, a gap-free heading outline, visible focus, keyboard-operable controls and live regions for results.
 - Lighthouse 13.8 on the production build served locally, all eleven pages: desktop 100 in every category; mobile performance 99 to 100 and 100 in the other three. Simulated phone scores vary between runs.
 - Unit tests for the scoring, streak, quiz, estimator and proposal logic, plus a browser walkthrough that fails on any console error.

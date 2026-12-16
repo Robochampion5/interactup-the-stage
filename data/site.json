@@ -6,7 +6,7 @@
     "motto": "You don't have to be great to start, but you have to start to be great.",
     "description": "Free global public speaking & leadership community. Overcome stage fear, practice impromptu speaking and live debates online, and grow with 6,000+ speakers worldwide.",
     "about": "A global community of student builders and creative minds, upskilling, networking, and growing beyond limits.",
-    "url": "https://www.interactup.in",
+    "url": "https://interactup.in",
     "members": "6,000+",
     "campuses": "45+",
     "founded": "[confirm: founding year]",
@@ -25,7 +25,7 @@
     "pitchForm": "https://forms.gle/HYiU5XBBmQqhFTzx6",
     "mindNutrientsForm": "https://forms.gle/HPDf9FKAobU9k91t7",
     "connectCircleForm": "https://forms.gle/EJ5njy2RpcLyCZdo7",
-    "immersionPage": "https://interactup.in/immersion.html",
+    "immersionPage": "/immersion",
     "email": "[confirm: partnerships email]"
   },
   "acts": [
@@ -1559,7 +1559,7 @@
     ]
   },
   "gallery": {
-    "_from": "view-gallery + app.js galleryItems. Images self-hosted in /media/gallery; videos stream from interactup.in (3-40 MB each, loaded only on play).",
+    "_from": "view-gallery + app.js galleryItems. Images self-hosted in /media/gallery; videos self-hosted in /media/video (3-40 MB each, loaded only on play).",
     "eyebrow": "Community live archive",
     "title": "The live experience gallery",
     "sub": "Real-life glimpses of our masterclasses, mock presses, debate battles, and offline networking chapters.",
@@ -1585,7 +1585,8 @@
       {
         "id": "mock_press_samay",
         "type": "video",
-        "src": "https://interactup.in/assets/gallery/mock_press_samay.mp4",
+        "src": "media/video/mock_press_samay.mp4",
+        "poster": "media/video/mock_press_samay.jpg",
         "cat": "videos",
         "tag": "Reels & clips",
         "title": "Mock Press: Samay Raina Simulation",
@@ -1594,7 +1595,8 @@
       {
         "id": "mock_press_rahul",
         "type": "video",
-        "src": "https://interactup.in/assets/gallery/mock_press_rahul.mp4",
+        "src": "media/video/mock_press_rahul.mp4",
+        "poster": "media/video/mock_press_rahul.jpg",
         "cat": "videos",
         "tag": "Reels & clips",
         "title": "Mock Press: Rahul Gandhi Simulation",
@@ -1603,7 +1605,8 @@
       {
         "id": "jam_reel_1",
         "type": "video",
-        "src": "https://interactup.in/assets/gallery/jam_reel_1.mp4",
+        "src": "media/video/jam_reel_1.mp4",
+        "poster": "media/video/jam_reel_1.jpg",
         "cat": "videos",
         "tag": "Reels & clips",
         "title": "Reel: JAM 2.0 Speaking Clash",
@@ -1612,7 +1615,8 @@
       {
         "id": "jam_reel_2",
         "type": "video",
-        "src": "https://interactup.in/assets/gallery/jam_reel_2.mp4",
+        "src": "media/video/jam_reel_2.mp4",
+        "poster": "media/video/jam_reel_2.jpg",
         "cat": "videos",
         "tag": "Reels & clips",
         "title": "Reel 2: JAM 2.0 Speaking Clash",

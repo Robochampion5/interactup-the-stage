@@ -64,7 +64,7 @@ Renderers are in `src/render.js`; behaviour is in `src/ui.js` and `src/booth.js`
 | Connect Circle, Fluency, Mind Nutrients, Blueprint/pitch, Theatre, Professionals ×2 | the live Google Forms (in `circles`, `portal`) |
 | LinkedIn Personal Branding | `lnkd.in/dD9iUi76` |
 | Socials | LinkedIn and Instagram company pages |
-| Full immersion page | `interactup.in/immersion.html` |
+| Full immersion page | `/immersion` on this site |
 
 ## How the motion hangs on the content
 

@@ -67,15 +67,27 @@ Node 20 or later is required. `npx playwright install chromium` is needed once f
 1. Push this folder to a GitHub repository.
 2. On vercel.com, choose **Add New → Project** and import the repository. Vercel reads `vercel.json`: build `npm run build`, output `dist`. Keep the framework preset on Vite or Other.
 3. Click **Deploy**. Every later push redeploys, and every pull request gets a preview URL.
-4. To use the real domain, open **Settings → Domains** and add `www.interactup.in`, then follow the DNS records Vercel shows.
+4. To use the real domain, see "Launching on interactup.in" below.
 
 Or from the terminal: `npm i -g vercel && vercel --prod`.
 
-**GitHub Pages (alternative)**
-1. Set `base: '/<repo-name>/'` in `vite.config.js` (or `'/'` for a custom domain).
-2. Run `npm run build` and publish `dist/` with the official `actions/deploy-pages` workflow.
+## Launching on interactup.in
 
-The canonical URLs, share-image URL, sitemap and robots all point to `https://www.interactup.in/`, as they should if InteractUp adopts the site. On a demo address the link preview image will not load until you change `og:image` in `src/partials/head.html`; the canonical and `og:url` tags are in each page's HTML, and the sitemap in `public/`.
+The build is set up to replace the current site at `https://interactup.in` (the bare domain; `www` redirects to it today).
+
+Already handled:
+- The same clean addresses the live sitemap lists (`/booth`, `/immersion` …), with `/committee-benefits`, the old video paths and the old logo path redirected. This needs `vercel.json`, so host on Vercel or recreate those rules.
+- Canonical URLs, sitemap, robots, share tags, structured data (organisation, website, FAQ, breadcrumbs), a 404 page, app icons and manifest.
+- The Google Search Console verification file and tag from the live site.
+- Gallery videos are self-hosted in `public/media/video/`.
+
+Do before switching the domain:
+1. **Keep the team tools somewhere.** The live site's team login, member portal, admin console, demerit tools and leaderboard are not in this build. Replacing the site removes them, so move them behind real authentication first.
+2. Confirm the claims in the table below, especially the profit-endowment line, and which WhatsApp link is current.
+3. Deploy to Vercel, check the preview on a real phone (including the microphone), then add `interactup.in` and `www.interactup.in` under **Settings → Domains**, with `www` redirecting to the bare domain.
+4. In Google Search Console, resubmit `https://interactup.in/sitemap.xml`.
+
+On a demo address the link preview image will not load, because `og:image` points at interactup.in; change it in `src/partials/head.html` if you need it for the demo.
 
 ## Quality
 
@@ -86,7 +98,7 @@ Measured on the production build served locally (16 Dec 2026, Lighthouse 13.8, a
 | Desktop | 100 | 100 | 100 | 100 |
 | Mobile | 99–100 | 100 | 100 | 100 |
 
-Lighthouse's simulated phone is not a real one, and scores vary between runs: one earlier run put mobile Immersion at 77. Layout shift stayed at or under 0.051. `npm test` runs 6 unit tests and `npm run smoke` drives every tool in Chromium, in both the 3D and reduced-motion paths.
+Lighthouse's simulated phone is not a real one, and scores vary between runs. Layout shift stayed at or under 0.051. `npm test` runs 6 unit tests and `npm run smoke` drives every tool in Chromium, in both the 3D and reduced-motion paths.
 
 ## How it works
 
@@ -131,7 +143,7 @@ All copy, links, figures, people and media now come from the live www.interactup
 | Impact report figures and testimonials | 120+ showcases, 15,000+ connections, 98% confidence gain, the 1,200-delegate championship, McKinsey/BCG alumni, and three testimonials come from the live impact modal. Worth confirming before a public launch. |
 | Committee benefit "Board share & 20-year profit endowment" | Copied verbatim from the live site. For a registered NGO this financial promise needs legal review. |
 | Committee photos for Ankur, Tauheed, Dhruv | The live site shows the logo for them; we show an initial. |
-| Gallery videos | Stream from interactup.in (3 to 40 MB each, loaded only on play). Host them on a CDN or YouTube before launch. |
+| Gallery videos | Self-hosted (75 MB). The mock-press reels name public figures; confirm InteractUp wants them public on the new site. |
 | Founding year, NGO registration | Not published; kept out of the schema |
 | Logo | `public/media/logo.webp` copied from the live site; the header still sets the wordmark in type |
 

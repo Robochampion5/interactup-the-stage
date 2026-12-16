@@ -159,7 +159,7 @@ const ok = (name) => console.log(`ok  ${name}`);
     assert.equal(await page.locator('h1').count(), 1, `one h1 on /${p}`);
     for (const h of await page.$$eval('a[href]', (as) => as.map((a) => a.getAttribute('href')))) if (!/^(https?:|mailto:)/.test(h)) links.add(h.startsWith('#') ? p + h : h);
   }
-  const broken = [...links].filter((h) => { const [p, id] = h.replace(/^\//, '').split('#'); return !ids[p] || (id && !ids[p].includes(id)); });
+  const broken = [...links].filter((h) => { let [p, id] = h.replace(/^\//, '').split('#'); if (p && !p.includes('.')) p += '.html'; return !ids[p] || (id && !ids[p].includes(id)); });
   assert.deepEqual(broken, [], 'broken internal links');
   ok('internal links resolve');
   await page.close();

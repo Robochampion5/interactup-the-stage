@@ -208,7 +208,7 @@ export const galleryFilters = (s) =>
 export const gallery = (s) =>
   list(s.gallery.items, (g) => `<li data-gal="${g.cat}"><figure>${
     g.type === 'video'
-      ? `<video controls preload="none" playsinline src="${esc(g.src)}" aria-label="${esc(g.title)}"></video>`
+      ? `<video controls preload="none" playsinline src="${esc(g.src)}" poster="${esc(g.poster)}" aria-label="${esc(g.title)}"></video>`
       : `<button type="button" class="gallery__open"><img src="${esc(g.src)}" alt="${esc(g.title)}" width="${g.w}" height="${g.h}" loading="lazy" decoding="async"></button>`
   }<figcaption><p class="tag">${esc(g.tag)}</p><h4>${esc(g.title)}</h4><p>${esc(g.desc)}</p></figcaption></figure></li>`);
 export const committeeIntro = (s) => {
@@ -251,18 +251,26 @@ export const copyright = (s) => esc(s.org.copyright);
 export const year = () => String(new Date().getFullYear());
 
 export function jsonLd(s) {
+  const home = `${s.org.url}/`, org = `${home}#organization`;
   const data = {
     '@context': 'https://schema.org',
-    '@type': 'NGO',
-    name: s.org.name,
-    url: s.org.url,
-    slogan: s.org.tagline,
-    description: s.org.description,
-    areaServed: 'IN',
-    knowsAbout: ['Public speaking', 'Debate', 'Leadership', 'Career skills', 'Startups'],
-    logo: `${s.org.url}/media/logo.webp`,
-    sameAs: [s.links.instagram, s.links.linkedin],
-    ...(isConfirmed(s.links.email) ? { email: s.links.email } : {}),
+    '@graph': [
+      {
+        '@type': ['EducationalOrganization', 'NGO'],
+        '@id': org,
+        name: s.org.name,
+        alternateName: ['Interact Up', 'InteractUp Community', 'InteractUp International'],
+        url: home,
+        slogan: s.org.tagline,
+        description: s.org.description,
+        areaServed: ['Worldwide', 'India'],
+        knowsAbout: ['Public speaking', 'Debate', 'Leadership', 'Career skills', 'Startups'],
+        logo: { '@type': 'ImageObject', url: `${home}icon-512.png` },
+        sameAs: [s.links.instagram, s.links.linkedin],
+        ...(isConfirmed(s.links.email) ? { email: s.links.email } : {}),
+      },
+      { '@type': 'WebSite', '@id': `${home}#website`, url: home, name: s.org.name, inLanguage: 'en-IN', publisher: { '@id': org } },
+    ],
   };
   return `<script type="application/ld+json">${JSON.stringify(data)}</script>`;
 }
