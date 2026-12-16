@@ -1,3 +1,24 @@
 /* Phone rules owned by the doors subagent. Everything stays inside this query. */
 @media (max-width: 760px) {
+  /* the 3D doorways cannot fit this width: cover the stage here, the buttons are the doors */
+  .sec--doors { background: linear-gradient(transparent, var(--ink) 48px); margin-right: calc(-1 * var(--rail, 0px)); padding-right: var(--rail, 0px); }
+  .sec--doors.sec .sec__title { justify-content: flex-start; padding-block: var(--m-s4) var(--m-s3); }
+
+  .sec--doors .doors { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--m-s1); margin-top: var(--m-s3); padding: 0; overflow: visible; }
+  .sec--doors .door { min-height: 88px; }
+  .sec--doors .door::before { content: none; }
+  .sec--doors .door__plate { justify-content: flex-end; padding: var(--m-s2) 4px; border: 6px solid #2c231c; border-bottom-width: 2px; border-radius: 10px 10px 2px 2px;
+    background: linear-gradient(to top, #4a2f0c, var(--wing) 75%); }
+  .sec--doors .door__line { display: none; } /* the card below says it */
+  .sec--doors .door[aria-pressed='true'] .door__plate { border-color: var(--tungsten); background: var(--tungsten); }
+
+  /* audience cards: full-bleed snap carousel, chosen card centred, edges faded */
+  .sec--doors .sec__body .deck > #paths.is-cards { display: flex; gap: var(--m-s1); position: relative; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
+    margin: 0 calc(-1 * var(--pad) - var(--rail, 0px)) 0 calc(-1 * var(--pad)); padding: 0 calc(28px + var(--rail, 0px)) 0 28px;
+    border: 0; border-radius: 0; background: none; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad) calc(var(--pad) + var(--rail, 0px));
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 24px, #000 calc(100% - 24px - var(--rail, 0px)), transparent calc(100% - var(--rail, 0px)));
+    mask-image: linear-gradient(to right, transparent, #000 24px, #000 calc(100% - 24px - var(--rail, 0px)), transparent calc(100% - var(--rail, 0px))); }
+  .sec--doors .aud-card { flex: 0 0 100%; min-width: 0; box-sizing: border-box; scroll-snap-align: center; padding: var(--m-s4) var(--m-s3); border: 1px solid var(--rigging); border-radius: 20px; background: var(--wing); }
+  .sec--doors .aud-card .panel__title { font: 400 1.75rem/1.12 var(--marquee); }
+  .sec--doors .aud-card .panel__actions a { min-height: var(--tap); }
 }

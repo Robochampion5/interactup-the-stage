@@ -21,18 +21,35 @@ function filter(chips, items, key) {
 /** Audience doors: one choice rewires the pathway panel and the CTAs; persisted. */
 export function initAudience(site) {
   const select = $('#audience');
-  const apply = (key, save = true) => {
+  // phones: #paths holds one card per audience in a snap carousel; wider screens keep the single panel
+  const phone = matchMedia('(max-width: 760px)');
+  const box = $('#paths');
+  let current = 'student';
+  const centre = (behavior) => {
+    const card = phone.matches && box?.querySelector(`[data-card="${current}"]`);
+    if (card) box.scrollTo({ left: card.offsetLeft - parseFloat(getComputedStyle(box).paddingLeft), behavior });
+  };
+  const render = () => {
+    if (!box) return;
+    box.classList.toggle('is-cards', phone.matches);
+    box.innerHTML = phone.matches
+      ? Object.entries(site.audiences).filter(([k]) => k[0] !== '_').map(([k, a]) => `<article class="aud-card" data-card="${k}">${paths(a).replace(' id="aud-proof"', '')}</article>`).join('')
+      : paths(site.audiences[current]);
+  };
+  const apply = (key, save = true, swiped = false) => {
     const a = site.audiences[key];
     if (!a || key[0] === '_') return;
     set('audience', key);
     if (save) store.set('iu-audience', key);
     select.value = key;
     $$('[data-door]').forEach((d) => d.setAttribute('aria-pressed', String(d.dataset.door === key)));
-    // the phone's snap row: keep the chosen door in view (no-op when the row does not scroll)
+    // the narrow snap row (above phone size): keep the chosen door in view (no-op when the row does not scroll)
     const door = $(`.door[data-door="${key}"]`);
     if (door) door.parentElement.scrollLeft = door.offsetLeft - (door.parentElement.clientWidth - door.offsetWidth) / 2;
     $('[data-aud-cta]').innerHTML = navButton(a.navCta);
-    if ($('#paths')) $('#paths').innerHTML = paths(a);
+    current = key;
+    if (box && !phone.matches) box.innerHTML = paths(a);
+    else if (!swiped) centre(isStill() ? 'auto' : 'smooth');
     if ($('#h-hero')) {
       $('#h-hero').innerHTML = headline(a.headline);
       $('#hero-lead').textContent = a.lead;
@@ -46,8 +63,24 @@ export function initAudience(site) {
   };
   select.addEventListener('change', () => apply(select.value));
   $$('[data-door]').forEach((d) => d.addEventListener('click', () => apply(d.dataset.door)));
+  // swiping the carousel picks the door (debounced: Safari has no scrollend everywhere)
+  let settle;
+  box?.addEventListener('scroll', () => {
+    if (!phone.matches) return;
+    clearTimeout(settle);
+    settle = setTimeout(() => {
+      const mid = box.scrollLeft + box.clientWidth / 2;
+      const near = [...box.children].reduce((a, b) => (Math.abs(b.offsetLeft + b.offsetWidth / 2 - mid) < Math.abs(a.offsetLeft + a.offsetWidth / 2 - mid) ? b : a));
+      if (near.dataset.card !== current) apply(near.dataset.card, true, true);
+    }, 120);
+  }, { passive: true });
+  phone.addEventListener('change', () => { render(); centre('auto'); });
+
   const saved = store.get('iu-audience');
+  if (saved && site.audiences[saved]) current = saved;
+  if (phone.matches) render();
   if (saved && site.audiences[saved]) apply(saved, false);
+  centre('auto');
 }
 
 /** Streak simulator with the live site's rules and feed lines. */
