@@ -69,7 +69,7 @@ const ok = (name) => console.log(`ok  ${name}`);
 
   await page.fill('#chapter-form [name=org]', 'Test College');
   await page.locator('#chapter-form [name=benefits]').first().check();
-  assert.match(await page.textContent('#chapter-doc'), /Test College[\s\S]*Campus Competitions/);
+  assert.match(await page.textContent('#chapter-doc'), /Test College[\s\S]*Campus competitions/);
   assert.match(await page.getAttribute('#chapter [data-final]', 'href'), /^https:\/\/wa\.me\/\d+\?text=Chapter%20request/);
   await page.click('#tab-brief');
   await page.locator('#brief-form [value="Live project"]').check();
@@ -83,14 +83,14 @@ const ok = (name) => console.log(`ok  ${name}`);
   assert.equal(await page.textContent('#st-level'), 'Bronze 1');
   assert.equal(await page.textContent('#st-streak'), '0');
   await page.click('[data-sim="win"]');
-  assert.match(await page.textContent('#st-feed'), /Rank reclaimed! You have defended your level: Bronze 1/);
+  assert.match(await page.textContent('#st-feed'), /Rank reclaimed\. You defended your level: Bronze 1/);
   ok('streak arena reclaim');
 
   // LinkedIn post builder
   await page.selectOption('#post-milestone', 'streak');
   await page.fill('#post-win', 'Reached Silver 2');
   await page.click('#posts button[type="submit"]');
-  assert.match(await page.textContent('#post-text'), /SECURED[\s\S]*"Reached Silver 2"/);
+  assert.match(await page.textContent('#post-text'), /Certificate[\s\S]*"Reached Silver 2"/);
   ok('post builder');
 
   // quiz (live rule: priority decides)

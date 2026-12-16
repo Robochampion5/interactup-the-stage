@@ -56,11 +56,11 @@ export function initLadder(site) {
   const steps = $$('.arena__tiers li');
   const feed = $('#st-feed');
   const lines = {
-    promoted: (s) => `Win streak continues! Promoted to ${levels[s.level].name}. Streak: ${s.streak}`,
-    'held-max': (s) => `Excellent! Win streak continues at maximum level: ${levels[s.level].name}. Streak: ${s.streak}`,
-    reclaimed: (s) => `Rank reclaimed! You have defended your level: ${levels[s.level].name}. Streak: ${s.streak}`,
-    defended: (s) => `Defeat! Streak count reset. Win your next match to defend and reclaim your rank of ${levels[s.level].name}!`,
-    'lost-newcomer': () => `Challenge lost! Consistent preparation is key. Level remains at ${start}.`,
+    promoted: (s) => `Promoted to ${levels[s.level].name}. Streak: ${s.streak}`,
+    'held-max': (s) => `Win streak continues at the top level: ${levels[s.level].name}. Streak: ${s.streak}`,
+    reclaimed: (s) => `Rank reclaimed. You defended your level: ${levels[s.level].name}. Streak: ${s.streak}`,
+    defended: (s) => `Match lost, streak reset. Win the next one to reclaim ${levels[s.level].name}.`,
+    'lost-newcomer': () => `Match lost. Your level stays at ${start}.`,
   };
   let s = LADDER_START;
   $$('[data-sim]').forEach((b) => b.addEventListener('click', () => {

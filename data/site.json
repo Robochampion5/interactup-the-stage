@@ -4,8 +4,8 @@
     "name": "InteractUp",
     "tagline": "Accelerating Potential",
     "motto": "You don't have to be great to start, but you have to start to be great.",
-    "description": "A free public speaking, debate and leadership community. Practise in small groups, meet people from other fields and work on live projects.",
-    "about": "A global community of student builders and creative minds, upskilling, networking, and growing beyond limits.",
+    "description": "Free public speaking, debate and leadership community. Small-group practice and live projects.",
+    "about": "A global community of student builders and creative minds.",
     "url": "https://interactup.in",
     "members": "[confirm] 6,000+",
     "campuses": "[confirm] 45+",
@@ -57,8 +57,8 @@
       "You don't have to be great to start,",
       "but you have to start to be great."
     ],
-    "lead": "A free public speaking and leadership community for students, working professionals and founders.",
-    "sub": "Free for students of every discipline, working professionals and founders. Practise speaking and debate, work on live industry projects and meet people outside your circle.",
+    "lead": "Free public speaking and leadership for students, professionals and founders.",
+    "sub": "Practise speaking and debate, work on live projects and meet new people.",
     "ctas": [
       {
         "label": "Find your circle",
@@ -95,22 +95,22 @@
     "questions": [
       {
         "q": "Do you want to make friends?",
-        "sub": "Connect with genuine, supportive student builders in curated wellness circles.",
+        "sub": "Meet student builders in small wellness circles.",
         "href": "matchmaker.html"
       },
       {
         "q": "Want to improve public speaking?",
-        "sub": "Practise in small-group fluency sessions until speaking up feels normal.",
+        "sub": "Practise in small groups until it feels normal.",
         "href": "matchmaker.html"
       },
       {
-        "q": "Ready to eliminate stage fear?",
-        "sub": "Join our weekend active debates, impromptu games, and certified showcases.",
+        "q": "Ready to beat stage fear?",
+        "sub": "Weekend debates, impromptu games and showcases.",
         "href": "matchmaker.html"
       },
       {
-        "q": "Looking for organic networking?",
-        "sub": "Exchange referrals and operations skills with people from other fields.",
+        "q": "Looking to network?",
+        "sub": "Swap referrals and skills across fields.",
         "href": "index.html#meet"
       }
     ]
@@ -122,7 +122,7 @@
       "label": "Student",
       "door": "Leadership, careers & real execution",
       "title": "Students",
-      "body": "Leadership and career skills, CV and interview preparation, live projects, internships, freelancing, volunteering and study material on the latest AI tools.",
+      "body": "Career skills, CV and interview prep, internships, freelancing and volunteering.",
       "navCta": {
         "label": "Join free",
         "href": "https://chat.whatsapp.com/LVXuFXetdjK0S8jAUXOZgh"
@@ -135,7 +135,7 @@
         "You don't have to be great to start,",
         "but you have to start to be great."
       ],
-      "lead": "A free public speaking and leadership community for students, working professionals and founders.",
+      "lead": "Free public speaking and leadership for students, professionals and founders.",
       "ctas": [
         {
           "label": "Find your circle",
@@ -311,39 +311,39 @@
   "competitions": {
     "_from": "app.js DEFAULT_TEAM_DATA.competitions + impact slide ('Don't just watch. Jump in!')",
     "title": "Don't just watch. Jump in",
-    "sub": "Speaking showcases, debate tournaments and wellness socials you can register for.",
+    "sub": "Speaking showcases, debates and socials you can register for.",
     "items": [
       {
-        "title": "Impromptu debates & Stage Presence",
-        "badge": "Active Competition",
-        "desc": "A friendly impromptu challenge: get a surprise topic, share your ideas in two minutes and receive a winner badge.",
+        "title": "Impromptu debates",
+        "badge": "Active competition",
+        "desc": "Surprise topic, two minutes, a winner badge.",
         "cta": {
           "label": "Open the registration form",
           "href": "https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0"
         }
       },
       {
-        "title": "Connect Circle Wellness Mixer",
-        "badge": "Live Workshop",
-        "desc": "A curated wellness session: share stories, play bonding games and meet people who support your goals.",
+        "title": "Connect Circle wellness mixer",
+        "badge": "Live workshop",
+        "desc": "Stories, games and supportive people.",
         "cta": {
           "label": "Open the registration form",
           "href": "https://forms.gle/EJ5njy2RpcLyCZdo7"
         }
       },
       {
-        "title": "Collaborative Soft Skills Casing Challenge",
-        "badge": "Ongoing Challenge",
-        "desc": "Solve business and social problems in teams of three and practise leading and explaining.",
+        "title": "Soft skills case challenge",
+        "badge": "Ongoing challenge",
+        "desc": "Teams of three solve real problems.",
         "cta": {
           "label": "Open the registration form",
           "href": "https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0"
         }
       },
       {
-        "title": "National Impact & Achievements Showcase",
-        "badge": "Brand Impact & Footprint",
-        "desc": "See how InteractUp runs showcases, live projects and leadership work across India.",
+        "title": "National impact showcase",
+        "badge": "Impact",
+        "desc": "Showcases, live projects and leadership work.",
         "cta": {
           "label": "See the impact page",
           "href": "impact.html"
@@ -385,7 +385,7 @@
         ]
       },
       {
-        "text": "How to explain LinkedIn personal branding to your traditional grandmother",
+        "text": "How to explain LinkedIn branding to your grandmother",
         "keywords": [
           "linkedin",
           "brand",
@@ -398,7 +398,7 @@
         ]
       },
       {
-        "text": "Should standard university degrees be replaced by startup casing chapter matches?",
+        "text": "Should startup case chapters replace degrees?",
         "keywords": [
           "degree",
           "university",
@@ -424,7 +424,7 @@
         ]
       },
       {
-        "text": "How impromptu public speaking conquered my stage fear in less than 3 days",
+        "text": "How impromptu speaking beat my stage fear in 3 days",
         "keywords": [
           "impromptu",
           "speaking",
@@ -437,7 +437,7 @@
         ]
       },
       {
-        "text": "The operations strategy behind running a viral virtual Gen-Z community hub",
+        "text": "The strategy behind a viral Gen-Z community hub",
         "keywords": [
           "operations",
           "community",
@@ -450,7 +450,7 @@
         ]
       },
       {
-        "text": "Why soft skills and emotional wellness are the ultimate modern hard skills",
+        "text": "Why soft skills and wellness are the new hard skills",
         "keywords": [
           "soft",
           "skills",
@@ -476,7 +476,7 @@
         ]
       },
       {
-        "text": "Why students across every branch should dump transactional card-swapping for authentic wellness chapter circles",
+        "text": "Why students should swap card exchanges for wellness circles",
         "keywords": [
           "students",
           "branch",
@@ -519,7 +519,7 @@
       },
       {
         "k": "LinkedIn verification",
-        "v": "Every certificate includes a secure database verification ID for resumes and job applications."
+        "v": "Each certificate has a verification ID for resumes."
       }
     ],
     "start": "Newcomer",
@@ -549,45 +549,45 @@
         "badge": "Gold Medal Level 1 (Max)"
       }
     ],
-    "welcome": "This is the InteractUp streak simulator. Win or lose matches to view our locked progress system in action."
+    "welcome": "Streak simulator: win or lose matches to see how it works."
   },
   "posts": {
     "_from": "view-streak 'Viral LinkedIn portfolio builder' + app.js postsTemplates",
     "title": "LinkedIn portfolio builder",
-    "sub": "Convert your upskilling streaks and weekly casing wins into highly engaging personal branding content instantly.",
-    "fallbackWin": "I unlocked a critical soft-skill upskilling milestone!",
+    "sub": "Turn your streaks and wins into LinkedIn posts.",
+    "fallbackWin": "I reached a new soft-skill milestone.",
     "milestones": [
       {
         "id": "fluency",
         "label": "Completed weekly Fluency Debate Session",
-        "template": "🚀 UNLOCKED: Impromptu Speaking Milestone at InteractUp!\n\nI used to feel absolute stage anxiety when handed a microphone. Today, I made a breakthrough:\n\n👉 \"{win}\"\n\nWeekly small-group fluency coaching batches are completely transforming my speaking confidence. There are only 4 peers in a batch, allowing personal attention. \n\nBest of all? The community is 100% free and supportive for students, professionals, and creatives across every academic stream.\n\nConsistent upskilling starts here. Upwards! 📈\n\n#InteractUp #PublicSpeaking #StageFear #Confidence #GenZBuilders"
+        "template": "Impromptu speaking milestone at InteractUp\n\nI used to feel absolute stage anxiety when handed a microphone. Today, I made a breakthrough:\n\n\"{win}\"\n\nWeekly small-group fluency coaching batches are building my speaking confidence. There are 4 peers in a batch, allowing personal attention. \n\nBest of all? The community is 100% free and supportive for students, professionals, and creatives across every academic stream.\n\nConsistent upskilling starts here.\n\n#InteractUp #PublicSpeaking #StageFear #Confidence #GenZBuilders"
       },
       {
         "id": "streak",
         "label": "Unlocked verified Streak Rewards Certificate",
-        "template": "🎖️ SECURED: Streak Rewards Ladder Milestone verified!\n\nConsistency beats talent. I just locked in a verified certificate rank on the InteractUp Streak Rewards ladder:\n\n👉 \"{win}\"\n\nThe most unique part? Progress saves on match losses, taking away the fear of reset and encouraging constant practice. \n\nIf you want to join an ego-free, supportive circle to practice soft skills and problem-solving, let's connect! 🤝\n\n#SoftSkills #CareerGrowth #Discipline #Networking #InteractUp"
+        "template": "Certificate: streak rewards milestone verified\n\nI just locked in a verified certificate rank on the InteractUp Streak Rewards ladder:\n\n\"{win}\"\n\nProgress saves on match losses, taking away the fear of reset and encouraging constant practice. \n\nIf you want to join an ego-free, supportive circle to practice soft skills and problem-solving, let's connect!\n\n#SoftSkills #CareerGrowth #Discipline #Networking #InteractUp"
       },
       {
         "id": "casing",
         "label": "Solved a corporate case study casing challenge",
-        "template": "📊 CASE STUDY CHALLENGE: Solved!\n\nToday, I collaborated in an inclusive team of student builders to solve a complex casing challenge inside the InteractUp chapter:\n\n👉 \"{win}\"\n\nNo transactional networking here—just mutual upskilling, operations casework, and friendly interdisciplinary problem-solving. \n\nExchange career plans, CV directories, and raise startup ideation checks with peers across engineering, medical, law, management, and creative streams. 💡\n\n#Casing #Leadership #Collaboration #GenZ #InteractUp"
+        "template": "Case study challenge solved\n\nToday, I collaborated in an inclusive team of student builders to solve a case challenge inside the InteractUp chapter:\n\n\"{win}\"\n\nNo card-swapping, just mutual upskilling, operations casework, and problem-solving across fields. \n\nExchange career plans, CV directories, and raise startup ideation checks with peers across engineering, medical, law, management, and creative streams.\n\n#Casing #Leadership #Collaboration #GenZ #InteractUp"
       },
       {
         "id": "wellness",
         "label": "Shared a wellness milestone in Connect Circle",
-        "template": "🤍 STRANGERS BECOME FAMILY: Unlocking Mental Wellness Circles\n\nWe talk constantly about CVs and career growth, but emotional support is the ultimate soft skill. Today inside Connect Circle:\n\n👉 \"{win}\"\n\nCurated virtual groups of 10-12 peers sharing university bottlenecks, career anxieties, and milestones in a safe, judgment-free wellness circle. \n\nNo masks. Just real human support. 🤍\n\n#MentalHealth #SupportCircles #Wellness #StudentLife #InteractUp"
+        "template": "Mental wellness circles\n\nWe talk a lot about CVs and career growth, but emotional support is a soft skill. Today inside Connect Circle:\n\n\"{win}\"\n\nCurated virtual groups of 10-12 peers sharing university bottlenecks, career anxieties, and milestones in a safe, judgment-free wellness circle. \n\nNo masks. Just real human support.\n\n#MentalHealth #SupportCircles #Wellness #StudentLife #InteractUp"
       },
       {
         "id": "startup",
         "label": "Pitched a co-created startup idea at Hub",
-        "template": "💡 PITCH INITIATED: Startup chapter check-ins\n\nWe tested, iterated, and pitched our early-stage startup framework to fellow builders inside the InteractUp Startup Check-ins:\n\n👉 \"{win}\"\n\nFrom marketing strategy check sheets to operational co-founder matchmaker circles, we are turning theories into execution. \n\n100% free and supportive launchpad for Gen-Z builders! 💡\n\n#Startup #Entrepreneurship #Builders #Launchpad #InteractUp"
+        "template": "Startup chapter check-in: first pitch\n\nWe tested, iterated, and pitched our early-stage startup framework to fellow builders inside the InteractUp Startup Check-ins:\n\n\"{win}\"\n\nFrom marketing check sheets to co-founder matching, we are turning theory into practice. \n\n100% free and supportive launchpad for Gen-Z builders!\n\n#Startup #Entrepreneurship #Builders #Launchpad #InteractUp"
       }
     ]
   },
   "quiz": {
     "_from": "view-matchmaker + app.js renderQuizResults",
     "title": "Find your perfect circle",
-    "sub": "Answer 3 brief questions to determine which InteractUp initiatives suit your immediate goals.",
+    "sub": "Three questions to find the initiatives that suit you.",
     "questions": [
       {
         "id": "profile",
@@ -595,67 +595,67 @@
         "options": [
           {
             "value": "student",
-            "label": "Undergraduate Student (All Streams & Disciplines)"
+            "label": "Undergraduate student (any stream)"
           },
           {
             "value": "mba-ca",
-            "label": "Postgraduate or Specialized Degree (Any Field)"
+            "label": "Postgraduate or specialised degree"
           },
           {
             "value": "founder",
-            "label": "Early Stage Founder or Entrepreneur"
+            "label": "Early-stage founder"
           },
           {
             "value": "professional",
-            "label": "General Corporate Working Professional"
+            "label": "Working professional"
           },
           {
             "value": "creative",
-            "label": "Creative Writer, Actor, or Artist"
+            "label": "Creative writer, actor or artist"
           }
         ]
       },
       {
         "id": "priority",
-        "q": "What is your highest upskilling priority?",
+        "q": "What do you most want to build?",
         "options": [
           {
             "value": "speaking",
-            "label": "Impromptu Speaking, Stage Fear & Fluency"
+            "label": "Impromptu speaking and stage fear"
           },
           {
             "value": "branding",
-            "label": "Personal Branding & LinkedIn Networks"
+            "label": "Personal branding and LinkedIn"
           },
           {
             "value": "friendship",
-            "label": "Mental Wellness, Support & True Friends"
+            "label": "Mental wellness and friends"
           },
           {
             "value": "valuation",
-            "label": "Structured Problem-Solving, Casework & Analytical Skills"
+            "label": "Problem-solving and casework"
           },
           {
             "value": "business",
-            "label": "Pitching Startups & Raising Venture Funding"
+            "label": "Pitching and venture funding"
           }
         ]
       },
       {
         "id": "commitment",
-        "q": "What is your weekly commitment capability?",
+        "q": "How much time can you give each week?",
         "options": [
           {
             "value": "high",
-            "label": "Highly consistent: Active weekly meetings"
+            "label": "Active weekly meetings"
           },
           {
             "value": "medium",
-            "label": "Flexible: Bi-weekly workshops & panels"
+            "label": "Workshops and panels every two weeks"
           },
           {
             "value": "low",
-            "label": "Casual: Weekend debates & open DMs"
+            "label": "Weekend debates and open messages"
           }
         ]
       }
@@ -704,9 +704,9 @@
       "cost": "Free",
       "paid": false,
       "duration": "Bi-weekly",
-      "desc": "A heartfelt peer-to-peer circle focused on emotional support, social wellness, and deep human bonds. Turning strangers into a supportive family.",
-      "details": "Curated batches of 10-12 peers sharing university experiences, life bottlenecks, and weekly wins in a safe, judgment-free virtual circle. Designed for mental wellness.",
-      "benefits": "Curated peer connects, bi-weekly online wellness catch-ups, offline social meetups, lifetime supportive friendships, 100% free.",
+      "desc": "Peer circle for emotional support and friendship.",
+      "details": "Batches of 10-12 share university life and weekly wins in a safe virtual circle.",
+      "benefits": "Peer connects, bi-weekly wellness catch-ups, offline meetups, 100% free.",
       "applyUrl": "https://forms.gle/EJ5njy2RpcLyCZdo7"
     },
     {
@@ -715,7 +715,7 @@
       "cost": "Free Coaching",
       "paid": false,
       "duration": "Weekly batches",
-      "desc": "Interactive, small-group sessions led by a certified trainer to eliminate public speaking anxiety and stage fear.",
+      "desc": "Small-group sessions with a certified trainer for stage fear.",
       "details": "Structured impromptu debates to work on speaking anxiety. Four people to a batch, so everyone gets feedback.",
       "benefits": "3 intensive training slots (Mon, Wed, Fri), impromptu speaking games, active body language tutoring, verified winner badges.",
       "applyUrl": "https://forms.gle/SZy3e6jAoV2F4b1NA"
@@ -737,9 +737,9 @@
       "cost": "Invite Only",
       "paid": false,
       "duration": "Weekly Sessions",
-      "desc": "An invite-only peer-learning network where student builders take turns teaching complex modern topics (AI, personal growth) to the group.",
-      "details": "Close-knit learning circles of 6-7 members. Every week, each member studies a new concept and teaches it in 10 minutes, forcing rapid upskilling.",
-      "benefits": "Fast-track 6 complex topics in 1 hour weekly, refine presentation skills, practice structuring thoughts, build lifelong intellectual bonds.",
+      "desc": "Invite-only: members take turns teaching new topics.",
+      "details": "Circles of 6-7. Each member studies a concept and teaches it in 10 minutes.",
+      "benefits": "6 topics in 1 hour a week, presentation practice, lasting bonds.",
       "applyUrl": "https://forms.gle/HPDf9FKAobU9k91t7"
     },
     {
@@ -748,9 +748,9 @@
       "cost": "Free",
       "paid": false,
       "duration": "Weekly check-ins",
-      "desc": "A collaborative launchpad for early-stage student founders to tackle operational blocks, brainstorm ideas, and co-build.",
-      "details": "Commit to testing your ideas in real time. Brainstorm marketing strategies, build minimum viable products, and get support from fellow builders.",
-      "benefits": "Mentorship directories, fundraising strategy worksheets, co-founder matchmaker, active operational accountability partners.",
+      "desc": "Weekly check-ins for early-stage student founders.",
+      "details": "Test ideas, plan marketing, build MVPs and get support from other builders.",
+      "benefits": "Mentor directory, fundraising worksheets, co-founder matching, accountability partners.",
       "applyUrl": "https://wa.me/918383848516?text=Hi!%20I'm%20interested%20in%20joining%20the%20InteractUp%20Start-Up%20Group."
     },
     {
@@ -759,9 +759,9 @@
       "cost": "Free Partner Program",
       "paid": false,
       "duration": "Execution-based",
-      "desc": "Join our core team as partners to collaboratively co-create, structure, and launch new community projects and initiatives.",
-      "details": "Hands-on team ownership. Dive deep into project management, team leading, visual marketing, and operations design.",
-      "benefits": "Direct core-team operations experience, premium portfolio-building projects, leadership mentorship, shaping grassroots community growth.",
+      "desc": "Join the core team to launch community projects.",
+      "details": "Project management, team leading, visual marketing and operations design.",
+      "benefits": "Core-team experience, portfolio projects, leadership mentorship.",
       "applyUrl": "https://forms.gle/HYiU5XBBmQqhFTzx6"
     },
     {
@@ -770,9 +770,9 @@
       "cost": "Free",
       "paid": false,
       "duration": "Weekend practice",
-      "desc": "A theatre collective for writers, actors and artists who want a stage for their voice.",
-      "details": "Open for absolute beginners. Practice creative expression, verbal projection, and interactive storytelling through virtual script-reading rounds.",
-      "benefits": "Virtual script workshops, creative performance rounds, body language exercises, a fun and welcoming community of creatives.",
+      "desc": "For writers, actors and artists who want a stage.",
+      "details": "Beginners welcome. Expression, voice and storytelling through virtual script reading.",
+      "benefits": "Script workshops, performance rounds, body language exercises.",
       "applyUrl": "https://forms.gle/PW6s6u4vn4RMKpxs8"
     },
     {
@@ -781,9 +781,9 @@
       "cost": "Free Impact Group",
       "paid": false,
       "duration": "Monthly projects",
-      "desc": "Our grassroots social welfare arm dedicated to organizing donation drives, youth mental health support, and community service.",
-      "details": "Join young changemakers to drive tangible positive impacts. Address local challenges while building deep empathy and leadership values.",
-      "benefits": "Local volunteer chapters, leadership roles, organic networking, certified community welfare badges.",
+      "desc": "Donation drives, mental health support and community service.",
+      "details": "Work on local problems and build empathy and leadership.",
+      "benefits": "Local volunteer chapters, leadership roles, networking, welfare badges.",
       "applyUrl": "https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0"
     },
     {
@@ -792,17 +792,17 @@
       "cost": "Free Community",
       "paid": false,
       "duration": "Every Weekend",
-      "desc": "Interactive weekend debates, speech contests, and open fluency rounds. Your direct gateway to the exclusive community Inner Circle.",
-      "details": "Participate in fun speaking games on Saturday & Sunday. Consistent attendance secures CV review credits, senior mentorship circles, and offline local meetups.",
-      "benefits": "Weekly speech and debate challenges, guest speaker workshops, verified winner certificates, unlock exclusive Inner Circle status.",
+      "desc": "Weekend debates, speech contests and fluency rounds.",
+      "details": "Speaking games on Saturday and Sunday. Attendance earns CV review credits and mentorship.",
+      "benefits": "Weekly debates, guest workshops, winner certificates, Inner Circle status.",
       "applyUrl": "https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0"
     }
   ],
   "programme": {
     "_from": "view-home 'Everything under one roof' (13 initiative cards)",
-    "eyebrow": "Specialized ecosystems",
+    "eyebrow": "Initiatives",
     "title": "Everything under one roof",
-    "sub": "From speaking practice and financial valuation to live industry projects and global exchanges.",
+    "sub": "From speaking practice to live projects and global exchanges.",
     "categories": [
       {
         "id": "soft",
@@ -827,7 +827,7 @@
         "cat": "soft",
         "tag": "Mock interviews & contests",
         "name": "Core Student Community",
-        "line": "Mock interviews, national speaking competitions, and peer learning across every academic stream to build real-world confidence.",
+        "line": "Mock interviews, speaking competitions and peer learning across streams.",
         "short": "Mock interviews, speaking contests and peer learning"
       },
       {
@@ -835,7 +835,7 @@
         "cat": "hard",
         "tag": "Networking & career moves",
         "name": "InteractUp Professionals",
-        "line": "Cross-industry networking meetups where working professionals and leaders share job opportunities, referrals, transitions, and insights.",
+        "line": "Meetups where professionals share jobs, referrals and career moves.",
         "short": "Networking meetups for jobs, referrals and career moves"
       },
       {
@@ -851,7 +851,7 @@
         "cat": "hard",
         "tag": "Valuations, AI & strategy",
         "name": "Mind Nutrients",
-        "line": "Invite-only peer sessions teaching hard skills including financial valuations, latest AI updates, AI tools, and practical business strategy.",
+        "line": "Invite-only sessions on valuations, AI tools and business strategy.",
         "short": "Invite-only sessions on valuations, AI and strategy"
       },
       {
@@ -859,7 +859,7 @@
         "cat": "exec",
         "tag": "Audits, research & corporate",
         "name": "Live Projects",
-        "line": "Multi-city industry assignments including stock audits, mystery & fixed asset audits, market research, and direct corporate collaborations.",
+        "line": "Stock, mystery and fixed asset audits, market research, corporate work.",
         "short": "Industry audits and market research across cities"
       },
       {
@@ -867,7 +867,7 @@
         "cat": "hard",
         "tag": "Leaders & founders",
         "name": "InspireTalk (Leadership)",
-        "line": "Exclusive speaker sessions where industry leaders, VPs, and founders share candid execution playbooks and career lessons.",
+        "line": "Industry leaders, VPs and founders share career lessons.",
         "short": "Industry leaders share their career playbooks"
       },
       {
@@ -875,7 +875,7 @@
         "cat": "soft",
         "tag": "Stage acting & expression",
         "name": "Theatre Group",
-        "line": "Expressive stage acting, storytelling, and scriptwriting collectives that build vocal projection and natural stage presence.",
+        "line": "Acting, storytelling and scriptwriting for voice and stage presence.",
         "short": "Acting, storytelling and scriptwriting for stage presence"
       },
       {
@@ -883,7 +883,7 @@
         "cat": "hard",
         "tag": "Profile & audience growth",
         "name": "LinkedIn Personal Branding",
-        "line": "Structured profile optimization, organic LinkedIn reach growth, CV reviews, and collaborative professional visibility.",
+        "line": "Profile work, LinkedIn reach and CV reviews.",
         "short": "LinkedIn profile, reach and CV reviews"
       },
       {
@@ -891,7 +891,7 @@
         "cat": "exec",
         "tag": "Build & test new ideas",
         "name": "Blueprint Syndicate",
-        "line": "Collaborative innovation syndicate where builders design business models, prototype concepts, and test new ideas live.",
+        "line": "Design business models, prototype and test ideas live.",
         "short": "Design business models and test ideas live"
       },
       {
@@ -899,7 +899,7 @@
         "cat": "exec",
         "tag": "Funding expos & summits",
         "name": "Start-Up Group",
-        "line": "Connects early-stage startups with funding expos, investor routes, pitch arenas and business exposure.",
+        "line": "Funding expos, investor routes and pitch arenas for startups.",
         "short": "Pitch arenas and funding pathways for founders"
       },
       {
@@ -907,15 +907,15 @@
         "cat": "community",
         "tag": "Friendships & wellbeing",
         "name": "Connect Circle",
-        "line": "Warm, supportive peer circles where strangers become real friends—helping members beat stress, isolation, and loneliness.",
-        "short": "Small peer circles that beat stress and loneliness"
+        "line": "Small peer circles against stress and loneliness.",
+        "short": "Small peer circles for stress and loneliness"
       },
       {
         "id": "social",
         "cat": "community",
         "tag": "Schools & community care",
         "name": "InteractUp Social",
-        "line": "Grassroots social welfare drives across schools and local communities delivering education support and civic impact.",
+        "line": "Education support and civic work in schools and communities.",
         "short": "Welfare drives in schools and local communities"
       },
       {
@@ -923,7 +923,7 @@
         "cat": "community",
         "tag": "Global delegates & summits",
         "name": "InteractUp International",
-        "line": "Monthly international youth conferences uniting delegates across countries for global dialogue, summits, and cross-border exchanges.",
+        "line": "Monthly international youth conferences and exchanges.",
         "short": "Monthly global youth conferences and exchanges"
       }
     ]
@@ -932,8 +932,8 @@
     "_from": "view-home live projects section + app.js LIVE_PROJECT_TRACKS",
     "eyebrow": "Live projects & real-world execution",
     "reach": "Pan-India reach across dozens of cities",
-    "title": "Hands-on live projects beyond textbooks",
-    "sub": "Student teams run audits, field research and campus drives for companies in cities across India.",
+    "title": "Live projects beyond textbooks",
+    "sub": "Student teams run audits, research and campus drives for companies.",
     "cityNote": "Live projects have run across Delhi NCR, Mumbai, Bengaluru, Pune, Kolkata and Tier-2/3 hubs.",
     "waMessage": "Hi InteractUp team, we want to partner on a Pan-India Live Project (Mystery Audit / Fixed Asset Audit / Stock Audit / Field Research) with your pan-India student & campus network.",
     "tracks": [
@@ -941,55 +941,55 @@
         "id": "mystery-audit",
         "name": "Mystery Audit",
         "kind": "Past live project",
-        "line": "Pan-India store, branch & customer experience audits",
+        "line": "Store, branch and customer experience audits",
         "status": "Past live project · Pan-India",
         "cohort": "Pan-India Multidisciplinary Cohort",
-        "desc": "Customer experience evaluations, branch service checks and compliance reports, run by trained student observers in several cities."
+        "desc": "Service and compliance checks by trained student observers."
       },
       {
         "id": "fixed-asset-audit",
         "name": "Fixed Asset Audit",
         "kind": "Past live project",
-        "line": "Physical asset verification, tagging & location reconciliation",
+        "line": "Asset verification, tagging and reconciliation",
         "status": "Past live project · Pan-India",
         "cohort": "Pan-India Audit & Operations Taskforce",
-        "desc": "Physical asset verification, asset tagging, serial reconciliation, and branch condition reporting executed across distributed corporate offices, clinics, and retail locations."
+        "desc": "Asset checks, tagging and branch condition reports."
       },
       {
         "id": "stock-audit",
         "name": "Stock Audit",
         "kind": "Past live project",
-        "line": "Warehouse & retail physical inventory verification",
+        "line": "Warehouse and retail inventory checks",
         "status": "Past live project · Pan-India",
         "cohort": "Trained Pan-India Field Audit Teams",
-        "desc": "Physical inventory counting, SKU-level reconciliation, expiry/damage checks, and warehouse verification conducted across regional hubs with disciplined reporting."
+        "desc": "Stock counts, SKU-level reconciliation and damage checks."
       },
       {
         "id": "market-research",
         "name": "Pan-India Market & Youth Research",
         "kind": "Pan-India track",
-        "line": "Primary field surveys, retail checks & youth consumer insights",
+        "line": "Field surveys, retail checks and youth research",
         "status": "Pan-India live project track",
         "cohort": "Pan-India Campus Research Network",
-        "desc": "Structured primary field surveys, retail shelf-checks, competitor benchmarking, and authentic Gen-Z / campus consumer insights gathered across Tier-1, Tier-2 & Tier-3 cities."
+        "desc": "Field surveys, shelf checks and student consumer insights."
       },
       {
         "id": "campus-activation",
         "name": "Campus Activation & Youth Awareness",
         "kind": "Pan-India track",
-        "line": "Campus outreach, product launches & brand awareness drives",
+        "line": "Campus outreach, launches and awareness drives",
         "status": "Pan-India live project track",
         "cohort": "National Corporate & Skill Teams",
-        "desc": "High-trust youth awareness campaigns, campus ambassador sprints, product sampling, and interactive workshops reaching thousands of community members across premier Indian colleges."
+        "desc": "Awareness campaigns, ambassador sprints and campus workshops."
       },
       {
         "id": "managed-competitions",
         "name": "Corporate Collaborations & Competitions",
         "kind": "Pan-India track",
-        "line": "Custom corporate collaborations, case leagues & managed competitions",
+        "line": "Corporate collaborations and case leagues",
         "status": "Pan-India live project track",
         "cohort": "Turnkey Competition Operations",
-        "desc": "End-to-end execution of flagship national case challenges, pitch battles, and talent scouting contests—from problem design and campus outreach to industry jury panels."
+        "desc": "Case challenges and contests, from problem design to jury."
       }
     ]
   },
@@ -1031,52 +1031,52 @@
   "campus": {
     "_from": "view-home campus collab section",
     "eyebrow": "College & university partnerships",
-    "title": "Launch an official InteractUp college chapter on your campus",
-    "sub": "Bring live projects, internships, research support and international delegations to students on your campus, with our national committees.",
+    "title": "Open an InteractUp college chapter on your campus",
+    "sub": "Live projects, internships and international delegations for your students.",
     "waMessage": "Hi InteractUp team, we are from a college and want to explore opening an InteractUp College Collaboration / Campus Chapter & skill development sessions for our students.",
     "benefitsTitle": "What your campus gets",
-    "benefitsSub": "What partner colleges get for students across every discipline, plus ongoing opportunities disclosed directly to official chapters.",
+    "benefitsSub": "Benefits for partner colleges across every discipline.",
     "benefits": [
       {
         "tag": "Skill & leadership",
-        "title": "Campus Competitions",
-        "body": "Structured campus competitions built to cultivate soft skills, leadership, and future-leader readiness for students across every academic discipline.",
+        "title": "Campus competitions",
+        "body": "Competitions that build soft skills and leadership in every discipline.",
         "short": "Competitions that build leadership on campus"
       },
       {
         "tag": "Campus R&D",
-        "title": "Research & Development (R&D) Integration",
-        "body": "InteractUp continuously researches new skill workflows; campus management can collaborate in R&D and deploy proven student-support techniques on campus.",
+        "title": "Research and development",
+        "body": "Colleges can join our skill research and use proven methods on campus.",
         "short": "Co-develop new student-support methods with us"
       },
       {
         "tag": "Campus impact",
-        "title": "Campus Live Projects",
-        "body": "Industry live projects brought directly to campus, tailored to campus requirements for measurable student impact and elevated campus visibility.",
+        "title": "Campus live projects",
+        "body": "Industry live projects on campus, tailored to your needs.",
         "short": "Industry projects brought to your campus"
       },
       {
         "tag": "Career pathways",
-        "title": "Campus Internships",
-        "body": "Curated internship pathways aligned to campus schedules and student specializations across Engineering, Medical, Law, Management, Commerce, and Arts.",
+        "title": "Campus internships",
+        "body": "Internships that fit campus schedules and student specialisations.",
         "short": "Internships that fit campus schedules"
       },
       {
         "tag": "Global delegates",
-        "title": "International Delegation Exposure",
-        "body": "InteractUp International hosts monthly meets with global delegates; selected campus students receive exclusive international delegation opportunities.",
+        "title": "International delegations",
+        "body": "Selected students get delegation places at monthly global meets.",
         "short": "Delegation places at monthly global meets"
       },
       {
         "tag": "Flagship immersions",
-        "title": "Campus Immersion Programs",
-        "body": "Structured immersion programs, hosted for partner campuses and student delegates.",
+        "title": "Campus immersion programmes",
+        "body": "Immersion programmes for partner campuses and student delegates.",
         "short": "Immersion cohorts for your students"
       },
       {
         "tag": "Disclosed to partner colleges",
-        "title": "Many Other Evolving Benefits",
-        "body": "Many other benefits that come up from time to time, given to and disclosed directly to official partner colleges as new national initiatives, summits, and opportunities roll out.",
+        "title": "More benefits",
+        "body": "New initiatives and summits are shared with partner colleges first hand.",
         "short": "More benefits shared directly with partner colleges"
       }
     ]
@@ -1084,24 +1084,24 @@
   "collab": {
     "_from": "modal 'Collaborate with InteractUp'",
     "title": "Collaborate with InteractUp",
-    "sub": "Choose how your college or organization would like to partner with InteractUp's pan-India network (thousands of members across dozens of campuses):",
+    "sub": "Choose how your college or organisation wants to partner with InteractUp.",
     "choices": [
       {
         "id": "college",
-        "title": "College Collaboration / Campus Chapter",
-        "line": "Host Immersion programs, speaking/casing cohorts & launch InteractUp on campus",
+        "title": "College chapter",
+        "line": "Immersions and cohorts",
         "wa": "Hi InteractUp team, we are from a college and want to explore opening an InteractUp College Collaboration / Campus Chapter & skill development sessions for our students."
       },
       {
         "id": "live-project",
-        "title": "Pan-India Live Project & Field Audits",
-        "line": "Mystery Audits, Fixed Asset Audits, Stock Audits & pan-India field research",
+        "title": "Live projects and field audits",
+        "line": "Field audits and research",
         "wa": "Hi InteractUp team, we want to partner on a Pan-India Live Project (Mystery Audit / Fixed Asset Audit / Stock Audit / Field Research) with your pan-India student & campus network."
       },
       {
         "id": "brand",
-        "title": "Branded Competition & Youth Awareness",
-        "line": "End-to-end flagship competitions & authentic campus branding across India",
+        "title": "Competitions and awareness",
+        "line": "Competitions and campus branding",
         "wa": "Hi InteractUp team, we are a brand/company interested in hosting a premium managed competition or youth awareness campaign with InteractUp."
       }
     ]
@@ -1109,8 +1109,8 @@
   "immersion": {
     "_from": "immersion.html (University Immersion Program, New Delhi Edition)",
     "eyebrow": "University immersion programme · New Delhi",
-    "title": "Where academic theory meets real-world execution",
-    "sub": "InteractUp partners with universities and colleges to deliver customizable, multi-day immersion programmes in New Delhi—combining live market challenges, strategic mind games, and structured behavioural observation.",
+    "title": "Where theory meets practice",
+    "sub": "Multi-day immersion programmes in New Delhi: market challenges, mind games and observation.",
     "facts": [
       {
         "k": "Duration",
@@ -1131,24 +1131,24 @@
     ],
     "tagline": "Practical learning · Real-world exposure · Personal growth",
     "pedagogy": {
-      "title": "Designed for Deans, IQAC & placement cells",
-      "sub": "Every module follows a four-stage experiential learning cycle—ensuring students do not merely participate in activities, but internalize habits of leadership and rigour.",
+      "title": "For deans, IQAC and placement cells",
+      "sub": "Every module runs a four-stage learning cycle that builds habits.",
       "stages": [
         {
           "title": "Applied Simulation",
-          "body": "Students navigate ambiguous briefs, live markets, and constrained resources."
+          "body": "Open briefs, live markets, limited resources."
         },
         {
           "title": "Facilitated Debrief",
-          "body": "External trainers dissect decision-making, biases, and team dynamics after each round."
+          "body": "Trainers review decisions, bias and teamwork."
         },
         {
           "title": "360° Observation",
-          "body": "Continuous tracking of leadership, composure, and analytical clarity beyond grades."
+          "body": "Leadership, composure and clarity, beyond grades."
         },
         {
           "title": "Faculty Insights",
-          "body": "Partner institutions receive a qualitative cohort summary of strengths and growth areas."
+          "body": "A summary of cohort strengths and growth areas."
         }
       ],
       "competenciesNote": "Calibrated for Management, Engineering, Law & Liberal Arts cohorts",
@@ -1168,28 +1168,28 @@
       ]
     },
     "workshops": {
-      "title": "High-accountability stages",
-      "sub": "Expert-led sessions on Personality Development, Youth Empowerment, Soft Skills, and Personal Effectiveness paired with competitive formats:",
+      "title": "Workshops and competitions",
+      "sub": "Trainer-led sessions on personality, soft skills and effectiveness, plus contests:",
       "items": [
         {
-          "title": "Personality & Leadership Workshops",
-          "body": "Expert-led sessions with external trainers focused on self-awareness and executive presence."
+          "title": "Leadership workshops",
+          "body": "Trainers on self-awareness."
         },
         {
           "title": "AdMack",
-          "body": "Transform an unexpected product brief into a persuasive, high-impact advertising campaign."
+          "body": "Turn a surprise brief into an ad."
         },
         {
-          "title": "Business Pitch",
-          "body": "Convert a raw concept into a structured, defensible business pitch under time constraints."
+          "title": "Business pitch",
+          "body": "Pitch a raw idea on the clock."
         },
         {
-          "title": "The Spotlight Arena & Creative Showdown",
-          "body": "Spontaneous public speaking on stage alongside unconventional team execution challenges."
+          "title": "Spotlight Arena",
+          "body": "Surprise speeches and team tasks."
         }
       ],
       "assessmentTitle": "Individual tracking & InteractUp Credits",
-      "assessment": "Participants are observed across behavioural dimensions beyond classroom exams. Performance across every round earns InteractUp Credits—our exclusive fictional currency driving strategic resource allocation, accountability, and final honours.",
+      "assessment": "Behaviour is observed in every round. Scores earn InteractUp Credits, our fictional currency.",
       "dimensions": [
         "Leadership & Ownership",
         "Confidence & Expression",
@@ -1203,7 +1203,7 @@
     },
     "market": {
       "title": "The Real Delhi Market Challenge",
-      "body": "Teams receive a starting seed amount and are challenged to multiply its value through real-world tasks in a live market environment—applying unit economics, customer discovery, technical problem-solving, and live negotiation.",
+      "body": "Teams get seed money and grow it in a live market through real tasks.",
       "skills": [
         "Entrepreneurial Opportunity Spotting",
         "Quantitative Pricing & Margins",
@@ -1214,8 +1214,8 @@
       ]
     },
     "games": {
-      "title": "Curated mind games & applied arenas",
-      "note": "And many more custom formats—calibrated to your department's academic goals before the cohort arrives.",
+      "title": "Mind games and arenas",
+      "note": "More formats available, matched to your department’s goals.",
       "categories": [
         {
           "id": "strategy",
@@ -1236,7 +1236,7 @@
           "cat": "strategy",
           "focus": "Information-Based Strategy",
           "fit": "All Disciplines",
-          "desc": "Teams decode incomplete briefs under shifting constraints to formulate a coherent, defensible strategy."
+          "desc": "Teams decode incomplete briefs and build a strategy."
         },
         {
           "title": "Blind Commander",
@@ -1304,88 +1304,88 @@
       ]
     },
     "delhi": {
-      "title": "Delhi sightseeing & iconic landmarks",
-      "sub": "Curated heritage, governance, and commercial landmarks across New Delhi—tailored to your cohort's academic focus and total immersion days.",
+      "title": "Delhi sightseeing",
+      "sub": "Landmarks chosen to fit your cohort’s focus and days.",
       "featured": [
         {
           "name": "India Gate",
           "tag": "National Landmark",
-          "desc": "Iconic civic monument along Kartavya Path offering historical context and evening reflection."
+          "desc": "Civic monument on Kartavya Path."
         },
         {
           "name": "Qutub Minar",
           "tag": "UNESCO World Heritage",
-          "desc": "12th-century sandstone tower and archaeological complex showcasing Delhi's architectural evolution."
+          "desc": "12th-century sandstone tower complex."
         },
         {
           "name": "Humayun's Tomb",
           "tag": "UNESCO World Heritage",
-          "desc": "Celebrated Mughal garden-tomb architecture providing rich historical and design perspective."
+          "desc": "Mughal garden-tomb architecture."
         },
         {
           "name": "Lotus Temple",
           "tag": "Architectural Icon",
-          "desc": "Expressionist white marble landmark surrounded by reflecting pools and quiet landscaped grounds."
+          "desc": "White marble landmark with pools."
         },
         {
           "name": "Red Fort (Lal Qila)",
           "tag": "UNESCO World Heritage",
-          "desc": "Historic Mughal citadel and national symbol of India's heritage (subject to itinerary timing)."
+          "desc": "Mughal citadel (subject to timing)."
         }
       ],
       "more": [
         {
           "name": "Connaught Place",
           "tag": "Commercial Hub",
-          "desc": "Premier business, retail, and architectural centre in the heart of New Delhi."
+          "desc": "Business and retail centre."
         },
         {
           "name": "Janpath Market",
           "tag": "Street Market",
-          "desc": "Vibrant street-market environment ideal for real-world negotiation and observation."
+          "desc": "Street market for negotiation practice."
         },
         {
           "name": "Pradhanmantri Sangrahalaya",
           "tag": "Intellectual Hub",
-          "desc": "Interactive national museum chronicling modern Indian governance and leadership."
+          "desc": "Museum of Indian governance."
         },
         {
           "name": "National Museum",
           "tag": "Cultural Archive",
-          "desc": "Curated galleries spanning five millennia of art, history, and civilisational heritage."
+          "desc": "Five millennia of art and history."
         },
         {
           "name": "Dilli Haat",
           "tag": "Craft & Enterprise",
-          "desc": "Open-air craft bazaar showcasing regional artisans, micro-enterprise, and culinary diversity."
+          "desc": "Craft bazaar with regional artisans."
         },
         {
           "name": "Lodhi Garden",
           "tag": "Heritage Park",
-          "desc": "15th-century architectural park suited to outdoor reflection and group engagement."
+          "desc": "15th-century park for reflection."
         },
         {
           "name": "Purana Qila & Rajghat",
           "tag": "Historical Circuit",
-          "desc": "Additional heritage and memorial destinations tailored to your department's focus."
+          "desc": "More sites to match your department."
         }
       ],
       "eveningsTitle": "Live music, jam & grand finale",
       "evenings": [
-        "Live singer & jamming: invited artist performance followed by an interactive student sing-along.",
-        "Open-stage showcase: informal platform for student expression and cross-team bonding.",
-        "Grand finale & awards: recognition of standout performers and InteractUp Credit honours."
+        "Live singer and jam: guest set, then a sing-along.",
+        "Open stage for student expression.",
+        "Grand finale: awards and InteractUp Credits."
       ],
       "afterTitle": "Post-immersion pathways",
       "after": [
-        "International Youth Summit (Dec edition): global themes, discussions, and cross-university collaboration.",
-        "Special Winners' Arena: top performers compete alongside winners from other InteractUp platforms."
+        "International Youth Summit (Dec edition).",
+        "Special Winners' Arena for top performers."
       ],
       "afterNote": "Subject to respective event eligibility & selection."
     },
     "itinerary": {
-      "title": "Flexible & extendable programme structure",
-      "sub": "Start with our signature 2-day core or extend up to 7 days with industry visits, technical sprints, and deeper Delhi circuits.",
+      "title": "Programme structure",
+      "sub": "A 2-day core, extendable to 7 days.",
       "days": [
         {
           "id": "1",
@@ -1435,7 +1435,7 @@
     },
     "estimator": {
       "title": "Cohort budget estimator",
-      "sub": "All-inclusive programmes starting from ₹3,000 per student per day.",
+      "sub": "Programmes from ₹3,000 per student per day, all inclusive.",
       "rate": 3000,
       "students": {
         "min": 15,
@@ -1449,7 +1449,7 @@
         "step": 1,
         "value": 2
       },
-      "note": "Final institutional quotes scale with accommodation tier, custom technical workshops, and extended Delhi/NCR industry visits.",
+      "note": "Quotes vary with accommodation, custom workshops and NCR visits.",
       "coverage": [
         "Student accommodation arrangements",
         "Meals throughout the programme",
@@ -1480,25 +1480,25 @@
     "_from": "view-startup",
     "eyebrow": "Builders launchpad",
     "title": "Startup launchpad",
-    "sub": "Turn theories into real execution. Co-create early-stage products and track operational checklists.",
+    "sub": "Co-create early-stage products and track checklists.",
     "guidelinesTitle": "Startup check-in guidelines",
-    "guidelines": "Our weekly peer checking session focuses on getting early feedback, resolving launch roadblocks, and building minimum viable products. Zero transactional card-swapping. Just peer ownership.",
+    "guidelines": "Weekly peer check-ins on feedback, blockers and MVPs.",
     "items": [
       {
         "k": "MVP testing",
-        "v": "Launch a functional, simple mockup of your business to the community."
+        "v": "Show a simple working mockup to the community."
       },
       {
         "k": "Co-founder matchmaking",
-        "v": "Interconnect with peers across engineering, medicine, law, design, and business who complement your operating qualities."
+        "v": "Find peers whose skills complement yours."
       },
       {
         "k": "Venture pitching",
-        "v": "Share outlines and pitch files inside safe weekend showcases."
+        "v": "Share pitch files in weekend showcases."
       }
     ],
     "portalTitle": "Co-founder matching portal",
-    "portal": "Submit your startup idea outline and list what operational skills you are seeking. Our system matches you directly with compatible builder profiles.",
+    "portal": "Send your idea and needs. We match you with builders.",
     "cta": {
       "label": "Submit pitch deck",
       "href": "https://forms.gle/HYiU5XBBmQqhFTzx6"
@@ -1508,16 +1508,16 @@
     "_from": "view-nutrients",
     "eyebrow": "Peer intellectual hub",
     "title": "Mind Nutrients",
-    "sub": "Weekly peer-learning batches where members across every discipline take turns teaching practical modern frameworks.",
+    "sub": "Weekly batches where members take turns teaching.",
     "howTitle": "How Mind Nutrients operates",
-    "how": "Every week, groups of 6-7 student builders pick complex modern topics (AI workflows, policy & law, healthcare/tech systems, strategy, valuation) to study independently and then teach in 10 minutes.",
+    "how": "Groups of 6-7 study a topic, then teach it in 10 minutes.",
     "points": [
-      "Refines rapid thought structuring under strict timers.",
-      "Accelerates upskilling by teaching others what you learn.",
-      "Builds lasting, zero-jealousy professional networks."
+      "Structure thoughts fast, on a timer.",
+      "Learn faster by teaching others.",
+      "Build lasting professional networks."
     ],
     "applyTitle": "Apply to invite-only circle",
-    "apply": "To preserve high-quality sharing Batches are strictly invite-only. Apply to the weekend active showcase to secure your invitation badge.",
+    "apply": "Invite only. Apply through the weekend showcase.",
     "cta": {
       "label": "Apply for invite allocation",
       "href": "https://forms.gle/HPDf9FKAobU9k91t7"
@@ -1530,47 +1530,47 @@
     "forms": [
       {
         "name": "InteractUp WhatsApp Official",
-        "desc": "Main entry point to communicate, interact and join weekend debates.",
+        "desc": "Chat, join in and hear about weekend debates.",
         "url": "https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0"
       },
       {
         "name": "Connect Circle Registration",
-        "desc": "Join curated emotional wellness circles of 10-12 peers.",
+        "desc": "Wellness circles of 10-12 peers.",
         "url": "https://forms.gle/EJ5njy2RpcLyCZdo7"
       },
       {
         "name": "Certified Fluency Coaching",
-        "desc": "Secure your place in the weekly 4-person coaching.",
+        "desc": "Weekly coaching in groups of 4.",
         "url": "https://forms.gle/SZy3e6jAoV2F4b1NA"
       },
       {
         "name": "LinkedIn Personal Branding",
-        "desc": "Paid lifetime access to accelerate reach and network selflessly.",
+        "desc": "Paid lifetime access to grow your reach.",
         "url": "https://lnkd.in/dD9iUi76"
       },
       {
         "name": "Mind Nutrients Peer Network",
-        "desc": "Apply to the invite-only weekly hard-skills micro-sharing network.",
+        "desc": "Invite-only weekly hard-skill sharing.",
         "url": "https://forms.gle/HPDf9FKAobU9k91t7"
       },
       {
         "name": "Blueprint Syndicate Partners",
-        "desc": "Apply to co-create business ideas and co-lead startup projects.",
+        "desc": "Co-create ideas and co-lead startup projects.",
         "url": "https://forms.gle/HYiU5XBBmQqhFTzx6"
       },
       {
         "name": "Weirdo Theatre Collective",
-        "desc": "Volunteer for writing, script-reading and live acting meetups.",
+        "desc": "Writing, script reading and live acting.",
         "url": "https://forms.gle/PW6s6u4vn4RMKpxs8"
       },
       {
         "name": "Professionals Network (City Meetups)",
-        "desc": "Submit details to join local working-professional city networking meetups across all fields.",
+        "desc": "City meetups for working professionals.",
         "url": "https://forms.gle/VrsZXdP883nYTSEh6"
       },
       {
         "name": "Professionals Network (Corporate & Referrals)",
-        "desc": "Submit your details to join cross-industry corporate chapters and get referrals in every domain.",
+        "desc": "Industry chapters and referrals.",
         "url": "https://forms.gle/LbWEk6DzjZNLBHP2A"
       }
     ]
@@ -1579,13 +1579,13 @@
     "_from": "view-announcements",
     "eyebrow": "Live hub console",
     "title": "Announcements & newsletters",
-    "sub": "Stay updated with live community milestones, debate schedules, and open workshop slots.",
+    "sub": "Milestones, debate schedules and open workshop slots.",
     "items": [
       {
         "tag": "Active slots",
         "date": "May 2026",
-        "title": "Fluency chapters: Monday and Wednesday slots open",
-        "body": "New slots are open for the intensive impromptu speaking and operations coaching batches. Batch sizes are strictly capped at 4 people to maximize diagnostics.",
+        "title": "Mon and Wed fluency slots",
+        "body": "New coaching slots. Batches capped at 4.",
         "cta": {
           "label": "Book slot allocation",
           "href": "#portal"
@@ -1594,26 +1594,26 @@
       {
         "tag": "Community update",
         "date": "May 2026",
-        "title": "Connect Circle: City Chapter Bangalore Meetup",
-        "body": "Announcing the offline Bangalore Chapter mixer for students and professionals across all streams next weekend. Exchange zero-ego referrals, share CV diagnostics, and build real human support chapters.",
+        "title": "Bangalore meetup",
+        "body": "Offline mixer in Bangalore next weekend.",
         "cta": {
           "label": "Request invite",
           "href": "https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0"
         }
       },
       {
-        "tag": "Global achievement",
+        "tag": "Global milestone",
         "date": "May 2026",
-        "title": "InteractUp Reaches a New Membership Milestone",
-        "body": "We are thrilled to celebrate reaching thousands of active members in our virtual community. Together, we have solved hundreds of business case outlines and helped hundreds of students conquer stage anxiety."
+        "title": "A new membership milestone",
+        "body": "Thousands of members now in our community."
       }
     ]
   },
   "gallery": {
     "_from": "view-gallery + app.js galleryItems. Images self-hosted in /media/gallery; videos self-hosted in /media/video (3-40 MB each, loaded only on play).",
     "eyebrow": "Community live archive",
-    "title": "The live experience gallery",
-    "sub": "Real-life glimpses of our masterclasses, mock presses, debate battles, and offline networking chapters.",
+    "title": "Event gallery",
+    "sub": "Mock presses, debates, masterclasses and meetups.",
     "filters": [
       {
         "id": "talks",
@@ -1645,7 +1645,7 @@
         "cat": "videos",
         "tag": "Reels & clips",
         "title": "Mock Press: Samay Raina Simulation",
-        "desc": "A highly entertaining mock press session demonstrating confident humor, body language, and spontaneous speech skills."
+        "desc": "Mock press on humour and body language."
       },
       {
         "id": "mock_press_rahul",
@@ -1655,7 +1655,7 @@
         "cat": "videos",
         "tag": "Reels & clips",
         "title": "Mock Press: Rahul Gandhi Simulation",
-        "desc": "An incredible mock press event where student builders roleplay press conferences under extreme cross-examination."
+        "desc": "Students face press-style cross-examination."
       },
       {
         "id": "jam_reel_1",
@@ -1675,7 +1675,7 @@
         "cat": "videos",
         "tag": "Reels & clips",
         "title": "Reel 2: JAM 2.0 Speaking Clash",
-        "desc": "Fast-paced Just A Minute (JAM) rounds showcasing rapid upskilling and stage presence."
+        "desc": "Quick Just A Minute (JAM) rounds."
       },
       {
         "id": "inspire_agam",
@@ -1686,7 +1686,7 @@
         "cat": "talks",
         "tag": "Leader talks",
         "title": "Inspire Talk: Agam Agarwal",
-        "desc": "Tech Lead Agam Agarwal shares keys to scaling operations and cracking software mastermind frameworks."
+        "desc": "Scaling operations and software frameworks."
       },
       {
         "id": "inspire_rajeev",
@@ -1697,7 +1697,7 @@
         "cat": "talks",
         "tag": "Leader talks",
         "title": "Inspire Talk: Rajeev Tiwari",
-        "desc": "VP-level strategic insights on leading teams, driving execution, and launching soft-skill growth hubs."
+        "desc": "VP insights on leading teams and execution."
       },
       {
         "id": "cfa_talk",
@@ -1708,7 +1708,7 @@
         "cat": "talks",
         "tag": "Leader talks",
         "title": "Leader Talk: CA & CFA Elite",
-        "desc": "An open masterclass exploring operational rigor and structured corporate problem-solving, welcoming learners across every stream."
+        "desc": "Masterclass on structured problem-solving."
       },
       {
         "id": "volvo_talk",
@@ -1719,7 +1719,7 @@
         "cat": "talks",
         "tag": "Leader talks",
         "title": "Leader Talk: HR Lead, Volvo India",
-        "desc": "Deep dive into recruitment psychology, resume casing reviews, and building corporate communication value."
+        "desc": "Recruitment, resume reviews and communication."
       },
       {
         "id": "paytm_talk",
@@ -1730,7 +1730,7 @@
         "cat": "talks",
         "tag": "Leader talks",
         "title": "Leader Talk: VP, Paytm",
-        "desc": "Tech operations, scaling customer products, and starting up as early-stage Gen-Z builders."
+        "desc": "Tech operations, products and starting up."
       },
       {
         "id": "darpan_talk",
@@ -1741,7 +1741,7 @@
         "cat": "talks",
         "tag": "Leader talks",
         "title": "Leader Talk: Darpan Vashishtha",
-        "desc": "Corporate career blueprints, imposter syndrome elimination, and structured personal branding strategies."
+        "desc": "Careers, imposter syndrome and branding."
       },
       {
         "id": "bain_talk",
@@ -1752,7 +1752,7 @@
         "cat": "talks",
         "tag": "Leader talks",
         "title": "Leader Talk: VP, Bain & Company",
-        "desc": "Case interview frameworks, casing essentials, and operations mastery from a top-tier consulting leader."
+        "desc": "Case interviews from a consulting leader."
       },
       {
         "id": "speaking_battle_intense",
@@ -1763,7 +1763,7 @@
         "cat": "battles",
         "tag": "Debates & battles",
         "title": "Intense Speaking Battle",
-        "desc": "A high-energy impromptu debating tournament designed to help students eliminate speaking anxiety."
+        "desc": "Impromptu debates to beat speaking anxiety."
       },
       {
         "id": "speaking_battle",
@@ -1774,7 +1774,7 @@
         "cat": "battles",
         "tag": "Debates & battles",
         "title": "Weekly Speaking Battle",
-        "desc": "Weekend active showcases where builders practice impromptu debates with coaching."
+        "desc": "Weekend impromptu debates with coaching."
       },
       {
         "id": "orators_arena",
@@ -1784,8 +1784,8 @@
         "h": 717,
         "cat": "battles",
         "tag": "Debates & battles",
-        "title": "The Orator's Arena Tournament",
-        "desc": "Public speaking battles structured with dynamic topics and peer-evaluated scoring feedback."
+        "title": "Orator's Arena tournament",
+        "desc": "Dynamic topics and peer-scored feedback."
       },
       {
         "id": "turncoat",
@@ -1796,7 +1796,7 @@
         "cat": "battles",
         "tag": "Debates & battles",
         "title": "Turncoat Debate Challenge",
-        "desc": "Impromptu turncoat rounds for quick thinking and stage practice."
+        "desc": "Turncoat rounds for quick thinking."
       },
       {
         "id": "hustle_market",
@@ -1807,7 +1807,7 @@
         "cat": "workshops",
         "tag": "Workshops & meetups",
         "title": "Hustle & Market Masterclass",
-        "desc": "Interactive marketing strategies, brand cases, and collaborative startup ideation check sheets."
+        "desc": "Marketing strategy, brand cases and ideas."
       },
       {
         "id": "cv_review",
@@ -1818,7 +1818,7 @@
         "cat": "workshops",
         "tag": "Workshops & meetups",
         "title": "CV Review & Mock Interviews",
-        "desc": "One-on-one resume feedback and case practice for top-tier jobs."
+        "desc": "One-on-one resume and case practice."
       },
       {
         "id": "meetup_bangalore",
@@ -1829,7 +1829,7 @@
         "cat": "workshops",
         "tag": "Workshops & meetups",
         "title": "Professional Meetup Bangalore",
-        "desc": "Offline city networking mixer bringing students and professionals from every academic and career stream together in Bangalore."
+        "desc": "City mixer for students and professionals."
       },
       {
         "id": "startup_scaleup",
@@ -1840,7 +1840,7 @@
         "cat": "workshops",
         "tag": "Workshops & meetups",
         "title": "StartUp to ScaleUp: Satya Mehta",
-        "desc": "Founding operations checklists, minimum viable products, and pitch frameworks for early-stage builders."
+        "desc": "Checklists, MVPs and pitch frameworks."
       }
     ]
   },
@@ -1848,7 +1848,7 @@
     "_from": "view-committee + app.js DEMO_COMMITTEE_MEMBERS (official order)",
     "eyebrow": "Leadership & governance",
     "title": "National core committee members",
-    "sub": "Meet the people who make it happen — members united by a shared purpose of empowering individuals, nurturing talent, and creating opportunities for growth.",
+    "sub": "Members who help people, nurture talent and create opportunities.",
     "tenure": "Tenure 2026 - 2027",
     "pastTenures": [
       "Tenure 2025 - 2026",
@@ -1942,49 +1942,49 @@
         "photo": "/media/committee/nikhil.webp"
       }
     ],
-    "benefitsTitle": "Benefits of national core committee member",
-    "benefitsSub": "If you are a member of National Core Committee and are volunteering for the NGO, you will get following benefits.",
+    "benefitsTitle": "Core committee benefits",
+    "benefitsSub": "For National Core Committee members volunteering for the NGO.",
     "benefits": [
       {
         "tag": "Onboarding credential",
-        "title": "Official Executive Offer Letter",
-        "body": "Authenticated appointment letter on formal InteractUp corporate stationery certifying your tenure, executive role, and community credentials.",
+        "title": "Executive offer letter",
+        "body": "Appointment letter confirming your tenure and role.",
         "note": "Issued on formal corporate stationery"
       },
       {
         "tag": "End of tenure",
-        "title": "Certificate of Tenure Completion",
-        "body": "Formal institutional accreditation awarded upon successful conclusion of your official executive tenure with a verifiable verification code.",
+        "title": "Tenure completion certificate",
+        "body": "Awarded at tenure end, with a verification code.",
         "note": "Includes verifiable credential code"
       },
       {
         "tag": "Founder's office",
-        "title": "Letter of Recommendation (LOR)",
-        "body": "Bespoke executive reference letter signed by Founders & Board of Directors for university admissions, venture grants, and leadership roles. Authored strictly based on your performance, initiative, and appreciation standing during tenure.",
+        "title": "Letter of recommendation",
+        "body": "Signed by Founders and Board, on performance.",
         "note": "Signed by Founders & Board"
       },
       {
         "tag": "Lifetime access",
-        "title": "InteractUp Executive Alum Guild",
-        "body": "Lifetime VIP access to our closed executive alumni directory, senior corporate mentors, venture capital syndicates, and private alumni mixers worldwide.",
-        "note": "Post-tenure executive network"
+        "title": "Executive alumni network",
+        "body": "Alumni, mentors and mixers for life.",
+        "note": "After-tenure network"
       },
       {
-        "tag": "20-year sovereign board fund",
-        "title": "Board Share & 20-Year Profit Endowment",
-        "body": "Receive annual financial distributions for 20 years post-tenure from the Sovereign Board Fund. Payout allocation is calculated based on net appreciation points, leadership tenure, and zero-infraction standing.",
+        "tag": "20-year board fund",
+        "title": "20-year board profit share",
+        "body": "20 years of payouts, by points and standing.",
         "note": "Long-term board profit distribution"
       },
       {
         "tag": "Annual contribution pool",
-        "title": "Community Fund",
-        "body": "Every year, a dedicated Community Fund is built across the tenure. All the amount collected in the Community Fund throughout the whole year is distributed at the end of tenure to the members in the exact ratio of their contribution.",
+        "title": "Community fund",
+        "body": "Paid at tenure end, in the ratio of contributions.",
         "note": "Distributed at end of tenure in contribution ratio"
       },
       {
         "tag": "Milestone unlocks",
-        "title": "Many More Sovereign Privileges",
-        "body": "Classified institutional benefits, founder grants, speaker fellowships, and private global roundtables will be unsealed as milestones are conquered.",
+        "title": "More privileges",
+        "body": "Grants and roundtables unlock with milestones.",
         "note": "Unlocked continuously with impact milestones"
       }
     ],
@@ -1999,7 +1999,7 @@
     "eyebrow": "Institutional impact & brand report",
     "title": "From nervous talker to confident speaker",
     "sub": "Members and campuses across India: live projects, leadership and industry collaboration.",
-    "lead": "InteractUp exists to help people speak without fear, build real skills together and open leadership opportunities to students, professionals and builders across India.",
+    "lead": "We help people speak without fear, build skills and lead.",
     "metrics": [
       {
         "num": "Thousands",
@@ -2019,37 +2019,37 @@
     ],
     "pillars": [
       {
-        "title": "Fearless Impromptu Expression",
-        "body": "We replace rehearsed scripts with structured 2-minute spontaneous table topics and constructive adjudication so stage anxiety disappears permanently."
+        "title": "Impromptu speaking",
+        "body": "2-minute topics with feedback ease stage fear."
       },
       {
-        "title": "Non-Transactional Fellowship",
-        "body": "Students of engineering, medicine, law, management, commerce and arts meet working professionals as peers."
+        "title": "Fellowship across fields",
+        "body": "All streams meet professionals."
       },
       {
-        "title": "Placement & Career Edge",
-        "body": "Members practise case studies, group discussions, live projects and interview storytelling."
+        "title": "Placement and careers",
+        "body": "Cases, group discussion, interviews."
       },
       {
-        "title": "Connect Circles & Wellbeing",
-        "body": "Academic burnout and career isolation are real. Our curated weekly Connect Circles offer an empathetic, grounded community to grow together."
+        "title": "Connect Circles and wellbeing",
+        "body": "Weekly circles for burnout and isolation."
       }
     ],
     "hallOfFame": [
       {
         "tag": "Flagship Event",
-        "title": "National Inter-College Impromptu Debate Championship",
-        "body": "Delegates from campuses across India competed in impromptu rounds, judged by experienced debaters and alumni."
+        "title": "Inter-college debate championship",
+        "body": "Campus delegates debated, judged by alumni."
       },
       {
         "tag": "Community Outreach",
-        "title": "Tier-2 & Tier-3 Equal Expression Fellowship",
-        "body": "Free speech coaching and English fluency cohorts for students from small-town colleges."
+        "title": "Tier-2 and Tier-3 fellowship",
+        "body": "Free coaching for small-town college students."
       },
       {
         "tag": "Executive Mentorship",
-        "title": "Corporate Leaders Fireside & Casing Conclave",
-        "body": "Casing masterclasses and boardroom communication practice with industry mentors."
+        "title": "Corporate fireside and case conclave",
+        "body": "Case and boardroom practice with mentors."
       }
     ],
     "testimonials": [
@@ -2072,8 +2072,8 @@
         "role": "Core Committee Member"
       }
     ],
-    "ctaTitle": "Ready to experience the movement?",
-    "ctaBody": "Join thousands of ambitious students across every stream and working professionals across India. Participate in our next speaking showcase or bring an InteractUp chapter to your college.",
+    "ctaTitle": "Ready to join in?",
+    "ctaBody": "Join the next speaking showcase or bring a chapter to your college.",
     "ctas": [
       {
         "label": "Join the WhatsApp community",
@@ -2090,28 +2090,28 @@
   "faq": {
     "_from": "view-home 'Public speaking guide & FAQ'",
     "eyebrow": "Public speaking guide & FAQ",
-    "title": "Learn & practice public speaking globally",
+    "title": "Learn and practise public speaking",
     "sub": "How to start, what it costs and how colleges and companies can take part.",
     "items": [
       {
         "q": "How can I practice public speaking online for free on InteractUp?",
-        "a": "Start with the 30-second speaking booth on this site, then join the weekly fluency batches, debates and international meets. All free."
+        "a": "Try the 30-second booth, then join free weekly batches and meets."
       },
       {
         "q": "Can students and working professionals anywhere in the world join?",
-        "a": "Yes. Alongside dozens of campus chapters across India, InteractUp International hosts online monthly global meets and open speaking cohorts so participants worldwide can speak, network, and collaborate across time zones."
+        "a": "Yes. InteractUp International runs monthly online meets."
       },
       {
         "q": "How does InteractUp help overcome stage fear and speaking anxiety?",
-        "a": "InteractUp pairs supportive peer-led Connect Circles with progressive live speaking rounds (JAM, Debate, Mock Press, Storytelling, Theatre) and instant pace and filler-word feedback so hesitant talkers build real stage presence step by step."
+        "a": "Connect Circles and live rounds, with pace and filler feedback."
       },
       {
         "q": "How can universities or companies partner with InteractUp?",
-        "a": "Universities can launch an official InteractUp College Chapter for competitions, skill research, internships, and international delegations, while companies collaborate on national events, youth engagement, market research, and Pan-India live audits."
+        "a": "Colleges open chapters. Companies join events and audits."
       }
     ],
     "socialTitle": "Connect with InteractUp",
-    "socialSub": "Official community updates, live project announcements & campus highlights."
+    "socialSub": "Community updates, live projects and campus news."
   },
   "_confirm": {
     "_note": "Raw figures from the live site, kept out of the UI until InteractUp confirms them. See README, Content to confirm.",
@@ -2570,7 +2570,7 @@
     "agenda": [
       [
         "0–2 min",
-        "Introduce yourselves in one sentence each: what you do and what you want to learn."
+        "Say what you do and want to learn."
       ],
       [
         "2–5 min",
@@ -2578,17 +2578,17 @@
       ],
       [
         "5–8 min",
-        "Find one thing you could help each other with."
+        "Find one way to help each other."
       ],
       [
         "8–10 min",
-        "Agree a next step: a resource to share, an intro to make, or a follow-up date."
+        "Agree a next step or follow-up."
       ]
     ],
     "people": {
       "eyebrow": "Find your people",
       "title": "Meet people who want what you want",
-      "sub": "Pick your background, goal and city. You get the initiatives that fit and three people to talk to. The people are example profiles, not real members.",
+      "sub": "Pick background, goal and city. The people shown are example profiles.",
       "bg": "Your background",
       "goal": "Your goal",
       "city": "City",
@@ -2601,13 +2601,36 @@
     },
     "bench": {
       "tabs": [
-        { "id": "card", "name": "Make a card", "desc": "A QR card to hand over" },
-        { "id": "intro", "name": "Write an intro", "desc": "A message worth answering" },
-        { "id": "swap", "name": "Swap skills", "desc": "Trade one skill for another" },
-        { "id": "roulette", "name": "Coffee roulette", "desc": "Two people, ten minutes" }
+        {
+          "id": "card",
+          "name": "Make a card",
+          "desc": "A QR card to hand over"
+        },
+        {
+          "id": "intro",
+          "name": "Write an intro",
+          "desc": "A message worth answering"
+        },
+        {
+          "id": "swap",
+          "name": "Swap skills",
+          "desc": "Trade one skill for another"
+        },
+        {
+          "id": "roulette",
+          "name": "Coffee roulette",
+          "desc": "Two people, ten minutes"
+        }
       ],
       "peers": "Example profiles you can write to",
-      "peerIds": ["p3", "p6", "p2", "p5", "p4", "p11"]
+      "peerIds": [
+        "p3",
+        "p6",
+        "p2",
+        "p5",
+        "p4",
+        "p11"
+      ]
     },
     "card": {
       "fields": {
@@ -2746,7 +2769,7 @@
     "chapter": {
       "eyebrow": "Chapter builder",
       "title": "Request a chapter for your campus",
-      "sub": "Tell us about your campus and what you want from it. You get a request you can send by email, then the official college collab chat.",
+      "sub": "Tell us about your campus. You get a request to email or send on chat.",
       "subject": "InteractUp chapter request",
       "fields": [
         {
@@ -2787,13 +2810,13 @@
           "label": "Benefits you want",
           "type": "check",
           "options": [
-            "Campus Competitions",
-            "Research & Development (R&D) Integration",
-            "Campus Live Projects",
-            "Campus Internships",
-            "International Delegation Exposure",
-            "Campus Immersion Programs",
-            "Many Other Evolving Benefits"
+            "Campus competitions",
+            "Research and development",
+            "Campus live projects",
+            "Campus internships",
+            "International delegations",
+            "Campus immersion programmes",
+            "More benefits"
           ]
         },
         {
@@ -2829,7 +2852,7 @@
           "contact"
         ]
       ],
-      "close": "We would like to open an InteractUp chapter on our campus. Please share the next steps.",
+      "close": "We would like to open an InteractUp chapter. Please share next steps.",
       "preview": "Your request",
       "copy": "Copy the request",
       "email": "Email the request",
@@ -2840,7 +2863,7 @@
     "brief": {
       "eyebrow": "Partnership brief",
       "title": "Draft a partnership proposal in a minute",
-      "sub": "Pick what you want to do with InteractUp, where and at what budget. You get a one-page proposal to copy or email.",
+      "sub": "Pick a goal, city and budget. Get a one-page proposal to copy or email.",
       "subject": "Partnership proposal for InteractUp",
       "fields": [
         {
@@ -2930,15 +2953,15 @@
   "pitchCheck": {
     "eyebrow": "Pitch readiness",
     "title": "Founders: are you ready to pitch?",
-    "sub": "Tick what is true today. Your score updates as you go, and the form is one click away when you are ready.",
+    "sub": "Tick what is true today. Your score updates as you go.",
     "items": [
       "I can state the problem in one sentence",
-      "I have spoken to at least five people who have this problem",
+      "I have spoken to five people with this problem",
       "I can show a demo, prototype or mock-up",
       "I know who pays and roughly how much",
-      "I can name my closest alternatives and why I am different",
+      "I know my alternatives and how I differ",
       "I know what I would do with the next three months",
-      "I know what I am asking for: feedback, a co-founder, mentors or funding",
+      "I know my ask: feedback, co-founder or funding",
       "I can tell the whole story in two minutes"
     ],
     "scoreLabel": "Ready",
@@ -2979,12 +3002,12 @@
   },
   "invite": {
     "galleryTitle": "Your talk could be here",
-    "galleryBody": "Spoke at an InteractUp session or showcase? Send the video or poster and it can join the archive.",
+    "galleryBody": "Spoke at a session? Send the video or poster for the archive.",
     "galleryEmpty": "Nothing in this category yet. Be the first to submit a talk.",
     "galleryCta": "Submit a talk on WhatsApp",
     "galleryMsg": "Hi InteractUp team, I would like to submit a talk for the event gallery.",
     "newsTitle": "Have news from your chapter?",
-    "newsBody": "A win, a showcase date or a new circle: send it in and it can appear here.",
+    "newsBody": "A win or showcase date: send it in to appear here.",
     "newsCta": "Send news on WhatsApp",
     "newsMsg": "Hi InteractUp team, I have news from my chapter to share."
   }
