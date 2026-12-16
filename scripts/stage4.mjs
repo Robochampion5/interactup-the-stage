@@ -13,7 +13,8 @@ const open = async (p, { noGl, motionOff, ...opts } = {}) => {
   const ctx = await browser.newContext(opts);
   const page = await ctx.newPage();
   page.on('pageerror', (e) => problems.push(`${p}: ${e.message}`));
-  page.on('console', (m) => ['error', 'warning'].includes(m.type()) && !/GPU stall|ReadPixels|GL Driver/.test(m.text()) && problems.push(`${p}: ${m.text()}`));
+  // WebKit refuses the hover prefetch over plain http (local runs); the live site is https
+  page.on('console', (m) => ['error', 'warning'].includes(m.type()) && !/GPU stall|ReadPixels|GL Driver|Prefetch request denied: URL must be secure/.test(m.text()) && problems.push(`${p}: ${m.text()}`));
   await page.addInitScript(({ noGl, motionOff }) => {
     sessionStorage.setItem('iu-seen', '1');
     if (motionOff) localStorage.setItem('iu-3d', 'off');
