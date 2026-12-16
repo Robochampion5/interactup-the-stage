@@ -8,6 +8,7 @@ const $ = (id) => document.getElementById(id);
 
 /** The 30-second speaker booth: mic + Web Speech when available, typed fallback otherwise. */
 export function initBooth(site) {
+  firstScreenOnPhones();
   const { topics, fillers, seconds: LIMIT } = site.booth;
   const el = {
     topic: $('topic'), newTopic: $('new-topic'), start: $('booth-start'), stop: $('booth-stop'), type: $('booth-type'),
@@ -233,6 +234,16 @@ export function initBooth(site) {
     });
     el.result.querySelector('[data-again]').addEventListener('click', () => { el.result.hidden = true; el.newTopic.click(); el.start.focus(); });
   }
+}
+
+/** Phones: the first screen is headline, mic and booth; the lead and hero links wait in the About panel below. */
+function firstScreenOnPhones() {
+  const lead = $('hero-lead'), ctas = $('hero-ctas'), sub = document.querySelector('.sec--hero .deck > .panel > h2 + p');
+  if (!lead || !ctas || !sub) return;
+  const home = lead.parentElement, phone = matchMedia('(max-width: 760px)');
+  const place = () => (phone.matches ? sub.after(lead, ctas) : home.append(lead, ctas));
+  phone.addEventListener('change', place);
+  if (phone.matches) place();
 }
 
 /** "Now meet someone": the circle and the kind of person that fit this round's weakest score. */

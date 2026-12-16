@@ -147,6 +147,8 @@ export function buildStage({ scene, state, lowPower }) {
   const hemi = new THREE.HemisphereLight(0xffe2c0, 0x140d09, 0.07);
   scene.add(hemi);
 
+  // phones: the home mic belongs to the hero only; past it, nothing of it is drawn behind the text
+  const phoneHome = document.body.classList.contains('home') && matchMedia('(max-width: 760px)');
   const aim = { x: 0, z: 0 };
   let level = 0;
   return {
@@ -156,7 +158,8 @@ export function buildStage({ scene, state, lowPower }) {
       aim.x = damp(aim.x, pointer.x * 0.9 * onHero, 4, dt);
       aim.z = damp(aim.z, -pointer.y * 0.45 * onHero, 4, dt);
       spot.target.position.set(aim.x, 0.9, aim.z);
-      beam.visible = f < 2.3 || f > 4.9; // the stage set is out of shot over the map
+      const gone = phoneHome && phoneHome.matches && f >= 0.001;
+      beam.visible = !gone && (f < 2.3 || f > 4.9); // the stage set is out of shot over the map
       beam.position.copy(spot.position);
       beam.lookAt(spot.target.position);
 
@@ -164,8 +167,8 @@ export function buildStage({ scene, state, lowPower }) {
       // the mic leaves by the stage trapdoor before it gets between the camera and the doors, and rises for the curtain call
       const down = smooth(range(f, 0.12, 0.75)) * (1 - smooth(range(f, 4.5, 5.4)));
       mic.position.y = -2.2 * down;
-      mic.visible = down < 1;
-      rings.forEach((r) => { r.position.y = headCenter.y + mic.position.y; r.visible = down < 0.6; });
+      mic.visible = !gone && down < 1;
+      rings.forEach((r) => { r.position.y = headCenter.y + mic.position.y; r.visible = !gone && down < 0.6; });
       rings.forEach((r, i) => {
         const l = clamp(level * 1.6 - i * 0.25);
         r.material.opacity = (0.1 + l * 0.8) * clamp(1 - down * 1.7);

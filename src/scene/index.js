@@ -71,6 +71,8 @@ export function startScene({ site, scroll, state, onLost }) {
 
   let owed = 0;
   const tick = (_time, deltaMs) => {
+    // phones (hero.css): while on the hero the canvas scrolls away with the page, so no text slides over the mic
+    if (mic) canvas.classList.toggle('is-inhero', scroll.f < 0.001);
     if (covering.size) return;
     frame(); // cheap when the gutters have not moved
     owed += deltaMs;

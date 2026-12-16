@@ -1,3 +1,29 @@
 /* Phone rules owned by the hero subagent. Everything stays inside this query. */
 @media (max-width: 760px) {
+  /* first screen: headline, mic band, booth. The mic band takes whatever height is left */
+  .home .hero { display: block; min-height: 0; padding-top: calc(var(--bar-h) + env(safe-area-inset-top) + 8px); padding-bottom: 8px; }
+  .home .hero .col { display: flex; flex-direction: column; min-height: calc(100svh - var(--bar-h) - env(safe-area-inset-top) - 16px); }
+  .home .hero h1 { margin: 0; font-size: clamp(1.125rem, 5.6vw, 1.75rem); line-height: 1.15; }
+  .home .hero .h1__second { display: block; }
+  .home .hero__mic { flex: 1 0 64px; height: auto; margin: 0; }
+
+  .home .booth { margin: 0; padding: 12px 16px; }
+  .home .booth .panel__h { font-size: 1.125rem; }
+  .home .booth .panel__h + .fine { display: none; }
+  .home .booth__stage { gap: 4px; margin-top: 4px; }
+  .home .booth .booth__topic { margin: 0; }
+  .home .booth .booth__topic-text { font-size: 1.25rem; line-height: 1.2; margin: 2px 0 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  .home :is(#new-topic, #booth-type) { display: inline-flex; align-items: center; min-height: var(--tap); font-size: 0.875rem; }
+  .home .booth__rec { width: 128px; height: 128px; }
+  .home .booth__rec::before { inset: -10px; }
+  .home #booth-start { inset: 8px; padding: 8px; gap: 4px; font-size: 0.875rem; }
+  .home .booth__rec .booth__timer { inset: 8px; }
+  .home .booth__actions { margin-top: 0; gap: 0 16px; }
+  .home .booth__actions #booth-stop { margin-block: 8px 0; }
+  .home .booth > .fine:last-child { margin: 0; font-size: 0.75rem; line-height: 1.35; text-align: center; }
+
+  /* what follows the hero is solid ink, edge to edge; the live stage belongs to the first screen */
+  .home .sec--hero .sec__body { position: relative; background: var(--ink); box-shadow: 0 0 0 100vmax var(--ink); clip-path: inset(0 -100vmax); padding-block: var(--m-s4) var(--m-s5); }
+  .home .sec--hero .deck #hero-ctas { margin-top: var(--m-s3); }
+  .home #stage.is-inhero { position: absolute; bottom: auto; height: 100dvh; }
 }
