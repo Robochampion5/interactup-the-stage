@@ -1,12 +1,14 @@
 // Stage 1: hero booth layout and states, /booth redirect, names and labels, console clean.
 import assert from 'node:assert/strict';
-import { chromium } from 'playwright';
+import * as pw from 'playwright';
+
+const engine = process.env.BROWSER || 'chromium';
 
 const url = (process.argv[2] || 'http://localhost:5173/').replace(/\/?$/, '/');
-const browser = await chromium.launch({ args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream', '--use-gl=angle', '--enable-gpu', '--ignore-gpu-blocklist'] });
+const browser = await pw[engine].launch(engine !== 'chromium' ? {} : { args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream', '--use-gl=angle', '--enable-gpu', '--ignore-gpu-blocklist'] });
 const bad = [];
 const open = async (path, opts = {}) => {
-  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, permissions: ['microphone'], ...opts });
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, ...(engine === 'chromium' ? { permissions: ['microphone'] } : {}), ...opts });
   const page = await ctx.newPage();
   page.on('pageerror', (e) => bad.push(`${path}: ${e.message}`));
   page.on('console', (m) => ['error', 'warning'].includes(m.type()) && !/GPU stall|ReadPixels/.test(m.text()) && bad.push(`${path}: ${m.text()}`));

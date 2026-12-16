@@ -2,18 +2,23 @@
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
-import { chromium } from 'playwright';
+import * as pw from 'playwright';
+
+const engine = process.env.BROWSER || 'chromium';
 
 const url = (process.argv[2] || 'http://localhost:5173/').replace(/\/?$/, '/');
-const browser = await chromium.launch();
-const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, permissions: ['clipboard-read', 'clipboard-write'] });
+const browser = await pw[engine].launch();
+const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, ...(engine === 'chromium' ? { permissions: ['clipboard-read', 'clipboard-write'] } : {}) });
 const page = await ctx.newPage();
 const bad = [];
 page.on('pageerror', (e) => bad.push(e.message));
 page.on('console', (m) => ['error', 'warning'].includes(m.type()) && !/GPU stall|ReadPixels|GL Driver/.test(m.text()) && bad.push(m.text()));
-await page.addInitScript(() => { sessionStorage.setItem('iu-seen', '1'); window.open = (u) => { window.__opened = u; return null; }; });
+await page.addInitScript(() => {
+  sessionStorage.setItem('iu-seen', '1'); window.open = (u) => { window.__opened = u; return null; };
+  Object.defineProperty(navigator, 'clipboard', { value: { writeText: async (t) => { window.__clip = t; } } });
+});
 await page.goto(url);
-const clip = () => page.evaluate(() => navigator.clipboard.readText());
+const clip = () => page.evaluate(() => window.__clip);
 const ok = (s) => console.log(`ok  ${s}`);
 
 // card

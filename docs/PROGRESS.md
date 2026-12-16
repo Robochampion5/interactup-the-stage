@@ -16,3 +16,5 @@
 | 12 | Pitch readiness | DONE | Home #pitch, after the pathways; score and pitch form link |
 | 13 | Side scroller | DONE | src/ui/side-scroller.js on all pages; stage3.mjs: every dot, arrows, Enter, drag, 44px mobile targets, reduced motion |
 | 14 | Map and network view | DONE | All five city labels show; role graph becomes a list with 3D or motion off; screenshots at 1440 and 390 |
+| 15 | Sub-page consistency | DONE | Same nav, footer and rail; screenshots of all 10 pages; unverified testimonials hidden |
+| 16 | Copy pass | DONE | Dense paragraphs shortened, hype words cut, buttons name what happens |

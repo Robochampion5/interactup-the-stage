@@ -1,9 +1,11 @@
 // Stage 3: side scroller on every page (dots, keyboard, drag, mobile targets) and the map's network view.
 import assert from 'node:assert/strict';
-import { chromium } from 'playwright';
+import * as pw from 'playwright';
+
+const engine = process.env.BROWSER || 'chromium';
 
 const url = (process.argv[2] || 'http://localhost:5173/').replace(/\/?$/, '/');
-const browser = await chromium.launch({ args: ['--use-gl=angle', '--enable-gpu', '--ignore-gpu-blocklist'] });
+const browser = await pw[engine].launch(engine !== 'chromium' ? {} : { args: ['--use-gl=angle', '--enable-gpu', '--ignore-gpu-blocklist'] });
 const bad = [];
 const open = async (path, opts = {}) => {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, ...opts });

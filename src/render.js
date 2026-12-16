@@ -68,7 +68,7 @@ export const quiz = (s) =>
       <div class="choices choices--stack">${list(q.options, (o) => `<label class="choice"><input type="radio" name="q-${q.id}" value="${o.value}"><span>${esc(o.label)}</span></label>`)}</div>
     </fieldset>`);
 export const circleCard = (c) =>
-  `<h4>${esc(c.name)} <span class="badge${c.paid ? ' badge--paid' : ''}">${esc(c.cost)}</span></h4><p>${esc(c.desc)} (Commitment: ${esc(c.duration)})</p><details class="more"><summary>How it works and what you get</summary><p>${esc(c.details)}</p><p>${esc(c.benefits)}</p></details><a class="textlink" href="${esc(c.applyUrl)}"${ext(c.applyUrl)}>Quick register</a>`;
+  `<h4>${esc(c.name)} <span class="badge${c.paid ? ' badge--paid' : ''}">${esc(c.cost)}</span></h4><p>${esc(c.desc)} (Commitment: ${esc(c.duration)})</p><details class="more"><summary>How it works and what you get</summary><p>${esc(c.details)}</p><p>${esc(c.benefits)}</p></details><a class="textlink" href="${esc(c.applyUrl)}"${ext(c.applyUrl)}>Open the registration form</a>`;
 
 export const categoryFilters = (s) =>
   `<button type="button" class="chip" aria-pressed="true" data-cat="all">All initiatives (${s.programme.items.length})</button>` +
@@ -79,7 +79,7 @@ export const circles = (s) =>
   `<div class="tickets">${list(s.circles, (c) => `<details id="circle-${c.id}" class="ticket"><summary>${iconFor(c.id)}<span class="ticket__name">${esc(c.name)}</span><span class="ticket__desc">${esc(c.desc)}</span>
     <span class="ticket__stub"><span class="badge${c.paid ? ' badge--paid' : ''}">${esc(c.cost)}</span><span class="ticket__when">${esc(c.duration)}</span><span class="ticket__more">Details</span></span></summary>
     <div class="details__body"><dl class="kv"><div><dt>How it works</dt><dd>${esc(c.details)}</dd></div><div><dt>What you get</dt><dd>${esc(c.benefits)}</dd></div></dl>
-    <a class="btn btn--small" href="${esc(c.applyUrl)}"${ext(c.applyUrl)}>Apply or join</a></div></details>`)}</div>`;
+    <a class="btn btn--small" href="${esc(c.applyUrl)}"${ext(c.applyUrl)}>Open the sign-up link</a></div></details>`)}</div>`;
 
 /* ---------- live projects ---------- */
 export const mapIntro = (s) =>
@@ -182,7 +182,7 @@ export const nutrients = (s) => {
   <h4 class="sub-h">${esc(n.applyTitle)}</h4><p class="panel__body">${esc(n.apply)}</p><p class="panel__actions">${link(n.cta)}</p>`;
 };
 export const portal = (s) =>
-  `<h2 class="panel__title" id="h-portal">${esc(s.portal.title)}</h2><p class="panel__sub">${esc(s.portal.sub)}</p><ul class="rows">${list(s.portal.forms, (f) => `<li>${iconAt('forms', s.portal.forms.indexOf(f))}<h4>${esc(f.name)}</h4><p>${esc(f.desc)}</p><a class="textlink" href="${esc(f.url)}" target="_blank" rel="noopener">Apply / open form</a></li>`)}</ul>`;
+  `<h2 class="panel__title" id="h-portal">${esc(s.portal.title)}</h2><p class="panel__sub">${esc(s.portal.sub)}</p><ul class="rows">${list(s.portal.forms, (f) => `<li>${iconAt('forms', s.portal.forms.indexOf(f))}<h4>${esc(f.name)}</h4><p>${esc(f.desc)}</p><a class="textlink" href="${esc(f.url)}" target="_blank" rel="noopener">Open the form<span class="sr-only"> for ${esc(f.name)}</span></a></li>`)}</ul>`;
 
 /* ---------- curtain call ---------- */
 export const curtainCtas = (s) => list(s.impact.ctas, (c) => link(c));
@@ -196,8 +196,7 @@ export const impact = (s) => {
   return `<p class="panel__body">${esc(m.lead)}</p>
   <dl class="figures">${list(m.metrics, (x) => `<div><dd>${esc(x.num)}</dd><dt>${esc(x.label)}<small>${esc(x.sub)}</small></dt></div>`)}</dl>
   <h4 class="sub-h">What we stand for</h4><ol class="rows rows--num">${list(m.pillars, (p) => `<li>${iconAt('pillars', m.pillars.indexOf(p))}<h4>${esc(p.title)}</h4><p>${esc(p.body)}</p></li>`)}</ol>
-  <h4 class="sub-h">Hall of fame</h4><ul class="rows">${list(m.hallOfFame, (h) => `<li>${iconAt('fame', m.hallOfFame.indexOf(h))}<p class="tag">${esc(h.tag)}</p><h4>${esc(h.title)}</h4><p>${esc(h.body)}</p></li>`)}</ul>
-  <h4 class="sub-h">Member voices</h4><ul class="quotes">${list(m.testimonials, (t) => `<li><blockquote><p>${esc(t.quote)}</p></blockquote><p class="quotes__by"><span class="avatar" aria-hidden="true">${esc(t.initials)}</span><span><strong>${esc(t.name)}</strong> ${esc(t.role)}</span></p></li>`)}</ul>`;
+  <h4 class="sub-h">Hall of fame</h4><ul class="rows">${list(m.hallOfFame, (h) => `<li>${iconAt('fame', m.hallOfFame.indexOf(h))}<p class="tag">${esc(h.tag)}</p><h4>${esc(h.title)}</h4><p>${esc(h.body)}</p></li>`)}</ul>`;
 };
 export const galleryFilters = (s) =>
   `<button type="button" class="chip" aria-pressed="true" data-gal="all">All archive</button>` +

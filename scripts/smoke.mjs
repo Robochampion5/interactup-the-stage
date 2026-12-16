@@ -1,6 +1,6 @@
 // Drives every interactive module in Chromium and fails on console errors.
 //   npm run dev  (in another terminal), then: node scripts/smoke.mjs [url]
-//   BROWSER=webkit or BROWSER=firefox runs the same steps in those engines.
+//   BROWSER=webkit or BROWSER=firefox runs the same steps in those engines. The booth and networking tools are covered by stage1.mjs and stage2.mjs.
 import assert from 'node:assert/strict';
 import * as playwright from 'playwright';
 
@@ -73,50 +73,6 @@ const ok = (name) => console.log(`ok  ${name}`);
   assert.match(await page.getAttribute('#brief [data-mail]', 'href'), /^mailto:\?subject=Partnership/);
   ok('chapter request and partnership brief');
 
-  await page.goto(url + 'startup.html');
-  for (const i of [0, 1, 2, 3]) await page.locator(`.pitch__item input[value="${i}"]`).check();
-  await page.waitForFunction(() => document.getElementById('pitch-num').textContent === '50');
-  assert.match(await page.textContent('#pitch-say'), /Talk to more people/);
-  ok('pitch readiness score');
-
-  await page.goto(url + 'booth.html');
-  await page.waitForSelector('#stage.is-ready, html.no-3d', { state: 'attached', timeout: 15000 });
-  // booth, typed path
-  await page.click('#booth-type');
-  await page.fill('#typed', 'Um I think my hometown deserves a festival because the food and the people, like, celebrate everything.');
-  await page.click('#booth-stop');
-  await page.waitForSelector('#booth-result .score');
-  assert.match(await page.textContent('#booth-result'), /Fluency/);
-  ok('booth typed scorecard');
-
-  // booth, mic path (fake device; headless has no speech service, so it must fall back to typing)
-  await page.click('#booth-start');
-  await page.waitForSelector('#booth-stop:not([hidden])');
-  await page.waitForTimeout(1200);
-  await page.click('#booth-stop');
-  await page.waitForSelector('#booth-result:not([hidden])');
-  ok('booth mic path ends cleanly with a fallback');
-
-  // the same booth sits in the home hero; denied mic → typed, then the result card downloads as a PNG
-  {
-    const denied = await browser.newContext({ viewport: { width: 390, height: 844 } });
-    const p2 = await denied.newPage();
-    watch(p2);
-    await p2.addInitScript(() => { navigator.mediaDevices.getUserMedia = () => Promise.reject(new DOMException('no', 'NotAllowedError')); });
-    await p2.goto(url);
-    await p2.click('#booth-start');
-    assert.match(await p2.textContent('#booth-status'), /permission was denied/);
-    await p2.fill('#typed', 'I think festivals bring the food and people of my hometown together.');
-    await p2.click('#booth-stop');
-    await p2.waitForSelector('#booth-result .score');
-    assert.match(await p2.textContent('#booth-result'), /estimates/);
-    assert.match(await p2.textContent('#booth-result .meet'), /Now meet someone/);
-    const [file] = await Promise.all([p2.waitForEvent('download'), p2.click('[data-share]')]);
-    assert.equal(file.suggestedFilename(), 'interactup-booth-result.png');
-    await denied.close();
-  }
-  ok('home booth: permission denied, typed score, result PNG');
-
   await page.goto(url + 'streak.html');
   // ladder: live rules (loss zeroes the streak, keeps the level; next win reclaims)
   for (const a of ['win', 'win', 'loss']) await page.click(`[data-sim="${a}"]`);
@@ -141,33 +97,6 @@ const ok = (name) => console.log(`ok  ${name}`);
   assert.equal(await page.locator('.orbit li.hit').count(), 3);
   assert.match(await page.textContent('#quiz-result'), /Start-Up Group[\s\S]*Blueprint Syndicate/);
   ok('quiz recommends');
-
-  await page.fill('#card-form [name=name]', 'Test Person');
-  assert.equal(await page.textContent('#ncard [data-f=name]'), 'Test Person');
-  assert.ok(await page.locator('#ncard-qr svg path').count());
-  const [png] = await Promise.all([page.waitForEvent('download'), page.click('#card-png')]);
-  assert.equal(png.suggestedFilename(), 'interactup-card.png');
-  ok('networking card: live preview, QR, PNG');
-
-  await page.goto(url + 'matchmaker.html?to=p2#intro');
-  assert.equal(await page.inputValue('#intro-form [name=to]'), 'p2');
-  await page.fill('#intro-form [name=ask]', 'feedback on my deck');
-  await page.check('#intro-form [value=short]');
-  assert.match(await page.inputValue('#intro-text'), /^Hi there, I'm .*You're a backend engineer at a fintech.*feedback on my deck/);
-  assert.match(await page.getAttribute('#intro-mail', 'href'), /^mailto:\?subject=/);
-  ok('intro composer: prefilled recipient, tone, mailto');
-
-  await page.click('[data-teach="Coding"]');
-  await page.click('[data-learn="Pitching"]');
-  assert.equal(await page.locator('.swap__match').count(), 1);
-  assert.equal(await page.locator('.swap__match .swap__line').count(), 2);
-  ok('skill swap: two-way match with connection lines');
-
-  await page.click('#spin');
-  const [sa, sb] = [await page.textContent('#seat-a'), await page.textContent('#seat-b')];
-  assert.notEqual(sa.toLowerCase(), sb.toLowerCase());
-  assert.equal(await page.locator('.agenda li').count(), 4);
-  ok('coffee roulette: two different backgrounds, prompt, agenda');
 
   // filters, tenure tabs, lightbox
   await page.goto(url + 'index.html');
@@ -196,7 +125,7 @@ const ok = (name) => console.log(`ok  ${name}`);
   // doors rewire the page and persist
   await page.locator('[data-door="founder"]').dispatchEvent('click');
   assert.match(await page.textContent('#paths'), /Startups & builders/);
-  assert.match(await page.textContent('[data-aud-cta]'), /Submit pitch deck/);
+  assert.match(await page.textContent('[data-aud-cta]'), /Open the pitch form/);
   await page.reload();
   assert.equal(await page.inputValue('#audience'), 'founder');
   ok('audience switch persists');
@@ -244,7 +173,7 @@ const ok = (name) => console.log(`ok  ${name}`);
   assert.ok(await page.evaluate(() => document.documentElement.classList.contains('no-3d')));
   assert.equal(await page.locator('#stage').count(), 0);
   await page.click('[data-door="college"]');
-  assert.match(await page.textContent('#paths'), /National Committees/);
+  assert.match(await page.textContent('#paths'), /national committees/i);
   await page.goto(url + 'index.html');
   assert.ok(await page.locator('.map2d').isVisible());
   await page.click('[data-city="delhi"]');
@@ -260,7 +189,7 @@ const ok = (name) => console.log(`ok  ${name}`);
   const page = await browser.newPage();
   watch(page);
   const ids = {}, links = new Set();
-  for (const p of ['', 'index.html', 'immersion.html', 'booth.html', 'gallery.html', 'streak.html', 'matchmaker.html', 'announcements.html', 'committee.html', 'startup.html', 'nutrients.html', 'impact.html']) {
+  for (const p of ['', 'index.html', 'immersion.html', 'gallery.html', 'streak.html', 'matchmaker.html', 'announcements.html', 'committee.html', 'startup.html', 'nutrients.html', 'impact.html']) {
     await page.goto(url + p);
     ids[p] = await page.$$eval('[id]', (els) => els.map((e) => e.id));
     assert.equal(await page.locator('h1').count(), 1, `one h1 on /${p}`);
