@@ -48,7 +48,7 @@ export function initHeader() {
     menu.textContent = open ? 'Close' : 'Menu';
     for (const el of document.querySelectorAll('.skip, main, .footer, #portal, .rail')) el.inert = open;
   };
-  const here = $('.bar__here');
+  const here = $('.bar__here'), phone = matchMedia('(max-width: 760px)');
   menu.addEventListener('click', () => {
     const open = !nav.classList.contains('is-open');
     if (open) { // the page's own sections, read when asked so late renders are included
@@ -58,7 +58,12 @@ export function initHeader() {
         const li = document.createElement('li'), b = document.createElement('button');
         b.type = 'button';
         b.textContent = s.name;
-        b.addEventListener('click', () => { setMenu(false); scrollToTarget(s.el); });
+        b.addEventListener('click', () => {
+          setMenu(false);
+          // without Lenis, scrollToTarget ignores scroll-margin and the header would cover the section top
+          if (phone.matches && matchMedia('(prefers-reduced-motion: reduce)').matches) s.el.scrollIntoView();
+          else scrollToTarget(s.el);
+        });
         li.append(b);
         return li;
       }));
@@ -67,6 +72,14 @@ export function initHeader() {
     if (open) nav.querySelector('a').focus();
   });
   nav.addEventListener('click', (e) => e.target.closest('a') && setMenu(false));
+  // phones: Tab cycles through the header and the menu, never out to the browser chrome
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab' || !phone.matches || !nav.classList.contains('is-open')) return;
+    const items = [...$('.bar').querySelectorAll('a[href], button, select')].filter((el) => el.getClientRects().length);
+    const i = items.indexOf(document.activeElement);
+    e.preventDefault();
+    items[(i < 0 ? 0 : i + (e.shiftKey ? -1 : 1) + items.length) % items.length].focus();
+  });
   document.addEventListener('keydown', (e) => e.key === 'Escape' && nav.classList.contains('is-open') && (setMenu(false), menu.focus()));
   matchMedia('(min-width: 1024px)').addEventListener('change', (e) => e.matches && setMenu(false));
 }

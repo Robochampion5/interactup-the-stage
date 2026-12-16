@@ -45,6 +45,7 @@ export function initSideScroller() {
     queued = false;
     const y = window.scrollY, t = interpolate(points, y);
     body.style.setProperty('--t', t.toFixed(4));
+    body.style.setProperty('--p', Math.min(1, y / max).toFixed(4)); // the phone progress line
     track.setAttribute('aria-valuenow', Math.round((Math.min(y, max) / max) * 100));
     // a section is current once its top is in the upper part of the screen; the end of the page is the last one
     let i = y >= max - 2 ? n - 1 : tops.findLastIndex((top) => top <= y + innerHeight * 0.4);

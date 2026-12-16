@@ -1,3 +1,16 @@
 /* Phone rules owned by the scroller subagent. Everything stays inside this query. */
 @media (max-width: 760px) {
+  /* the dots become a plain progress line at the right edge; the page reserves nothing for it */
+  html.railed { --rail: 0px; }
+  .rail { top: calc(var(--bar-h) + env(safe-area-inset-top)); bottom: env(safe-area-inset-bottom); right: env(safe-area-inset-right); width: 3px; filter: none; }
+  .rail__body { height: 100%; pointer-events: none; }
+  .rail ol, .rail__thumb { display: none; }
+  .rail__track { inset: 0; width: auto; translate: none; opacity: 1; background: none; }
+  .rail__track::before { content: ''; position: absolute; inset: 0; background: var(--tungsten); transform: scaleY(var(--p, 0)); transform-origin: top; }
+
+  /* header gutters and the full-screen menu */
+  .bar__row { padding-inline: var(--pad); }
+  .bar__nav { inset: calc(var(--bar-h) + env(safe-area-inset-top)) 0 0; height: auto; padding: 16px calc(var(--pad) + env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) calc(var(--pad) + env(safe-area-inset-left)); }
+  .bar__here ul { grid-template-columns: 1fr; }
+  .bar__here button { min-height: 48px; padding-block: 8px; }
 }
