@@ -17,7 +17,7 @@
 .deck :is(.rows > li, .programme__list li, .quotes > li, .asks a, .collab .choice, .faq details, .ticket, .kv > div) {
   background: linear-gradient(168deg, #251e19, #16110e 70%); border: 1px solid var(--rigging); border-radius: 18px;
   box-shadow: inset 0 1px 0 rgb(244 236 225 / 0.06), 0 18px 36px -24px #000; text-shadow: none;
-  transition: transform 300ms var(--ease), border-color 300ms var(--ease);
+  transition: transform 320ms var(--ease), border-color 320ms var(--ease);
 }
 @media (hover: hover) { .deck :is(.rows > li, .programme__list li, .asks a, .collab .choice, .ticket):hover { transform: translateY(-3px); border-color: rgb(255 178 63 / 0.55); } }
 

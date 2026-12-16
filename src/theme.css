@@ -36,12 +36,12 @@
 .arena__streak .num { font: 400 2.5rem var(--marquee); color: var(--house); margin-right: 8px; }
 .arena__board .panel__actions { justify-content: center; }
 .arena__tiers { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; align-items: end; margin-top: 16px; }
-.arena__tiers li { --metal: #d08a55; display: grid; justify-items: center; align-content: start; gap: 8px; text-align: center; padding: 20px 12px; border-radius: 18px 18px 8px 8px; border: 1px solid var(--rigging); background: var(--wing); transition: transform 400ms var(--ease), border-color 400ms var(--ease); }
+.arena__tiers li { --metal: #d08a55; display: grid; justify-items: center; align-content: start; gap: 8px; text-align: center; padding: 20px 12px; border-radius: 18px 18px 8px 8px; border: 1px solid var(--rigging); background: var(--wing); transition: transform 320ms var(--ease), border-color 320ms var(--ease); }
 .arena__tiers li[data-metal="silver"] { --metal: #cfd6de; }
 .arena__tiers li[data-metal="gold"] { --metal: #ffc94d; }
 .arena__tiers strong { font: 800 1.25rem/1 var(--display); }
 .arena__tiers .mono { font-size: 0.875rem; color: var(--dust); }
-.medal { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; border: 3px solid var(--metal); outline: 1px dashed var(--metal); outline-offset: 5px; margin: 6px 0 10px; font: 400 2rem var(--marquee); color: var(--metal); opacity: 0.85; transition: opacity 400ms var(--ease), background 400ms var(--ease); }
+.medal { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; border: 3px solid var(--metal); outline: 1px dashed var(--metal); outline-offset: 5px; margin: 6px 0 10px; font: 400 2rem var(--marquee); color: var(--metal); opacity: 0.85; transition: opacity 320ms var(--ease), background 320ms var(--ease); }
 .arena__tiers li.is-lit { border-color: var(--metal); transform: translateY(-6px); }
 .arena__tiers li.is-lit .medal { background: var(--metal); color: var(--ink); opacity: 1; }
 .arena__tiers li.is-paused { border-style: dashed; border-color: var(--metal); }
@@ -104,7 +104,7 @@ html.has-3d #initiatives .sec__pin { height: 130svh; }
 /* ---------- sub-page motion (src/fx.js) ---------- */
 .page .sec__body { background: linear-gradient(transparent, rgb(15 12 10 / 0.35) 240px); }
 .rv { opacity: 0; translate: 0 36px; }
-.rv.in { opacity: 1; translate: 0 0; transition: opacity 600ms var(--ease) var(--d), translate 700ms var(--ease) var(--d), transform 300ms var(--ease), border-color 300ms var(--ease); }
+.rv.in { opacity: 1; translate: 0 0; transition: opacity 600ms var(--ease) var(--d), translate 700ms var(--ease) var(--d), transform 320ms var(--ease), border-color 320ms var(--ease); }
 .deck :is(.rows > li, .tickets > *, .quotes > li, .kv > div, .collab .choice, .arena__tiers li) { position: relative; }
 
 /* ---------- immersion: chapters, heading beside content ---------- */
@@ -141,16 +141,16 @@ html.has-3d body[data-page="streak.html"] .sec__title { min-height: 100svh; }
 .sec__body .deck > #quiz.panel, .match .deck > #quiz.panel { background: linear-gradient(168deg, #251e19, #16110e 70%); border: 1px solid rgb(255 178 63 / 0.35); border-radius: 28px; padding: clamp(24px, 3vw, 40px); max-width: none; box-shadow: 0 30px 80px -40px rgb(255 178 63 / 0.45); }
 .match #quiz .choices--stack { grid-template-columns: 1fr; }
 .match #quiz .choice { min-height: 56px; }
-.match .quiz__q:not([hidden]) { animation: enter 450ms var(--ease); margin-top: 24px; }
+.match .quiz__q:not([hidden]) { animation: enter 320ms var(--ease); margin-top: 24px; }
 .match #quiz .choice:hover { border-color: var(--tungsten); translate: 6px 0; }
 .match #quiz .choice { transition: translate 200ms var(--ease), border-color 200ms var(--ease); }
 @keyframes enter { from { opacity: 0; transform: translateX(32px); } }
 .steps { display: flex; gap: 8px; }
-.steps li { flex: 1; height: 5px; border-radius: 3px; background: var(--rigging); transition: background 300ms var(--ease); }
+.steps li { flex: 1; height: 5px; border-radius: 3px; background: var(--rigging); transition: background 320ms var(--ease); }
 .steps li.on { background: var(--tungsten); }
 .quiz__nav { display: flex; justify-content: flex-end; align-items: center; gap: 20px; margin-top: 20px; }
 .match #quiz-result ol { display: grid; gap: 12px; margin-top: 16px; }
-.match #quiz-result li { padding: 18px; border: 1px solid var(--rigging); border-radius: 16px; background: var(--ink); animation: enter 500ms var(--ease) backwards; }
+.match #quiz-result li { padding: 18px; border: 1px solid var(--rigging); border-radius: 16px; background: var(--ink); animation: enter 320ms var(--ease) backwards; }
 .match #quiz-result li:nth-child(2) { animation-delay: 120ms; } .match #quiz-result li:nth-child(3) { animation-delay: 240ms; }
 
 .orbit { --r: min(210px, 29vw); max-width: 100%; position: relative; width: calc(var(--r) * 2 + 96px); height: calc(var(--r) * 2 + 96px); margin: 24px auto 0; }
@@ -158,7 +158,7 @@ html.has-3d body[data-page="streak.html"] .sec__title { min-height: 100svh; }
 .orbit__hub { position: absolute; inset: 0; margin: auto; width: 104px; height: 104px; border-radius: 50%; display: grid; place-items: center; font: 400 1.5rem var(--marquee); color: var(--ink); background: var(--tungsten); }
 .orbit ul { position: absolute; inset: 0; }
 .orbit li { --a: calc(var(--i) * 360deg / var(--n)); position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform: rotate(var(--a)) translate(var(--r)) rotate(calc(var(--a) * -1)); }
-.orbit__node { position: absolute; translate: -50% -50%; display: grid; justify-items: center; gap: 4px; width: 96px; text-align: center; font: 500 0.875rem/1.2 var(--mono); color: var(--house); transition: opacity 300ms var(--ease), scale 300ms var(--ease); }
+.orbit__node { position: absolute; translate: -50% -50%; display: grid; justify-items: center; gap: 4px; width: 96px; text-align: center; font: 500 0.875rem/1.2 var(--mono); color: var(--house); transition: opacity 320ms var(--ease), scale 320ms var(--ease); }
 .orbit__node .ico { background: var(--wing); border-radius: 50%; }
 .orbit.is-matched li:not(.hit) .orbit__node { opacity: 0.25; }
 .orbit li.hit .orbit__node { scale: 1.25; color: var(--tungsten); }

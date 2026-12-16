@@ -2,7 +2,7 @@
 
 /* accordion: the answer unrolls; browsers without ::details-content just open it */
 .faq { interpolate-size: allow-keywords; }
-.faq details::details-content { block-size: 0; overflow: clip; transition: block-size 280ms var(--ease), content-visibility 280ms allow-discrete; }
+.faq details::details-content { block-size: 0; overflow: clip; transition: block-size 320ms var(--ease), content-visibility 320ms allow-discrete; }
 .faq details[open]::details-content { block-size: auto; }
 .faq summary:hover { color: var(--tungsten); }
 

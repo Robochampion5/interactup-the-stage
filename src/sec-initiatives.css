@@ -2,14 +2,14 @@
 
 /* equal cards in every row and every filter; the button row sits on the floor of the card */
 .deck .programme__list li { min-height: 18rem; padding-bottom: 20px; }
-.deck .programme__list li > .more-body:not([hidden]) { animation: join-fade 280ms var(--ease); }
+.deck .programme__list li > .more-body:not([hidden]) { animation: join-fade 320ms var(--ease); }
 .join-open { position: absolute; right: 20px; bottom: 20px; min-height: 44px; }
 @keyframes join-fade { from { opacity: 0; } }
 
 /* Join drawer: from the right, or from the bottom on phones */
 .drawer { position: fixed; inset: 0 0 0 auto; margin: 0; padding: 0; width: min(420px, 100%); max-width: none; height: 100dvh; max-height: none; overflow: auto; overscroll-behavior: contain; border: 0; border-left: 1px solid var(--rigging); background: #16110e; color: var(--house); cursor: auto; text-align: left; }
 .drawer::backdrop { background: rgb(0 0 0 / 0.65); }
-.drawer[open] { animation: drawer-in 280ms var(--ease); }
+.drawer[open] { animation: drawer-in 320ms var(--ease); }
 .drawer__in { min-height: 100%; padding: 24px; }
 .drawer__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
 .drawer__head h3 { font: 800 1.5rem/1.05 var(--display); }
