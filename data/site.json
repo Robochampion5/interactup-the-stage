@@ -2489,15 +2489,15 @@
     "tones": {
       "friendly": {
         "label": "Friendly",
-        "text": "Hi {to},\n\nI came across your profile through InteractUp and noticed we share an interest in {interest}. I'm {me}, and I'm looking for {ask}. Would you be up for a 15-minute chat this week?\n\nThanks,\n{name}"
+        "text": "Hi {to},\n\nI found you through InteractUp. You work as {role}, and we share an interest in {interest}. I'm {me}, and I'm looking for {ask}. Would you be up for a 15-minute chat this week?\n\nThanks,\n{name}"
       },
       "formal": {
         "label": "Formal",
-        "text": "Dear {to},\n\nI am {me}, part of the InteractUp community. Given our shared interest in {interest}, I would value your perspective on {ask}. Would you be open to a brief call at a time that suits you?\n\nKind regards,\n{name}"
+        "text": "Dear {to},\n\nI am {me}, part of the InteractUp community. As {role} with an interest in {interest}, your perspective on {ask} would help me a great deal. Would you be open to a brief call at a time that suits you?\n\nKind regards,\n{name}"
       },
       "short": {
         "label": "Short",
-        "text": "Hi {to}, I'm {me}. We both care about {interest}. I'm looking for {ask}. Open to a 10-minute call? {name}"
+        "text": "Hi {to}, I'm {me}. You're {role} and we both care about {interest}. I'm looking for {ask}. Open to a 10-minute call? {name}"
       }
     },
     "prompts": [
@@ -2564,6 +2564,30 @@
       "copyFail": "Copy did not work in this browser. Select the text below and copy it.",
       "downloaded": "Card downloaded as interactup-card.png.",
       "scan": "Scan to open InteractUp"
+    },
+    "intro": {
+      "eyebrow": "Warm intro",
+      "title": "Write an intro worth answering",
+      "sub": "Pick who you are writing to, what you are asking for and what you have in common. Edit the message before you send it.",
+      "to": "Writing to",
+      "profilesGroup": "Example profiles",
+      "rolesGroup": "Someone who is a",
+      "ask": "Your ask",
+      "askPh": "feedback on my pitch deck",
+      "interest": "Shared interest",
+      "interestPh": "campus startups",
+      "tone": "Tone",
+      "name": "Your name",
+      "namePh": "Your name",
+      "message": "Your message (edit freely)",
+      "copy": "Copy message",
+      "linkedin": "Copy and open LinkedIn",
+      "email": "Open in your email app",
+      "copied": "Message copied to your clipboard.",
+      "copiedLinkedin": "Message copied. Paste it into a LinkedIn message.",
+      "copyFail": "Copy did not work in this browser. Select the message and copy it.",
+      "subject": "An intro through InteractUp",
+      "greeting": "there"
     }
   }
 }

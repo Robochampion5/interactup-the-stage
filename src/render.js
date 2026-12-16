@@ -356,3 +356,18 @@ export const cardTool = (s) => {
   <p class="panel__actions"><button type="button" class="btn" id="card-png">${esc(c.download)}</button><button type="button" class="btn btn--ghost" id="card-copy">${esc(c.copy)}</button></p>
   <p class="fine" id="card-status" role="status"></p>`;
 };
+export const introTool = (s) => {
+  const n = s.network, t = n.intro, place = (id) => s.cities.find((c) => c.id === id)?.name;
+  return `<p class="eyebrow">${esc(t.eyebrow)}</p><h2 class="panel__title" id="h-intro">${esc(t.title)}</h2><p class="panel__sub">${esc(t.sub)}</p>
+  <form class="tool-form" id="intro-form">
+    <label class="field"><span class="label">${esc(t.to)}</span><select name="to">
+      <optgroup label="${esc(t.profilesGroup)}">${list(n.profiles, (p) => `<option value="${p.id}">${esc(`${p.role}, ${place(p.city)}`)}</option>`)}</optgroup>
+      <optgroup label="${esc(t.rolesGroup)}">${list(n.backgrounds, (b) => `<option value="bg:${b.id}">${esc(b.label)}</option>`)}</optgroup>
+    </select></label>
+    ${input('ask', t.ask, t.askPh)}${input('interest', t.interest, t.interestPh)}${input('name', t.name, t.namePh)}
+    <fieldset class="field tones"><legend class="label">${esc(t.tone)}</legend>${list(Object.entries(n.tones), ([k, v], i) => `<label class="tone"><input type="radio" name="tone" value="${k}"${i ? '' : ' checked'}> ${esc(v.label)}</label>`)}</fieldset>
+  </form>
+  <label class="field intro__msg"><span class="label">${esc(t.message)}</span><textarea id="intro-text" rows="8"></textarea></label>
+  <p class="panel__actions"><button type="button" class="btn" id="intro-copy">${esc(t.copy)}</button><button type="button" class="btn btn--ghost" id="intro-li">${esc(t.linkedin)}</button><a class="textlink" id="intro-mail" href="mailto:">${esc(t.email)}</a></p>
+  <p class="fine" id="intro-status" role="status"></p>`;
+};

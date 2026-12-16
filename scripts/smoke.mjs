@@ -105,6 +105,14 @@ const ok = (name) => console.log(`ok  ${name}`);
   assert.equal(png.suggestedFilename(), 'interactup-card.png');
   ok('networking card: live preview, QR, PNG');
 
+  await page.goto(url + 'matchmaker.html?to=p2#intro');
+  assert.equal(await page.inputValue('#intro-form [name=to]'), 'p2');
+  await page.fill('#intro-form [name=ask]', 'feedback on my deck');
+  await page.check('#intro-form [value=short]');
+  assert.match(await page.inputValue('#intro-text'), /^Hi there, I'm .*You're a backend engineer at a fintech.*feedback on my deck/);
+  assert.match(await page.getAttribute('#intro-mail', 'href'), /^mailto:\?subject=/);
+  ok('intro composer: prefilled recipient, tone, mailto');
+
   // filters, tenure tabs, lightbox
   await page.goto(url + 'index.html');
   await page.locator('#programme-act .chip[data-cat="exec"]').dispatchEvent('click');

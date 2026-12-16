@@ -49,3 +49,12 @@
 
 /* every networking tool sits on one solid card, so it reads over any 3D act */
 .deck > .panel.tool { container: tool / inline-size; grid-column: 1 / -1; max-width: none; padding: clamp(20px, 3vw, 40px); background: rgb(28 23 20 / 0.94); border: 1px solid var(--rigging); border-radius: 28px; }
+
+/* intro composer */
+.tool-form .tones { display: flex; align-items: center; grid-column: 1 / -1; flex-wrap: wrap; gap: 8px; border: 0; padding: 0; margin: 0; }
+.tones legend { margin-bottom: 6px; }
+.tone { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid var(--rigging); border-radius: 999px; cursor: pointer; }
+.tone:has(input:checked) { border-color: var(--tungsten); background: var(--tungsten-wash); }
+.tone input { accent-color: var(--tungsten); }
+.intro__msg { display: grid; gap: 6px; margin-top: 20px; }
+.intro__msg textarea { width: 100%; }
