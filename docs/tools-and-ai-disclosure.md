@@ -13,7 +13,7 @@ This page lists every technology, tool, library, font and AI system used to make
 
 **What AI did.** Turned those briefs into the implementation and the wording, made the smaller design choices (layout, copy, matching rules, scoring rules, example profiles) and verified the result.
 
-No AI image, video or voice generator was used. Photos, posters, videos and the logo in `public/media/` are InteractUp's own, copied from the live site. The still images (`public/stills/`) and the share image (`public/og.jpg`) are screenshots of this site's own Three.js scene, made by `scripts/stills.mjs`. The booth's result card, the networking card and the QR code are drawn in the visitor's browser.
+No AI image, video or voice generator was used. Photos, posters, videos and the logo in `public/media/` are InteractUp's own, copied from the live site. The still images (`public/stills/`) are screenshots of this site's own Three.js scene, made by `scripts/stills.mjs`. The share image (`public/og.jpg`) and the icons are vector drawings written in code, made by `scripts/brand.mjs`. The booth's result card, the networking card and the QR code are drawn in the visitor's browser.
 
 No AI runs on the live site. The booth scores, matches, intros, roulette pairings and builders are plain rules and templates in `src/logic.js` and `src/networking/`, with no API calls.
 
