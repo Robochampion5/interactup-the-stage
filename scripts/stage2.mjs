@@ -51,6 +51,13 @@ for (const tone of ['friendly', 'formal', 'short']) {
   await page.check(`#intro-form [value=${tone}]`);
   assert.match(await page.inputValue('#intro-text'), /feedback on my deck/);
 }
+assert.match(await page.inputValue('#intro-text'), /\sTest Person$/);
+await page.fill('#card-form [name=name]', '');
+assert.doesNotMatch(await page.inputValue('#intro-text'), /\[name\]/);
+assert.ok(await page.locator('#intro-sign').isVisible(), 'asks for a name');
+await page.fill('#card-form [name=name]', 'Test Person');
+assert.ok(await page.locator('#intro-sign').isHidden());
+assert.equal(await page.locator('#intro-form [name=name]').count(), 0);
 const msg = await page.inputValue('#intro-text');
 assert.equal(new URL(await page.getAttribute('#intro-mail', 'href')).protocol, 'mailto:');
 assert.ok(decodeURIComponent(await page.getAttribute('#intro-mail', 'href')).includes('feedback on my deck'));
