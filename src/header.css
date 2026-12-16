@@ -83,5 +83,5 @@
   html.nav-held .home .hero .col > .hero__mic { display: block; grid-column: 1; grid-row: 2 / span 3; background: url('/stills/hero-tall.jpg') center 18% / auto 140% no-repeat; -webkit-mask-image: radial-gradient(closest-side, #000 60%, transparent); mask-image: radial-gradient(closest-side, #000 60%, transparent); }
   html.nav-held body:has(#stage.is-ready) .hero__mic { opacity: 0; }
 }
-/* wide screens left on automatic: the hero keeps room for the open sidebar, so collapsing never reflows the page */
-@media (min-width: 1200px) { html.nav-auto :is(.hero, body.page main > section:first-of-type .sec__pin) { padding-left: 180px; } }
+/* wide screens left on automatic: the first section keeps room for the open sidebar, so collapsing never reflows the page */
+@media (min-width: 1200px) { html.nav-auto :is(.sec--hero, body.page main > section:first-of-type) { padding-left: 180px; } }
