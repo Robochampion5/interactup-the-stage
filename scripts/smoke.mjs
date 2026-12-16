@@ -27,7 +27,7 @@ const ok = (name) => console.log(`ok  ${name}`);
   // home follows the live Home Lounge; the sidebar lists the live site's pages
   assert.equal(await page.locator('#site-nav a').count(), 5);
   assert.equal(await page.locator('.footer__links a[href]').count() >= 6, true, 'the other pages sit in the footer');
-  assert.match(await page.locator('.progress__act').textContent(), /^Act 1 · /);
+  assert.doesNotMatch(await page.innerText('body'), /\bAct \d/);
   assert.equal(await page.locator('[data-seg]').count(), 0, 'no progress bar');
   assert.ok(await page.locator('#portal li').count() >= 9);
   ok('home: sidebar and application portal');
@@ -171,7 +171,7 @@ const ok = (name) => console.log(`ok  ${name}`);
 
   // filters, tenure tabs, lightbox
   await page.goto(url + 'index.html');
-  await page.locator('#programme-act .chip[data-cat="exec"]').dispatchEvent('click');
+  await page.locator('#initiatives .chip[data-cat="exec"]').dispatchEvent('click');
   assert.equal(await page.locator('.programme__list li:not([hidden])').count(), 3);
   const card = page.locator('.programme__list li:not([hidden])').first();
   assert.ok(!(await card.locator('.more-body').isVisible()));

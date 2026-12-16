@@ -47,7 +47,7 @@
 .ncard__stage { container: ncard / inline-size; }
 @container ncard (max-width: 420px) { .ncard { grid-template-columns: 1fr; } .ncard__qr { grid-column: 1; grid-row: auto; width: 96px; } }
 
-/* every networking tool sits on one solid card, so it reads over any 3D act */
+/* every networking tool sits on one solid card, so it reads over any 3D section */
 .deck > .panel.tool { container: tool / inline-size; grid-column: 1 / -1; max-width: none; padding: clamp(20px, 3vw, 40px); background: rgb(28 23 20 / 0.94); border: 1px solid var(--rigging); border-radius: 28px; }
 
 /* intro composer */
@@ -108,7 +108,7 @@
 .rolegraph__node.is-you { background: var(--tungsten); border-color: var(--tungsten); color: var(--ink); font-weight: 600; }
 .rolegraph__say { min-height: 3em; color: var(--house); }
 /* the text column sits above the projected 3D labels, so a long city card is never crossed by one */
-.act--map .act__title > .col { position: relative; z-index: 2; }
+.sec--map .sec__title > .col { position: relative; z-index: 2; }
 
 /* chapter request + partnership brief: form beside a paper preview */
 .builder__grid { display: grid; gap: 28px; margin-top: 24px; }

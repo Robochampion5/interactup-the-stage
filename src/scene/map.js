@@ -14,7 +14,7 @@ function arc(a, b, mat) {
   return new THREE.Line(geo, mat);
 }
 
-/** Act 4 live-projects map, act 5 campus network and act 6 partner arcs share one node map. */
+/** The live-projects map, campus network and partner arcs share one node map. */
 export function buildMap({ scene, site, state, canvas }) {
   const group = new THREE.Group();
   scene.add(group);
@@ -34,7 +34,7 @@ export function buildMap({ scene, site, state, canvas }) {
   const nodeGeo = new THREE.SphereGeometry(0.16, 20, 14), pillarGeo = new THREE.CylinderGeometry(0.02, 0.02, 1.6, 6);
   pillarGeo.translate(0, 0.8, 0);
   const container = document.querySelector('.cities');
-  const textCol = document.querySelector('.act--map .col');
+  const textCol = document.querySelector('.sec--map .col');
   const nodes = site.cities.map((c) => {
     const p = toWorld(c.lat, c.lon);
     const node = new THREE.Mesh(nodeGeo, new THREE.MeshBasicMaterial({ color: 0xe8962a }));

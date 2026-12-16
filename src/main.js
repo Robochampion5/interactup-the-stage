@@ -25,13 +25,12 @@ import { initSwap } from './networking/swap.js';
 import { initFx } from './fx.js';
 import { startScroll, wireAnchors } from './scroll.js';
 import { state } from './state.js';
-import { initAudience, initChrome, initCities, initFilters, initImmersion, initLadder, initExpand, initPosts, initProgress, initQuiz } from './ui.js';
+import { initAudience, initChrome, initCities, initFilters, initImmersion, initLadder, initExpand, initPosts, initQuiz } from './ui.js';
 
 const root = document.documentElement;
-const acts = [...document.querySelectorAll('[data-act]')];
+const stops = [...document.querySelectorAll('[data-cam]')];
 
 initChrome();
-initProgress(site);
 initExpand();
 initPeople(site);
 initCard(site);
@@ -54,7 +53,7 @@ initImmersion(site);
 initFx();
 wireAnchors();
 initMotion();
-const scroll = startScroll(acts, document.body.dataset.scene && +document.body.dataset.scene);
+const scroll = startScroll(stops, document.body.dataset.scene && +document.body.dataset.scene);
 
 // The 3D stage loads after first paint, so every module above works before (and without) it.
 function fallback(err) {

@@ -94,7 +94,7 @@ export function buildLadder({ scene, site, state, lowPower }) {
   return {
     update(dt, _f, _local, _pointer, _camera, scroll) {
       const { a, b, t } = scroll.seg;
-      const w = a === 2 && b === 2 ? 1 : b === 2 ? t : a === 2 ? 1 - t : 0; // how much this act is on stage
+      const w = a === 2 && b === 2 ? 1 : b === 2 ? t : a === 2 ? 1 - t : 0; // how much this section is on stage
       group.visible = w > 0.01;
       spot.intensity = 60 * w;
       if (!group.visible) return;

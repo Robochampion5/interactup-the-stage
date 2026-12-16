@@ -37,7 +37,7 @@ export function toScreen(point, camera, w, h) {
 /** Write projected positions onto absolutely placed buttons inside `container`. */
 export function placeLabels(container, items, camera, w, h, avoid) {
   const rect = container.getBoundingClientRect();
-  const keep = avoid?.getBoundingClientRect(); // labels hide rather than sit on the act's text
+  const keep = avoid?.getBoundingClientRect(); // labels hide rather than sit on the section's text
   const edge = document.getElementById('stage').getBoundingClientRect().left;
   for (const { el, point, show = true, width, height, flip, at } of items) {
     const p = toScreen(point, camera, w, h);

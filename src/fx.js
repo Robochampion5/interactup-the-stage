@@ -109,7 +109,7 @@ function backdrop(kind) {
 
 /** The page's own card titles, scrolling past under the heading. */
 function ribbon() {
-  const stage = document.querySelector('.page .act__pin');
+  const stage = document.querySelector('.page .sec__pin');
   const names = [...new Set([...document.querySelectorAll('main .deck :is(h4, .arena__tiers strong, .rows h2)')].map((e) => e.textContent.trim()))].slice(0, 14);
   if (!stage || names.length < 3) return;
   const row = '<span></span>'.repeat(names.length);

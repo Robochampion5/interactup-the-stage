@@ -28,43 +28,6 @@
     "immersionPage": "/immersion",
     "email": "[confirm: partnerships email]"
   },
-  "acts": [
-    {
-      "id": "booth",
-      "n": 1,
-      "name": "The mic"
-    },
-    {
-      "id": "doors",
-      "n": 2,
-      "name": "The doors"
-    },
-    {
-      "id": "ladder",
-      "n": 3,
-      "name": "The ladder"
-    },
-    {
-      "id": "map",
-      "n": 4,
-      "name": "Live projects"
-    },
-    {
-      "id": "campus",
-      "n": 5,
-      "name": "The campus"
-    },
-    {
-      "id": "partners",
-      "n": 6,
-      "name": "The builders"
-    },
-    {
-      "id": "curtain",
-      "n": 7,
-      "name": "Curtain call"
-    }
-  ],
   "nav": [
     {
       "label": "Home Lounge",

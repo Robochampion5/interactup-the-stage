@@ -22,7 +22,7 @@ await shot({ out: 'public/stills/hero-wide.jpg', width: 1440, height: 900 });
 await shot({ out: 'public/stills/hero-tall.jpg', width: 780, height: 1688 });
 // share card: the real hero headline over the stage
 await shot({
-  out: 'public/og.jpg', width: 1200, height: 630, hide: '.bar, .side-open, .lede, .hero .panel__actions, .act__body, .act:not(.act--hero), footer',
+  out: 'public/og.jpg', width: 1200, height: 630, hide: '.bar, .side-open, .lede, .hero .panel__actions, .sec__body, .sec:not(.sec--hero), footer',
   css: '.hero { min-height: 630px; padding: 0; align-content: center; } .hero .col { width: 520px; margin: 0 0 0 auto; padding: 0; } h1 { font-size: 68px; }',
 });
 await browser.close();

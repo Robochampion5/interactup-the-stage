@@ -9,41 +9,41 @@ let lenis = null;
 /**
  * One loop for the page: gsap.ticker drives Lenis, ScrollTrigger and (later) the 3D render.
  * Returns live scroll readings for the camera:
- *  f        fractional act index, 0 at the hero, +1 as each next act's top travels from viewport bottom to top
- *  local[i] progress through act i (its top at viewport top → its bottom at viewport top)
+ *  f        fractional stop index, 0 at the hero, +1 as each next stop's top travels from viewport bottom to top
+ *  local[i] progress through stop i (its top at viewport top → its bottom at viewport top)
  */
-export function startScroll(acts, fixed) {
+export function startScroll(stops, fixed) {
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     lenis = new Lenis({ autoRaf: false, lerp: 0.09 });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add((t) => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
   }
-  // Sub-pages hold the camera at their own act; page scroll drives that act's progress.
+  // Sub-pages hold the camera at their own section; page scroll drives that section's progress.
   if (fixed != null) {
-    const page = ScrollTrigger.create({ trigger: acts[0], start: 'top top', end: 'bottom bottom' });
+    const page = ScrollTrigger.create({ trigger: stops[0], start: 'top top', end: 'bottom bottom' });
     const local = (i) => (i === fixed ? page.progress : +(i < fixed));
-    return { f: fixed, seg: { a: fixed, b: fixed, t: 0 }, local, pinned: () => pinProgress(acts[0]) };
+    return { f: fixed, seg: { a: fixed, b: fixed, t: 0 }, local, pinned: () => pinProgress(stops[0]) };
   }
-  const num = acts.map((el) => +el.dataset.act);
-  const travel = acts.map((el, i) => (i ? ScrollTrigger.create({ trigger: el, start: 'top bottom', end: 'top top' }) : null));
-  const local = Object.fromEntries(acts.map((el, i) => [num[i], ScrollTrigger.create({ trigger: el, start: 'top top', end: 'bottom top' })]));
+  const num = stops.map((el) => +el.dataset.sec);
+  const travel = stops.map((el, i) => (i ? ScrollTrigger.create({ trigger: el, start: 'top bottom', end: 'top top' }) : null));
+  const local = Object.fromEntries(stops.map((el, i) => [num[i], ScrollTrigger.create({ trigger: el, start: 'top top', end: 'bottom top' })]));
   const f = () => travel.reduce((sum, st, i) => sum + (st ? st.progress * (num[i] - num[i - 1]) : 0), num[0]);
   return {
     get f() { return f(); },
     local: (i) => local[i]?.progress ?? +(i < f()),
-    // the two acts the camera is flying between: it goes straight there, past none of the others
+    // the two stops the camera is flying between: it goes straight there, past none of the others
     get seg() {
       const i = travel.findLastIndex((st) => st && st.progress > 0);
       return i < 0 ? { a: num[0], b: num[0], t: 0 } : { a: num[i - 1], b: num[i], t: travel[i].progress };
     },
-    pinned: (n) => pinProgress(acts[num.indexOf(n)]),
+    pinned: (n) => pinProgress(stops[num.indexOf(n)]),
   };
 }
 
-/** 0 to 1 while an act's title stays stuck on screen */
-function pinProgress(act) {
-  const pin = act?.firstElementChild;
+/** 0 to 1 while an stop's title stays stuck on screen */
+function pinProgress(stop) {
+  const pin = stop?.firstElementChild;
   if (!pin) return 0;
   return Math.min(1, Math.max(0, -pin.getBoundingClientRect().top / Math.max(1, pin.offsetHeight - innerHeight)));
 }

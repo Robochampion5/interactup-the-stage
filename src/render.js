@@ -31,7 +31,7 @@ export const navMore = (s) => list(s.navMore, (n) => `<li><a class="textlink" hr
 export const audienceOptions = (s) => list(Object.entries(s.audiences).filter(([k]) => k[0] !== '_'), ([k, a]) => `<option value="${k}">${esc(a.label)}</option>`);
 export const navCta = (s) => link(s.audiences.student.navCta, 'btn btn--small');
 
-/* ---------- act 1: hero + booth ---------- */
+/* ---------- hero + booth ---------- */
 export const heroH1 = (s) => `${esc(s.hero.h1[0])} <span class="h1__second">${esc(s.hero.h1[1])}</span>`;
 export const heroLead = (s) => esc(s.hero.lead);
 export const headline = (h) => `${esc(h[0])} <span class="h1__second">${esc(h[1])}</span>`;
@@ -43,7 +43,7 @@ export const boothIntro = (s) =>
   `<p class="eyebrow">${esc(s.booth.eyebrow)}</p><h2 class="panel__h" id="h-booth-panel">${esc(s.booth.title)}</h2><p class="panel__sub">${esc(s.booth.sub)}</p>${ticks(s.booth.bullets)}`;
 export const firstTopic = (s) => esc(s.booth.topics[0].text);
 
-/* ---------- act 2: doors ---------- */
+/* ---------- doors ---------- */
 const audiences = (s) => Object.entries(s.audiences).filter(([k]) => k[0] !== '_');
 export const doorButtons = (s) =>
   list(audiences(s), ([k, a]) => `<button type="button" class="door" data-door="${k}" aria-pressed="false"><span class="door__label">${esc(a.short)}</span><span class="door__line">${esc(a.door)}</span></button>`);
@@ -55,7 +55,7 @@ export const competitions = (s) =>
   `<h3 class="panel__title">${esc(s.competitions.title)}</h3><p class="panel__sub">${esc(s.competitions.sub)}</p>` +
   `<ul class="rows">${list(s.competitions.items, (c) => `<li>${iconAt('comps', s.competitions.items.indexOf(c))}<p class="tag">${esc(c.badge)}</p><h4>${esc(c.title)}</h4><p>${esc(c.desc)}</p>${link(c.cta, 'textlink')}</li>`)}</ul>`;
 
-/* ---------- act 3: ladder, posts, quiz, programme, circles ---------- */
+/* ---------- ladder, posts, quiz, programme, circles ---------- */
 export const ladderBullets = (s) => kv(s.ladder.bullets);
 export const ladderWelcome = (s) => esc(s.ladder.welcome);
 export const ladderStart = (s) => esc(s.ladder.start);
@@ -81,7 +81,7 @@ export const circles = (s) =>
     <div class="details__body"><dl class="kv"><div><dt>How it works</dt><dd>${esc(c.details)}</dd></div><div><dt>What you get</dt><dd>${esc(c.benefits)}</dd></div></dl>
     <a class="btn btn--small" href="${esc(c.applyUrl)}"${ext(c.applyUrl)}>Apply or join</a></div></details>`)}</div>`;
 
-/* ---------- act 4: live projects ---------- */
+/* ---------- live projects ---------- */
 export const mapIntro = (s) =>
   `<p class="eyebrow">${esc(s.liveProjects.eyebrow)} · ${esc(s.liveProjects.reach)}</p><h2 id="h-map">${esc(s.liveProjects.title)}</h2><p class="lede">${esc(s.liveProjects.sub)}</p>`;
 export const cityNote = (s) => esc(s.liveProjects.cityNote);
@@ -106,7 +106,7 @@ export const trackDetail = (t) => `<p class="tag">${esc(t.status)}</p><p class="
 export const trackDefault = (s) => trackDetail(s.liveProjects.tracks[0]);
 export const liveProjectsWa = (s) => esc(wa(s, s.liveProjects.waMessage));
 
-/* ---------- act 5: campus + immersion ---------- */
+/* ---------- campus + immersion ---------- */
 export const campusIntro = (s) => `<p class="eyebrow">${esc(s.campus.eyebrow)}</p><h2 id="h-campus">${esc(s.campus.title)}</h2><p class="lede">${esc(s.campus.sub)}</p>`;
 export const campusWa = (s) => esc(wa(s, s.campus.waMessage));
 export const campusBenefits = (s) =>
@@ -169,7 +169,7 @@ export const coverage = (s) => ticks(I(s).estimator.coverage);
 export const outcomes = (s) => `<ol class="outcomes">${list(I(s).estimator.outcomes, (o) => `<li>${esc(o)}</li>`)}</ol>`;
 export const proposalIntro = (s) => `<h3 class="panel__title" id="h-proposal">${esc(I(s).proposal.title)}</h3><p class="panel__sub">${esc(I(s).proposal.sub)}</p>`;
 
-/* ---------- act 6: builders ---------- */
+/* ---------- builders ---------- */
 export const launchpad = (s) => {
   const l = s.launchpad;
   return `<h3 class="panel__title">${esc(l.guidelinesTitle)}</h3><p class="panel__body">${esc(l.guidelines)}</p>${kv(l.items)}
@@ -184,7 +184,7 @@ export const nutrients = (s) => {
 export const portal = (s) =>
   `<h2 class="panel__title" id="h-portal">${esc(s.portal.title)}</h2><p class="panel__sub">${esc(s.portal.sub)}</p><ul class="rows">${list(s.portal.forms, (f) => `<li>${iconAt('forms', s.portal.forms.indexOf(f))}<h4>${esc(f.name)}</h4><p>${esc(f.desc)}</p><a class="textlink" href="${esc(f.url)}" target="_blank" rel="noopener">Apply / open form</a></li>`)}</ul>`;
 
-/* ---------- act 7: curtain call ---------- */
+/* ---------- curtain call ---------- */
 export const curtainCtas = (s) => list(s.impact.ctas, (c) => link(c));
 export const announcements = (s) => {
   const a = s.announcements;

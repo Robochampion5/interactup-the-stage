@@ -267,27 +267,6 @@ export function initChrome() {
   t.addEventListener('click', () => { store.set('iu-3d', off ? 'on' : 'off'); location.reload(); });
 }
 
-/** Hairline across the top: how far down the page, and which act is on stage (by its own name). */
-export function initProgress(site) {
-  const bar = $('.progress'), label = $('.progress__act');
-  const acts = [...document.querySelectorAll('main [data-act]')];
-  const name = (el) => site.acts[+el.dataset.act]?.name;
-  label.hidden = acts.length < 2; // a sub-page is one act; its h1 already names it
-  let queued = false;
-  const update = () => {
-    queued = false;
-    const max = document.documentElement.scrollHeight - innerHeight;
-    bar.style.setProperty('--p', max > 0 ? Math.min(1, scrollY / max) : 0);
-    const mid = innerHeight / 2;
-    const i = acts.findLastIndex((el) => el.getBoundingClientRect().top <= mid);
-    const now = acts[Math.max(0, i)];
-    if (now && label.dataset.n !== String(i)) { label.dataset.n = i; label.textContent = `Act ${Math.max(0, i) + 1} · ${name(now)}`; }
-  };
-  addEventListener('scroll', () => queued || ((queued = true), requestAnimationFrame(update)), { passive: true });
-  addEventListener('resize', update);
-  update();
-}
-
 /** Summary cards: the button, or a click anywhere on its card, opens the full text. */
 export function initExpand() {
   const toggle = (btn) => {

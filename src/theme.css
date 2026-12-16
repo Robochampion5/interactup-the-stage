@@ -35,14 +35,14 @@
 }
 
 /* sub-pages open on a shorter stage, so their content arrives quickly */
-.page:not([data-page="booth.html"]) .act__pin, .page:not([data-page="booth.html"]) .act__title { min-height: 70svh; }
-.page .act__title h1 { font-size: clamp(2.75rem, 5vw, 4.5rem); }
-.home .act__body { padding-bottom: 96px; }
+.page:not([data-page="booth.html"]) .sec__pin, .page:not([data-page="booth.html"]) .sec__title { min-height: 70svh; }
+.page .sec__title h1 { font-size: clamp(2.75rem, 5vw, 4.5rem); }
+.home .sec__body { padding-bottom: 96px; }
 
 /* ---------- doors: title above, choices below, the 3D doors between ---------- */
-.act--doors.act .act__title { justify-content: space-between; padding-bottom: 6svh; }
+.sec--doors.sec .sec__title { justify-content: space-between; padding-bottom: 6svh; }
 .home .doors__head { text-align: center; }
-.home .act--doors .doors { max-width: 900px; margin: 0; align-items: stretch; }
+.home .sec--doors .doors { max-width: 900px; margin: 0; align-items: stretch; }
 .home .door { text-align: center; justify-items: center; align-content: start; }
 
 /* portal sits under every page, as on the live site */
@@ -89,7 +89,7 @@
 }
 
 /* circle matches: one centred card, options as tiles */
-.act__body .deck > #quiz.panel { max-width: 880px; width: 100%; margin-inline: auto; }
+.sec__body .deck > #quiz.panel { max-width: 880px; width: 100%; margin-inline: auto; }
 #quiz .choices--stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px; }
 #quiz .choice { min-height: 72px; align-items: center; border-radius: 16px; background: var(--ink); }
 #quiz .quiz__q legend { font: 400 1.5rem/1.2 var(--marquee); }
@@ -106,7 +106,7 @@
 .lightbox form { display: flex; justify-content: flex-end; margin-bottom: 12px; }
 .lightbox img { max-height: 75vh; margin: 0 auto; }
 .bar__nav ul a { display: flex; }
-.act__body .deck > :is(#quiz, #posts).panel { grid-column: 1 / -1; }
+.sec__body .deck > :is(#quiz, #posts).panel { grid-column: 1 / -1; }
 .arena__streak .num { font: 800 3rem/1 var(--display); }
 @media (min-width: 1200px) {
   .portal#portal .rows { grid-template-columns: repeat(4, 1fr); }
@@ -146,11 +146,11 @@
 .has-3d .doors.is-projected .door__line { display: block; color: #fff; font: 500 clamp(0.875rem, calc(var(--dw) / 13), 1.1875rem)/1.4 var(--text); }
 
 /* the initiatives title holds while you scroll, so the staircase has time to climb */
-html.has-3d #programme-act .act__pin { height: 280svh; }
+html.has-3d #initiatives .sec__pin { height: 280svh; }
 /* the staircase passes behind this heading: dim the stage on the text side */
 @media (min-width: 900px) {
-  html.has-3d #programme-act .act__title, html.has-3d body[data-page="streak.html"] .act__title { isolation: isolate; }
-  html.has-3d #programme-act .act__title::before, html.has-3d body[data-page="streak.html"] .act__title::before {
+  html.has-3d #initiatives .sec__title, html.has-3d body[data-page="streak.html"] .sec__title { isolation: isolate; }
+  html.has-3d #initiatives .sec__title::before, html.has-3d body[data-page="streak.html"] .sec__title::before {
     content: ''; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw + var(--side, 0px) / 2) 0 38%;
     background: linear-gradient(to right, transparent, rgb(15 12 10 / 0.88) 30%);
   }
@@ -158,7 +158,7 @@ html.has-3d #programme-act .act__pin { height: 280svh; }
 
 /* ---------- sub-page motion (src/fx.js) ---------- */
 .fx { position: fixed; top: 0; left: var(--side, 0px); width: calc(100% - var(--side, 0px)); height: 100%; z-index: 0; pointer-events: none; }
-.page .act__body { background: linear-gradient(transparent, rgb(15 12 10 / 0.35) 240px); }
+.page .sec__body { background: linear-gradient(transparent, rgb(15 12 10 / 0.35) 240px); }
 .rv { opacity: 0; translate: 0 36px; }
 .rv.in { opacity: 1; translate: 0 0; transition: opacity 600ms var(--ease) var(--d), translate 700ms var(--ease) var(--d), transform 300ms var(--ease), border-color 300ms var(--ease); }
 .deck :is(.rows > li, .tickets > *, .quotes > li, .kv > div, .collab .choice, .arena__tiers li) { position: relative; }
@@ -194,8 +194,8 @@ html.has-3d #programme-act .act__pin { height: 280svh; }
   .deck #games.split > :is(.split__head, .split__body) { grid-column: auto; }
 }
 
-html.has-3d body[data-page="streak.html"] .act__pin { height: 280svh; }
-html.has-3d body[data-page="streak.html"] .act__title { min-height: 100svh; }
+html.has-3d body[data-page="streak.html"] .sec__pin { height: 280svh; }
+html.has-3d body[data-page="streak.html"] .sec__title { min-height: 100svh; }
 
 /* ---------- circle matches ---------- */
 .match { position: relative; min-height: 100svh; display: flex; align-items: center; padding: calc(var(--bar-h) + 40px) 0 72px; }
@@ -203,7 +203,7 @@ html.has-3d body[data-page="streak.html"] .act__title { min-height: 100svh; }
 .match h1 { font-size: clamp(2.5rem, 4.2vw, 4rem); }
 .match .lede { margin-top: 14px; }
 @media (min-width: 1000px) { .match__grid { grid-template-columns: 1fr 1fr; } }
-.act__body .deck > #quiz.panel, .match .deck > #quiz.panel { background: linear-gradient(168deg, #251e19, #16110e 70%); border: 1px solid rgb(255 178 63 / 0.35); border-radius: 28px; padding: clamp(24px, 3vw, 40px); max-width: none; box-shadow: 0 30px 80px -40px rgb(255 178 63 / 0.45); }
+.sec__body .deck > #quiz.panel, .match .deck > #quiz.panel { background: linear-gradient(168deg, #251e19, #16110e 70%); border: 1px solid rgb(255 178 63 / 0.35); border-radius: 28px; padding: clamp(24px, 3vw, 40px); max-width: none; box-shadow: 0 30px 80px -40px rgb(255 178 63 / 0.45); }
 .match #quiz .choices--stack { grid-template-columns: 1fr; }
 .match #quiz .choice { min-height: 56px; }
 .match .quiz__q:not([hidden]) { animation: enter 450ms var(--ease); margin-top: 24px; }
@@ -240,12 +240,6 @@ html.has-3d body[data-page="streak.html"] .act__title { min-height: 100svh; }
 @media (max-width: 999px) { .match__intro { display: contents; } .match .orbit { order: 1; justify-self: center; } }
 .deck #proposal > .btn { margin-top: 20px; }
 html.still :is(.orbit ul, .orbit__node, .orbit__hub) { animation: none; }
-
-/* ---------- scroll progress: one hairline and the act on stage ---------- */
-.progress { position: fixed; z-index: 21; top: var(--bar-h); left: var(--side, 0px); right: 0; height: 2px; pointer-events: none; }
-.progress__fill { position: absolute; inset: 0; background: var(--tungsten); transform: scaleX(var(--p, 0)); transform-origin: left; }
-.progress__act { position: absolute; top: 10px; right: var(--pad, 16px); padding: 4px 10px; border-radius: 999px; background: rgb(15 12 10 / 0.82); border: 1px solid var(--rigging); font: 500 0.75rem/1.4 'DM Mono', monospace; color: var(--house); white-space: nowrap; }
-.progress__act[hidden] { display: none; }
 
 /* home booth: a solid card on the hero's text side, so the mic and its rings stay in view beside it */
 .home .deck > .booth { margin: 0 0 0 auto; width: min(100%, 640px); padding: 28px; background: rgb(28 23 20 / 0.94); border: 1px solid var(--rigging); border-radius: 20px; }
