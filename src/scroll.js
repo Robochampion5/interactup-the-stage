@@ -22,7 +22,8 @@ export function startScroll(acts, fixed) {
   // Sub-pages hold the camera at their own act; page scroll drives that act's progress.
   if (fixed != null) {
     const page = ScrollTrigger.create({ trigger: acts[0], start: 'top top', end: 'bottom bottom' });
-    return { f: fixed, local: (i) => (i === fixed ? page.progress : +(i < fixed)) };
+    const local = (i) => (i === fixed ? page.progress : +(i < fixed));
+    return { f: fixed, seg: { a: fixed, b: fixed, t: 0 }, local, pinned: local };
   }
   const num = acts.map((el) => +el.dataset.act);
   const travel = acts.map((el, i) => (i ? ScrollTrigger.create({ trigger: el, start: 'top bottom', end: 'top top' }) : null));
@@ -31,6 +32,17 @@ export function startScroll(acts, fixed) {
   return {
     get f() { return f(); },
     local: (i) => local[i]?.progress ?? +(i < f()),
+    // the two acts the camera is flying between: it goes straight there, past none of the others
+    get seg() {
+      const i = travel.findLastIndex((st) => st && st.progress > 0);
+      return i < 0 ? { a: num[0], b: num[0], t: 0 } : { a: num[i - 1], b: num[i], t: travel[i].progress };
+    },
+    /** 0 to 1 while an act's title stays stuck on screen */
+    pinned(n) {
+      const pin = acts[num.indexOf(n)]?.firstElementChild;
+      if (!pin) return 0;
+      return Math.min(1, Math.max(0, -pin.getBoundingClientRect().top / Math.max(1, pin.offsetHeight - innerHeight)));
+    },
   };
 }
 

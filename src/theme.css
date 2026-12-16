@@ -144,3 +144,14 @@
 .has-3d .doors.is-projected .door__label { font-size: clamp(1.25rem, calc(var(--dw) / 6.6), 2.5rem); }
 /* upright and near-white: italic serif was hard to read over the lit doorway */
 .has-3d .doors.is-projected .door__line { display: block; color: #fff; font: 500 clamp(0.875rem, calc(var(--dw) / 13), 1.1875rem)/1.4 var(--text); }
+
+/* the initiatives title holds while you scroll, so the staircase has time to climb */
+html.has-3d #programme-act .act__pin { height: 280svh; }
+/* the staircase passes behind this heading: dim the stage on the text side */
+@media (min-width: 900px) {
+  html.has-3d #programme-act .act__title, html.has-3d body[data-page="streak.html"] .act__title { isolation: isolate; }
+  html.has-3d #programme-act .act__title::before, html.has-3d body[data-page="streak.html"] .act__title::before {
+    content: ''; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw + var(--side, 0px) / 2) 0 38%;
+    background: linear-gradient(to right, transparent, rgb(15 12 10 / 0.88) 30%);
+  }
+}

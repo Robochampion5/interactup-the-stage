@@ -8,7 +8,7 @@ import { clamp, damp, smooth } from './util.js';
 const K = [
   { pos: [0, 1.75, 4.4], look: [0, 1.5, 0], shift: [0.2, 0], mshift: [0, 0.2], span: 1.1 },
   { pos: [0, 3.2, 9.2], look: [0, 2.3, -5], shift: [0, -0.06], mshift: [0, -0.02], span: 6.3 },
-  { pos: [8.4, 2.2, 5.5], look: [14, 1.2, -2], shift: [0.2, 0], mshift: [0, -0.14], span: 3.2, rise: { pos: [0, 6, -7], look: [0, 4.6, -7] } },
+  { pos: [8.4, 2.2, 5.5], look: [14, 1.2, -2], shift: [0.3, 0], mshift: [0, -0.14], span: 3.2, rise: { pos: [0, 6, -7], look: [0, 4.6, -7] } },
   { pos: [0, 31, 2], look: [0, 18, -14], shift: [0.2, 0], mshift: [0, -0.3], span: 8.6 },
   { pos: [6.5, 24, -3], look: [0, 18, -14], shift: [0.2, 0], mshift: [0, -0.16], span: 8.6 },
   { pos: [-9, 20.5, -4], look: [1, 18, -15], shift: [0.2, 0], mshift: [0, -0.16], span: 6.5 },
@@ -23,12 +23,12 @@ export function createRig(camera) {
   const sm = { x: 0, y: 0 };
   const back = [];
 
-  function key(i, local, aspect, pos, look) {
+  function key(i, progress, aspect, pos, look) {
     const k = K[i];
     pos.copy(k.pos);
     look.copy(k.look);
     if (k.rise) {
-      const p = smooth(clamp(local(i) * 1.4));
+      const p = smooth(clamp(progress(i)));
       pos.add(tmp.set(...k.rise.pos).multiplyScalar(p));
       look.add(tmp.set(...k.rise.look).multiplyScalar(p));
     }
@@ -40,12 +40,11 @@ export function createRig(camera) {
   }
 
   return {
-    update(f, local, pointer, dt, w, h) {
+    update({ a: i, b: j, t: x }, progress, pointer, dt, w, h) {
       const aspect = w / h;
-      const i = Math.min(Math.floor(f), K.length - 2);
-      const x = clamp(f - i), t = (x + smooth(x)) / 2; // half-eased: never stops while you scroll
-      const ka = key(i, local, aspect, a, la);
-      const kb = key(i + 1, local, aspect, b, lb);
+      const t = (x + smooth(x)) / 2; // half-eased: never stops while you scroll
+      const ka = key(i, progress, aspect, a, la);
+      const kb = key(j, progress, aspect, b, lb);
       sm.x = damp(sm.x, pointer.x, 3, dt);
       sm.y = damp(sm.y, pointer.y, 3, dt);
       camera.position.lerpVectors(a, b, t).add(tmp.set(sm.x * 0.22, sm.y * 0.1, 0));
@@ -54,7 +53,7 @@ export function createRig(camera) {
       const sx = sa[0] + (sb[0] - sa[0]) * t, sy = sa[1] + (sb[1] - sa[1]) * t;
       camera.setViewOffset(w, h, sx * w, sy * h, w, h);
       camera.updateMatrixWorld();
-      return back[i] + (back[i + 1] - back[i]) * t;
+      return back[i] + (back[j] - back[i]) * t;
     },
   };
 }

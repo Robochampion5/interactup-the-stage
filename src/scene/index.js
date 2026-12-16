@@ -51,10 +51,10 @@ export function startScene({ site, scroll, state, onLost }) {
     const overMap = smooth(range(f, 2.2, 2.8)) * (1 - smooth(range(f, 5.2, 5.7)));
     scene.fog.near = 16 + overMap * 6;
     scene.fog.far = 50 - overMap * 16;
-    const back = rig.update(f, scroll.local, pointer, dt, w, h) * overMap;
+    const back = rig.update(scroll.seg, scroll.pinned, pointer, dt, w, h) * overMap;
     scene.fog.near += back;
     scene.fog.far += back;
-    for (const p of parts) p.update(dt, f, scroll.local, pointer, camera);
+    for (const p of parts) p.update(dt, f, scroll.local, pointer, camera, scroll);
     renderer.render(scene, camera);
   };
   gsap.ticker.add(tick);
