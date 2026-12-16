@@ -58,3 +58,12 @@ test('intro graph links every background, and paths count introductions', async 
   for (const b of net.backgrounds) assert.ok(introPath(edges, 'student', b.id), `student reaches ${b.id}`);
   console.log(edges.length, 'edges', introPath(edges, 'student', 'founder'), introPath(edges, 'designer', 'educator'));
 });
+
+test('builders: chapter request and brief read their fields into text', async () => {
+  const { buildDoc } = await import('./builder.js');
+  const c = buildDoc(site.builders.chapter, { org: 'Test College', city: 'Pune', size: 'Under 1,000 students', interests: ['Soft skills & stage'], benefits: [], contact: '' });
+  assert.match(c.text, /^Chapter request: Test College\nCity: Pune/);
+  assert.match(c.text, /Benefits we want: -/);
+  const b = buildDoc(site.builders.brief, { org: 'Acme', goal: 'Live project', city: 'Pan-India', budget: '₹1 to 5 lakh', contact: 'A, HR' });
+  assert.match(b.text, /Goal: Live project[\s\S]*Brief a cohort/);
+});

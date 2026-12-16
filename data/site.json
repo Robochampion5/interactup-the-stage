@@ -2666,5 +2666,191 @@
       "id": "hubs",
       "name": "Tier-2/3 hubs"
     }
+  },
+  "builders": {
+    "_note": "Form fields for the chapter request and the partnership brief. Options are choices for the visitor, not claims about InteractUp.",
+    "chapter": {
+      "eyebrow": "Chapter builder",
+      "title": "Request a chapter for your campus",
+      "sub": "Tell us about your campus and what you want from it. You get a request you can send by email, then the official college collab chat.",
+      "subject": "InteractUp chapter request",
+      "fields": [
+        {
+          "name": "org",
+          "label": "College name",
+          "type": "text",
+          "ph": "Your college"
+        },
+        {
+          "name": "city",
+          "label": "City",
+          "type": "text",
+          "ph": "Your city"
+        },
+        {
+          "name": "size",
+          "label": "Campus size",
+          "type": "radio",
+          "options": [
+            "Under 1,000 students",
+            "1,000 to 5,000 students",
+            "Over 5,000 students"
+          ]
+        },
+        {
+          "name": "interests",
+          "label": "What your students want",
+          "type": "check",
+          "options": [
+            "Soft skills & stage",
+            "Hard skills & careers",
+            "Execution & startups",
+            "Wellness & global"
+          ]
+        },
+        {
+          "name": "benefits",
+          "label": "Benefits you want",
+          "type": "check",
+          "options": [
+            "Campus Competitions",
+            "Research & Development (R&D) Integration",
+            "Campus Live Projects",
+            "Campus Internships",
+            "International Delegation Exposure",
+            "Campus Immersion Programs",
+            "Many Other Evolving Benefits"
+          ]
+        },
+        {
+          "name": "contact",
+          "label": "Your name and role",
+          "type": "text",
+          "ph": "Name, Dean of Student Affairs"
+        }
+      ],
+      "lines": [
+        [
+          "Chapter request",
+          "org"
+        ],
+        [
+          "City",
+          "city"
+        ],
+        [
+          "Campus size",
+          "size"
+        ],
+        [
+          "Student interests",
+          "interests"
+        ],
+        [
+          "Benefits we want",
+          "benefits"
+        ],
+        [
+          "Contact",
+          "contact"
+        ]
+      ],
+      "close": "We would like to open an InteractUp chapter on our campus. Please share the next steps.",
+      "preview": "Your request",
+      "copy": "Copy the request",
+      "email": "Email the request",
+      "final": "Send it on the official college collab chat",
+      "copied": "Request copied to your clipboard.",
+      "copyFail": "Copy did not work in this browser."
+    },
+    "brief": {
+      "eyebrow": "Partnership brief",
+      "title": "Draft a partnership proposal in a minute",
+      "sub": "Pick what you want to do with InteractUp, where and at what budget. You get a one-page proposal to copy or email.",
+      "subject": "Partnership proposal for InteractUp",
+      "fields": [
+        {
+          "name": "org",
+          "label": "Company name",
+          "type": "text",
+          "ph": "Your company"
+        },
+        {
+          "name": "goal",
+          "label": "Goal",
+          "type": "radio",
+          "options": [
+            "Hiring",
+            "Brand activation",
+            "Live project",
+            "Sponsorship"
+          ]
+        },
+        {
+          "name": "city",
+          "label": "Where",
+          "type": "radio",
+          "options": [
+            "Delhi NCR",
+            "Mumbai",
+            "Bengaluru",
+            "Pune",
+            "Kolkata",
+            "Pan-India"
+          ]
+        },
+        {
+          "name": "budget",
+          "label": "Budget band",
+          "type": "radio",
+          "options": [
+            "Under ₹1 lakh",
+            "₹1 to 5 lakh",
+            "₹5 to 20 lakh",
+            "Over ₹20 lakh"
+          ]
+        },
+        {
+          "name": "contact",
+          "label": "Your name and role",
+          "type": "text",
+          "ph": "Name, Campus hiring lead"
+        }
+      ],
+      "goalLines": {
+        "Hiring": "Meet students and graduates for internships and full-time roles through campus chapters and career sessions.",
+        "Brand activation": "Run campus activation and youth awareness drives with InteractUp chapters.",
+        "Live project": "Brief a cohort of students on a live project: mystery audits, stock audits or market research.",
+        "Sponsorship": "Sponsor a speaking showcase, competition or immersion cohort."
+      },
+      "lines": [
+        [
+          "Proposal from",
+          "org"
+        ],
+        [
+          "Goal",
+          "goal"
+        ],
+        [
+          "Where",
+          "city"
+        ],
+        [
+          "Budget band",
+          "budget"
+        ],
+        [
+          "Contact",
+          "contact"
+        ]
+      ],
+      "close": "We would like to discuss this with the InteractUp partnerships team.",
+      "preview": "Proposal preview",
+      "copy": "Copy the proposal",
+      "email": "Email the proposal",
+      "copied": "Proposal copied to your clipboard.",
+      "copyFail": "Copy did not work in this browser."
+    }
   }
 }

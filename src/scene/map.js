@@ -79,7 +79,7 @@ export function buildMap({ scene, site, state, canvas }) {
       const m = f + local(3) * 0.8;
       nodes.forEach((n, i) => {
         const target = smooth(range(m, 2.55 + i * 0.09, 2.8 + i * 0.09));
-        const sel = n.id === state.city;
+        const sel = n.id === state.city || !!state.people?.people.some((m) => m.profile.city === n.id); // Find your people matches glow too
         n.lit = damp(n.lit, target * (sel ? 1.6 : 1), 10, dt);
         n.node.scale.setScalar(Math.max(0.001, n.lit));
         n.glow.material.opacity = Math.min(1, n.lit) * 0.3;

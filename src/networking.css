@@ -1,7 +1,7 @@
 /* ---------- networking tools: one form layout, one person card, one chip ---------- */
 .tool-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 16px; align-items: end; margin-top: 24px; }
 .tool-form .field { display: grid; gap: 6px; }
-.tool-form .field select, .tool-form .field input, .tool-form .field textarea { width: 100%; }
+.tool-form .field select, .tool-form .field input:not([type='radio'], [type='checkbox']), .tool-form .field textarea { width: 100%; }
 .tool-form > .btn { justify-self: start; }
 .tool__out:empty, .people__out:empty { display: none; }
 .people__out { margin-top: 28px; display: grid; gap: 12px; }
@@ -108,3 +108,20 @@
 .rolegraph__say { min-height: 3em; color: var(--house); }
 /* the text column sits above the projected 3D labels, so a long city card is never crossed by one */
 .act--map .act__title > .col { position: relative; z-index: 2; }
+
+/* chapter request + partnership brief: form beside a paper preview */
+.builder__grid { display: grid; gap: 28px; margin-top: 24px; }
+@container tool (min-width: 820px) { .builder__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } .builder__doc { position: sticky; top: calc(var(--bar-h) + 24px); } }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; border: 0; padding: 0; margin: 0; }
+.tool-form .opts { display: flex; }
+.opts legend { margin-bottom: 6px; width: 100%; }
+.tone input[type='checkbox'] { accent-color: var(--tungsten); }
+.doc { margin-top: 8px; padding: 28px; border-radius: 8px; background: var(--house); color: var(--ink); box-shadow: 0 20px 40px -20px rgb(0 0 0 / 0.6); display: grid; gap: 14px; }
+.doc h3 { font: 800 1.75rem/1 var(--display); color: var(--ink); }
+.doc dl { display: grid; gap: 8px; border-top: 1px solid rgb(15 12 10 / 0.2); padding-top: 12px; }
+.doc dl div { display: grid; grid-template-columns: 14ch 1fr; gap: 12px; }
+.doc dt { font: 500 0.75rem/1.6 'DM Mono', monospace; color: #6b5d50; }
+.doc dd { color: var(--ink); overflow-wrap: anywhere; }
+.doc p { color: #2b231d; }
+@media (prefers-reduced-motion: no-preference) { .doc dd { transition: color 200ms var(--ease); } }
+.doc, .doc * { text-shadow: none; }

@@ -399,3 +399,13 @@ export const roleGraph = (s) => {
 };
 export const graphToggle = (s) => `<button type="button" class="btn btn--ghost btn--small" id="graph-toggle" aria-pressed="false" aria-controls="rolegraph">${esc(s.network.graph.show)}</button>`;
 export const hubsButton = (s) => `<button type="button" class="city city--hubs" data-city="${s.network.hubs.id}" aria-pressed="false"><span class="city__dot" aria-hidden="true"></span><span class="city__name">${esc(s.network.hubs.name)}</span></button>`;
+/** Chapter request and partnership brief share one form shape (data/site.json builders). */
+export const builder = (b, id) => `<p class="eyebrow">${esc(b.eyebrow)}</p><h2 class="panel__title" id="h-${id}">${esc(b.title)}</h2><p class="panel__sub">${esc(b.sub)}</p>
+  <div class="builder__grid"><form class="tool-form tool-form--stack" id="${id}-form" data-builder="${id}">${list(b.fields, (f) =>
+    f.type === 'text' ? input(f.name, f.label, f.ph)
+    : `<fieldset class="field opts"><legend class="label">${esc(f.label)}</legend>${list(f.options, (o, i) => `<label class="tone"><input type="${f.type === 'check' ? 'checkbox' : 'radio'}" name="${f.name}" value="${esc(o)}"${f.type === 'radio' && !i ? ' checked' : ''}> ${esc(o)}</label>`)}</fieldset>`)}</form>
+  <div class="builder__doc"><p class="label">${esc(b.preview)}</p><article class="doc" id="${id}-doc" aria-live="polite"></article>
+  <p class="panel__actions"><button type="button" class="btn" data-copy>${esc(b.copy)}</button><a class="btn btn--ghost" data-mail href="mailto:">${esc(b.email)}</a>${b.final ? `<a class="textlink" data-final target="_blank" rel="noopener" href="#">${esc(b.final)}</a>` : ''}</p>
+  <p class="fine" role="status" data-status></p></div></div>`;
+export const chapterTool = (s) => builder(s.builders.chapter, 'chapter');
+export const briefTool = (s) => builder(s.builders.brief, 'brief');

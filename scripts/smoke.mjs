@@ -46,6 +46,15 @@ const ok = (name) => console.log(`ok  ${name}`);
   assert.match(await page.textContent('#city-detail'), /Tier-2\/3 hubs/);
   ok('map: how we connect graph, intro paths, tier-2/3 hubs');
 
+  await page.fill('#chapter-form [name=org]', 'Test College');
+  await page.locator('#chapter-form [name=benefits]').first().check();
+  assert.match(await page.textContent('#chapter-doc'), /Test College[\s\S]*Campus Competitions/);
+  assert.match(await page.getAttribute('#chapter [data-final]', 'href'), /^https:\/\/wa\.me\/\d+\?text=Chapter%20request/);
+  await page.locator('#brief-form [value="Live project"]').check();
+  assert.match(await page.textContent('#brief-doc'), /Brief a cohort/);
+  assert.match(await page.getAttribute('#brief [data-mail]', 'href'), /^mailto:\?subject=Partnership/);
+  ok('chapter request and partnership brief');
+
   await page.goto(url + 'booth.html');
   await page.waitForSelector('#stage.is-ready', { timeout: 10000 });
   // booth, typed path
