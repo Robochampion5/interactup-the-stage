@@ -1,1 +1,22 @@
 /* C7: fixes for 360px wide screens */
+@media (max-width: 375px) {
+  /* two-line pill labels stay centred */
+  .btn { text-align: center; line-height: 1.3; padding-block: 8px; }
+
+  /* tool tabs wrap two by two instead of running off the card */
+  html .bench__tabs { display: grid; grid-template-columns: 1fr 1fr; overflow: visible; }
+  html .bench__tab { min-width: 0; padding-inline: 8px; gap: 6px; }
+
+  /* long examples fit inside their fields */
+  .field input { padding-inline: 10px; }
+  .field input::placeholder { font-size: 0.8125rem; }
+  html.nav-open .aud select { padding-inline: 8px; }
+
+  /* a picked city must not squeeze the map to nothing (the desktop side-panel margin outranks the narrow-screen reset) */
+  html .sec--map .sec__title:has(.city-detail:not(:empty, [hidden])) .map__stage { margin-right: 0; }
+  /* 3D labels are projected past their box once the map scrolls away: keep them off the text around it */
+  .has-3d .sec--map .cities { overflow: clip; overflow-clip-margin: 18px; }
+  /* the left-hand label (Mumbai) stays inside the frame */
+  .sec--map .city__name { padding-inline: 8px; }
+  .sec--map .city--left { padding-left: 4px; }
+}
