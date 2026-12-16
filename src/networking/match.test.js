@@ -67,3 +67,14 @@ test('builders: chapter request and brief read their fields into text', async ()
   const b = buildDoc(site.builders.brief, { org: 'Acme', goal: 'Live project', city: 'Pan-India', budget: '₹1 to 5 lakh', contact: 'A, HR' });
   assert.match(b.text, /Goal: Live project[\s\S]*Brief a cohort/);
 });
+
+test('join reminder is a valid one-hour iCalendar event', async () => {
+  const { icsFile } = await import('./join.js');
+  const ics = icsFile({ title: 'Join; Theatre, Group', body: 'Line one\nLine two', day: '2026-12-24', uid: 'x@interactup' });
+  assert.match(ics, /^BEGIN:VCALENDAR\r\nVERSION:2.0\r\n/);
+  assert.ok(ics.includes(String.raw`SUMMARY:Join\; Theatre\, Group`));
+  assert.ok(ics.includes(String.raw`DESCRIPTION:Line one\nLine two`));
+  assert.match(ics, /END:VEVENT\r\nEND:VCALENDAR$/);
+  const [, s] = ics.match(/DTSTART:(\d{8}T\d{6})Z/), [, e] = ics.match(/DTEND:(\d{8}T\d{6})Z/);
+  assert.equal(new Date(e.replace(/(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)(\d\d)/, '$1-$2-$3T$4:$5:$6Z')) - new Date(s.replace(/(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)(\d\d)/, '$1-$2-$3T$4:$5:$6Z')), 3600e3);
+});

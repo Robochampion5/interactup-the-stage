@@ -1,0 +1,40 @@
+import { esc } from '../render.js';
+import { fillTemplate } from './match.js';
+import { download, mailto, whatsapp } from './share.js';
+
+const stamp = (d) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+const escIcs = (s) => s.replace(/[\;,]/g, (m) => `\\${m}`).replace(/\n/g, '\\n');
+
+/** A one-hour calendar reminder as an .ics file (RFC 5545), starting at 10:00 local time on the day. */
+export function icsFile({ title, body, day, uid }) {
+  const start = new Date(`${day}T10:00:00`), end = new Date(start.getTime() + 3600e3);
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//InteractUp//Join reminder//EN', 'BEGIN:VEVENT', `UID:${uid}`, `DTSTAMP:${stamp(new Date())}`,
+    `DTSTART:${stamp(start)}`, `DTEND:${stamp(end)}`, `SUMMARY:${escIcs(title)}`, `DESCRIPTION:${escIcs(body)}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+}
+
+/** Join panel inside every initiative card's open text: WhatsApp, email and an .ics reminder. */
+export function initJoin(site) {
+  const j = site.join, inWeek = new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10);
+  document.querySelectorAll('.programme__list li .more-body').forEach((body) => {
+    const item = site.programme.items.find((i) => `init-${i.id}-more` === body.id);
+    if (!item) return;
+    const f = (k) => `${body.id}-${k}`;
+    body.insertAdjacentHTML('beforeend', `<form class="join" aria-label="${esc(fillTemplate(j.title, { name: item.name }))}">
+      <label class="field"><span class="label">${esc(j.name)}</span><input id="${f('n')}" name="person" autocomplete="name"></label>
+      <label class="field"><span class="label">${esc(j.why)}</span><input id="${f('w')}" name="why" placeholder="${esc(j.whyPh)}"></label>
+      <label class="field"><span class="label">${esc(j.date)}</span><input id="${f('d')}" name="day" type="date" value="${inWeek}"></label>
+      <p class="join__out"><a class="btn btn--small" data-wa target="_blank" rel="noopener" href="#">${esc(j.wa)}</a><a class="btn btn--small btn--ghost" data-mail href="#">${esc(j.email)}</a><button type="button" class="textlink" data-ics>${esc(j.ics)}</button></p>
+      <p class="fine" role="status"></p></form>`);
+    const form = body.querySelector('.join');
+    const text = () => fillTemplate(j.message, { name: item.name, person: form.person.value, why: form.why.value });
+    const links = () => { form.querySelector('[data-wa]').href = whatsapp(text(), site.links.teamNumber); form.querySelector('[data-mail]').href = mailto(fillTemplate(j.title, { name: item.name }), text()); };
+    form.addEventListener('input', links);
+    form.addEventListener('submit', (e) => e.preventDefault());
+    links();
+    form.querySelector('[data-ics]').addEventListener('click', () => {
+      const ics = icsFile({ title: fillTemplate(j.icsTitle, { name: item.name }), body: fillTemplate(j.icsBody, { name: item.name, community: site.links.whatsappCommunity }), day: form.day.value || inWeek, uid: `${item.id}-${Date.now()}@interactup` });
+      download(URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })), `interactup-${item.id}.ics`);
+      form.querySelector('[role=status]').textContent = j.icsDone;
+    });
+  });
+}

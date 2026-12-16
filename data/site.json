@@ -2887,5 +2887,20 @@
       ]
     ],
     "cta": "Submit your pitch"
+  },
+  "join": {
+    "title": "Join {name}",
+    "name": "Your name",
+    "why": "Why you want to join",
+    "whyPh": "I want to practise speaking every week",
+    "date": "Remind me on",
+    "wa": "Send on WhatsApp",
+    "email": "Email the team",
+    "ics": "Download a calendar reminder",
+    "icsDone": "Reminder downloaded as an .ics file. Open it to add it to your calendar.",
+    "message": "Hi InteractUp team, I would like to join {name}.\nName: {person}\nWhy: {why}",
+    "icsTitle": "Follow up: join {name} at InteractUp",
+    "icsBody": "You asked to join {name}. Session cadence: [confirm] with InteractUp when they reply. Join the community: {community}",
+    "cadence": "[confirm] Session cadence for each initiative is not published on the live site."
   }
 }

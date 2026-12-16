@@ -36,6 +36,15 @@ const ok = (name) => console.log(`ok  ${name}`);
   assert.equal(await page.textContent('.people__cities .is-lit'), 'Bengaluru');
   ok('find your people: three example profiles with reasons, city lit');
 
+  await page.locator('#init-theatre .more-btn').click();
+  await page.fill('#init-theatre-more-n', 'Test');
+  await page.locator('#init-theatre .join .label').first().click(); // clicking inside the form must not close the card
+  assert.ok(await page.locator('#init-theatre .more-body').isVisible());
+  assert.match(await page.getAttribute('#init-theatre [data-wa]', 'href'), /join%20Theatre%20Group/);
+  const [ics] = await Promise.all([page.waitForEvent('download'), page.click('#init-theatre [data-ics]')]);
+  assert.equal(ics.suggestedFilename(), 'interactup-theatre.ics');
+  ok('initiative join panel: WhatsApp, email, .ics');
+
   await page.locator('#graph-toggle').dispatchEvent('click');
   assert.ok(await page.locator('#rolegraph').isVisible());
   await page.locator('[data-role=educator]').focus();

@@ -282,7 +282,7 @@ export function initExpand() {
     document.getElementById(btn.getAttribute('aria-controls')).hidden = !open;
   };
   document.addEventListener('click', (e) => {
-    const btn = e.target.closest('.more-btn') || (!e.target.closest('a, button, input, select, textarea') && e.target.closest('li')?.querySelector(':scope > .more-btn'));
+    const btn = e.target.closest('.more-btn') || (!e.target.closest('a, button, input, select, textarea, label, form') && e.target.closest('li')?.querySelector(':scope > .more-btn'));
     if (btn) toggle(btn);
   });
 }
