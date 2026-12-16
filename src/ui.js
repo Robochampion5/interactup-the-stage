@@ -190,7 +190,7 @@ export function actIndicator(site) {
   const segs = $$('[data-seg]');
   const n = $('.acts__n'), name = $('.acts__name');
   const links = $$('.bar__nav a');
-  const navFor = { booth: 'speak.html', ladder: 'circles.html', map: 'projects.html', campus: 'campus.html', partners: 'campus.html', curtain: 'community.html#committee' };
+  const navFor = { booth: 'speak.html', ladder: 'circles.html', map: 'projects.html', campus: 'campus.html', partners: 'campus.html', curtain: 'committee.html' };
   return (i) => {
     segs.forEach((s, j) => { s.classList.toggle('is-now', j === i); s.classList.toggle('is-past', j < i); });
     n.textContent = `Act ${i + 1} of ${site.acts.length}`;

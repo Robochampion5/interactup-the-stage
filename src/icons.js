@@ -1,0 +1,26 @@
+import * as L from 'lucide-static';
+
+// One icon set (Lucide), looked up by content id where there is one and by position where there isn't.
+const byId = {
+  'core-community': 'Mic', professionals: 'Briefcase', 'fluency-weekend': 'MessagesSquare', nutrients: 'Lightbulb', 'live-projects': 'ClipboardCheck',
+  inspiretalk: 'Crown', theatre: 'Drama', branding: 'UserRoundPlus', blueprint: 'Puzzle', startup: 'Rocket', connect: 'HeartHandshake', social: 'HandHeart', international: 'Globe',
+  'connect-circle': 'HeartHandshake', 'fluency-sessions': 'Mic', 'linkedin-branding': 'UserRoundPlus', 'mind-nutrients': 'Brain', 'startup-group': 'Rocket',
+  'blueprint-syndicate': 'Puzzle', 'theatre-group': 'Drama', 'interactup-social': 'HandHeart', 'weekend-sessions': 'Swords',
+  'mystery-audit': 'Eye', 'fixed-asset-audit': 'Boxes', 'stock-audit': 'PackageSearch', 'market-research': 'Search', 'campus-activation': 'Megaphone', 'managed-competitions': 'Trophy',
+};
+const sets = {
+  benefits: ['Trophy', 'FlaskConical', 'Building2', 'GraduationCap', 'Plane', 'Sparkles', 'Gift'],
+  collab: ['GraduationCap', 'ClipboardCheck', 'Trophy'],
+  stages: ['Target', 'MessagesSquare', 'Eye', 'FileText'],
+  workshops: ['Crown', 'Megaphone', 'Presentation', 'Mic'],
+  member: ['Mail', 'ScrollText', 'Award', 'Vote', 'Landmark', 'ShieldCheck', 'Handshake'],
+  pillars: ['Mic', 'HeartHandshake', 'Briefcase', 'Compass'],
+  fame: ['Trophy', 'Globe', 'Presentation'],
+  news: ['Ticket', 'MapPin', 'Sparkles'],
+  forms: ['Timer', 'Rocket', 'Lightbulb', 'HeartHandshake', 'Briefcase', 'Swords', 'Users', 'Handshake', 'FileText'],
+  comps: ['Swords', 'Mic', 'Award'],
+};
+const svg = (name) => `<span class="ico" aria-hidden="true">${L[name].replace(/<!--[\s\S]*?-->/, '')}</span>`;
+export const iconFor = (id) => svg(byId[id] || 'Sparkles');
+export const iconAt = (set, i) => svg(sets[set][i % sets[set].length]);
+export const arrow = () => svg('ArrowUpRight');

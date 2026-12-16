@@ -25,7 +25,10 @@ Every act pairs a 3D moment with a working tool, and every tool works without th
 | `projects.html` | 4, the map | Cities and live project tracks |
 | `campus.html` | 5, the campus | Collaboration and the immersion programme |
 | `builders.html` | 6, the builders | Launchpad, Mind Nutrients, application portal |
-| `community.html` | 7, curtain call | Announcements, impact report, gallery, committee, FAQ |
+| `community.html` | 7, curtain call | Announcements, impact report, gallery, FAQ |
+| `committee.html` | 7, curtain call | Core committee members and member benefits |
+
+Sub-page card layouts are in `src/cards.css`; icons (Lucide) are mapped in `src/icons.js`.
 
 The head, header and footer are shared from `src/partials/`. A sub-page sets `data-scene="N"` on `<body>`, which holds the camera at that act while page scroll drives the act's progress. Where the text below names an in-page anchor such as `#quiz`, it now lives on the page listed here.
 

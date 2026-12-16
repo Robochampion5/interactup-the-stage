@@ -1,6 +1,7 @@
 import '@fontsource-variable/big-shoulders-display';
 import '@fontsource-variable/hanken-grotesk';
 import './styles.css';
+import './cards.css';
 import site from '../data/site.json';
 import { initBooth } from './booth.js';
 import { startScroll, wireAnchors } from './scroll.js';

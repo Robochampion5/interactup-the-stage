@@ -18,7 +18,7 @@ function siteContent() {
       return html.replace(/<!--\s*@(\w+)\s*-->/g, (m, name) => {
         if (!R[name]) throw new Error(`render.js has no export "${name}"`);
         return R[name](site);
-      }).replace(/<div data-h1>([\s\S]*?)<\/div>/g, (m, x) => x.replace(/<(\/?)h2/g, '<$1h1'));
+      }).replace(/<div data-h1>([\s\S]*?)<\/div>/g, (m, x) => x.replace(/<(\/?)h[23]\b/g, '<$1h1'));
     },
     handleHotUpdate({ file, server }) {
       if (file.endsWith('site.json') || file.endsWith('render.js') || file.includes('/partials/')) server.ws.send({ type: 'full-reload' });
@@ -31,6 +31,6 @@ export default defineConfig({
   build: {
     target: 'es2022',
     chunkSizeWarningLimit: 700,
-    rollupOptions: { input: ['index', 'speak', 'pathways', 'circles', 'projects', 'campus', 'builders', 'community'].map((p) => `${p}.html`) },
+    rollupOptions: { input: ['index', 'speak', 'pathways', 'circles', 'projects', 'campus', 'builders', 'community', 'committee'].map((p) => `${p}.html`) },
   },
 });

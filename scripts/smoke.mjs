@@ -145,7 +145,7 @@ const ok = (name) => console.log(`ok  ${name}`);
   const page = await browser.newPage();
   watch(page);
   const ids = {}, links = new Set();
-  for (const p of ['', 'speak.html', 'pathways.html', 'circles.html', 'projects.html', 'campus.html', 'builders.html', 'community.html']) {
+  for (const p of ['', 'speak.html', 'pathways.html', 'circles.html', 'projects.html', 'campus.html', 'builders.html', 'community.html', 'committee.html']) {
     await page.goto(url + p);
     ids[p] = await page.$$eval('[id]', (els) => els.map((e) => e.id));
     assert.equal(await page.locator('h1').count(), 1, `one h1 on /${p}`);

@@ -46,7 +46,7 @@
     { "label": "Circles", "href": "circles.html" },
     { "label": "Live projects", "href": "projects.html" },
     { "label": "Partner with us", "href": "campus.html" },
-    { "label": "Committee", "href": "community.html#committee" }
+    { "label": "Committee", "href": "committee.html" }
   ],
 
   "hero": {

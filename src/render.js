@@ -1,6 +1,8 @@
 // Pure HTML-string renderers. Run at build time (vite.config.js replaces <!-- @name --> markers)
 // and in the browser for re-renders, so they must not touch the DOM.
 
+import { arrow, iconAt, iconFor } from './icons.js';
+
 export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 export const isConfirmed = (v) => v != null && !String(v).startsWith('[confirm');
 const ext = (href) => (/^https?:/.test(href) ? ' target="_blank" rel="noopener"' : '');
@@ -47,7 +49,7 @@ export const questions = (s) => list(s.hero.questions, (q) => `<li><a href="${q.
 export const stats = (s) => list(s.stats, (x) => `<div><dt>${esc(x.label)}</dt><dd>${esc(x.num)}</dd></div>`);
 export const competitions = (s) =>
   `<h3 class="panel__title">${esc(s.competitions.title)}</h3><p class="panel__sub">${esc(s.competitions.sub)}</p>` +
-  `<ul class="rows">${list(s.competitions.items, (c) => `<li><p class="tag">${esc(c.badge)}</p><h4>${esc(c.title)}</h4><p>${esc(c.desc)}</p>${link(c.cta, 'textlink')}</li>`)}</ul>`;
+  `<ul class="rows">${list(s.competitions.items, (c) => `<li>${iconAt('comps', s.competitions.items.indexOf(c))}<p class="tag">${esc(c.badge)}</p><h4>${esc(c.title)}</h4><p>${esc(c.desc)}</p>${link(c.cta, 'textlink')}</li>`)}</ul>`;
 
 /* ---------- act 3: ladder, posts, quiz, programme, circles ---------- */
 export const ladderIntro = (s) => `<p class="eyebrow">${esc(s.ladder.eyebrow)}</p><h2 id="h-ladder">${esc(s.ladder.title)}</h2><p class="lede">${esc(s.ladder.sub)}</p>`;
@@ -72,11 +74,12 @@ export const categoryFilters = (s) =>
   `<button type="button" class="chip" aria-pressed="true" data-cat="all">All initiatives (${s.programme.items.length})</button>` +
   list(s.programme.categories, (c) => `<button type="button" class="chip" aria-pressed="false" data-cat="${c.id}">${esc(c.name)}</button>`);
 export const programme = (s) =>
-  list(s.programme.items, (i) => `<li data-cat="${i.cat}" id="init-${i.id}"><p class="tag">${esc(i.tag)}</p><h4>${esc(i.name)}</h4><p>${esc(i.line)}</p></li>`);
+  list(s.programme.items, (i) => `<li data-cat="${i.cat}" id="init-${i.id}">${iconFor(i.id)}<p class="tag">${esc(i.tag)}</p><h4>${esc(i.name)}</h4><p>${esc(i.line)}</p></li>`);
 export const circles = (s) =>
-  list(s.circles, (c) => `<details id="circle-${c.id}"><summary><span>${esc(c.name)}</span><span class="badge${c.paid ? ' badge--paid' : ''}">${esc(c.cost)}</span></summary>
-    <div class="details__body"><p>${esc(c.desc)}</p><dl class="kv"><div><dt>Commitment</dt><dd>${esc(c.duration)}</dd></div><div><dt>How it works</dt><dd>${esc(c.details)}</dd></div><div><dt>What you get</dt><dd>${esc(c.benefits)}</dd></div></dl>
-    <a class="btn btn--small" href="${esc(c.applyUrl)}"${ext(c.applyUrl)}>Apply or join</a></div></details>`);
+  `<div class="tickets">${list(s.circles, (c) => `<details id="circle-${c.id}" class="ticket"><summary>${iconFor(c.id)}<span class="ticket__name">${esc(c.name)}</span><span class="ticket__desc">${esc(c.desc)}</span>
+    <span class="ticket__stub"><span class="badge${c.paid ? ' badge--paid' : ''}">${esc(c.cost)}</span><span class="ticket__when">${esc(c.duration)}</span><span class="ticket__more">Details</span></span></summary>
+    <div class="details__body"><dl class="kv"><div><dt>How it works</dt><dd>${esc(c.details)}</dd></div><div><dt>What you get</dt><dd>${esc(c.benefits)}</dd></div></dl>
+    <a class="btn btn--small" href="${esc(c.applyUrl)}"${ext(c.applyUrl)}>Apply or join</a></div></details>`)}</div>`;
 
 /* ---------- act 4: live projects ---------- */
 export const mapIntro = (s) =>
@@ -98,7 +101,7 @@ export function citySvg(s) {
   return `<svg class="map2d" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g class="map2d__grid">${lines.join('')}</g><g class="map2d__arcs">${arcs.join('')}</g></svg>`;
 }
 export const trackButtons = (s) =>
-  list(s.liveProjects.tracks, (t, i) => `<li><button type="button" class="track" data-track="${t.id}" aria-pressed="${i === 0}"><strong>${esc(t.name)}</strong><span>${esc(t.kind)} · ${esc(t.line)}</span></button></li>`);
+  list(s.liveProjects.tracks, (t, i) => `<li><button type="button" class="track" data-track="${t.id}" aria-pressed="${i === 0}">${iconFor(t.id)}<strong>${esc(t.name)}</strong><span>${esc(t.kind)} · ${esc(t.line)}</span></button></li>`);
 export const trackDetail = (t) => `<p class="tag">${esc(t.status)}</p><p class="label">${esc(t.cohort)}</p><h3>${esc(t.title || t.name)}</h3><p>${esc(t.desc)}</p>`;
 export const trackDefault = (s) => trackDetail(s.liveProjects.tracks[0]);
 export const liveProjectsWa = (s) => esc(wa(s, s.liveProjects.waMessage));
@@ -107,9 +110,9 @@ export const liveProjectsWa = (s) => esc(wa(s, s.liveProjects.waMessage));
 export const campusIntro = (s) => `<p class="eyebrow">${esc(s.campus.eyebrow)}</p><h2 id="h-campus">${esc(s.campus.title)}</h2><p class="lede">${esc(s.campus.sub)}</p>`;
 export const campusWa = (s) => esc(wa(s, s.campus.waMessage));
 export const campusBenefits = (s) =>
-  `<h3 class="panel__title">${esc(s.campus.benefitsTitle)}</h3><p class="panel__sub">${esc(s.campus.benefitsSub)}</p><ol class="rows rows--num">${list(s.campus.benefits, (b) => `<li><p class="tag">${esc(b.tag)}</p><h4>${esc(b.title)}</h4><p>${esc(b.body)}</p></li>`)}</ol>`;
+  `<h3 class="panel__title">${esc(s.campus.benefitsTitle)}</h3><p class="panel__sub">${esc(s.campus.benefitsSub)}</p><ol class="rows rows--num">${list(s.campus.benefits, (b) => `<li>${iconAt('benefits', s.campus.benefits.indexOf(b))}<p class="tag">${esc(b.tag)}</p><h4>${esc(b.title)}</h4><p>${esc(b.body)}</p></li>`)}</ol>`;
 export const collab = (s) =>
-  `<h3 class="panel__title" id="h-collab">${esc(s.collab.title)}</h3><p class="panel__sub">${esc(s.collab.sub)}</p><ul class="choices choices--stack collab">${list(s.collab.choices, (c) => `<li><a class="choice choice--rich" href="${esc(wa(s, c.wa))}" target="_blank" rel="noopener"><span><strong>${esc(c.title)}</strong> ${esc(c.line)}</span></a></li>`)}</ul><p class="fine">Each option opens WhatsApp (${esc(s.links.teamNumberDisplay)}) with a pre-filled message.</p>`;
+  `<h3 class="panel__title" id="h-collab">${esc(s.collab.title)}</h3><p class="panel__sub">${esc(s.collab.sub)}</p><ul class="choices choices--stack collab">${list(s.collab.choices, (c) => `<li><a class="choice choice--rich" href="${esc(wa(s, c.wa))}" target="_blank" rel="noopener">${iconAt('collab', s.collab.choices.indexOf(c))}<span><strong>${esc(c.title)}</strong> ${esc(c.line)}</span>${arrow()}</a></li>`)}</ul><p class="fine">Each option opens WhatsApp (${esc(s.links.teamNumberDisplay)}) with a pre-filled message.</p>`;
 
 const I = (s) => s.immersion;
 export const immersionIntro = (s) =>
@@ -117,13 +120,13 @@ export const immersionIntro = (s) =>
 export const immersionPedagogy = (s) => {
   const p = I(s).pedagogy;
   return `<p class="eyebrow">01 · Pedagogical architecture</p><h3 class="panel__title">${esc(p.title)}</h3><p class="panel__sub">${esc(p.sub)}</p>
-  <ol class="rows rows--num">${list(p.stages, (x) => `<li><h4>${esc(x.title)}</h4><p>${esc(x.body)}</p></li>`)}</ol>
+  <ol class="rows rows--num">${list(p.stages, (x) => `<li>${iconAt('stages', p.stages.indexOf(x))}<h4>${esc(x.title)}</h4><p>${esc(x.body)}</p></li>`)}</ol>
   <h4 class="sub-h">Core competencies & technical capabilities</h4><p class="fine">${esc(p.competenciesNote)}</p><ul class="tags">${list(p.competencies, (c) => `<li>${esc(c)}</li>`)}</ul>`;
 };
 export const immersionWorkshops = (s) => {
   const w = I(s).workshops;
   return `<p class="eyebrow">02 · Workshops & performance arenas</p><h3 class="panel__title">${esc(w.title)}</h3><p class="panel__sub">${esc(w.sub)}</p>
-  <ul class="rows">${list(w.items, (x) => `<li><h4>${esc(x.title)}</h4><p>${esc(x.body)}</p></li>`)}</ul>
+  <ul class="rows">${list(w.items, (x) => `<li>${iconAt('workshops', w.items.indexOf(x))}<h4>${esc(x.title)}</h4><p>${esc(x.body)}</p></li>`)}</ul>
   <h4 class="sub-h">${esc(w.assessmentTitle)}</h4><p class="panel__body">${esc(w.assessment)}</p><ul class="tags">${list(w.dimensions, (c) => `<li>${esc(c)}</li>`)}</ul>`;
 };
 export const immersionMarket = (s) => {
@@ -180,7 +183,7 @@ export const nutrients = (s) => {
   <h4 class="sub-h">${esc(n.applyTitle)}</h4><p class="panel__body">${esc(n.apply)}</p><p class="panel__actions">${link(n.cta)}</p>`;
 };
 export const portal = (s) =>
-  `<h3 class="panel__title">${esc(s.portal.title)}</h3><p class="panel__sub">${esc(s.portal.sub)}</p><ul class="rows">${list(s.portal.forms, (f) => `<li><h4>${esc(f.name)}</h4><p>${esc(f.desc)}</p><a class="textlink" href="${esc(f.url)}" target="_blank" rel="noopener">Apply / open form</a></li>`)}</ul>`;
+  `<h3 class="panel__title">${esc(s.portal.title)}</h3><p class="panel__sub">${esc(s.portal.sub)}</p><ul class="rows">${list(s.portal.forms, (f) => `<li>${iconAt('forms', s.portal.forms.indexOf(f))}<h4>${esc(f.name)}</h4><p>${esc(f.desc)}</p><a class="textlink" href="${esc(f.url)}" target="_blank" rel="noopener">Apply / open form</a></li>`)}</ul>`;
 
 /* ---------- act 7: curtain call ---------- */
 export const curtainTitle = (s) => esc(s.impact.ctaTitle);
@@ -189,14 +192,14 @@ export const curtainCtas = (s) => list(s.impact.ctas, (c) => link(c));
 export const announcements = (s) => {
   const a = s.announcements;
   return `<p class="eyebrow">${esc(a.eyebrow)}</p><h3 class="panel__title">${esc(a.title)}</h3><p class="panel__sub">${esc(a.sub)}</p>
-  <ul class="rows">${list(a.items, (n) => `<li><p class="tag">${esc(n.tag)} · <time>${esc(n.date)}</time></p><h4>${esc(n.title)}</h4><p>${esc(n.body)}</p>${n.cta ? link(n.cta, 'textlink') : ''}</li>`)}</ul>`;
+  <ul class="rows">${list(a.items, (n) => `<li>${iconAt('news', a.items.indexOf(n))}<p class="tag">${esc(n.tag)} · <time>${esc(n.date)}</time></p><h4>${esc(n.title)}</h4><p>${esc(n.body)}</p>${n.cta ? link(n.cta, 'textlink') : ''}</li>`)}</ul>`;
 };
 export const impact = (s) => {
   const m = s.impact;
   return `<p class="eyebrow">${esc(m.eyebrow)}</p><h3 class="panel__title">${esc(m.title)}</h3><p class="panel__sub">${esc(m.sub)}</p><p class="panel__body">${esc(m.lead)}</p>
   <dl class="figures">${list(m.metrics, (x) => `<div><dd>${esc(x.num)}</dd><dt>${esc(x.label)}<small>${esc(x.sub)}</small></dt></div>`)}</dl>
-  <h4 class="sub-h">What we stand for</h4><ol class="rows rows--num">${list(m.pillars, (p) => `<li><h4>${esc(p.title)}</h4><p>${esc(p.body)}</p></li>`)}</ol>
-  <h4 class="sub-h">Hall of fame</h4><ul class="rows">${list(m.hallOfFame, (h) => `<li><p class="tag">${esc(h.tag)}</p><h4>${esc(h.title)}</h4><p>${esc(h.body)}</p></li>`)}</ul>
+  <h4 class="sub-h">What we stand for</h4><ol class="rows rows--num">${list(m.pillars, (p) => `<li>${iconAt('pillars', m.pillars.indexOf(p))}<h4>${esc(p.title)}</h4><p>${esc(p.body)}</p></li>`)}</ol>
+  <h4 class="sub-h">Hall of fame</h4><ul class="rows">${list(m.hallOfFame, (h) => `<li>${iconAt('fame', m.hallOfFame.indexOf(h))}<p class="tag">${esc(h.tag)}</p><h4>${esc(h.title)}</h4><p>${esc(h.body)}</p></li>`)}</ul>
   <h4 class="sub-h">Member voices</h4><ul class="quotes">${list(m.testimonials, (t) => `<li><blockquote><p>${esc(t.quote)}</p></blockquote><p class="quotes__by"><span class="avatar" aria-hidden="true">${esc(t.initials)}</span><span><strong>${esc(t.name)}</strong> ${esc(t.role)}</span></p></li>`)}</ul>`;
 };
 export const galleryIntro = (s) => `<p class="eyebrow">${esc(s.gallery.eyebrow)}</p><h3 class="panel__title">${esc(s.gallery.title)}</h3><p class="panel__sub">${esc(s.gallery.sub)}</p>`;
@@ -223,7 +226,7 @@ export const committeePast = (s) => esc(`${s.committee.pastTenures.join(' · ')}
 export const committeeBenefits = (s) => {
   const c = s.committee;
   return `<h3 class="panel__title">${esc(c.benefitsTitle)}</h3><p class="panel__sub">${esc(c.benefitsSub)}</p>
-  <ul class="rows">${list(c.benefits, (b) => `<li><p class="tag">${esc(b.tag)}</p><h4>${esc(b.title)}</h4><p>${esc(b.body)}</p><p class="fine">${esc(b.note)}</p></li>`)}</ul>
+  <ul class="rows">${list(c.benefits, (b) => `<li>${iconAt('member', c.benefits.indexOf(b))}<p class="tag">${esc(b.tag)}</p><h4>${esc(b.title)}</h4><p>${esc(b.body)}</p><p class="fine">${esc(b.note)}</p></li>`)}</ul>
   <p class="panel__actions"><a class="btn" href="${esc(wa(s, c.volunteer.message))}" target="_blank" rel="noopener">${esc(c.volunteer.label)}</a></p><p class="fine">${esc(c.volunteer.note)}</p>`;
 };
 export const faqIntro = (s) => `<p class="eyebrow">${esc(s.faq.eyebrow)}</p><h3 class="panel__title">${esc(s.faq.title)}</h3><p class="panel__sub">${esc(s.faq.sub)}</p>`;
