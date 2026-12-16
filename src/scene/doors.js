@@ -40,7 +40,7 @@ export function buildDoors({ scene, site, state, canvas }) {
     const g = new THREE.Group();
     g.position.set(x, 0, -6 - Math.abs(x) * 0.15);
     g.rotation.y = -x * 0.06;
-    g.scale.setScalar(1.25); // big enough to carry a card
+    g.scale.setScalar(1.4); // big enough to carry a card
     [-0.9, 0.9].forEach((px) => { const m = new THREE.Mesh(post, frame); m.position.set(px, 1.55, 0); g.add(m); });
     const top = new THREE.Mesh(lintel, frame); top.position.y = 3.1; g.add(top);
     const glow = new THREE.Mesh(new THREE.PlaneGeometry(1.64, 3.0), lightMat()); glow.position.set(0, 1.5, -0.05); g.add(glow);
