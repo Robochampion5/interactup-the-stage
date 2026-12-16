@@ -1960,7 +1960,7 @@
       {
         "tag": "Founder's office",
         "title": "Letter of recommendation",
-        "body": "Signed by Founders and Board, on performance.",
+        "body": "Signed by the Founders and Board, based on your performance during tenure.",
         "note": "Signed by Founders & Board"
       },
       {
@@ -1972,13 +1972,13 @@
       {
         "tag": "20-year board fund",
         "title": "20-year board profit share",
-        "body": "20 years of payouts, by points and standing.",
+        "body": "Yearly payouts for 20 years after tenure, based on appreciation points, leadership tenure and a zero-infraction record.",
         "note": "Long-term board profit distribution"
       },
       {
         "tag": "Annual contribution pool",
         "title": "Community fund",
-        "body": "Paid at tenure end, in the ratio of contributions.",
+        "body": "Collected all year and paid to members at tenure end, in proportion to each contribution.",
         "note": "Distributed at end of tenure in contribution ratio"
       },
       {
