@@ -2,7 +2,7 @@
 :root {
   --marquee: 'Limelight', var(--display);
   --serif: 'Fraunces Variable', Georgia, serif;
-  --mono: 'DM Mono', ui-monospace, monospace;
+  --mono: var(--text);
 }
 .wordmark, .wordmark--big { font-family: var(--marquee); font-weight: 400; letter-spacing: 0; }
 .h1__second, .h2__second { font-family: var(--serif); font-style: italic; font-weight: 380; font-size: 0.78em; line-height: 1.04; color: var(--tungsten-hi); margin-top: 0.12em; }

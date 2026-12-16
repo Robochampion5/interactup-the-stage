@@ -2,8 +2,6 @@ import '@fontsource-variable/big-shoulders-display';
 import '@fontsource-variable/hanken-grotesk';
 import '@fontsource/limelight';
 import '@fontsource-variable/fraunces/wght-italic.css';
-import '@fontsource/dm-mono/400.css';
-import '@fontsource/dm-mono/500.css';
 import './styles.css';
 import './cards.css';
 import './theme.css';

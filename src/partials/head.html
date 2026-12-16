@@ -13,6 +13,8 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <!-- the next page is fetched when a link is hovered or touched; browsers without support ignore this -->
+  <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
   <link rel="manifest" href="/site.webmanifest" />
   <script>
     // Decide the 3D path before first paint so nothing flashes or shifts.

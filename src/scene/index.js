@@ -9,7 +9,7 @@ import { C, range, smooth } from './util.js';
 
 export function startScene({ site, scroll, state, onLost }) {
   const lowPower =
-    matchMedia('(max-width: 768px)').matches || (navigator.deviceMemory || 8) <= 4 || (navigator.hardwareConcurrency || 8) <= 4;
+    matchMedia('(max-width: 768px)').matches || (navigator.deviceMemory || 8) <= 4 || (navigator.hardwareConcurrency || 8) <= 4 || !!navigator.connection?.saveData;
 
   const canvas = document.createElement('canvas');
   canvas.id = 'stage';
@@ -53,8 +53,14 @@ export function startScene({ site, scroll, state, onLost }) {
   const onPointer = (e) => { pointer.x = (e.clientX / innerWidth) * 2 - 1; pointer.y = -((e.clientY / innerHeight) * 2 - 1); };
   if (matchMedia('(hover: hover)').matches) addEventListener('pointermove', onPointer, { passive: true });
 
+  // the forms section and footer are opaque: while one of them reaches the top of the screen, draw nothing
+  const covering = new Set();
+  const cover = new IntersectionObserver((seen) => seen.forEach((e) => covering[e.isIntersecting ? 'add' : 'delete'](e.target)), { rootMargin: '0px 0px -99% 0px' });
+  document.querySelectorAll('.portal, .footer').forEach((el) => cover.observe(el));
+
   let owed = 0;
   const tick = (_time, deltaMs) => {
+    if (covering.size) return;
     owed += deltaMs;
     if (lowPower && owed < 30) return; // about 30 frames a second on phones and small machines
     const dt = Math.min(owed / 1000, 0.1);
@@ -78,6 +84,7 @@ export function startScene({ site, scroll, state, onLost }) {
   function dispose() {
     gsap.ticker.remove(tick);
     watch?.disconnect();
+    cover.disconnect();
     removeEventListener('resize', resize);
     removeEventListener('pointermove', onPointer);
     document.removeEventListener('visibilitychange', onVisibility);

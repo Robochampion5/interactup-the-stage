@@ -1,11 +1,11 @@
-import qrcode from 'qrcode-generator';
 import { bus, isStill, note, state, store } from '../state.js';
 import { copyText, download } from './share.js';
 
 const KEYS = ['name', 'role', 'help', 'seek', 'city'];
 
 /** QR for a URL as a grid of dark modules, made in the browser. */
-export function qrModules(url) {
+export async function qrModules(url) {
+  const { default: qrcode } = await import('qrcode-generator');
   const qr = qrcode(0, 'M');
   qr.addData(url);
   qr.make();
@@ -19,8 +19,10 @@ export function initCard(site) {
   if (!form) return;
   const c = site.network.card, card = document.getElementById('ncard'), status = document.getElementById('card-status');
   const url = location.origin + '/';
-  const qr = qrModules(url);
-  document.getElementById('ncard-qr').innerHTML = svg(qr);
+  let qr = null, loading = null;
+  const needQr = () => (loading ||= qrModules(url).then((made) => { qr = made; document.getElementById('ncard-qr').innerHTML = svg(made); }));
+  const near = new IntersectionObserver((seen) => { if (seen.some((e) => e.isIntersecting)) { near.disconnect(); needQr().catch(() => { loading = null; }); } }, { rootMargin: '600px' });
+  near.observe(card);
 
   const saved = (() => { try { return JSON.parse(store.get('iu-card')) || {}; } catch { return {}; } })();
   const roles = Object.entries(site.audiences).filter(([k]) => k[0] !== '_').map(([, a]) => a.label);
@@ -68,6 +70,7 @@ export function initCard(site) {
   document.getElementById('card-copy').addEventListener('click', () => copyText(text(), status, c.copied, c.copyFail));
   document.getElementById('card-png').addEventListener('click', async () => {
     try {
+      await needQr();
       download(await drawCard(values(), c, qr), 'interactup-card.png');
       note(status, c.downloaded);
     } catch {
@@ -94,7 +97,7 @@ async function drawCard(v, c, qr) {
   g.fillStyle = '#A89C8F'; g.font = '500 28px "Hanken Grotesk Variable", sans-serif'; g.fillText([v.role, v.city].filter(Boolean).join(' · '), 64, 240, 640);
   [[c.fields.help, v.help], [c.fields.seek, v.seek]].forEach(([k, val], i) => {
     const y = 330 + i * 110;
-    g.fillStyle = '#FFB23F'; g.font = '500 22px "DM Mono", monospace'; g.fillText(k.toUpperCase(), 64, y);
+    g.fillStyle = '#FFB23F'; g.font = '600 22px "Hanken Grotesk Variable", sans-serif'; g.fillText(k.toUpperCase(), 64, y);
     g.fillStyle = '#F4ECE1'; g.font = '500 30px "Hanken Grotesk Variable", sans-serif'; g.fillText(val || '-', 64, y + 44, 620);
   });
   const size = 260, cell = size / (qr.n + 4), x0 = W - 64 - size, y0 = 150;
