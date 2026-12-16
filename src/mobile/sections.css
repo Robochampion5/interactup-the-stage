@@ -1,3 +1,62 @@
-/* Phone rules owned by the sections subagent. Everything stays inside this query. */
+/* Phone rules owned by the sections subagent. Everything stays inside this query.
+   Scoped to .home except #portal and .footer, which every page shares. */
 @media (max-width: 760px) {
+  /* solid ground under the text, run out under the rail strip so the 3D scene never sits behind it */
+  .home :is(#map, #initiatives, #campus, #faq) { background: var(--ink); box-shadow: 0 0 0 100vmax var(--ink); clip-path: inset(0 -100vmax); }
+  .footer { box-shadow: 0 0 0 100vmax var(--ink); clip-path: inset(0 -100vmax); }
+  #portal#portal { padding: 48px 0; box-shadow: 0 0 0 100vmax var(--lit); clip-path: inset(0 -100vmax); }
+
+  /* headings and gaps */
+  html body.home main :is(#map, #initiatives, #campus, #faq) .sec__title { padding: var(--m-s5) 0 var(--m-s4); }
+  .home :is(#initiatives, #campus) .sec__title::before, .home :is(#initiatives, #campus) .sec__title .col::before { display: none; }
+  html.home :is(#map, #initiatives, #campus, #faq) .sec__title h2 { font-size: clamp(2rem, 9vw, 2.5rem); }
+  .home :is(#map, #initiatives, #campus, #faq) .deck { row-gap: 40px; }
+  .home :is(#map, #campus, #faq) .sec__body { padding-bottom: 48px; }
+  .home #initiatives .sec__body { padding-block: var(--m-s4) 48px; }
+  :is(.home :is(#map, #campus), #portal) .panel__title { font-size: clamp(1.5rem, 7vw, 1.75rem); }
+  .home :is(#map, #initiatives, #campus) .deck :is(.sum, .track > span:last-child),
+  #portal .rows > li > p:not(.tag) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+  .home :is(#campus, #map) .panel__actions .btn { width: 100%; justify-content: center; text-align: center; }
+
+  /* map: the flat map, whole and in the page, then the chips. The 3D labels only line up mid-scroll */
+  .home #map .map__stage { min-height: 0; }
+  .home #map .map2d { display: block; }
+  .home #map .cities { position: relative; inset: auto; width: 100%; height: auto; aspect-ratio: 1; overflow: visible; pointer-events: auto; border: 1px solid var(--rigging); border-radius: var(--r-panel); background: var(--wing); }
+  .home #map .cities .city { left: var(--x); top: var(--y); transform: translate(var(--tx, -11px), -50%); visibility: visible; }
+  .home #map .city { gap: 6px; font-size: 0.875rem; }
+  .home #map .city__name { padding-inline: 8px; }
+  .home #map .map__controls { justify-items: stretch; }
+  .home #map .map__controls .seg { justify-self: start; }
+  .home #map .map__controls .map__tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .home.graph-on #map .map__controls .map__tools, html.graph-on .home #map .map__tools { display: none; }
+  .home #map .map__tools > * { font-size: 0.875rem; padding-inline: 4px; justify-content: center; }
+  .home #map .deck .spot h3 { font-size: clamp(1.75rem, 8vw, 2.25rem); }
+
+  /* initiatives: filters in two columns, cards only as tall as their text */
+  .home #initiatives .chips { display: grid; grid-template-columns: 1fr 1fr; gap: var(--m-s1); }
+  .home #initiatives .chips > :first-child { grid-column: 1 / -1; }
+  .home #initiatives .chips > * { min-height: var(--tap); justify-content: center; padding-inline: var(--m-s1); }
+  .home #initiatives .chips > * { font-size: 0.875rem; }
+  .home #initiatives .programme__list { margin-top: var(--m-s4); }
+  .home #initiatives .deck .programme__list li { min-height: 0; }
+
+  /* chapter and brief forms. Choices in two columns, as a plain block: WebKit mis-measures a flex or grid
+     fieldset with a legend and lays it over its neighbours. font-size 0 drops the space between inline boxes */
+  .home #campus .bench__form { display: block; }
+  .home #campus .bench__form > .field { margin: 0 0 14px; }
+  .home #campus .campus-bench .opts { display: block; font-size: 0; }
+  .home #campus .opts legend { font-size: 1rem; }
+  .home #campus .opts .tone { width: calc(50% - 4px); min-height: 56px; margin-bottom: var(--m-s1); padding: 6px 10px; border-radius: 12px; font-size: 0.875rem; vertical-align: top; }
+  .home #campus .opts .tone:nth-of-type(odd) { margin-right: var(--m-s1); }
+
+  /* questions and the closing card */
+  .home #faq .deck .faq details { padding: 4px var(--pad); }
+  .home #faq .faq summary { min-height: var(--tap); }
+  .home #faq .deck .curtaincall { margin-top: var(--m-s3); padding: 40px var(--pad) var(--m-s5); }
+  .home #faq .curtaincall__title { font-size: clamp(2rem, 9vw, 2.5rem); }
+  .home #faq .curtaincall__go { width: 100%; padding-inline: var(--pad); justify-content: center; }
+
+  /* footer, on every page */
+  .footer { padding-top: 40px; }
+  .footer__grid { gap: var(--m-s5); }
 }
