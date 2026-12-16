@@ -62,6 +62,7 @@ export function initSwap(site) {
     if (!m) return;
     box.value = fillTemplate(t.message, { gives: join(m.takes), takes: join(m.gives) });
     box.hidden = false;
+    box.scrollIntoView({ block: 'nearest' });
     copyText(box.value, status, t.copied, t.copyFail);
   });
   render();

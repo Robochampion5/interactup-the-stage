@@ -346,7 +346,7 @@ export const benchPeers = (s) => {
   const n = s.network;
   return `<ul class="peers" aria-label="${esc(n.bench.peers)}">${list(n.bench.peerIds, (id) => {
     const p = n.profiles.find((x) => x.id === id);
-    return `<li><button type="button" class="peer" data-intro="${p.id}" aria-label="${esc(`${n.exampleLabel}: ${p.role}. ${n.people.intro}`)}">${peerShape(p.id)}<span class="peer__tip" aria-hidden="true"><b>${esc(n.exampleLabel)}</b>${esc(p.role)}</span></button></li>`;
+    return `<li><button type="button" class="peer" data-intro="${p.id}" aria-label="${esc(`${n.exampleLabel}: ${p.role}. ${n.people.intro}`)}">${peerShape(p.id)}<span><b>${esc(n.exampleLabel)}</b>${esc(p.role)}</span></button></li>`;
   })}</ul>`;
 };
 export const cardTool = (s) => {
@@ -354,7 +354,7 @@ export const cardTool = (s) => {
   return `<div class="bench__in">
     <form class="tool-form bench__form" id="card-form">${['name', 'role', 'help', 'seek', 'city'].map((k) => input(k, f[k], p[k])).join('')}</form>
   </div>
-  <div class="bench__out">
+  <div class="bench__out" data-lenis-prevent>
     <div class="ncard__stage"><article class="ncard" id="ncard" aria-label="Card preview">
       <p class="ncard__brand">InteractUp</p>
       <h3 class="ncard__name" data-f="name">${esc(p.name)}</h3><p class="ncard__role"><span data-f="role">${esc(p.role)}</span> · <span data-f="city">${esc(p.city)}</span></p>
@@ -379,7 +379,7 @@ export const introTool = (s) => {
     </form>
     <p class="fine" id="intro-sign" hidden>${esc(t.noName)} <button type="button" class="textlink" id="intro-add-name">${esc(t.addName)}</button></p>
   </div>
-  <div class="bench__out">
+  <div class="bench__out" data-lenis-prevent>
     <div class="chat__peer" id="intro-peer"></div>
     <textarea class="chat__bubble" id="intro-text" rows="8" aria-label="${esc(t.message)}"></textarea>
     <p class="sr-only" id="intro-say" aria-live="polite"></p>
@@ -393,7 +393,7 @@ export const swapTool = (s) => {
   return `<div class="bench__in">
     <div class="swap__pick"><div><h3 class="label" id="teach-label">${esc(t.teach)}</h3>${chips('teach', s.network.skills)}</div><div><h3 class="label" id="learn-label">${esc(t.learn)}</h3>${chips('learn', s.network.skills)}</div></div>
   </div>
-  <div class="bench__out">
+  <div class="bench__out" data-lenis-prevent>
     <p class="swap__legend" aria-hidden="true"><span>${esc(t.youTeach)}</span><span>${esc(t.theyTeach)}</span></p>
     <div id="swap-out"></div>
     <p class="swap__say" id="swap-say" aria-live="polite">${esc(t.hint)}</p>
@@ -408,7 +408,7 @@ export const rouletteTool = (s) => {
     <button type="button" class="spin" id="spin">${svgIcon('<path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/>')}<span>${esc(t.spin)}</span></button>
     <p class="fine">${esc(t.sub)}</p>
   </div>
-  <div class="bench__out">
+  <div class="bench__out" data-lenis-prevent>
     <div class="roulette__pair" aria-hidden="true"><span class="roulette__seat" id="seat-a">${esc(t.seatA)}</span><span class="roulette__meets">${esc(t.meets)}</span><span class="roulette__seat" id="seat-b">${esc(t.seatB)}</span></div>
     <div id="roulette-out" aria-live="polite"></div>
     <p class="roulette__prompt" id="roulette-prompt">${esc(t.idle)}</p>
