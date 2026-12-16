@@ -1,6 +1,7 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
+import { isStill } from './state.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -53,6 +54,13 @@ export function scrollToTarget(target) {
   if (!el) return;
   if (lenis) lenis.scrollTo(el, { duration: 1.6 });
   else el.scrollIntoView();
+}
+
+/** Scroll to a pixel offset: through Lenis when it runs, instantly when motion is off. */
+export function scrollToY(y, immediate = false) {
+  const jump = immediate || isStill();
+  if (lenis) lenis.scrollTo(y, { immediate: jump, duration: 1.2, force: true });
+  else window.scrollTo({ top: y, behavior: jump ? 'instant' : 'smooth' });
 }
 
 /** In-page links glide through Lenis instead of jumping. */
