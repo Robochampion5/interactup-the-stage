@@ -266,3 +266,17 @@ export function initProgress(site) {
   addEventListener('resize', update);
   update();
 }
+
+/** Summary cards: the button, or a click anywhere on its card, opens the full text. */
+export function initExpand() {
+  const toggle = (btn) => {
+    const open = btn.getAttribute('aria-expanded') !== 'true';
+    btn.setAttribute('aria-expanded', String(open));
+    btn.firstChild.nodeValue = open ? 'Show less' : 'Read more'; // keeps the hidden card name after it
+    document.getElementById(btn.getAttribute('aria-controls')).hidden = !open;
+  };
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.more-btn') || (!e.target.closest('a, button, input, select, textarea') && e.target.closest('li')?.querySelector(':scope > .more-btn'));
+    if (btn) toggle(btn);
+  });
+}

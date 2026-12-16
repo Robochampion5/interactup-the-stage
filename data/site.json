@@ -773,91 +773,104 @@
         "cat": "soft",
         "tag": "Mock interviews & contests",
         "name": "Core Student Community",
-        "line": "Mock interviews, national speaking competitions, and peer learning across every academic stream to build real-world confidence."
+        "line": "Mock interviews, national speaking competitions, and peer learning across every academic stream to build real-world confidence.",
+        "short": "Mock interviews, speaking contests and peer learning"
       },
       {
         "id": "professionals",
         "cat": "hard",
         "tag": "Networking & career moves",
         "name": "InteractUp Professionals",
-        "line": "Cross-industry networking meetups where working professionals and leaders share job opportunities, referrals, transitions, and insights."
+        "line": "Cross-industry networking meetups where working professionals and leaders share job opportunities, referrals, transitions, and insights.",
+        "short": "Networking meetups for jobs, referrals and career moves"
       },
       {
         "id": "fluency-weekend",
         "cat": "soft",
         "tag": "Soft & interpersonal skills",
         "name": "Fluency & Weekend Sessions",
-        "line": "Weekly certified fluency batches, impromptu debates, and interpersonal skill circles designed to eliminate stage fear—100% free."
+        "line": "Weekly certified fluency batches, impromptu debates, and interpersonal skill circles designed to eliminate stage fear—100% free.",
+        "short": "Free weekly fluency batches and impromptu debates"
       },
       {
         "id": "nutrients",
         "cat": "hard",
         "tag": "Valuations, AI & strategy",
         "name": "Mind Nutrients",
-        "line": "Invite-only peer sessions teaching hard skills including financial valuations, latest AI updates, AI tools, and practical business strategy."
+        "line": "Invite-only peer sessions teaching hard skills including financial valuations, latest AI updates, AI tools, and practical business strategy.",
+        "short": "Invite-only sessions on valuations, AI and strategy"
       },
       {
         "id": "live-projects",
         "cat": "exec",
         "tag": "Audits, research & corporate",
         "name": "Live Projects",
-        "line": "Multi-city industry assignments including stock audits, mystery & fixed asset audits, market research, and direct corporate collaborations."
+        "line": "Multi-city industry assignments including stock audits, mystery & fixed asset audits, market research, and direct corporate collaborations.",
+        "short": "Industry audits and market research across cities"
       },
       {
         "id": "inspiretalk",
         "cat": "hard",
         "tag": "Leaders & founders",
         "name": "InspireTalk (Leadership)",
-        "line": "Exclusive speaker sessions where industry leaders, VPs, and founders share candid execution playbooks and career lessons."
+        "line": "Exclusive speaker sessions where industry leaders, VPs, and founders share candid execution playbooks and career lessons.",
+        "short": "Industry leaders share their career playbooks"
       },
       {
         "id": "theatre",
         "cat": "soft",
         "tag": "Stage acting & expression",
         "name": "Theatre Group",
-        "line": "Expressive stage acting, storytelling, and scriptwriting collectives that build vocal projection and natural stage presence."
+        "line": "Expressive stage acting, storytelling, and scriptwriting collectives that build vocal projection and natural stage presence.",
+        "short": "Acting, storytelling and scriptwriting for stage presence"
       },
       {
         "id": "branding",
         "cat": "hard",
         "tag": "Profile & audience growth",
         "name": "LinkedIn Personal Branding",
-        "line": "Structured profile optimization, organic LinkedIn reach growth, CV reviews, and collaborative professional visibility."
+        "line": "Structured profile optimization, organic LinkedIn reach growth, CV reviews, and collaborative professional visibility.",
+        "short": "LinkedIn profile, reach and CV reviews"
       },
       {
         "id": "blueprint",
         "cat": "exec",
         "tag": "Build & test new ideas",
         "name": "Blueprint Syndicate",
-        "line": "Collaborative innovation syndicate where builders design business models, prototype concepts, and test new ideas live."
+        "line": "Collaborative innovation syndicate where builders design business models, prototype concepts, and test new ideas live.",
+        "short": "Design business models and test ideas live"
       },
       {
         "id": "startup",
         "cat": "exec",
         "tag": "Funding expos & summits",
         "name": "Start-Up Group",
-        "line": "Founder ecosystem connecting early-stage startups with funding expos, venture capital pathways, pitch arenas, and business exposure."
+        "line": "Founder ecosystem connecting early-stage startups with funding expos, venture capital pathways, pitch arenas, and business exposure.",
+        "short": "Pitch arenas and funding pathways for founders"
       },
       {
         "id": "connect",
         "cat": "community",
         "tag": "Friendships & wellbeing",
         "name": "Connect Circle",
-        "line": "Warm, supportive peer circles where strangers become real friends—helping members beat stress, isolation, and loneliness."
+        "line": "Warm, supportive peer circles where strangers become real friends—helping members beat stress, isolation, and loneliness.",
+        "short": "Small peer circles that beat stress and loneliness"
       },
       {
         "id": "social",
         "cat": "community",
         "tag": "Schools & community care",
         "name": "InteractUp Social",
-        "line": "Grassroots social welfare drives across schools and local communities delivering education support and civic impact."
+        "line": "Grassroots social welfare drives across schools and local communities delivering education support and civic impact.",
+        "short": "Welfare drives in schools and local communities"
       },
       {
         "id": "international",
         "cat": "community",
         "tag": "Global delegates & summits",
         "name": "InteractUp International",
-        "line": "Monthly international youth conferences uniting delegates across countries for global dialogue, summits, and cross-border exchanges."
+        "line": "Monthly international youth conferences uniting delegates across countries for global dialogue, summits, and cross-border exchanges.",
+        "short": "Monthly global youth conferences and exchanges"
       }
     ]
   },
@@ -973,37 +986,44 @@
       {
         "tag": "Skill & leadership",
         "title": "Campus Competitions",
-        "body": "Structured campus competitions built to cultivate soft skills, leadership, and future-leader readiness for students across every academic discipline."
+        "body": "Structured campus competitions built to cultivate soft skills, leadership, and future-leader readiness for students across every academic discipline.",
+        "short": "Competitions that build leadership on campus"
       },
       {
         "tag": "Campus R&D",
         "title": "Research & Development (R&D) Integration",
-        "body": "InteractUp continuously researches new skill workflows; campus management can collaborate in R&D and deploy proven student-support techniques on campus."
+        "body": "InteractUp continuously researches new skill workflows; campus management can collaborate in R&D and deploy proven student-support techniques on campus.",
+        "short": "Co-develop new student-support methods with us"
       },
       {
         "tag": "Campus impact",
         "title": "Campus Live Projects",
-        "body": "Industry live projects brought directly to campus, tailored to campus requirements for measurable student impact and elevated campus visibility."
+        "body": "Industry live projects brought directly to campus, tailored to campus requirements for measurable student impact and elevated campus visibility.",
+        "short": "Industry projects brought to your campus"
       },
       {
         "tag": "Career pathways",
         "title": "Campus Internships",
-        "body": "Curated internship pathways aligned to campus schedules and student specializations across Engineering, Medical, Law, Management, Commerce, and Arts."
+        "body": "Curated internship pathways aligned to campus schedules and student specializations across Engineering, Medical, Law, Management, Commerce, and Arts.",
+        "short": "Internships that fit campus schedules"
       },
       {
         "tag": "Global delegates",
         "title": "International Delegation Exposure",
-        "body": "InteractUp International hosts monthly meets with global delegates; selected campus students receive exclusive international delegation opportunities."
+        "body": "InteractUp International hosts monthly meets with global delegates; selected campus students receive exclusive international delegation opportunities.",
+        "short": "Delegation places at monthly global meets"
       },
       {
         "tag": "Flagship immersions",
         "title": "Campus Immersion Programs",
-        "body": "Structured immersion programs, including flagship cohorts like the New Delhi Edition, hosted for partner campuses and student delegates."
+        "body": "Structured immersion programs, including flagship cohorts like the New Delhi Edition, hosted for partner campuses and student delegates.",
+        "short": "Cohorts like the New Delhi Edition for your students"
       },
       {
         "tag": "Disclosed to partner colleges",
         "title": "Many Other Evolving Benefits",
-        "body": "Many other benefits that come up from time to time, given to and disclosed directly to official partner colleges as new national initiatives, summits, and opportunities roll out."
+        "body": "Many other benefits that come up from time to time, given to and disclosed directly to official partner colleges as new national initiatives, summits, and opportunities roll out.",
+        "short": "More benefits shared directly with partner colleges"
       }
     ]
   },

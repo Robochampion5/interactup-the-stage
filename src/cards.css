@@ -35,7 +35,7 @@
 .deck .rows--num li { padding-left: 24px; }
 /* the lead card of a showcase grid is in the spotlight */
 .deck :is(.programme__list, #portal .rows, #campus-benefits .rows) > li:first-child { background: var(--tungsten); border-color: var(--tungsten); color: var(--ink); }
-.deck :is(.programme__list, #portal .rows, #campus-benefits .rows) > li:first-child :is(p, .tag, h4, .textlink, .fine) { color: var(--ink) !important; }
+.deck :is(.programme__list, #portal .rows, #campus-benefits .rows) > li:first-child :is(p, .tag, h4, .textlink, .fine, .more-btn) { color: var(--ink) !important; }
 .deck :is(.programme__list, #portal .rows, #campus-benefits .rows) > li:first-child .ico { background: var(--ink); border-color: var(--ink); }
 @media (min-width: 1200px) {
   .deck :is(.programme__list, #benefits .rows, #campus-benefits .rows) { grid-template-columns: repeat(4, 1fr); }
@@ -169,3 +169,12 @@
   .deck #portal .rows > li:first-child { grid-column: 1 / -1; }
 }
 .deck :is(.btn, .chip, .badge, .tags li, .programme__list li, #portal li) { text-shadow: none; }
+
+/* summary cards: one line, the rest on request */
+.deck li:has(> .more-btn) { cursor: pointer; }
+.deck .more-body p { margin-top: 4px; }
+.more-btn { margin-top: auto; padding: 12px 0 0; min-height: 44px; border: 0; background: none; font: 500 0.875rem/1 var(--text); color: var(--tungsten); cursor: pointer; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.more-btn:hover { color: var(--house); }
+.deck :is(.rows > li, .programme__list li) :is(p.sum, .more-body p) { color: var(--house); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.deck p.sum:has(+ .more-body:not([hidden])) { display: none; }

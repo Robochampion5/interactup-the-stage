@@ -75,6 +75,11 @@ const ok = (name) => console.log(`ok  ${name}`);
   await page.goto(url + 'index.html');
   await page.locator('#programme-act .chip[data-cat="exec"]').dispatchEvent('click');
   assert.equal(await page.locator('.programme__list li:not([hidden])').count(), 3);
+  const card = page.locator('.programme__list li:not([hidden])').first();
+  assert.ok(!(await card.locator('.more-body').isVisible()));
+  await card.locator('h4').click(); // the whole card opens it
+  assert.ok(await card.locator('.more-body').isVisible());
+  assert.equal(await card.locator('.more-btn').getAttribute('aria-expanded'), 'true');
   await page.goto(url + 'gallery.html');
   await page.locator('#gallery .chip[data-gal="videos"]').dispatchEvent('click');
   assert.equal(await page.locator('.gallery li:not([hidden])').count(), 4);

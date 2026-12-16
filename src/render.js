@@ -10,6 +10,9 @@ export const link = (l, cls = 'btn') => `<a class="${l.ghost ? `${cls} btn--ghos
 export const wa = (s, text) => `https://wa.me/${s.links.teamNumber}?text=${encodeURIComponent(text)}`;
 const list = (items, fn) => items.map(fn).join('');
 const ticks = (items) => `<ul class="ticks">${list(items, (i) => `<li>${esc(i)}</li>`)}</ul>`;
+// A one-line summary; the full text opens under it (ui.js initExpand makes the whole card the target).
+const expand = (id, name, short, full) =>
+  `<p class="sum">${esc(short)}</p><div class="more-body" id="${id}-more" hidden>${full}</div><button type="button" class="more-btn" aria-expanded="false" aria-controls="${id}-more">Read more<span class="sr-only"> about ${esc(name)}</span></button>`;
 const kv = (items) => `<dl class="kv">${list(items, (i) => `<div><dt>${esc(i.k)}</dt><dd>${esc(i.v)}</dd></div>`)}</dl>`;
 
 /** Lat/lon to 0–1 map space. Shared by the SVG map and the 3D map so they agree. */
@@ -77,7 +80,7 @@ export const categoryFilters = (s) =>
   `<button type="button" class="chip" aria-pressed="true" data-cat="all">All initiatives (${s.programme.items.length})</button>` +
   list(s.programme.categories, (c) => `<button type="button" class="chip" aria-pressed="false" data-cat="${c.id}">${esc(c.name)}</button>`);
 export const programme = (s) =>
-  list(s.programme.items, (i) => `<li data-cat="${i.cat}" id="init-${i.id}">${iconFor(i.id)}<p class="tag">${esc(i.tag)}</p><h4>${esc(i.name)}</h4><p>${esc(i.line)}</p></li>`);
+  list(s.programme.items, (i) => `<li data-cat="${i.cat}" id="init-${i.id}">${iconFor(i.id)}<p class="tag">${esc(i.tag)}</p><h4>${esc(i.name)}</h4>${expand(`init-${i.id}`, i.name, i.short, `<p>${esc(i.line)}</p>`)}</li>`);
 export const circles = (s) =>
   `<div class="tickets">${list(s.circles, (c) => `<details id="circle-${c.id}" class="ticket"><summary>${iconFor(c.id)}<span class="ticket__name">${esc(c.name)}</span><span class="ticket__desc">${esc(c.desc)}</span>
     <span class="ticket__stub"><span class="badge${c.paid ? ' badge--paid' : ''}">${esc(c.cost)}</span><span class="ticket__when">${esc(c.duration)}</span><span class="ticket__more">Details</span></span></summary>
@@ -113,7 +116,7 @@ export const liveProjectsWa = (s) => esc(wa(s, s.liveProjects.waMessage));
 export const campusIntro = (s) => `<p class="eyebrow">${esc(s.campus.eyebrow)}</p><h2 id="h-campus">${esc(s.campus.title)}</h2><p class="lede">${esc(s.campus.sub)}</p>`;
 export const campusWa = (s) => esc(wa(s, s.campus.waMessage));
 export const campusBenefits = (s) =>
-  `<h3 class="panel__title">${esc(s.campus.benefitsTitle)}</h3><p class="panel__sub">${esc(s.campus.benefitsSub)}</p><ol class="rows rows--num">${list(s.campus.benefits, (b) => `<li>${iconAt('benefits', s.campus.benefits.indexOf(b))}<p class="tag">${esc(b.tag)}</p><h4>${esc(b.title)}</h4><p>${esc(b.body)}</p></li>`)}</ol>`;
+  `<h3 class="panel__title">${esc(s.campus.benefitsTitle)}</h3><p class="panel__sub">${esc(s.campus.benefitsSub)}</p><ol class="rows rows--num">${list(s.campus.benefits, (b, i) => `<li>${iconAt('benefits', i)}<p class="tag">${esc(b.tag)}</p><h4>${esc(b.title)}</h4>${expand(`benefit-${i}`, b.title, b.short, `<p>${esc(b.body)}</p>`)}</li>`)}</ol>`;
 export const collab = (s) =>
   `<h3 class="panel__title" id="h-collab">${esc(s.collab.title)}</h3><p class="panel__sub">${esc(s.collab.sub)}</p><ul class="choices choices--stack collab">${list(s.collab.choices, (c) => `<li><a class="choice choice--rich" href="${esc(wa(s, c.wa))}" target="_blank" rel="noopener">${iconAt('collab', s.collab.choices.indexOf(c))}<span><strong>${esc(c.title)}</strong> ${esc(c.line)}</span>${arrow()}</a></li>`)}</ul><p class="fine">Each option opens WhatsApp (${esc(s.links.teamNumberDisplay)}) with a pre-filled message.</p>`;
 
