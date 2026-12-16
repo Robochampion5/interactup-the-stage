@@ -30,23 +30,23 @@
   },
   "nav": [
     {
-      "label": "Home Lounge",
+      "label": "Home",
       "href": "index.html"
     },
     {
-      "label": "Speak Booth",
-      "href": "booth.html"
+      "label": "Speaking booth",
+      "href": "index.html#booth-panel"
     },
     {
-      "label": "Circle Matches",
+      "label": "Find a circle",
       "href": "matchmaker.html"
     },
     {
-      "label": "Immersion",
+      "label": "College immersion",
       "href": "immersion.html"
     },
     {
-      "label": "National Core Committee",
+      "label": "Our committee",
       "href": "committee.html"
     }
   ],
@@ -100,7 +100,7 @@
       },
       {
         "q": "Want to improve public speaking?",
-        "sub": "Crush stage anxiety and speaking fear in Mrs. Shweta Shukla's small-group fluency sessions.",
+        "sub": "Crush stage anxiety and speaking fear in small-group fluency sessions.",
         "href": "matchmaker.html"
       },
       {
@@ -353,13 +353,8 @@
   },
   "booth": {
     "_from": "view-booth + app.js genZTopics",
-    "eyebrow": "Beat stage fright in 30 seconds",
-    "title": "The 30-second speaker booth",
-    "sub": "Ditch the speech jitters. Click \"Start Challenge\", get a spontaneous Gen-Z topic, speak for 30 seconds, and get an instant confidence diagnostic scorecard.",
-    "bullets": [
-      "Real-time waveform: watch your vocal frequency paint visual waves.",
-      "Diagnostic metrics: track your filler words, speed, and confidence level."
-    ],
+    "title": "Speak for 30 seconds",
+    "sub": "Get a topic, talk, and see your pace, filler words and an estimated fluency score.",
     "seconds": 30,
     "fillers": [
       "um",
@@ -565,7 +560,7 @@
       {
         "id": "fluency",
         "label": "Completed weekly Fluency Debate Session",
-        "template": "🚀 UNLOCKED: Impromptu Speaking Milestone at InteractUp!\n\nI used to feel absolute stage anxiety when handed a microphone. Today, I made a breakthrough:\n\n👉 \"{win}\"\n\nWeekly small-group fluency coaching batches with Mrs. Shweta Shukla are completely transforming my speaking confidence. There are only 4 peers in a batch, allowing personal attention. \n\nBest of all? The community is 100% free and supportive for students, professionals, and creatives across every academic stream.\n\nConsistent upskilling starts here. Upwards! 📈\n\n#InteractUp #PublicSpeaking #StageFear #Confidence #GenZBuilders"
+        "template": "🚀 UNLOCKED: Impromptu Speaking Milestone at InteractUp!\n\nI used to feel absolute stage anxiety when handed a microphone. Today, I made a breakthrough:\n\n👉 \"{win}\"\n\nWeekly small-group fluency coaching batches are completely transforming my speaking confidence. There are only 4 peers in a batch, allowing personal attention. \n\nBest of all? The community is 100% free and supportive for students, professionals, and creatives across every academic stream.\n\nConsistent upskilling starts here. Upwards! 📈\n\n#InteractUp #PublicSpeaking #StageFear #Confidence #GenZBuilders"
       },
       {
         "id": "streak",
@@ -720,7 +715,7 @@
       "cost": "Free Coaching",
       "paid": false,
       "duration": "Weekly batches",
-      "desc": "Interactive, small-group sessions led by certified trainer Mrs. Shweta Shukla to eliminate public speaking anxiety and stage fear.",
+      "desc": "Interactive, small-group sessions led by a certified trainer to eliminate public speaking anxiety and stage fear.",
       "details": "Conquer speaking anxiety in structured impromptu debates. Batch size is strictly limited to 4 participants to ensure highly personalized diagnostic feedback.",
       "benefits": "3 intensive training slots (Mon, Wed, Fri), impromptu speaking games, active body language tutoring, verified winner badges.",
       "applyUrl": "https://forms.gle/SZy3e6jAoV2F4b1NA"
@@ -1075,8 +1070,8 @@
       {
         "tag": "Flagship immersions",
         "title": "Campus Immersion Programs",
-        "body": "Structured immersion programs, including flagship cohorts like the New Delhi Edition, hosted for partner campuses and student delegates.",
-        "short": "Cohorts like the New Delhi Edition for your students"
+        "body": "Structured immersion programs, hosted for partner campuses and student delegates.",
+        "short": "Immersion cohorts for your students"
       },
       {
         "tag": "Disclosed to partner colleges",
@@ -1113,7 +1108,7 @@
   },
   "immersion": {
     "_from": "immersion.html (University Immersion Program, New Delhi Edition)",
-    "eyebrow": "University immersion program · New Delhi edition",
+    "eyebrow": "University immersion programme · New Delhi [confirm with InteractUp]",
     "title": "Where academic theory meets real-world execution",
     "sub": "InteractUp partners with universities and colleges to deliver customizable, multi-day immersion programmes in New Delhi—combining live market challenges, strategic mind games, and structured behavioural observation.",
     "facts": [
@@ -1545,7 +1540,7 @@
       },
       {
         "name": "Certified Fluency Coaching",
-        "desc": "Secure your place in Shweta Shukla's weekly 4-person coaching.",
+        "desc": "Secure your place in the weekly 4-person coaching.",
         "url": "https://forms.gle/SZy3e6jAoV2F4b1NA"
       },
       {
@@ -1589,8 +1584,8 @@
       {
         "tag": "Active slots",
         "date": "May 2026",
-        "title": "Mrs. Shukla's Fluency Chapters: Mon/Wed Slots Open",
-        "body": "Mrs. Shweta Shukla has opened 2 remaining slot allocations for the intensive impromptu speaking and operations coaching batches. Batch sizes are strictly capped at 4 people to maximize diagnostics.",
+        "title": "Fluency chapters: Monday and Wednesday slots open",
+        "body": "New slots are open for the intensive impromptu speaking and operations coaching batches. Batch sizes are strictly capped at 4 people to maximize diagnostics.",
         "cta": {
           "label": "Book slot allocation",
           "href": "#portal"
@@ -1779,7 +1774,7 @@
         "cat": "battles",
         "tag": "Debates & battles",
         "title": "Weekly Speaking Battle",
-        "desc": "Weekend active showcases where builders practice impromptu debates under Mrs. Shweta Shukla's coaching."
+        "desc": "Weekend active showcases where builders practice impromptu debates with coaching."
       },
       {
         "id": "orators_arena",
@@ -2133,11 +2128,11 @@
   },
   "navMore": [
     {
-      "label": "Event Gallery",
+      "label": "Event gallery",
       "href": "gallery.html"
     },
     {
-      "label": "Streak Arena",
+      "label": "Streak arena",
       "href": "streak.html"
     },
     {
@@ -2145,15 +2140,15 @@
       "href": "announcements.html"
     },
     {
-      "label": "Startup Launch",
+      "label": "Startup launchpad",
       "href": "startup.html"
     },
     {
-      "label": "Mind Nutrients",
+      "label": "Mind nutrients",
       "href": "nutrients.html"
     },
     {
-      "label": "Impact & Brand",
+      "label": "Impact and brand",
       "href": "impact.html"
     }
   ],

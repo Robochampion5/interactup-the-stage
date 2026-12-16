@@ -46,6 +46,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/booth",
+      "destination": "/#booth-panel",
+      "permanent": true
+    },
+    {
       "source": "/committee-benefits",
       "destination": "/committee#benefits",
       "permanent": true

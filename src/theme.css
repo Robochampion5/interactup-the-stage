@@ -35,7 +35,7 @@
 }
 
 /* sub-pages open on a shorter stage, so their content arrives quickly */
-.page:not([data-page="booth.html"]) .sec__pin, .page:not([data-page="booth.html"]) .sec__title { min-height: 70svh; }
+.page .sec__pin, .page .sec__title { min-height: 70svh; }
 .page .sec__title h1 { font-size: clamp(2.75rem, 5vw, 4.5rem); }
 .home .sec__body { padding-bottom: 96px; }
 
@@ -241,6 +241,11 @@ html.has-3d body[data-page="streak.html"] .sec__title { min-height: 100svh; }
 .deck #proposal > .btn { margin-top: 20px; }
 html.still :is(.orbit ul, .orbit__node, .orbit__hub) { animation: none; }
 
-/* home booth: a solid card on the hero's text side, so the mic and its rings stay in view beside it */
-.home .deck > .booth { margin: 0 0 0 auto; width: min(100%, 640px); padding: 28px; background: rgb(28 23 20 / 0.94); border: 1px solid var(--rigging); border-radius: 20px; }
-@media (max-width: 899px) { .home .deck > .booth { padding: 20px; } }
+/* home booth: inside the hero, on the text side, so the mic and its rings stay in view beside it */
+.home .booth { margin: 20px 0 24px; width: 100%; padding: 24px; background: rgb(28 23 20 / 0.94); border: 1px solid var(--rigging); border-radius: 20px; text-shadow: none; }
+.home .hero { padding-top: calc(var(--bar-h) + 32px); }
+.home .hero h1 { font-size: clamp(2.25rem, 3.4vw, 3.25rem); }
+.home .booth .booth__topic { margin-top: 14px; }
+#booth-panel, .panel.tool { scroll-margin-top: calc(var(--bar-h) + 16px); }
+@media (max-width: 899px) { .home .booth { padding: 18px; } .has-3d.home .hero, .has-3d .home .hero { padding-top: 34svh; } }
+

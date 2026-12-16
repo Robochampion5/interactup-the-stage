@@ -25,7 +25,7 @@ export function startScroll(stops, fixed) {
     const local = (i) => (i === fixed ? page.progress : +(i < fixed));
     return { f: fixed, seg: { a: fixed, b: fixed, t: 0 }, local, pinned: () => pinProgress(stops[0]) };
   }
-  const num = stops.map((el) => +el.dataset.sec);
+  const num = stops.map((el) => +el.dataset.cam);
   const travel = stops.map((el, i) => (i ? ScrollTrigger.create({ trigger: el, start: 'top bottom', end: 'top top' }) : null));
   const local = Object.fromEntries(stops.map((el, i) => [num[i], ScrollTrigger.create({ trigger: el, start: 'top top', end: 'bottom top' })]));
   const f = () => travel.reduce((sum, st, i) => sum + (st ? st.progress * (num[i] - num[i - 1]) : 0), num[0]);

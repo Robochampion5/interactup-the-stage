@@ -38,9 +38,9 @@ export const headline = (h) => `${esc(h[0])} <span class="h1__second">${esc(h[1]
 export const heroCtas = (s) => list(s.hero.ctas.slice(0, 2), (c) => link(c));
 // the long description and the extra links wait below the fold, so the hero reads in five seconds
 export const heroMore = (s) =>
-  `<p class="eyebrow">${esc(s.hero.eyebrow)}</p><h2 class="panel__title">About InteractUp</h2><p>${esc(s.hero.sub)}</p><p class="panel__actions">${list(s.hero.ctas.slice(2), (c) => link({ ...c, ghost: false }, 'textlink'))}<a class="textlink" href="booth.html">Open the full speaker booth</a></p>`;
+  `<p class="eyebrow">${esc(s.hero.eyebrow)}</p><h2 class="panel__title">About InteractUp</h2><p>${esc(s.hero.sub)}</p><p class="panel__actions">${list(s.hero.ctas.slice(2), (c) => link({ ...c, ghost: false }, 'textlink'))}</p>`;
 export const boothIntro = (s) =>
-  `<p class="eyebrow">${esc(s.booth.eyebrow)}</p><h2 class="panel__h" id="h-booth-panel">${esc(s.booth.title)}</h2><p class="panel__sub">${esc(s.booth.sub)}</p>${ticks(s.booth.bullets)}`;
+  `<h2 class="panel__h" id="h-booth-panel">${esc(s.booth.title)}</h2><p class="fine">${esc(s.booth.sub)}</p>`;
 export const firstTopic = (s) => esc(s.booth.topics[0].text);
 
 /* ---------- doors ---------- */
@@ -281,7 +281,7 @@ export function faqJsonLd(s) {
 /* ---------- page headings, worded as on the live site ---------- */
 const head = (eyebrow, title, sub) => `<p class="eyebrow">${esc(eyebrow)}</p><h1 id="h-page">${esc(title)}</h1><p class="lede">${esc(sub)}</p>`;
 export const streakHead = (s) => head(s.ladder.eyebrow, s.ladder.title, s.ladder.sub);
-export const matchHead = (s) => head('Circle matches', s.quiz.title, s.quiz.sub);
+export const matchHead = (s) => head('Find a circle', s.quiz.title, s.quiz.sub);
 export const galleryHead = (s) => head(s.gallery.eyebrow, s.gallery.title, s.gallery.sub);
 export const newsHead = (s) => head(s.announcements.eyebrow, s.announcements.title, s.announcements.sub);
 export const committeeHead = (s) => head(s.committee.eyebrow, s.committee.title, s.committee.sub);
@@ -305,7 +305,6 @@ export const nutrientCards = (s) => {
   const n = s.nutrients;
   return `<ul class="rows rows--two"><li>${iconFor('nutrients')}<h2>${esc(n.howTitle)}</h2><p>${esc(n.how)}</p>${ticks(n.points)}</li><li>${iconFor('connect')}<h2>${esc(n.applyTitle)}</h2><p>${esc(n.apply)}</p><p class="panel__actions">${link(n.cta)}</p></li></ul>`;
 };
-export const boothHead = (s) => boothIntro(s).replace(/<(\/?)h2\b/g, '<$1h1');
 export const iconClose = () => panelClose();
 export const iconOpen = () => panelOpen();
 /** The nine circles turning round a hub; the quiz lights your matches. */
