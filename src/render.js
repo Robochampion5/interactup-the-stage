@@ -324,52 +324,93 @@ export const peopleForm = (s) => {
 };
 const input = (name, text, ph, tag = 'input') =>
   `<label class="field"><span class="label">${esc(text)}</span>${tag === 'input' ? `<input name="${name}" placeholder="${esc(ph)}" autocomplete="${name === 'name' ? 'name' : 'off'}" maxlength="60">` : `<textarea name="${name}" rows="3" placeholder="${esc(ph)}"></textarea>`}</label>`;
+const svgIcon = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const TOOL_ICONS = {
+  card: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 10h5M7 14h3"/><path d="M15 12h3v3h-3z"/>',
+  intro: '<path d="M4 5h16v11H10l-4 3.5V16H4z"/><path d="M8 9.5h8M8 12.5h5"/>',
+  swap: '<path d="M4 8h13M14 5l3 3-3 3"/><path d="M20 16H7M10 13l-3 3 3 3"/>',
+  roulette: '<path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5v2.5M12.5 3.5v2.5"/>',
+};
+/** Abstract shapes stand in for faces: every person on the bench is an example. */
+const SHAPES = ['<circle cx="12" cy="12" r="6.5"/>', '<path d="M12 5l7.5 13h-15z"/>', '<rect x="6" y="6" width="12" height="12" rx="1.5"/>', '<path d="M12 4l8 8-8 8-8-8z"/>', '<path d="M12 4.5l6.5 3.75v7.5L12 19.5l-6.5-3.75v-7.5z"/>', '<circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2"/>'];
+export const peerShape = (id) => svgIcon(SHAPES[(Number(String(id).replace(/\D/g, '')) || 0) % SHAPES.length]);
+export const benchTabs = (s) => `<div class="bench__tabs" role="tablist" aria-label="Networking tools" aria-orientation="vertical">${list(s.network.bench.tabs, (t, i) =>
+  `<button type="button" role="tab" class="bench__tab" id="tab-${t.id}" aria-controls="${t.id}" aria-selected="${!i}"${i ? ' tabindex="-1"' : ''}>${svgIcon(TOOL_ICONS[t.id])}<span class="bench__name">${esc(t.name)}</span><span class="bench__desc">${esc(t.desc)}</span></button>`)}</div>`;
+export const benchPeers = (s) => {
+  const n = s.network;
+  return `<ul class="peers" aria-label="${esc(n.bench.peers)}">${list(n.bench.peerIds, (id) => {
+    const p = n.profiles.find((x) => x.id === id);
+    return `<li><button type="button" class="peer" data-intro="${p.id}" aria-label="${esc(`${n.exampleLabel}: ${p.role}. ${n.people.intro}`)}">${peerShape(p.id)}<span class="peer__tip" aria-hidden="true"><b>${esc(n.exampleLabel)}</b>${esc(p.role)}</span></button></li>`;
+  })}</ul>`;
+};
 export const cardTool = (s) => {
   const c = s.network.card, f = c.fields, p = c.placeholders;
-  return `<p class="eyebrow">${esc(c.eyebrow)}</p><h2 class="panel__title" id="h-card">${esc(c.title)}</h2><p class="panel__sub">${esc(c.sub)}</p>
-  <div class="ncard__grid">
-    <form class="tool-form tool-form--stack" id="card-form">${['name', 'role', 'help', 'seek', 'city'].map((k) => input(k, f[k], p[k])).join('')}</form>
+  return `<div class="bench__in">
+    <form class="tool-form bench__form" id="card-form">${['name', 'role', 'help', 'seek', 'city'].map((k) => input(k, f[k], p[k])).join('')}</form>
+  </div>
+  <div class="bench__out">
     <div class="ncard__stage"><article class="ncard" id="ncard" aria-label="Card preview">
       <p class="ncard__brand">InteractUp</p>
       <h3 class="ncard__name" data-f="name">${esc(p.name)}</h3><p class="ncard__role"><span data-f="role">${esc(p.role)}</span> · <span data-f="city">${esc(p.city)}</span></p>
       <dl class="ncard__kv"><div><dt>${esc(f.help)}</dt><dd data-f="help">${esc(p.help)}</dd></div><div><dt>${esc(f.seek)}</dt><dd data-f="seek">${esc(p.seek)}</dd></div></dl>
       <figure class="ncard__qr"><div id="ncard-qr"></div><figcaption>${esc(c.scan)}</figcaption></figure>
     </article></div>
-  </div>
-  <p class="panel__actions"><button type="button" class="btn" id="card-png">${esc(c.download)}</button><button type="button" class="btn btn--ghost" id="card-copy">${esc(c.copy)}</button></p>
-  <p class="fine" id="card-status" role="status"></p>`;
+    <p class="sr-only" id="card-say" aria-live="polite"></p>
+    <p class="bench__actions"><button type="button" class="btn" id="card-png">${esc(c.download)}</button><button type="button" class="btn btn--ghost" id="card-copy">${esc(c.copy)}</button></p>
+    <p class="fine" id="card-status" role="status"></p>
+  </div>`;
 };
 export const introTool = (s) => {
   const n = s.network, t = n.intro, place = (id) => s.cities.find((c) => c.id === id)?.name;
-  return `<p class="eyebrow">${esc(t.eyebrow)}</p><h2 class="panel__title" id="h-intro">${esc(t.title)}</h2><p class="panel__sub">${esc(t.sub)}</p>
-  <form class="tool-form" id="intro-form">
-    <label class="field"><span class="label">${esc(t.to)}</span><select name="to">
-      <optgroup label="${esc(t.profilesGroup)}">${list(n.profiles, (p) => `<option value="${p.id}">${esc(`${p.role}, ${place(p.city)}`)}</option>`)}</optgroup>
-      <optgroup label="${esc(t.rolesGroup)}">${list(n.backgrounds, (b) => `<option value="bg:${b.id}">${esc(b.label)}</option>`)}</optgroup>
-    </select></label>
-    ${input('ask', t.ask, t.askPh)}${input('interest', t.interest, t.interestPh)}
-    <fieldset class="field tones"><legend class="label">${esc(t.tone)}</legend>${list(Object.entries(n.tones), ([k, v], i) => `<label class="tone"><input type="radio" name="tone" value="${k}"${i ? '' : ' checked'}> ${esc(v.label)}</label>`)}</fieldset>
-  </form>
-  <label class="field intro__msg"><span class="label">${esc(t.message)}</span><textarea id="intro-text" rows="8"></textarea></label>
-  <p class="fine" id="intro-sign" hidden>${esc(t.noName)} <button type="button" class="textlink" id="intro-add-name">${esc(t.addName)}</button></p>
-  <p class="panel__actions"><button type="button" class="btn" id="intro-copy">${esc(t.copy)}</button><button type="button" class="btn btn--ghost" id="intro-li">${esc(t.linkedin)}</button><a class="textlink" id="intro-mail" href="mailto:">${esc(t.email)}</a></p>
-  <p class="fine" id="intro-status" role="status"></p>`;
+  return `<div class="bench__in">
+    <form class="tool-form bench__form" id="intro-form">
+      <label class="field"><span class="label">${esc(t.to)}</span><select name="to">
+        <optgroup label="${esc(t.profilesGroup)}">${list(n.profiles, (p) => `<option value="${p.id}">${esc(`${p.role}, ${place(p.city)}`)}</option>`)}</optgroup>
+        <optgroup label="${esc(t.rolesGroup)}">${list(n.backgrounds, (b) => `<option value="bg:${b.id}">${esc(b.label)}</option>`)}</optgroup>
+      </select></label>
+      ${input('ask', t.ask, t.askPh)}${input('interest', t.interest, t.interestPh)}
+      <fieldset class="field tones"><legend class="label">${esc(t.tone)}</legend>${list(Object.entries(n.tones), ([k, v], i) => `<label class="tone"><input type="radio" name="tone" value="${k}"${i ? '' : ' checked'}> ${esc(v.label)}</label>`)}</fieldset>
+    </form>
+    <p class="fine" id="intro-sign" hidden>${esc(t.noName)} <button type="button" class="textlink" id="intro-add-name">${esc(t.addName)}</button></p>
+  </div>
+  <div class="bench__out">
+    <div class="chat__peer" id="intro-peer"></div>
+    <textarea class="chat__bubble" id="intro-text" rows="8" aria-label="${esc(t.message)}"></textarea>
+    <p class="sr-only" id="intro-say" aria-live="polite"></p>
+    <p class="bench__actions"><button type="button" class="btn" id="intro-copy">${esc(t.copy)}</button><button type="button" class="btn btn--ghost" id="intro-li">${esc(t.linkedin)}</button><a class="btn btn--ghost" id="intro-mail" href="mailto:">${esc(t.email)}</a></p>
+    <p class="fine" id="intro-status" role="status"></p>
+  </div>`;
 };
-const chips = (name, skills) => `<div class="chips" role="group" aria-labelledby="${name}-label">${list(skills, (k) => `<button type="button" class="chip" aria-pressed="false" data-${name}="${esc(k)}">${esc(k)}</button>`)}</div>`;
+const chips = (name, skills) => `<div class="pick__col" role="group" aria-labelledby="${name}-label">${list(skills, (k) => `<button type="button" class="chip" aria-pressed="false" data-${name}="${esc(k)}">${esc(k)}</button>`)}</div>`;
 export const swapTool = (s) => {
   const t = s.network.swap;
-  return `<p class="eyebrow">${esc(t.eyebrow)}</p><h2 class="panel__title" id="h-swap">${esc(t.title)}</h2><p class="panel__sub">${esc(t.sub)}</p>
-  <div class="swap__pick"><div><h3 class="label" id="teach-label">${esc(t.teach)}</h3>${chips('teach', s.network.skills)}</div><div><h3 class="label" id="learn-label">${esc(t.learn)}</h3>${chips('learn', s.network.skills)}</div></div>
-  <div class="swap__out" id="swap-out" aria-live="polite"><p class="fine">${esc(t.hint)}</p></div>
-  <p class="fine" id="swap-status" role="status"></p>`;
+  return `<div class="bench__in">
+    <div class="swap__pick"><div><h3 class="label" id="teach-label">${esc(t.teach)}</h3>${chips('teach', s.network.skills)}</div><div><h3 class="label" id="learn-label">${esc(t.learn)}</h3>${chips('learn', s.network.skills)}</div></div>
+  </div>
+  <div class="bench__out">
+    <p class="swap__legend" aria-hidden="true"><span>${esc(t.youTeach)}</span><span>${esc(t.theyTeach)}</span></p>
+    <div id="swap-out"></div>
+    <p class="swap__say" id="swap-say" aria-live="polite">${esc(t.hint)}</p>
+    <textarea class="swap__msg" rows="4" aria-label="${esc(t.messageLabel)}" hidden></textarea>
+    <p class="bench__actions"><button type="button" class="btn" id="swap-propose" disabled>${esc(t.propose)}</button></p>
+    <p class="fine" id="swap-status" role="status"></p>
+  </div>`;
 };
 export const rouletteTool = (s) => {
   const t = s.network.roulette;
-  return `<p class="eyebrow">${esc(t.eyebrow)}</p><h2 class="panel__title" id="h-roulette">${esc(t.title)}</h2><p class="panel__sub">${esc(t.sub)}</p>
-  <div class="roulette__pair" aria-hidden="true"><span class="roulette__seat" id="seat-a">?</span><span class="roulette__meets">${esc(t.meets)}</span><span class="roulette__seat" id="seat-b">?</span></div>
-  <p class="panel__actions"><button type="button" class="btn" id="spin">${esc(t.spin)}</button><button type="button" class="btn btn--ghost" id="spin-copy" hidden>${esc(t.copy)}</button></p>
-  <div id="roulette-out" aria-live="polite"></div>
-  <p class="fine" id="roulette-status" role="status"></p>`;
+  return `<div class="bench__in bench__in--spin">
+    <button type="button" class="spin" id="spin">${svgIcon('<path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/>')}<span>${esc(t.spin)}</span></button>
+    <p class="fine">${esc(t.sub)}</p>
+  </div>
+  <div class="bench__out">
+    <div class="roulette__pair" aria-hidden="true"><span class="roulette__seat" id="seat-a">${esc(t.seatA)}</span><span class="roulette__meets">${esc(t.meets)}</span><span class="roulette__seat" id="seat-b">${esc(t.seatB)}</span></div>
+    <div id="roulette-out" aria-live="polite"></div>
+    <p class="roulette__prompt" id="roulette-prompt">${esc(t.idle)}</p>
+    <h3 class="label">${esc(t.agenda)}</h3>
+    <ol class="agenda">${list(s.network.agenda, ([when, what]) => `<li><span>${esc(when)}</span>${esc(what)}</li>`)}</ol>
+    <p class="bench__actions"><button type="button" class="btn" id="spin-copy" hidden>${esc(t.copy)}</button><button type="button" class="btn btn--ghost" id="spin-again" hidden>${esc(t.respin)}</button></p>
+    <p class="fine" id="roulette-status" role="status"></p>
+  </div>`;
 };
 /** Role network for "Show how we connect": nodes on a ring, a line for each typical introduction. */
 export const roleGraph = (s) => {

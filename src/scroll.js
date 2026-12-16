@@ -49,11 +49,11 @@ function pinProgress(stop) {
   return Math.min(1, Math.max(0, -pin.getBoundingClientRect().top / Math.max(1, pin.offsetHeight - innerHeight)));
 }
 
-export function scrollToTarget(target) {
+export function scrollToTarget(target, offset = 0) {
   const el = typeof target === 'string' ? document.querySelector(target) : target;
   if (!el) return;
-  if (lenis) lenis.scrollTo(el, { duration: 1.6 });
-  else el.scrollIntoView();
+  if (lenis) lenis.scrollTo(el, { duration: 1.6, offset });
+  else window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY + offset });
 }
 
 /** Scroll to a pixel offset: through Lenis when it runs, instantly when motion is off. */

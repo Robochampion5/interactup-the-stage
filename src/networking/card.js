@@ -28,15 +28,23 @@ export function initCard(site) {
   const prefill = () => { if (!form.role.value || roles.includes(form.role.value)) form.role.value = site.audiences[state.audience].label; };
   KEYS.forEach((k) => { if (saved[k]) form[k].value = saved[k]; });
   const values = () => Object.fromEntries(KEYS.map((k) => [k, form[k].value.trim()]));
+  const say = document.getElementById('card-say');
+  let painted = false, wait = 0;
   const paint = () => {
     const v = values();
     card.querySelectorAll('[data-f]').forEach((el) => {
       const k = el.dataset.f;
-      el.textContent = v[k] || form[k].placeholder;
+      const next = v[k] || form[k].placeholder;
+      if (painted && el.textContent !== next && !isStill()) el.animate([{ backgroundColor: 'rgb(255 178 63 / 0.35)' }, { backgroundColor: 'transparent' }], 700);
+      el.textContent = next;
       el.classList.toggle('is-empty', !v[k]);
     });
     store.set('iu-card', JSON.stringify(v));
+    clearTimeout(wait);
+    if (painted) wait = setTimeout(() => { say.textContent = `${c.updated} ${[v.name, v.role, v.city].filter(Boolean).join(', ')}`; }, 900);
+    painted = true;
   };
+
   form.addEventListener('input', (e) => { e.target.dataset.touched = '1'; paint(); });
   form.addEventListener('submit', (e) => e.preventDefault());
   bus.addEventListener('audience', () => { prefill(); paint(); });

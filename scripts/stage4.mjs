@@ -76,6 +76,7 @@ for (const [label, opts] of [['no WebGL', { noGl: true }], ['motion switch off',
   await page.waitForSelector('#booth-result .score');
   await page.click('#people-form button[type=submit]');
   assert.equal(await page.locator('#people-out .person').count(), 3);
+  await page.click('#tab-roulette');
   await page.click('#spin');
   await page.click('#graph-toggle');
   await page.locator('[data-role=founder]').focus();

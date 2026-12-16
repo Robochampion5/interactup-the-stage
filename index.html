@@ -55,12 +55,16 @@
 
     <section class="workbench" id="meet" aria-labelledby="h-meet" data-rail="Meet someone">
       <div class="wrap">
-        <header class="workbench__head"><h2 id="h-meet">Meet someone outside your circle</h2><p class="lede">Make a card, write an intro, trade a skill or get paired for coffee. Everything stays in your browser until you send it.</p></header>
-        <div class="deck workbench__grid">
-          <div class="panel tool" id="card" aria-labelledby="h-card"><!-- @cardTool --></div>
-          <div class="panel tool" id="intro" aria-labelledby="h-intro"><!-- @introTool --></div>
-          <div class="panel tool" id="swap" aria-labelledby="h-swap"><!-- @swapTool --></div>
-          <div class="panel tool" id="roulette" aria-labelledby="h-roulette"><!-- @rouletteTool --></div>
+        <header class="workbench__head"><h2 id="h-meet">Meet someone outside your circle</h2><p class="lede">Four ways to start a conversation, and nothing leaves your browser until you send it.</p></header>
+        <div class="workbench__stage">
+          <!-- @benchPeers -->
+          <div class="bench">
+            <!-- @benchTabs -->
+            <div class="bench__panel" role="tabpanel" id="card" aria-labelledby="tab-card"><!-- @cardTool --></div>
+            <div class="bench__panel" role="tabpanel" id="intro" aria-labelledby="tab-intro"><!-- @introTool --></div>
+            <div class="bench__panel" role="tabpanel" id="swap" aria-labelledby="tab-swap"><!-- @swapTool --></div>
+            <div class="bench__panel" role="tabpanel" id="roulette" aria-labelledby="tab-roulette"><!-- @rouletteTool --></div>
+          </div>
         </div>
       </div>
     </section>

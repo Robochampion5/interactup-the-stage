@@ -2599,10 +2599,17 @@
       "map": "See it on the map",
       "cities": "Your city on the map"
     },
+    "bench": {
+      "tabs": [
+        { "id": "card", "name": "Make a card", "desc": "A QR card to hand over" },
+        { "id": "intro", "name": "Write an intro", "desc": "A message worth answering" },
+        { "id": "swap", "name": "Swap skills", "desc": "Trade one skill for another" },
+        { "id": "roulette", "name": "Coffee roulette", "desc": "Two people, ten minutes" }
+      ],
+      "peers": "Example profiles you can write to",
+      "peerIds": ["p3", "p6", "p2", "p5", "p4", "p11"]
+    },
     "card": {
-      "eyebrow": "Networking card",
-      "title": "Make a card people can scan",
-      "sub": "Fill it in and the card updates as you type. Download it, copy it as text, or let someone scan the code to open this site.",
       "fields": {
         "name": "Your name",
         "role": "What you do",
@@ -2622,12 +2629,10 @@
       "copied": "Card copied to your clipboard.",
       "copyFail": "Copy did not work in this browser. Select the text below and copy it.",
       "downloaded": "Card downloaded as interactup-card.png.",
+      "updated": "Card preview updated:",
       "scan": "Scan to open InteractUp"
     },
     "intro": {
-      "eyebrow": "Warm intro",
-      "title": "Write an intro worth answering",
-      "sub": "Pick who you are writing to, what you are asking for and what you have in common. Edit the message before you send it.",
       "to": "Writing to",
       "profilesGroup": "Example profiles",
       "rolesGroup": "Someone who is a",
@@ -2636,6 +2641,7 @@
       "interest": "Shared interest",
       "interestPh": "campus startups",
       "tone": "Tone",
+      "updated": "Message to {who} updated.",
       "noName": "Your message is not signed yet.",
       "addName": "Add your name",
       "message": "Your message (edit freely)",
@@ -2650,9 +2656,6 @@
       "filled": "Intro filled in for that person. Add your ask."
     },
     "swap": {
-      "eyebrow": "Skill swap",
-      "title": "Trade what you know for what you want to learn",
-      "sub": "Pick at least one skill on each side. People who teach what you want and want what you teach appear below.",
       "teach": "I can teach",
       "learn": "I want to learn",
       "none": "No example profile matches both sides yet. Add another skill to either side.",
@@ -2660,16 +2663,18 @@
       "theyTeach": "They teach you",
       "youTeach": "You teach them",
       "propose": "Propose a swap",
+      "yours": "Your skills",
       "messageLabel": "Your swap message",
       "copied": "Swap message copied to your clipboard.",
       "copyFail": "Copy did not work in this browser.",
       "message": "Hi there,\n\nI found you through InteractUp. I'd like to propose a skill swap: I can teach you {gives}, and I'd love to learn {takes} from you. One 45-minute session each, online or in person?\n\nThanks"
     },
     "roulette": {
-      "eyebrow": "Coffee roulette",
-      "title": "Pair two people who would never otherwise meet",
-      "sub": "Spin to pair two backgrounds at random. You get a question to open with and a 10-minute agenda. Use it for a real coffee chat or a breakout room.",
+      "sub": "Two backgrounds at random, a question to open with and a 10-minute agenda.",
       "spin": "Pair two people",
+      "seatA": "Someone",
+      "seatB": "someone new",
+      "idle": "Spin for an opening question.",
       "respin": "Pair again",
       "meets": "meets",
       "prompt": "Open with",
