@@ -245,3 +245,5 @@ html.still :is(.orbit ul, .orbit__node, .orbit__hub) { animation: none; }
 .deck :is(.rows > li, .programme__list li):has(> .ico) { position: relative; }
 .deck :is(.rows > li, .programme__list li) > .ico { position: absolute; top: 20px; right: 20px; margin: 0; }
 .deck :is(.rows > li, .programme__list li):has(> .ico) :is(h4, h2, .tag) { padding-right: 60px; }
+/* Safari ignores min-height on a native menu list */
+select:not(#audience) { -webkit-appearance: menulist-button; height: 44px; }
