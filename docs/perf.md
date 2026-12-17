@@ -48,7 +48,7 @@ The final pass added the loader gate, which waits for fonts and the DOM. That co
 - The QR code for the networking card is made only when the card is downloaded or previewed.
 - The 3D scene stops rendering when its section is off screen and draws a still image on phones until the first interaction.
 - Pages are prefetched on hover or touch.
-- The headline and body fonts are preloaded, and the page waits for them (at most one second) before it is shown, so no unstyled frame appears.
+- The page waits for the DOM and the fonts (at most one second from the start of navigation) before it is shown, so no unstyled frame appears. Font files are not preloaded: Safari requests them in a different mode, so a preload made it download each file twice.
 
 ## Not done
 
