@@ -24,4 +24,11 @@
 
   /* one card padding */
   html body.page .deck :is(.rows > li, .rows.rows--two > li, .programme__list li) { padding: var(--m-s4); }
+
+  /* 404: the hero is the whole page, no pinned height left over below it */
+  html body[data-page="404.html"] main :is(.sec__pin, .sec__title) { height: auto; min-height: 0; }
+  html body[data-page="404.html"] main .sec__title { padding-block: calc(var(--bar-h) + env(safe-area-inset-top) + var(--m-s5)) var(--m-s5); }
+
+  /* streak: the game tracks stack in one column */
+  html body.page .deck .track[data-game] { grid-template-columns: minmax(0, 1fr); row-gap: 4px; }
 }
