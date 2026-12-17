@@ -11,11 +11,11 @@ Lighthouse 13, three runs per form factor, median shown. Mobile uses Lighthouse'
 | Performance score | 80+ mobile, 90+ desktop | 99 | 100 |
 | Accessibility score | 95+ | 100 | 100 |
 | Best practices / SEO | — | 100 / 100 | 100 / 100 |
-| Largest contentful paint | under 2.0s | 1.97s | 0.55s |
-| Total blocking time | under 200ms | 28ms | 0ms |
-| Cumulative layout shift | under 0.05 | 0.000 | 0.014 |
-| First contentful paint | — | 1.07s | 0.31s |
-| Total transfer before interaction | under 500 KB | 348 KiB | 454 KiB |
+| Largest contentful paint | under 2.0s | 2.07s (2.04 to 2.08) | 0.55s |
+| Total blocking time | under 200ms | 0ms | 0ms |
+| Cumulative layout shift | under 0.05 | 0.003 | 0.003 |
+| First contentful paint | — | 1.07s | 0.29s |
+| Total transfer before interaction | under 500 KB | 352 KiB | 458 KiB |
 
 Interaction delay (INP) was not measured by Lighthouse. A scripted browser test with a slowed CPU saw a worst event of 48ms, which is an estimate, not field data.
 
@@ -38,9 +38,7 @@ Interaction delay (INP) was not measured by Lighthouse. A scripted browser test 
 | Transfer | 503 KB → 342 KB | 603 KB → 442 KB |
 | Main script, gzipped | 235 KB → 101 KB | — |
 
-Re-run after the history rewrite (same build, three mobile runs): performance 98, 99 and 97; accessibility 100. LCP was 2.17s median (2.05, 2.17, 2.29s), above the 2.0s target. Earlier runs on this build measured 1.97s median, so the mobile figure varies run to run and is above 2.0s in the latest set.
-
-The final pass added the loader gate, which waits for fonts and the DOM. That cost about half a second of LCP on mobile, so LCP went from 1.58s to 1.97s. It stays under the 2.0s target at the median, but only just; one run measured 2.06s.
+Mobile LCP is the one target missed: 2.04 to 2.08s on this build, against 2.0s. Earlier builds measured anywhere from 1.82s to 2.29s, so it varies run to run. The loader gate (the page waits for the DOM and fonts, at most one second from the start of navigation) costs about half a second against the 1.58s of the build before it. Everything else meets its target.
 
 ## What changed
 
