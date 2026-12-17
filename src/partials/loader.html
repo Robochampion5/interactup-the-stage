@@ -11,7 +11,7 @@
   html.loading body.ready .ld-name { animation: ld-fade 300ms 250ms forwards; }
   .ld-curtain { position: absolute; top: 0; bottom: 0; width: 50.5%; background: linear-gradient(rgb(0 0 0 / .1), rgb(0 0 0 / .65)), repeating-linear-gradient(90deg, #3d100d 0, #8a2a22 4.5vw, #52160f 7vw, #2a0b09 9vw); box-shadow: 0 0 60px #000; }
   .ld-curtain--l { left: 0; --ld-to: -110%; } .ld-curtain--r { right: 0; scale: -1 1; --ld-to: 110%; }
-  .ld-name { position: relative; margin: 0; padding: .4em .8em; border-radius: 24px; background: rgb(15 12 10 / .9); border: 1px solid #3b322b; box-shadow: 0 0 90px 20px rgb(255 178 63 / .28); white-space: nowrap; font: 400 clamp(2.25rem, 9vw, 4rem)/1.25 Limelight, 'Arial Narrow', sans-serif; color: #f4ece1; }
+  .ld-name { position: relative; margin: 0; box-sizing: border-box; width: 7.6em; text-align: center; padding: .4em 0; border-radius: 24px; background: rgb(15 12 10 / .9); border: 1px solid #3b322b; box-shadow: 0 0 90px 20px rgb(255 178 63 / .28); white-space: nowrap; font: 400 clamp(2.25rem, 9vw, 4rem)/1.25 Limelight, 'Arial Narrow', sans-serif; color: #f4ece1; }
   @keyframes ld-part { to { translate: var(--ld-to) 0; } }
   @keyframes ld-fade { to { opacity: 0; scale: 1.08; } }
   @keyframes ld-out { to { opacity: 0; visibility: hidden; } }

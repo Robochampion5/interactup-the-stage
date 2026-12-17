@@ -41,12 +41,6 @@ function breadcrumbs(html) {
   return html.replace('</head>', `<script type="application/ld+json">${JSON.stringify(data)}</script>\n</head>`);
 }
 
-// The two faces every page paints first: the headline and the body. Preloaded so the ready gate does not wait on them.
-const CRITICAL_FONTS = [/^big-shoulders-display-latin-wght-normal-/, /^hanken-grotesk-latin-wght-normal-/, /^limelight-latin-400-normal-/]; // + the loader wordmark
-const fontPreloads = (bundle = {}) => Object.keys(bundle)
-  .filter((f) => f.endsWith(".woff2") && CRITICAL_FONTS.some((re) => re.test(f.replace(/^assets\//, ""))))
-  .map((f) => `<link rel="preload" href="/${f}" as="font" type="font/woff2" crossorigin>`).join('\n');
-
 function siteContent() {
   return {
     name: 'site-content',
@@ -61,7 +55,7 @@ function siteContent() {
         if (!R[name]) throw new Error(`render.js has no export "${name}"`);
         return R[name](site);
       });
-      html = html.replaceAll('{{SITE_URL}}', SITE_URL).replace('</head>', `${fontPreloads(ctx.bundle)}\n</head>`);
+      html = html.replaceAll('{{SITE_URL}}', SITE_URL);
       // a page that opts out of indexing (404) keeps only its own robots tag
       if (html.includes('name="robots" content="noindex"')) html = html.replace(/\s*<meta name="robots" content="index[^"]*" \/>/, '');
       return levelHeadings(breadcrumbs(cleanLinks(html)));
